@@ -636,6 +636,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: var(--sp-8);
         height: 48px;
         margin: 0;
         padding: 0 var(--sp-16);
@@ -651,6 +652,9 @@
         cursor: pointer;
         transition: background-color 0.15s ease;
       }
+
+      #ch-tool-challenge .ic { display: inline-flex; flex: none; width: 20px; height: 20px; color: inherit; }
+      #ch-tool-challenge .ic svg { display: block; width: 100%; height: 100%; }
 
       #ch-tool-challenge button:focus-visible {
         outline: none;
@@ -938,6 +942,23 @@
 </head>
 
 <body>
+<!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-notification-Stroke-20" viewBox="963.01 599.87 16.05 16.05"><g> <path d="M968.192 611.912C968.192 611.635 968.417 611.411 968.694 611.411C968.971 611.411 969.195 611.635 969.195 611.912C969.195 612.928 970.019 613.751 971.035 613.751C972.05 613.751 972.873 612.928 972.873 611.912C972.873 611.635 973.098 611.411 973.375 611.411C973.652 611.411 973.876 611.635 973.876 611.912C973.876 613.482 972.604 614.754 971.035 614.755C969.465 614.755 968.192 613.482 968.192 611.912Z" fill="currentColor" /> <path d="M975.214 606.228C975.214 603.919 973.343 602.048 971.034 602.048C968.726 602.048 966.855 603.919 966.855 606.228V608.347C966.855 608.835 966.661 609.303 966.316 609.648L965.717 610.247C965.589 610.375 965.517 610.548 965.517 610.729C965.517 611.105 965.822 611.411 966.198 611.411H975.871C976.247 611.411 976.552 611.105 976.552 610.729C976.552 610.548 976.48 610.375 976.352 610.247L975.753 609.648C975.408 609.303 975.214 608.835 975.214 608.347V606.228ZM976.217 608.347C976.217 608.569 976.306 608.782 976.462 608.939L977.061 609.538H977.062C977.378 609.854 977.555 610.282 977.555 610.729C977.555 611.659 976.801 612.414 975.871 612.414H966.198C965.268 612.414 964.514 611.659 964.514 610.729C964.514 610.282 964.692 609.854 965.008 609.538L965.607 608.939C965.763 608.782 965.852 608.569 965.852 608.347V606.228C965.852 603.365 968.172 601.045 971.034 601.045C973.897 601.045 976.217 603.365 976.217 606.228V608.347Z" fill="currentColor" /> </g></symbol>
+</svg>
+<script>
+/* CricHeroes icon loader (ch-master): <i class="ic" data-ic="slug" data-s="20" data-t="Stroke"></i> -> sprite symbol */
+window.CHIcons = { hydrate: function (root) {
+  (root || document).querySelectorAll('i.ic[data-ic]:not([data-done])').forEach(function (el) {
+    var s = el.dataset.s || '20', t = el.dataset.t || 'Stroke', id = 'ic-' + el.dataset.ic + '-' + t + '-' + s;
+    if (!document.getElementById(id)) { console.warn('CHIcons: not embedded', id); return; }
+    el.dataset.done = '1';
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.style.width) { el.style.width = s + 'px'; el.style.height = s + 'px'; }
+    el.innerHTML = '<svg width="100%" height="100%" focusable="false"><use href="#' + id + '"/></svg>';
+  });
+} };
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
+</script><!-- ch-icons:end -->
 
 <div id="ch-tool-challenge">
 <div class="container">
@@ -1255,6 +1276,7 @@ Preview only • Sharing will be available after launch
 <button
 class="btn gtm-notify-me-btn"
 onclick="window.open('https://forms.gle/JQ3gUaQjxMrAH8L57')">
+<i class="ic" data-ic="notification" data-s="20" aria-hidden="true"></i>
 Notify me when live
 </button>
 
