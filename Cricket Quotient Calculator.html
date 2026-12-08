@@ -631,10 +631,10 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   .inside-article:has(> .entry-content > [id]) { padding: 40px !important; }
   @media (max-width: 1199px) { .inside-article:has(> .entry-content > [id]) { padding: 24px !important; } }
   @media (max-width: 599px) { .inside-article:has(> .entry-content > [id]) { padding: 16px !important; } }
-  /* Less space under the blog header: the post card starts one DS page margin below it (the theme
-     leaves 60px). The theme clears the header with 105px on #primary; this adjusts the rest on .site-main.
-     From 1025px the card lines up with the sidebar's top edge. */
-  html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 0 !important; }
+  /* Space under the blog header. The theme clears the header with 105px on #primary; this sets the rest
+     on .site-main. From 1025px it is 20px, the same as the sidebar's own top margin, so the post card
+     and the first sidebar card start on one line. Below that the values keep the card clear of the header. */
+  html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 20px !important; }
   @media (max-width: 1024px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 53px !important; } }
   @media (max-width: 768px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -16px !important; } }
   @media (max-width: 599px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -24px !important; } }
@@ -790,6 +790,42 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          Values come from the CricHeroes design team (no dark palette exists yet).
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
+
+/* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
+   net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
+   the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
+   Static tokens keep their light values on purpose. */
+:is([data-theme="dark"], .theme-dark) :is(#quotient-hero, #quotient-container, #quotient-content) {
+  color-scheme: dark;
+  --rgb-secondary-30: 116 191 188;
+  --bg-primary: #0B0B0B;
+  --bg-secondary: #1C1C1E;
+  --label-grey-high: rgb(var(--rgb-white));
+  --label-grey-medium: rgb(var(--rgb-white) / 0.60);
+  --label-primary-high: rgb(var(--rgb-primary));
+  --label-secondary-high: rgb(var(--rgb-secondary-30));
+  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.24);
+  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.18);
+  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.16);
+  --btn-label-grey-prominent: rgb(var(--rgb-white));
+  --icon-grey-prominent: rgb(var(--rgb-white));
+  --feedback-error-label: #EE777E;
+  --feedback-icon-error: #E21C28;
+  --feedback-overlay-error: rgb(226 28 40 / 0.24);
+  --bg-primary-elevated: var(--bg-secondary); /* raised cards: not in DS 2.0, set like the approved net run rate hero */
+  --btn-label-primary-text-prominent: var(--label-secondary-high);
+  --hero-bg: var(--bg-secondary);
+  --hero-border: var(--fill-grey-high);
+  --hero-parabola-opacity: 0.12;
+}
+/* Dark hero parabola: approved override (7 Dec 2026), as on the net run rate page */
+:is([data-theme="dark"], .theme-dark) #quotient-hero {
+  --parabola-img: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB2aWV3Qm94PSIwIDAgMTkyMCAxMDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTAwMThfMTY3NzEpIj4KPGcgb3BhY2l0eT0iMC41Ij4KPG1hc2sgaWQ9Im1hc2swXzEwMDE4XzE2NzcxIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTMiIHk9Ii0yIiB3aWR0aD0iMTkyNiIgaGVpZ2h0PSIxMDg0Ij4KPHBhdGggZD0iTS0yLjYyODg5IC0xLjQ1MDY4TC0yLjYyODkxIDEwODEuNDVMMTkyMi42MyAxMDgxLjQ1TDE5MjIuNjMgLTEuNDUwNjZMLTIuNjI4ODkgLTEuNDUwNjhaIiBmaWxsPSJ3aGl0ZSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfMTAwMThfMTY3NzEpIj4KPHBhdGggZD0iTTE3ODguNDIgLTE5MS41MUMxOTg4LjU3IC0xMTIuMjcgMjAyMS4xNSAyNzkuNDcgMTg2MS4yIDY4My40NkMxNzAxLjI2IDEwODcuNDQgMTQwOS4zNCAxMzUwLjcgMTIwOS4yIDEyNzEuNDZDMTAwOS4wNSAxMTkyLjIyIDk3Ni40NyA4MDAuNDggMTEzNi40MiAzOTYuNDlDMTI5Ni4zNyAtNy41IDE1ODguMjggLTI3MC43NiAxNzg4LjQzIC0xOTEuNTEiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTk3OS4xNiAtMzY4LjA5MUMxMTY2LjYyIC0zNjMuNTYxIDEzMTEuMTYgLTUzLjE1MDYgMTMwMi4wMiAzMjUuMjI5QzEyOTIuODcgNzAzLjYwOSAxMTMzLjQ5IDEwMDYuNjcgOTQ2LjA0IDEwMDIuMTRDNzU4LjU4IDk5Ny42MDkgNjE0LjA0IDY4Ny4xOTkgNjIzLjE4IDMwOC44MTlDNjMyLjMzIC02OS41NjA3IDc5MS43MSAtMzcyLjYyMSA5NzkuMTYgLTM2OC4wODEiIGZpbGw9InVybCgjcGFpbnQxX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTM1MC4xMzEgODAuMTgwN0M0NzguNzIxIDQ2LjI2MDcgNjM4LjQ3MSAyMjkuMTcxIDcwNi45NDEgNDg4LjcyMUM3NzUuNDExIDc0OC4yNzEgNzI2LjY3MSA5ODYuMTgxIDU5OC4wOTEgMTAyMC4xQzQ2OS40OTEgMTA1NC4wMiAzMDkuNzQxIDg3MS4xMjEgMjQxLjI3MSA2MTEuNTYxQzE3Mi44MDEgMzUyLjAxMSAyMjEuNTQxIDExNC4xMDEgMzUwLjEyMSA4MC4xODA3IiBmaWxsPSJ1cmwoI3BhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEpIi8+CjxwYXRoIGQ9Ik00Mi4yNzA5IDU4MC43MDFDMTE5LjA1MSA1MjcuMzYxIDI2Ny42NDEgNjAwLjk4MSAzNzQuMTUxIDc0NS4xMzFDNDgwLjY2MSA4ODkuMjkxIDUwNC43NzEgMTA0OS4zOSA0MjcuOTkxIDExMDIuNzJDMzUxLjIyMSAxMTU2LjA2IDIwMi42MzEgMTA4Mi40NCA5Ni4xMTA5IDkzOC4yOTFDLTEwLjM5OTEgNzk0LjE0MSAtMzQuNTA5MSA2MzQuMDQxIDQyLjI3MDkgNTgwLjcwMVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPC9nPgo8L2c+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjExNDQuOTMiIHkxPSI0MDcuMjYiIHgyPSIxODU0LjYiIHkyPSI2NzMuMzkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MV9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI2MjIuNTQiIHkxPSIzMTkuNjU5IiB4Mj0iMTQ0NS42NSIgeTI9IjMxMy4yNjkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI3MDAuNzgxIiB5MT0iNDc2LjM3MSIgeDI9IjI0OC43MTEiIHkyPSI2MjMuNTAxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM4RThFOTMiLz4KPHN0b3Agb2Zmc2V0PSIwLjg4IiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjM3Mi44NzEiIHkxPSI3MzkuNDUxIiB4Mj0iOTEuNDAwOSIgeTI9Ijk0OC40MzEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8c3RvcCBvZmZzZXQ9IjAuODgiIHN0b3AtY29sb3I9IiNGRUZGRkYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xMDAxOF8xNjc3MSI+CjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==");
+}
       /* =========================================================
          Styling
          ========================================================= */
@@ -2304,6 +2340,54 @@ If you are a tournament <br>organiser, you can manage</br> your entire tournamen
             	
 		
 	
+<!-- ===== Review control (preview only, not part of the design or the blog build): light / dark switch =====
+     Sets data-theme="dark" on <html>, which turns on each tool's DS 2.0 dark tokens. The blog's header, sidebar
+     and footer have no dark theme, so they stay as they are; only the page background and the post card follow. -->
+<style>
+  .ch-review-theme { position: fixed; right: 16px; bottom: 16px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 8px;
+    height: 48px; margin: 0; padding: 0 16px; font: 500 14px/20px "Ubuntu Sans", system-ui, sans-serif; letter-spacing: 0.01em;
+    color: #0B0B0B; background: #FEFFFF; border: 1px solid rgb(142 142 147 / 0.2); border-radius: 8px; cursor: pointer;
+    box-shadow: 0 4px 12px rgb(11 11 11 / 0.1); transition: background-color 0.15s ease; text-transform: none; }
+  .ch-review-theme:hover { background: #F2F2F7; color: #0B0B0B; }
+  .ch-review-theme:focus-visible { outline: none; box-shadow: 0 0 0 3px rgb(24 149 143 / 0.3); }
+  .ch-review-theme svg { width: 20px; height: 20px; flex: none; display: block; }
+  .ch-review-theme .ch-review-sun, html[data-theme="dark"] .ch-review-theme .ch-review-moon { display: none; }
+  html[data-theme="dark"] .ch-review-theme .ch-review-sun { display: block; }
+  html[data-theme="dark"] .ch-review-theme { color: #FEFFFF; background: #1C1C1E; border-color: rgb(142 142 147 / 0.2); }
+  html[data-theme="dark"] .ch-review-theme:hover { background: #2C2C2E; color: #FEFFFF; }
+  /* page background and post card follow the tool, so a dark tool is not framed in white */
+  html[data-theme="dark"] body, html[data-theme="dark"] #page, html[data-theme="dark"] .site-content,
+  html[data-theme="dark"] .inside-article, html[data-theme="dark"] .elementor[data-elementor-type="wp-page"] { background-color: #0B0B0B !important; }
+  /* the blog footer has no dark theme: keep its own light strip so its text stays readable */
+  html[data-theme="dark"] .site-footer { background-color: #FEFFFF !important; }
+  @media (max-width: 599px) { .ch-review-theme { width: 48px; padding: 0; justify-content: center; }
+    .ch-review-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  @media (prefers-reduced-motion: reduce) { .ch-review-theme { transition: none; } }
+</style>
+<button type="button" class="ch-review-theme" aria-label="Switch to dark theme">
+  <svg class="ch-review-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85z"/></svg>
+  <svg class="ch-review-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.5M12 19.75v1.5M2.75 12h1.5M19.75 12h1.5M5.46 5.46l1.06 1.06M17.48 17.48l1.06 1.06M5.46 18.54l1.06-1.06M17.48 6.52l1.06-1.06"/></svg>
+  <span>Dark theme</span>
+</button>
+<script>
+  (function () {
+    var btn = document.currentScript.previousElementSibling, root = document.documentElement;
+    function apply(dark) {
+      if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+      btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      btn.querySelector("span").textContent = dark ? "Light theme" : "Dark theme";
+    }
+    var asked = /[?&]theme=(dark|light)\b/.exec(location.search), saved = null;
+    try { saved = localStorage.getItem("ch-review-theme"); } catch (e) {}
+    apply((asked ? asked[1] : saved) === "dark");
+    btn.addEventListener("click", function () {
+      var dark = root.getAttribute("data-theme") !== "dark";
+      apply(dark);
+      try { localStorage.setItem("ch-review-theme", dark ? "dark" : "light"); } catch (e) {}
+    });
+  })();
+</script>
+<!-- ===== End of review control ===== -->
 </body>
 </html>
 
