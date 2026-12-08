@@ -840,6 +840,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
    Static tokens (--label-static-white, --btn-label-primary-prominent,
    --app-banner-bg, --cert-*) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-quiz-module-root, #quiz-content) { text-wrap: pretty; }
+:is(#ch-quiz-module-root, #quiz-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1873,7 +1879,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="ch-welcome-top">
       <div class="ch-welcome-text">
         <h2 class="ch-title">How well do you know cricket?</h2>
-        <p class="ch-subtitle">Take the ultimate quiz to test your cricket IQ.</p>
+        <p class="ch-subtitle">Take the ultimate quiz to test your cricket&nbsp;IQ.</p>
       </div>
       <div class="ch-usp-banner">
         <span class="ch-usp-icon"><i class="ic" data-ic="award" data-s="24" aria-hidden="true"></i></span>
@@ -2610,132 +2616,132 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <div id="quiz-content">
   <article class="quiz-prose">
     <h2 id="free-quiz">Free cricket quiz: attempt, score, &amp; earn a free certificate</h2>
-    <p>Free online cricket quizzes have become a popular way for fans and players to check how well they really know the cricket game. From <a href="https://blog.cricheroes.com/cricket-rules-and-regulations/">cricket rules</a> and match decisions to records and formats, a cricket quiz helps test real match awareness in a simple, engaging way.</p>
+    <p>Free online cricket quizzes have become a popular way for fans and players to check how well they really know the cricket game. From <a href="https://blog.cricheroes.com/cricket-rules-and-regulations/">cricket rules</a> and match decisions to records and formats, a cricket quiz helps test real match awareness in a simple, engaging&nbsp;way.</p>
     <p>The CricHeroes cricket quiz is designed for anyone who loves cricket and wants to test their cricket IQ. You answer quiz questions, see your score instantly, and if you score <strong>50% or more</strong>, you become eligible for a <strong>free official Cricket IQ certificate by <a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=cricket-quiz">CricHeroes</a></strong>.</p>
     <figure class="quiz-figure"><img decoding="async" width="1754" height="1241" src="https://blog.cricheroes.com/wp-content/uploads/2025/12/Cricket-IQ-certificate-by-CricHeroes.jpg" alt="Cricket IQ certificate by CricHeroes" class="wp-image-10430" srcset="https://blog.cricheroes.com/wp-content/uploads/2025/12/Cricket-IQ-certificate-by-CricHeroes.jpg 1754w, https://blog.cricheroes.com/wp-content/uploads/2025/12/Cricket-IQ-certificate-by-CricHeroes-300x212.jpg 300w, https://blog.cricheroes.com/wp-content/uploads/2025/12/Cricket-IQ-certificate-by-CricHeroes-1024x725.jpg 1024w, https://blog.cricheroes.com/wp-content/uploads/2025/12/Cricket-IQ-certificate-by-CricHeroes-768x543.jpg 768w, https://blog.cricheroes.com/wp-content/uploads/2025/12/Cricket-IQ-certificate-by-CricHeroes-1536x1087.jpg 1536w, https://blog.cricheroes.com/wp-content/uploads/2025/12/Cricket-IQ-certificate-by-CricHeroes-150x106.jpg 150w" sizes="(max-width: 1754px) 100vw, 1754px" /><figcaption>Cricket IQ certificate by CricHeroes</figcaption></figure>
-    <p>This quiz is not about random trivia. It is about understanding how cricket works on the field.</p>
+    <p>This quiz is not about random trivia. It is about understanding how cricket works on the&nbsp;field.</p>
   </article>
 
 
 <article class="quiz-prose">
     <h2 id="what">What is this cricket quiz?</h2>
-    <p>This cricket quiz is an online knowledge test focused on how cricket actually works on the field.</p>
-    <p>It covers:</p>
+    <p>This cricket quiz is an online knowledge test focused on how cricket actually works on the&nbsp;field.</p>
+    <p>It&nbsp;covers:</p>
   </article>
 
 
   <article class="quiz-prose">
     <ul>
-      <li>Laws of cricket</li>
-      <li>Match rules and decisions</li>
-      <li>Famous <a href="https://blog.cricheroes.com/top-10-funniest-cricket-moments-that-will-make-you-lol/">cricket moments</a></li>
-      <li>Player records</li>
-      <li>Umpiring calls</li>
-      <li>Format-based questions from tests, ODIs, T20s, etc.</li>
+      <li>Laws of&nbsp;cricket</li>
+      <li>Match rules and&nbsp;decisions</li>
+      <li>Famous <a href="https://blog.cricheroes.com/top-10-funniest-cricket-moments-that-will-make-you-lol/">cricket&nbsp;moments</a></li>
+      <li>Player&nbsp;records</li>
+      <li>Umpiring&nbsp;calls</li>
+      <li>Format-based questions from tests, ODIs, T20s,&nbsp;etc.</li>
     </ul>
-    <p>Every question checks clarity, not guesswork. The goal is simple. Measure how well you understand the game.</p>
+    <p>Every question checks clarity, not guesswork. The goal is simple. Measure how well you understand the&nbsp;game.</p>
     <h2 id="facts">Quick facts about the CricHeroes cricket quiz</h2>
     <ul>
-      <li>The cricket quiz is completely free</li>
-      <li>No payment is required to attempt the quiz</li>
-      <li>Questions are based on real cricket rules and matches</li>
-      <li>Instant scoring is shown after completion</li>
-      <li>Score <strong>50% or more</strong> to qualify for a free certificate</li>
-      <li>Suitable for beginners and experienced cricket followers</li>
-      <li>Works on mobile and desktop devices</li>
+      <li>The cricket quiz is completely&nbsp;free</li>
+      <li>No payment is required to attempt the&nbsp;quiz</li>
+      <li>Questions are based on real cricket rules and&nbsp;matches</li>
+      <li>Instant scoring is shown after&nbsp;completion</li>
+      <li>Score <strong>50% or more</strong> to qualify for a free&nbsp;certificate</li>
+      <li>Suitable for beginners and experienced cricket&nbsp;followers</li>
+      <li>Works on mobile and desktop&nbsp;devices</li>
     </ul>
     <h2 id="why">Why take an online cricket quiz?</h2>
-    <p>Cricket knowledge goes beyond watching matches. Understanding rules and situations improves how you see the game. A cricket quiz helps in many ways.</p>
+    <p>Cricket knowledge goes beyond watching matches. Understanding rules and situations improves how you see the game. A cricket quiz helps in many&nbsp;ways.</p>
     <h3>Self-check of cricket knowledge</h3>
-    <p>The quiz tests your understanding of cricket laws, formats, and match flow. It helps you see where you are strong and where you need clarity.</p>
+    <p>The quiz tests your understanding of cricket laws, formats, and match flow. It helps you see where you are strong and where you need&nbsp;clarity.</p>
     <h3>Better match awareness</h3>
-    <p>Players and fans who know the rules make fewer mistakes and follow the game with more confidence.</p>
+    <p>Players and fans who know the rules make fewer mistakes and follow the game with more&nbsp;confidence.</p>
     <h3>Learning through questions</h3>
-    <p>Each cricket quiz question encourages thinking based on real match situations, not guesswork.</p>
+    <p>Each cricket quiz question encourages thinking based on real match situations, not&nbsp;guesswork.</p>
     <h3>Useful for players and fans</h3>
-    <p>Local players, academy cricketers, and regular viewers all benefit from rule clarity.</p>
+    <p>Local players, academy cricketers, and regular viewers all benefit from rule&nbsp;clarity.</p>
     <h2 id="how">How the cricket quiz works</h2>
-    <p>The process is simple and fair.</p>
+    <p>The process is simple and&nbsp;fair.</p>
     <ol>
-      <li>Start the cricket quiz</li>
-      <li>Answer multiple-choice cricket quiz questions</li>
-      <li>Each question has a fixed time</li>
-      <li>Your score is calculated instantly</li>
-      <li>Score <strong>50% or above</strong> to qualify for certification</li>
+      <li>Start the cricket&nbsp;quiz</li>
+      <li>Answer multiple-choice cricket quiz&nbsp;questions</li>
+      <li>Each question has a fixed&nbsp;time</li>
+      <li>Your score is calculated&nbsp;instantly</li>
+      <li>Score <strong>50% or above</strong> to qualify for&nbsp;certification</li>
     </ol>
-    <p>The questions are auto-checked. No manual review. No bias.</p>
+    <p>The questions are auto-checked. No manual review. No&nbsp;bias.</p>
     <h2 id="who">Who should take this cricket quiz?</h2>
-    <p>This cricket quiz is made for all levels.</p>
+    <p>This cricket quiz is made for all&nbsp;levels.</p>
     <ul>
-      <li>Players who want to check their cricket IQ</li>
-      <li>Fans who watch matches daily</li>
-      <li>School and college cricketers</li>
-      <li>Local tournament players</li>
-      <li>Coaches testing rule awareness</li>
-      <li>Anyone searching for cricket quiz questions online</li>
+      <li>Players who want to check their cricket&nbsp;IQ</li>
+      <li>Fans who watch matches&nbsp;daily</li>
+      <li>School and college&nbsp;cricketers</li>
+      <li>Local tournament&nbsp;players</li>
+      <li>Coaches testing rule&nbsp;awareness</li>
+      <li>Anyone searching for cricket quiz questions&nbsp;online</li>
     </ul>
-    <p>If you have ever argued about an LBW call or a no-ball decision, this quiz is for you.</p>
+    <p>If you have ever argued about an LBW call or a no-ball decision, this quiz is for&nbsp;you.</p>
     <h2 id="points">Points to remember while attempting the cricket quiz</h2>
-    <p>To get the best experience from the cricket quiz, keep these points in mind:</p>
+    <p>To get the best experience from the cricket quiz, keep these points in&nbsp;mind:</p>
     <ul>
-      <li>Read each question carefully before answering</li>
-      <li>Manage time wisely during the quiz</li>
-      <li>Do not rush through the options</li>
-      <li>Use logic based on cricket rules</li>
-      <li>Retake the quiz if you want to improve your score</li>
+      <li>Read each question carefully before&nbsp;answering</li>
+      <li>Manage time wisely during the&nbsp;quiz</li>
+      <li>Do not rush through the&nbsp;options</li>
+      <li>Use logic based on cricket&nbsp;rules</li>
+      <li>Retake the quiz if you want to improve your&nbsp;score</li>
     </ul>
-    <p>Regular attempts help improve clarity and confidence.</p>
+    <p>Regular attempts help improve clarity and&nbsp;confidence.</p>
     <h2 id="questions">Cricket quiz questions you can expect</h2>
-    <p>The quiz includes different question types to test full match awareness.</p>
+    <p>The quiz includes different question types to test full match&nbsp;awareness.</p>
     <h3>Rules and laws</h3>
-    <p>Questions based on ICC laws, on-field decisions, and playing conditions.</p>
+    <p>Questions based on ICC laws, on-field decisions, and playing&nbsp;conditions.</p>
     <h3>Match situations</h3>
-    <p>Real scenarios like free hits, powerplays, reviews, and over limits.</p>
+    <p>Real scenarios like free hits, powerplays, reviews, and over&nbsp;limits.</p>
     <h3>Player and record-based</h3>
-    <p>Historic moments, firsts, milestones, and achievements.</p>
+    <p>Historic moments, firsts, milestones, and&nbsp;achievements.</p>
     <h3>Format-based logic</h3>
-    <p>Differences between Test, ODI, and T20 cricket rules.</p>
-    <p>These cricket quiz questions are designed to reward understanding, not memory tricks.</p>
+    <p>Differences between Test, ODI, and T20 cricket&nbsp;rules.</p>
+    <p>These cricket quiz questions are designed to reward understanding, not memory&nbsp;tricks.</p>
     <h2 id="certificate">What is the cricket IQ certificate by CricHeroes?</h2>
     <p>If you score <strong>50% or more</strong>, you become eligible for a <strong>free Cricket IQ certificate by CricHeroes</strong>.</p>
-    <p>This certificate shows:</p>
+    <p>This certificate&nbsp;shows:</p>
     <ul>
-      <li>Your cricket knowledge level</li>
-      <li>Your quiz score</li>
-      <li>CricHeroes branding</li>
-      <li>A shareable digital format</li>
+      <li>Your cricket knowledge&nbsp;level</li>
+      <li>Your quiz&nbsp;score</li>
+      <li>CricHeroes&nbsp;branding</li>
+      <li>A shareable digital&nbsp;format</li>
     </ul>
-    <p>It is useful for:</p>
+    <p>It is useful&nbsp;for:</p>
     <ul>
-      <li>Personal profiles</li>
-      <li>Cricket communities</li>
-      <li>Academy discussions</li>
-      <li>Social sharing</li>
+      <li>Personal&nbsp;profiles</li>
+      <li>Cricket&nbsp;communities</li>
+      <li>Academy&nbsp;discussions</li>
+      <li>Social&nbsp;sharing</li>
     </ul>
-    <p>No payment is needed. The certificate is earned, not given.</p>
+    <p>No payment is needed. The certificate is earned, not&nbsp;given.</p>
     <h2 id="free">Is this cricket quiz free?</h2>
     <p>Yes. The cricket quiz is <strong>100% free</strong>.</p>
     <ul>
-      <li>No entry fee</li>
-      <li>No hidden steps</li>
-      <li>No forced upgrades</li>
+      <li>No entry&nbsp;fee</li>
+      <li>No hidden&nbsp;steps</li>
+      <li>No forced&nbsp;upgrades</li>
     </ul>
-    <p>Play, score, and check your result instantly.</p>
+    <p>Play, score, and check your result&nbsp;instantly.</p>
     <h2 id="beginners">Can beginners take this quiz?</h2>
-    <p>Yes. The quiz balances easy, medium, and thinking-based questions. Even beginners can learn while answering.</p>
-    <p>Many users retake the quiz to improve their score and clarity.</p>
+    <p>Yes. The quiz balances easy, medium, and thinking-based questions. Even beginners can learn while&nbsp;answering.</p>
+    <p>Many users retake the quiz to improve their score and&nbsp;clarity.</p>
     <h2 id="awareness">How this cricket quiz helps your game awareness</h2>
-    <p>Knowing the rules improves decision-making on the field. Players who understand laws avoid mistakes like:</p>
+    <p>Knowing the rules improves decision-making on the field. Players who understand laws avoid mistakes&nbsp;like:</p>
     <ul>
-      <li>Wrong appeals</li>
-      <li>Over-rate issues</li>
-      <li>Fielding placement errors</li>
-      <li>Review misuse</li>
+      <li>Wrong&nbsp;appeals</li>
+      <li>Over-rate&nbsp;issues</li>
+      <li>Fielding placement&nbsp;errors</li>
+      <li>Review&nbsp;misuse</li>
     </ul>
-    <p>This quiz strengthens match sense, not just trivia.</p>
+    <p>This quiz strengthens match sense, not just&nbsp;trivia.</p>
     <h2 id="start">Start the cricket quiz &amp; check your score</h2>
-    <p>The quiz takes only a few minutes to complete. You answer each question once, get your score instantly, and see if you qualify for the certificate.</p>
-    <p>If you score below 50 percent, you can always come back and try again. Cricket knowledge grows with time, just like form.</p>
+    <p>The quiz takes only a few minutes to complete. You answer each question once, get your score instantly, and see if you qualify for the&nbsp;certificate.</p>
+    <p>If you score below 50 percent, you can always come back and try again. Cricket knowledge grows with time, just like&nbsp;form.</p>
   </article>
 
   <section class="quiz-faq-section" aria-labelledby="quiz-faq-title">
@@ -2743,43 +2749,43 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="quiz-faq">
         <details>
           <summary>What is a cricket quiz?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">A cricket quiz is a set of questions that test knowledge of cricket rules, matches, players, and decisions.</p>
+          <p class="quiz-faq-a">A cricket quiz is a set of questions that test knowledge of cricket rules, matches, players, and&nbsp;decisions.</p>
         </details>
         <details>
           <summary>Are these cricket quiz questions based on real rules?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">Yes. The questions follow official cricket laws and match scenarios.</p>
+          <p class="quiz-faq-a">Yes. The questions follow official cricket laws and match&nbsp;scenarios.</p>
         </details>
         <details>
           <summary>Is the CricHeroes cricket quiz free?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">Yes. The quiz and the certificate eligibility are free.</p>
+          <p class="quiz-faq-a">Yes. The quiz and the certificate eligibility are&nbsp;free.</p>
         </details>
         <details>
           <summary>What score is needed to get the cricket IQ certificate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">You need <strong>50% or more</strong> to qualify for the official CricHeroes certificate.</p>
+          <p class="quiz-faq-a">You need <strong>50% or more</strong> to qualify for the official CricHeroes&nbsp;certificate.</p>
         </details>
         <details>
           <summary>Can I retake the cricket quiz?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">Yes. Users can retake the quiz to improve their score.</p>
+          <p class="quiz-faq-a">Yes. Users can retake the quiz to improve their&nbsp;score.</p>
         </details>
         <details>
           <summary>Is this quiz useful for players?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">Yes. Players improve rule clarity and match awareness through these questions.</p>
+          <p class="quiz-faq-a">Yes. Players improve rule clarity and match awareness through these&nbsp;questions.</p>
         </details>
         <details>
           <summary>Does the quiz include Test, ODI, and T20 questions?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">Yes. All major formats are covered.</p>
+          <p class="quiz-faq-a">Yes. All major formats are&nbsp;covered.</p>
         </details>
         <details>
           <summary>Is the certificate digital?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">Yes. The certificate is provided in digital format.</p>
+          <p class="quiz-faq-a">Yes. The certificate is provided in digital&nbsp;format.</p>
         </details>
         <details>
           <summary>Can fans with no playing experience take this quiz?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">Yes. Anyone interested in cricket can take part.</p>
+          <p class="quiz-faq-a">Yes. Anyone interested in cricket can take&nbsp;part.</p>
         </details>
         <details>
           <summary>Who conducts this cricket quiz?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-          <p class="quiz-faq-a">The quiz is hosted and certified by CricHeroes.</p>
+          <p class="quiz-faq-a">The quiz is hosted and certified by&nbsp;CricHeroes.</p>
         </details>
     </div>
   </section>

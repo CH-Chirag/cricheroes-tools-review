@@ -797,6 +797,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
      --toast-bg, --time-ampm-bg-selected, --hero-orb-bg, --focus-ring-on-fill) keep
      their light values on purpose. The PDF export (jsPDF RGB arrays) stays light. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#root) { text-wrap: pretty; }
+:is(#root) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1699,7 +1705,7 @@ function App() {
           React.createElement("div", { className: "pointer-events-none absolute -right-24 -bottom-28 h-72 w-72 rounded-full", style:{ background:"var(--hero-orb-bg)" } }),
           React.createElement("div", { className: "ch-sm-hero-text" },
           React.createElement("h1", { className: "relative z-10 text-[28px] md:text-[40px] font-bold leading-[1.05] tracking-tight", style:{ color:"var(--label-static-white-high)" } }, "Cricket schedule maker"),
-          React.createElement("p", { className: "relative z-10 max-w-[340px] md:max-w-[440px] text-sm md:text-base", style:{ color:"var(--label-static-white-medium)" } }, "Create tournament schedules with automatic fixtures and progression.")),
+          React.createElement("p", { className: "relative z-10 max-w-[340px] md:max-w-[440px] text-sm md:text-base", style:{ color:"var(--label-static-white-medium)" } }, "Create tournament schedules with automatic fixtures and\u00A0progression.")),
           React.createElement("svg", { className: "ch-sm-hero-art", viewBox: "0 0 240 168", role: "img", "aria-label": "Illustration: a knockout bracket where eight teams play four matches, then two semi-finals and a final" },React.createElement("rect",{className:"ch-sm-art-card",x:0.5,y:0.5,width:239,height:167,rx:12}),React.createElement("rect",{className:"ch-sm-art-chip",x:16,y:14,width:92,height:28,rx:14}),React.createElement("text",{className:"ch-sm-art-chip-label",x:30,y:32},"Teams"),React.createElement("text",{className:"ch-sm-art-chip-value",x:76,y:32},"8"),React.createElement("text",{className:"ch-sm-art-legend",x:224,y:32},"Knockout"),React.createElement("path",{className:"ch-sm-art-line",d:"M68 64H81V88H68M81 76H94M68 112H81V136H68M81 124H94M146 76H159V124H146M159 100H172"}),React.createElement("rect",{className:"ch-sm-art-slot",x:16,y:56,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-bar",x:24,y:62,width:28,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-slot",x:16,y:80,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-bar",x:24,y:86,width:20,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-slot",x:16,y:104,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-bar",x:24,y:110,width:24,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-slot",x:16,y:128,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-bar",x:24,y:134,width:32,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-tonal",x:94,y:68,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-teal",x:102,y:74,width:28,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-tonal",x:94,y:116,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-teal",x:102,y:122,width:20,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-teal",x:172,y:92,width:52,height:16,rx:4}))),
         React.createElement("div", { className: "flex flex-col px-5 md:px-8 pb-6 md:pb-8", style:{ background:"var(--bg-secondary)" } },
           React.createElement("div", { className: "md:grid md:grid-cols-2 md:gap-4 md:items-start" },
@@ -1722,7 +1728,7 @@ function App() {
               React.createElement("div", { className: "min-w-0" },
                 React.createElement("p", { className: "text-[12px] font-bold tracking-[0.05em]", style:{ color:"var(--label-grey-medium)" } }, "How it works"),
                 React.createElement("p", { className: "mt-1 text-[14px] font-semibold", style:{ color:"var(--label-grey-high)" } }, "Pick a format above"),
-                React.createElement("p", { className: "mt-0.5 text-[12px]", style:{ color:"var(--label-grey-medium)" } }, "Set teams, date & time → get your schedule instantly")))),
+                React.createElement("p", { className: "mt-0.5 text-[12px]", style:{ color:"var(--label-grey-medium)" } }, "Set teams, date & time → get your schedule\u00A0instantly")))),
           savedSchedules.length > 0 && React.createElement("button", {
             onClick: () => { setShowScheduleLibrary(true); track("my_schedule_click", { sm_saved_count: savedSchedules.length }); },
             className: "mt-4 flex w-full items-center justify-between rounded-[12px] px-4 py-3 text-left ch-card"

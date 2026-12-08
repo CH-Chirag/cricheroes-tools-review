@@ -766,6 +766,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-tool-calculators > main.wrap) { text-wrap: pretty; }
+:is(#ch-tool-calculators > main.wrap) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1306,7 +1312,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <p class="desc-intro">
       Cricket calculators by <a href="https://cricheroes.com/" target="_blank" rel="noopener">CricHeroes</a>
       is your one-stop hub for cricket math made simple. From NRR and DLS to strike rate, required run rate, economy rate,
-      quotient, follow-on, Yo-Yo test, and more, explore a wide range of cricket calculators built for every cricketer.
+      quotient, follow-on, Yo-Yo test, and more, explore a wide range of cricket calculators built for every&nbsp;cricketer.
     </p>
     </div>
     <svg class="calc-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a calculator keypad showing a net run rate result of +0.69">
@@ -1357,7 +1363,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <h2>Net run rate calculator</h2>
           <span class="pill">NRR</span>
         </div>
-        <p class="desc">Calculate team Net Run Rate using runs and overs for/against. Crucial for league tables and qualification.</p>
+        <p class="desc">Calculate team Net Run Rate using runs and overs for/against. Crucial for league tables and&nbsp;qualification.</p>
         <div class="tags"><span class="tag">Team metric</span><span class="tag">Runs/Over</span><span class="tag">Points table</span></div>
       </div>
       <a class="go" href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
@@ -1370,7 +1376,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="title-row">
           <h2>DLS calculator</h2>
         </div>
-        <p class="desc">Compute a revised target for rain-affected matches using official DLS resource percentages.</p>
+        <p class="desc">Compute a revised target for rain-affected matches using official DLS resource&nbsp;percentages.</p>
         <div class="tags"><span class="tag">Rain-affected</span><span class="tag">Resources%</span><span class="tag">Par score</span></div>
       </div>
       <a class="go" href="dls%20calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
@@ -1383,7 +1389,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="title-row">
           <h2>Batting strike rate calculator</h2>
         </div>
-        <p class="desc">Find strike rate instantly from runs and balls faced. Perfect for quick batting analysis.</p>
+        <p class="desc">Find strike rate instantly from runs and balls faced. Perfect for quick batting&nbsp;analysis.</p>
         <div class="tags"><span class="tag">Runs/Balls</span><span class="tag">Batting stats</span><span class="tag">Per 100 balls</span></div>
       </div>
       <a class="go" href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
@@ -1397,7 +1403,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <h2>Required run rate calculator</h2>
           <span class="pill">RRR</span>
         </div>
-        <p class="desc">Calculate the run rate needed to chase a target within remaining overs. Essential for match strategy.</p>
+        <p class="desc">Calculate the run rate needed to chase a target within remaining overs. Essential for match&nbsp;strategy.</p>
         <div class="tags"><span class="tag">Chase target</span><span class="tag">Run rate</span><span class="tag">Match strategy</span></div>
       </div>
       <a class="go" href="Required%20Run%20Rate%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
@@ -1410,7 +1416,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="title-row">
           <h2>Economy rate calculator</h2>
         </div>
-        <p class="desc">Calculate bowling economy rate from runs conceded and overs bowled. Essential for bowling analysis.</p>
+        <p class="desc">Calculate bowling economy rate from runs conceded and overs bowled. Essential for bowling&nbsp;analysis.</p>
         <div class="tags"><span class="tag">Bowling stats</span><span class="tag">Runs per over</span><span class="tag">Performance</span></div>
       </div>
       <a class="go" href="Cricket%20Economy%20Rate%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
@@ -1423,7 +1429,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="title-row">
           <h2>Quotient calculator</h2>
         </div>
-        <p class="desc">Classic league tiebreaker: (Runs/Wickets For) ÷ (Runs/Wickets Against). Higher quotient ranks above.</p>
+        <p class="desc">Classic league tiebreaker: (Runs/Wickets For) ÷ (Runs/Wickets Against). Higher quotient ranks&nbsp;above.</p>
         <div class="tags"><span class="tag">Tie-breaker</span><span class="tag">Runs/Wkts</span><span class="tag">League tables</span></div>
       </div>
       <a class="go" href="Cricket%20Quotient%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
@@ -1436,7 +1442,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="title-row">
           <h2>Follow-on calculator</h2>
         </div>
-        <p class="desc">Check whether Team 1 can enforce the follow-on based on match length and first-innings lead.</p>
+        <p class="desc">Check whether Team 1 can enforce the follow-on based on match length and first-innings&nbsp;lead.</p>
         <div class="tags"><span class="tag">Red-ball</span><span class="tag">Lead rule</span><span class="tag">Test/FC</span></div>
       </div>
       <a class="go" href="Cricket%20follow-on%20calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
@@ -1450,7 +1456,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <h2>Win probability calculator</h2>
           <span class="pill">Win %</span>
         </div>
-        <p class="desc">Estimate each team's chance of winning from the live match situation: score, overs, wickets and target.</p>
+        <p class="desc">Estimate each team's chance of winning from the live match situation: score, overs, wickets and&nbsp;target.</p>
         <div class="tags"><span class="tag">Live odds</span><span class="tag">Chase predictor</span><span class="tag">Match situation</span></div>
       </div>
       <a class="go" href="Cricket%20Win%20Probability%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
@@ -1464,13 +1470,13 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <h2>Yo-Yo test calculator</h2>
           <span class="pill">Fitness</span>
         </div>
-        <p class="desc">Convert your Yo-Yo test level and shuttle into total distance covered and estimated VO2 max. Track your fitness score.</p>
+        <p class="desc">Convert your Yo-Yo test level and shuttle into total distance covered and estimated VO2 max. Track your fitness&nbsp;score.</p>
         <div class="tags"><span class="tag">Fitness test</span><span class="tag">Level/Shuttle</span><span class="tag">VO2 max</span></div>
       </div>
       <a class="go" href="yo-yo%20test.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
-    <p id="ch-calc-empty" class="empty" hidden="">No calculators match. Try another search or choose All.</p>
+    <p id="ch-calc-empty" class="empty" hidden="">No calculators match. Try another search or choose&nbsp;All.</p>
   </section>
 </main>
 </div>

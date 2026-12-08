@@ -791,6 +791,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-tool-winprob-wrap, #winprob-content) { text-wrap: pretty; }
+:is(#ch-tool-winprob-wrap, #winprob-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1054,6 +1060,9 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
 #ch-tool-winprob .ch-btn-calc .ic{width:20px;height:20px;}
 /* the button shares a row with Back on phones: no room for the icon */
 @media (max-width:599px){#ch-tool-winprob .ch-btn-calc .ic{display:none;}}
+/* narrow phones (under 400 px): Back shows its arrow only (the label stays for screen readers), so
+   "Calculate win probability" is not cut; the three phase cards get tighter side padding so "Powerplay" fits */
+@media (max-width:399px){#ch-tool-winprob .ch-wz-nav .ch-btn-back{width:48px;padding:0;gap:0;font-size:0;}#ch-tool-winprob .ch-field .ch-phase-cards{gap:var(--sp-4);}#ch-tool-winprob .ch-phase-cards .ch-phase-card{padding:var(--sp-12) var(--sp-4);}#ch-tool-winprob .ch-phase-cards .ch-phase-name{font-size:var(--ch-font-label-sm);}}
 #ch-tool-winprob .ch-btn-calc::after{content:none;}
 /* No progress bar on the button: the loader card below already shows one (two bars read as clutter) */
 #ch-tool-winprob .ch-btn-calc:disabled::after{content:none;}
@@ -1739,7 +1748,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     <div class="ch-hdr-inner">
       <h1 class="ch-hdr-title">Win probability calculator</h1>
       <div class="ch-hdr-rule"></div>
-      <p class="ch-hdr-sub">Probability calculator for live matches. Get real-time win percentage for both teams.</p>
+      <p class="ch-hdr-sub">Probability calculator for live matches. Get real-time win percentage for both&nbsp;teams.</p>
     </div>
     <svg class="winprob-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: the chasing team's win probability line climbs above the 50/50 mark to 62%">
       <defs>
@@ -1832,7 +1841,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
               <div class="ch-field">
                 <label class="ch-lbl" for="ch-wpa-target">Target</label>
                 <input type="number" id="ch-wpa-target" placeholder="e.g. 180" min="1" max="999" aria-describedby="winprob-ds-help-target">
-                <p class="winprob-ds-helper" id="winprob-ds-help-target">Runs to chase</p>
+                <p class="winprob-ds-helper" id="winprob-ds-help-target">Runs to&nbsp;chase</p>
               </div>
             </div>
           </div>
@@ -2047,7 +2056,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
         </div>
         <div class="ch-pres-right">
           <h4 id="ch-pres-title">Required run rate</h4>
-          <p id="ch-pres-desc">Pressure analysis appears here.</p>
+          <p id="ch-pres-desc">Pressure analysis appears&nbsp;here.</p>
           <div class="ch-pres-bar"><div class="ch-pres-fill" id="ch-pres-fill" style="width:40%;background:var(--teal)"></div></div>
         </div>
       </div>
@@ -2210,106 +2219,106 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <!-- Article content (from the live blog page) -->
 <div id="winprob-content">
 <article class="winprob-prose">
-<p>Predict any run chase live. See each team&#8217;s win percentage in seconds, free, for T20, ODI, Test and custom matches.</p>
-<p>It&#8217;s the last five overs of a tight chase. The batting side needed 48 off 30 with six wickets in hand. Half the ground thinks it&#8217;s done, the other half can&#8217;t watch. So who is actually winning? A win probability calculator turns that gut feeling into a clear number, and this free tool does not live.</p>
-<p>In this guide you&#8217;ll learn what a win probability calculator is, how win probability is calculated, and exactly how to use the calculator on this page to predict any match situation. No spreadsheets, no maths degree, no guesswork.</p>
+<p>Predict any run chase live. See each team&#8217;s win percentage in seconds, free, for T20, ODI, Test and custom&nbsp;matches.</p>
+<p>It&#8217;s the last five overs of a tight chase. The batting side needed 48 off 30 with six wickets in hand. Half the ground thinks it&#8217;s done, the other half can&#8217;t watch. So who is actually winning? A win probability calculator turns that gut feeling into a clear number, and this free tool does not&nbsp;live.</p>
+<p>In this guide you&#8217;ll learn what a win probability calculator is, how win probability is calculated, and exactly how to use the calculator on this page to predict any match situation. No spreadsheets, no maths degree, no&nbsp;guesswork.</p>
 <h2 id="what">What is a win probability calculator?</h2>
-<p>A win probability calculator is a tool that estimates the percentage chance each team has of winning, based on the live match situation. Instead of saying a side will &#8220;probably get there,&#8221; it gives you something concrete, like a 62% chance for the chasing team and 38% for the bowling team.</p>
-<p>Think of it as a forward-looking cousin of the win percentage calculator you might use to track a season record. A standard win rate calculator looks backward at games already played. A win probability calculator looks forward at the game happening right now, weighing the target, the score, the overs left and the wickets standing. The two percentages always add up to 100, so you instantly see who holds the edge.</p>
+<p>A win probability calculator is a tool that estimates the percentage chance each team has of winning, based on the live match situation. Instead of saying a side will &#8220;probably get there,&#8221; it gives you something concrete, like a 62% chance for the chasing team and 38% for the bowling&nbsp;team.</p>
+<p>Think of it as a forward-looking cousin of the win percentage calculator you might use to track a season record. A standard win rate calculator looks backward at games already played. A win probability calculator looks forward at the game happening right now, weighing the target, the score, the overs left and the wickets standing. The two percentages always add up to 100, so you instantly see who holds the&nbsp;edge.</p>
 <h2 id="how">How to calculate win probability</h2>
-<p>People searching for how to calculate probability usually expect one tidy formula. Win probability is a little richer, but the foundation is simple.</p><h3>The core probability formula</h3>
-<p>At its heart, probability is favourable outcomes divided by total possible outcomes.</p>
+<p>People searching for how to calculate probability usually expect one tidy formula. Win probability is a little richer, but the foundation is&nbsp;simple.</p><h3>The core probability formula</h3>
+<p>At its heart, probability is favourable outcomes divided by total possible&nbsp;outcomes.</p>
 <div class="winprob-formula" role="img" aria-label="Probability of an event equals favourable outcomes divided by total possible outcomes">
 <span class="winprob-formula-term">Probability of an event</span><span>=</span>
 <span class="winprob-frac"><span>Favourable outcomes</span><span>Total possible outcomes</span></span>
 </div>
-<p>For a run chase, the most important driver is how the required run rate compares with what the batting side can realistically score.</p>
+<p>For a run chase, the most important driver is how the required run rate compares with what the batting side can realistically&nbsp;score.</p>
 <div class="winprob-formula" role="img" aria-label="Required run rate equals runs still needed divided by overs remaining">
 <span class="winprob-formula-term">Required run rate</span><span>=</span>
 <span class="winprob-frac"><span>Runs still needed</span><span>Overs remaining</span></span>
 </div>
-<p>If a team needs 60 off 10 overs, the required run rate is 6 an over. Compare that with a healthy chase rate and you already have a rough read on the odds.</p>
+<p>If a team needs 60 off 10 overs, the required run rate is 6 an over. Compare that with a healthy chase rate and you already have a rough read on the&nbsp;odds.</p>
 <h3>Why a single formula is not enough</h3>
-<p>Here's the honest part most tools skip. A pure formula ignores everything that decides real matches. Two teams can need the same 60 off 10, but one has nine wickets in hand and the other has two. Those are not the same odds, even though the required run rate is identical.</p>
-<p>That's why this win probability calculator weighs several live factors together, not just one number. It behaves less like a generic probability calculator and more like a seasoned commentator reading the whole picture.</p>
+<p>Here's the honest part most tools skip. A pure formula ignores everything that decides real matches. Two teams can need the same 60 off 10, but one has nine wickets in hand and the other has two. Those are not the same odds, even though the required run rate is&nbsp;identical.</p>
+<p>That's why this win probability calculator weighs several live factors together, not just one number. It behaves less like a generic probability calculator and more like a seasoned commentator reading the whole&nbsp;picture.</p>
 <h2 id="use">How to use the win probability calculator</h2>
-<p>The tool on this page is free, instant, and needs no signup. It works for T20, ODI, T10, Test and custom formats.</p>
+<p>The tool on this page is free, instant, and needs no signup. It works for T20, ODI, T10, Test and custom&nbsp;formats.</p>
 <ol>
-<li>Pick the match format. Choose T20, ODI, T10, Test, or set custom overs.</li>
-<li>Enter the target and teams. Type the runs to chase and name both sides.</li>
-<li>Add the live chase. Fill in the current score, wickets lost and overs completed.</li>
-<li>Set the phase and momentum. Tell it whether you're in the powerplay, middle or death overs, then adjust the momentum and boundary sliders.</li>
-<li>Calculate. You'll get an instant win percentage for both teams, plus the required run rate, runs needed and balls left.</li>
+<li>Pick the match format. Choose T20, ODI, T10, Test, or set custom&nbsp;overs.</li>
+<li>Enter the target and teams. Type the runs to chase and name both&nbsp;sides.</li>
+<li>Add the live chase. Fill in the current score, wickets lost and overs&nbsp;completed.</li>
+<li>Set the phase and momentum. Tell it whether you're in the powerplay, middle or death overs, then adjust the momentum and boundary&nbsp;sliders.</li>
+<li>Calculate. You'll get an instant win percentage for both teams, plus the required run rate, runs needed and balls&nbsp;left.</li>
 </ol>
-<p>From there you can open the detailed analysis for projected charts, or use the "what if" scenarios to test how a wicket or a big over would swing the result.</p>
+<p>From there you can open the detailed analysis for projected charts, or use the "what if" scenarios to test how a wicket or a big over would swing the&nbsp;result.</p>
 <h2 id="measures">What the calculator measures</h2>
-<p>A win probability tool is only as smart as the inputs it understands. Here's what moves the number.</p>
+<p>A win probability tool is only as smart as the inputs it understands. Here's what moves the&nbsp;number.</p>
 <h3>Required run rate</h3>
-<p>The single biggest lever. The calculator constantly compares the rate you need against the rate a side can sustain. As the required run rate climbs past what's realistic, the batting team's win percentage falls fast.</p>
+<p>The single biggest lever. The calculator constantly compares the rate you need against the rate a side can sustain. As the required run rate climbs past what's realistic, the batting team's win percentage falls&nbsp;fast.</p>
 <h3>Wickets in hand</h3>
-<p>Wickets are resources. Ten in the bank means a team can attack freely. Two means one mistake ends it. The tool gives wickets diminishing returns, so losing your seventh wicket hurts far more than losing your second.</p>
+<p>Wickets are resources. Ten in the bank means a team can attack freely. Two means one mistake ends it. The tool gives wickets diminishing returns, so losing your seventh wicket hurts far more than losing your&nbsp;second.</p>
 <h3>Balls remaining</h3>
-<p>Time pressure is real. The same deficit is very different with 60 balls left versus 6. The calculator factors in how much room a team has to recover.</p>
+<p>Time pressure is real. The same deficit is very different with 60 balls left versus 6. The calculator factors in how much room a team has to&nbsp;recover.</p>
 <h3>Momentum and boundary frequency</h3>
-<p>Cricket swings on feel as much as figures. A side hitting boundaries at will gets a realistic lift, while a stalling chase gets marked down. These sliders let you reflect what the scorecard alone cannot.</p>
+<p>Cricket swings on feel as much as figures. A side hitting boundaries at will gets a realistic lift, while a stalling chase gets marked down. These sliders let you reflect what the scorecard alone&nbsp;cannot.</p>
 <h2 id="versus">Win probability vs win percentage</h2>
-<p>These two terms get mixed up constantly, so let's settle it.</p>
-<div class="winprob-table"><table><thead><tr><th scope="col">Term</th><th scope="col">What it measures</th><th scope="col">When you use it</th></tr></thead><tbody><tr><td>Win probability</td><td>The live chance of winning the current match</td><td>During a game, to predict the result</td></tr><tr><td>Win percentage</td><td>Wins divided by total games played</td><td>After games, to rank a team's record</td></tr><tr><td>Win loss ratio</td><td>Wins compared directly with losses</td><td>Comparing overall form</td></tr></tbody></table></div>
-<p>A win percentage calculator answers "how good has this team been?" A win probability calculator answers "how is this team doing right now?" Both are useful, but only one update with every ball.</p>
+<p>These two terms get mixed up constantly, so let's settle&nbsp;it.</p>
+<div class="winprob-table"><table><thead><tr><th scope="col">Term</th><th scope="col">What it measures</th><th scope="col">When you use it</th></tr></thead><tbody><tr><td>Win&nbsp;probability</td><td>The live chance of winning the current&nbsp;match</td><td>During a game, to predict the&nbsp;result</td></tr><tr><td>Win&nbsp;percentage</td><td>Wins divided by total games&nbsp;played</td><td>After games, to rank a team's&nbsp;record</td></tr><tr><td>Win loss&nbsp;ratio</td><td>Wins compared directly with&nbsp;losses</td><td>Comparing overall&nbsp;form</td></tr></tbody></table></div>
+<p>A win percentage calculator answers "how good has this team been?" A win probability calculator answers "how is this team doing right now?" Both are useful, but only one update with every&nbsp;ball.</p>
 <h2 id="percentage">How win percentage is calculated</h2>
-<p>If you came here for the season-record version, it's quick. Win percentage is total wins divided by total games played, multiplied by 100.</p>
+<p>If you came here for the season-record version, it's quick. Win percentage is total wins divided by total games played, multiplied by&nbsp;100.</p>
 <div class="winprob-formula" role="img" aria-label="Win percentage equals wins divided by total games, multiplied by 100">
 <span class="winprob-formula-term">Win percentage</span><span>=</span>
 <span class="winprob-frac"><span>Wins</span><span>Total games</span></span><span>× 100</span>
 </div>
-<p>A team that wins 14 of 20 matches has a 70% win percentage. This measures past form, unlike win probability, which predicts the match in front of you.</p>
+<p>A team that wins 14 of 20 matches has a 70% win percentage. This measures past form, unlike win probability, which predicts the match in front of&nbsp;you.</p>
 <h2 id="example">Worked example: chasing 180</h2>
-<p>Say a team is chasing 181 in a T20. They're 120 for 3 after 15 overs.</p>
+<p>Say a team is chasing 181 in a T20. They're 120 for 3 after 15&nbsp;overs.</p>
 <ul>
-<li>Runs needed: 61</li>
-<li>Balls left: 30</li>
-<li>Required run rate: 12.2 an over</li>
-<li>Wickets in hand: 7</li>
+<li>Runs needed:&nbsp;61</li>
+<li>Balls left:&nbsp;30</li>
+<li>Required run rate: 12.2 an&nbsp;over</li>
+<li>Wickets in hand:&nbsp;7</li>
 </ul>
-<p>A basic probability calculator might panic at a required rate above 12. Plug it into a proper win probability calculator and the seven wickets in hand keep the chasing side genuinely competitive, landing far from a hopeless number. Now imagine they lose two quick wickets. Run the "what if" and watch the percentage tumble. That's the insight a flat formula can never give you.</p>
+<p>A basic probability calculator might panic at a required rate above 12. Plug it into a proper win probability calculator and the seven wickets in hand keep the chasing side genuinely competitive, landing far from a hopeless number. Now imagine they lose two quick wickets. Run the "what if" and watch the percentage tumble. That's the insight a flat formula can never give&nbsp;you.</p>
 <h2 id="who">Who should use this tool</h2>
 <ul>
-<li>Players and captains weighing whether to attack or consolidate.</li>
-<li>Fans and second-screen viewers settling debates about who's really winning.</li>
-<li>Commentators and content creators who want a credible number on screen.</li>
-<li>Anyone curious about how to find probability in a real, high-stakes setting.</li>
+<li>Players and captains weighing whether to attack or&nbsp;consolidate.</li>
+<li>Fans and second-screen viewers settling debates about who's really&nbsp;winning.</li>
+<li>Commentators and content creators who want a credible number on&nbsp;screen.</li>
+<li>Anyone curious about how to find probability in a real, high-stakes&nbsp;setting.</li>
 </ul>
-<p>It's also a friendly entry point if you arrived looking for a generic probability calculator and want to see the maths applied to something that actually moves.</p>
+<p>It's also a friendly entry point if you arrived looking for a generic probability calculator and want to see the maths applied to something that actually&nbsp;moves.</p>
 <h2 id="final">Final thoughts</h2>
-<p>A win probability calculator takes the guesswork out of the most exciting moments in cricket and turns them into a number you can trust. Whether you're chasing in the final over, settling a debate with friends, or just curious about how to calculate probability in a live setting, this free tool gives you a clear, instant read on who's winning.</p>
-<p>Try the win probability calculator above on your next match. Enter the target, score, overs and wickets, and see the result come to life ball by ball.</p>
+<p>A win probability calculator takes the guesswork out of the most exciting moments in cricket and turns them into a number you can trust. Whether you're chasing in the final over, settling a debate with friends, or just curious about how to calculate probability in a live setting, this free tool gives you a clear, instant read on who's&nbsp;winning.</p>
+<p>Try the win probability calculator above on your next match. Enter the target, score, overs and wickets, and see the result come to life ball by&nbsp;ball.</p>
 </article>
 <section class="winprob-faq-section" aria-labelledby="winprob-faq-title">
 <h2 id="winprob-faq-title">Frequently asked questions</h2>
 <div class="winprob-faq">
 <details>
 <summary>How do you calculate win probability?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="winprob-faq-a">Win probability is calculated by comparing what a team needs against what it can realistically achieve with its remaining resources. The main inputs are the required run rate, wickets in hand, balls remaining and recent momentum. This calculator blends them into a single percentage for each side that always totals 100.</p>
+<p class="winprob-faq-a">Win probability is calculated by comparing what a team needs against what it can realistically achieve with its remaining resources. The main inputs are the required run rate, wickets in hand, balls remaining and recent momentum. This calculator blends them into a single percentage for each side that always totals&nbsp;100.</p>
 </details>
 <details>
 <summary>What is a win probability calculator?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="winprob-faq-a">A win probability calculator is a free tool that predicts each team's live chance of winning a match as a percentage. Enter the target, current score, overs and wickets, and it instantly shows who holds the edge.</p>
+<p class="winprob-faq-a">A win probability calculator is a free tool that predicts each team's live chance of winning a match as a percentage. Enter the target, current score, overs and wickets, and it instantly shows who holds the&nbsp;edge.</p>
 </details>
 <details>
 <summary>How accurate is a cricket win predictor?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="winprob-faq-a">No tool can guarantee a result, because cricket is famously unpredictable. A well-built win probability calculator gives a realistic, situation-aware estimate by weighing several live factors rather than one number, which makes it far more reliable than a simple required run rate read.</p>
+<p class="winprob-faq-a">No tool can guarantee a result, because cricket is famously unpredictable. A well-built win probability calculator gives a realistic, situation-aware estimate by weighing several live factors rather than one number, which makes it far more reliable than a simple required run rate&nbsp;read.</p>
 </details>
 <details>
 <summary>How is the win percentage calculated?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="winprob-faq-a">Win percentage is calculated by dividing total wins by total games played, then multiplying by 100. It measures past performance across a season, unlike win probability, which predicts the current match in real time.</p>
+<p class="winprob-faq-a">Win percentage is calculated by dividing total wins by total games played, then multiplying by 100. It measures past performance across a season, unlike win probability, which predicts the current match in real&nbsp;time.</p>
 </details>
 <details>
 <summary>What does required run rate mean?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="winprob-faq-a">Required run rate is the number of runs a batting side needs per over to reach the target with the balls remaining. You calculate it by dividing runs still needed by overs left. It is the single biggest driver of win probability in a chase.</p>
+<p class="winprob-faq-a">Required run rate is the number of runs a batting side needs per over to reach the target with the balls remaining. You calculate it by dividing runs still needed by overs left. It is the single biggest driver of win probability in a&nbsp;chase.</p>
 </details>
 <details>
 <summary>Is this win probability calculator free?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="winprob-faq-a">Yes. The calculator on this page is completely free, needs no signup and works instantly for T20, ODI, Test and custom match formats.</p>
+<p class="winprob-faq-a">Yes. The calculator on this page is completely free, needs no signup and works instantly for T20, ODI, Test and custom match&nbsp;formats.</p>
 </details>
 </div>
 </section>

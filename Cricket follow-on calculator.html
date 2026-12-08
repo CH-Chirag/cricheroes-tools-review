@@ -787,6 +787,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#followon-tool-wrapper, #followon-content) { text-wrap: pretty; }
+:is(#followon-tool-wrapper, #followon-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -2096,7 +2102,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
       </div>
 
-      <p class="followon-ds-note">Note: Always confirm with official playing conditions if in doubt. This calculator is for standard match conditions. For modified rules (like junior or amateur leagues), adjust accordingly.</p>
+      <p class="followon-ds-note">Note: Always confirm with official playing conditions if in doubt. This calculator is for standard match conditions. For modified rules (like junior or amateur leagues), adjust&nbsp;accordingly.</p>
 
       <button onclick="calculateFollowOn()" class="followon-btn" id="calculateBtn">
         <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
@@ -2300,58 +2306,58 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div id="followon-content">
       <article class="followon-prose">
         <h2 id="followon-follow-on-calculator-can-you-enforce">Follow on calculator – can you enforce it?</h2>
-        <p>Instantly find out if your team can enforce the follow on in a Test or First-Class match. Just enter the scores, and let the tool handle the logic.</p>
+        <p>Instantly find out if your team can enforce the follow on in a Test or First-Class match. Just enter the scores, and let the tool handle the&nbsp;logic.</p>
 
         <h2 id="followon-how-to-use-the-follow-on">How to use the follow on calculator</h2>
-        <p>To check follow on eligibility, enter:</p>
+        <p>To check follow on eligibility,&nbsp;enter:</p>
         <ul>
-          <li><strong>Team A's 1st innings total</strong></li>
-          <li><strong>Team B's 1st innings total</strong></li>
-          <li><strong>Match duration</strong> (Select from 1-day to 5-day match)</li>
+          <li><strong>Team A's 1st innings&nbsp;total</strong></li>
+          <li><strong>Team B's 1st innings&nbsp;total</strong></li>
+          <li><strong>Match duration</strong> (Select from 1-day to 5-day&nbsp;match)</li>
         </ul>
-        <p>Hit the <strong>“Check Follow-On”</strong> button to know if the follow on can be applied based on official rules.</p>
+        <p>Hit the <strong>“Check Follow-On”</strong> button to know if the follow on can be applied based on official&nbsp;rules.</p>
 
         <h2 id="followon-what-is-the-follow-on-rule">What is the follow on rule in cricket?</h2>
-        <p>The <strong><a href="https://blog.cricheroes.com/follow-on-rule-test-cricket/">Follow-On Rule in Test Cricket</a></strong> allows the team that bats first to make the opposition bat again — without batting a second time themselves — if they lead by a certain margin after the first innings.</p>
+        <p>The <strong><a href="https://blog.cricheroes.com/follow-on-rule-test-cricket/">Follow-On Rule in Test Cricket</a></strong> allows the team that bats first to make the opposition bat again — without batting a second time themselves — if they lead by a certain margin after the first&nbsp;innings.</p>
         <p>This decision is often used to control the match tempo or force a result when time is limited due to slow over rates or bad weather. It’s a powerful option in longer formats like <strong>5-day Tests</strong> and <strong>multi-day First-Class games</strong>.</p>
 
 <h2 id="followon-how-is-follow-on-calculated">How is follow on calculated?</h2>
         <p>The follow on rule depends on the <strong>lead in the first innings</strong> and the <strong>length of the match</strong>:</p>
-        <div class="followon-table"><table><thead><tr><th>Match duration</th><th>Minimum lead required</th></tr></thead><tbody><tr><td>5 days</td><td>200 runs</td></tr><tr><td>3 or 4 days</td><td>150 runs</td></tr><tr><td>2 days</td><td>100 runs</td></tr><tr><td>1 day</td><td>75 runs</td></tr></tbody></table></div>
-        <p>For example, in a 5-day match, if Team A leads by <strong>200 or more</strong> after the first innings, they can enforce the follow on.</p>
+        <div class="followon-table"><table><thead><tr><th>Match duration</th><th>Minimum lead required</th></tr></thead><tbody><tr><td>5&nbsp;days</td><td>200&nbsp;runs</td></tr><tr><td>3 or 4&nbsp;days</td><td>150&nbsp;runs</td></tr><tr><td>2&nbsp;days</td><td>100&nbsp;runs</td></tr><tr><td>1&nbsp;day</td><td>75&nbsp;runs</td></tr></tbody></table></div>
+        <p>For example, in a 5-day match, if Team A leads by <strong>200 or more</strong> after the first innings, they can enforce the follow&nbsp;on.</p>
 
         <h2 id="followon-why-use-the-follow-on-calculator">Why use the follow on calculator?</h2>
-        <p>Instead of manually checking match conditions and running the math, use this tool for instant results. It helps:</p>
+        <p>Instead of manually checking match conditions and running the math, use this tool for instant results. It&nbsp;helps:</p>
         <ul>
-          <li>Team captains make quick decisions</li>
-          <li>Coaches prepare strategies</li>
-          <li>Scorers verify eligibility</li>
+          <li>Team captains make quick&nbsp;decisions</li>
+          <li>Coaches prepare&nbsp;strategies</li>
+          <li>Scorers verify&nbsp;eligibility</li>
         </ul>
-        <p>Perfect for Test captains, domestic teams, or tournament organizers tracking innings closely.</p>
+        <p>Perfect for Test captains, domestic teams, or tournament organizers tracking innings&nbsp;closely.</p>
 
         <h2 id="followon-score-smarter-with-the-cricheroes-app">Score smarter with the CricHeroes app</h2>
         <p>Want to go beyond just checking the Follow On rule? Use the <strong>CricHeroes App</strong> to:</p>
         <ul>
-          <li><strong>Score ball-by-ball</strong> like a pro scorer</li>
-          <li><strong>Track player and team stats</strong> in real-time</li>
-          <li><strong>Manage tournaments</strong>, fixtures, and points tables</li>
+          <li><strong>Score ball-by-ball</strong> like a pro&nbsp;scorer</li>
+          <li><strong>Track player and team stats</strong> in&nbsp;real-time</li>
+          <li><strong>Manage tournaments</strong>, fixtures, and points&nbsp;tables</li>
           <li><strong>Generate match reports</strong> instantly</li>
         </ul>
         <h3>Trusted by millions of cricketers around the world.</h3>
-        <p>Download Now:</p>
+        <p>Download&nbsp;Now:</p>
 <div class="followon-stores">
           <a class="followon-store" href="https://cricheroes.page.link/chdownloadv2?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=follow-on-calculator" target="_blank" rel="noopener" aria-label="Download CricHeroes on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
           <a class="followon-store" href="https://cricheroes.page.link/chdownloadv2?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=follow-on-calculator" target="_blank" rel="noopener" aria-label="Get CricHeroes on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
         </div>
-        <p>Or just search <strong>“CricHeroes”</strong> on your app store.</p>
+        <p>Or just search <strong>“CricHeroes”</strong> on your app&nbsp;store.</p>
 
         <h2 id="followon-more-cricket-tools-for-match-strategy">More cricket tools for match strategy</h2>
-        <p>Explore other tools built for real-time match use:</p>
+        <p>Explore other tools built for real-time match&nbsp;use:</p>
         <ul>
-          <li><a href="Batting%20strike%20rate%20calculator.html">Batting Strike Rate Calculator</a></li>
-          <li><a href="Net%20Run%20Rate%20Calculator.html">Net Run Rate Calculator</a></li>
-          <li><a href="dls%20calculator.html">DLS Calculator</a></li>
-          <li><a href="Cricket%20Quotient%20Calculator.html">Cricket Quotient Calculator</a></li>
+          <li><a href="Batting%20strike%20rate%20calculator.html">Batting Strike Rate&nbsp;Calculator</a></li>
+          <li><a href="Net%20Run%20Rate%20Calculator.html">Net Run Rate&nbsp;Calculator</a></li>
+          <li><a href="dls%20calculator.html">DLS&nbsp;Calculator</a></li>
+          <li><a href="Cricket%20Quotient%20Calculator.html">Cricket Quotient&nbsp;Calculator</a></li>
         </ul>
       </article>
     </div>

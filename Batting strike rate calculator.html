@@ -787,6 +787,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#sr-hero, #sr-container, #sr-content) { text-wrap: pretty; }
+:is(#sr-hero, #sr-container, #sr-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1970,7 +1976,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     <header id="sr-hero">
       <div class="sr-hero-text">
         <h1>Batting strike rate calculator</h1>
-        <p class="sr-hero-lead">Calculate batting strike rate instantly with CricHeroes</p>
+        <p class="sr-hero-lead">Calculate batting strike rate instantly with&nbsp;CricHeroes</p>
       </div>
       <svg class="sr-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a batter scores 75 runs off 50 balls, a strike rate of 150">
         <rect class="sr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -2068,7 +2074,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div id="error-message" role="alert"><i class="ic sr-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i>Please enter valid values for runs and balls.</div>
 
       <div class="other-tools">
-        <p>More tools for cricketers</p>
+        <p>More tools for&nbsp;cricketers</p>
         <div>
         <a href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noreferrer noopener">
           Net Run Rate Calculator
@@ -2083,37 +2089,37 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div id="sr-content">
       <article class="sr-prose">
         <h2 id="what">What is a strike rate calculator in cricket?</h2>
-        <p>A <strong>strike rate calculator in cricket</strong> is a simple tool that helps players, fans, and analysts measure how quickly a batsman scores runs. It shows the number of runs a batsman scores per 100 balls faced. This number is especially important in limited-overs formats like T20s and ODIs, where batting speed often decides the game.</p>
+        <p>A <strong>strike rate calculator in cricket</strong> is a simple tool that helps players, fans, and analysts measure how quickly a batsman scores runs. It shows the number of runs a batsman scores per 100 balls faced. This number is especially important in limited-overs formats like T20s and ODIs, where batting speed often decides the&nbsp;game.</p>
 
 
         <h2 id="how">How to calculate batting strike rate in cricket?</h2>
-        <p>To calculate the <strong>batting strike rate</strong> in cricket:</p>
+        <p>To calculate the <strong>batting strike rate</strong> in&nbsp;cricket:</p>
         <ol>
-          <li>Divide the total runs scored by the total balls faced.</li>
-          <li>Multiply the result by 100.</li>
+          <li>Divide the total runs scored by the total balls&nbsp;faced.</li>
+          <li>Multiply the result by&nbsp;100.</li>
         </ol>
-        <p>This formula offers a clear measure of a batsman’s scoring rate, and it forms the basis of how most online batting strike rate calculators work.</p>
+        <p>This formula offers a clear measure of a batsman’s scoring rate, and it forms the basis of how most online batting strike rate calculators&nbsp;work.</p>
 
         <h2 id="manual">Don’t want to calculate strike rate manually?</h2>
-        <p>If calculating <strong>strike rate</strong> manually feels like a hassle, let CricHeroes do the job for you! Use CricHeroes to manage your matches and get strike rates calculated automatically. That’s just the start – CricHeroes offers a wide range of features to boost your cricketing experience:</p>
+        <p>If calculating <strong>strike rate</strong> manually feels like a hassle, let CricHeroes do the job for you! Use CricHeroes to manage your matches and get strike rates calculated automatically. That’s just the start – CricHeroes offers a wide range of features to boost your cricketing&nbsp;experience:</p>
         <ul>
-          <li><strong>Automatic strike rate calculation:</strong> forget the math! CricHeroes calculates strike rates for every batsman.</li>
-          <li><strong>Ball-by-ball commentary:</strong> engage your audience with exciting <a href="https://cricheroes.com/live-matches?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noreferrer noopener"><strong>ball-by-ball commentary</strong></a>, bringing every moment to life. Capture the action as it happens, keeping fans hooked with each delivery.</li>
-          <li><strong>No more pen and paper:</strong> manage your scoring digitally, ensuring efficiency and accuracy.</li>
-          <li><strong>Live scoring:</strong> keep your fans updated with live match scores that sync in real time.</li>
-          <li><strong>CricInsights:</strong> gain access to in-depth analysis of matches, players, and team performance to strategize better.</li>
-          <li><strong>Player profiles:</strong> easily track and manage your stats, personal achievements, and team profiles.</li>
-          <li><strong>Cricket community:</strong> connect with cricket lovers worldwide, share your achievements, and grow your cricketing network.</li>
+          <li><strong>Automatic strike rate calculation:</strong> forget the math! CricHeroes calculates strike rates for every&nbsp;batsman.</li>
+          <li><strong>Ball-by-ball commentary:</strong> engage your audience with exciting <a href="https://cricheroes.com/live-matches?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noreferrer noopener"><strong>ball-by-ball commentary</strong></a>, bringing every moment to life. Capture the action as it happens, keeping fans hooked with each&nbsp;delivery.</li>
+          <li><strong>No more pen and paper:</strong> manage your scoring digitally, ensuring efficiency and&nbsp;accuracy.</li>
+          <li><strong>Live scoring:</strong> keep your fans updated with live match scores that sync in real&nbsp;time.</li>
+          <li><strong>CricInsights:</strong> gain access to in-depth analysis of matches, players, and team performance to strategize&nbsp;better.</li>
+          <li><strong>Player profiles:</strong> easily track and manage your stats, personal achievements, and team&nbsp;profiles.</li>
+          <li><strong>Cricket community:</strong> connect with cricket lovers worldwide, share your achievements, and grow your cricketing&nbsp;network.</li>
         </ul>
 
-        <p>Let <strong><a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noreferrer noopener">CricHeroes App</a></strong> handle the numbers while you focus on winning the game! Try it today for free!</p>
+        <p>Let <strong><a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noreferrer noopener">CricHeroes App</a></strong> handle the numbers while you focus on winning the game! Try it today for&nbsp;free!</p>
         <div class="sr-stores">
           <a class="sr-store" href="https://cricheroes.page.link/chdownloadv2?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noopener" aria-label="Download CricHeroes on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
           <a class="sr-store" href="https://cricheroes.page.link/chdownloadv2?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noopener" aria-label="Get CricHeroes on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
         </div>
 
         <h2 id="formula">What is the formula for batting strike rate?</h2>
-        <p>The formula for calculating batting strike rate is:</p>
+        <p>The formula for calculating batting strike rate&nbsp;is:</p>
         <div class="sr-formula" role="img" aria-label="Batting strike rate equals total runs scored divided by total balls faced, multiplied by 100">
           <span class="sr-formula-term">Batting strike rate</span><span>=</span>
           <span class="sr-frac"><span>Total runs scored</span><span>Total balls faced</span></span><span>×</span><span>100</span>
@@ -2121,7 +2127,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
         <h3>Example calculation:</h3>
         <ul>
-          <li>A batsman scoring <strong>75 runs off 50 balls</strong> will have a strike rate of:</li>
+          <li>A batsman scoring <strong>75 runs off 50 balls</strong> will have a strike rate&nbsp;of:</li>
         </ul>
         <div class="sr-formula" role="img" aria-label="Strike rate equals 75 divided by 50, multiplied by 100, which equals 150">
           <span class="sr-formula-term">Strike rate</span><span>=</span>
@@ -2129,29 +2135,29 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         </div>
 
         <h2 id="good">What is a good strike rate in cricket?</h2>
-        <p>Strike rates can be categorized universally for all cricket formats as follows:</p>
+        <p>Strike rates can be categorized universally for all cricket formats as&nbsp;follows:</p>
         <ul>
-          <li><strong>Above 100:</strong> Excellent – Demonstrates exceptional scoring ability and dominance over bowlers.</li>
-          <li><strong>80–100:</strong> Good – Indicates efficient run-scoring with a balanced approach.</li>
-          <li><strong>60–79:</strong> Average – Shows steady scoring but lacks aggressiveness.</li>
-          <li><strong>Below 60:</strong> Below Average – Reflects slow scoring and potential difficulty in rotating the strike.</li>
+          <li><strong>Above 100:</strong> Excellent – Demonstrates exceptional scoring ability and dominance over&nbsp;bowlers.</li>
+          <li><strong>80–100:</strong> Good – Indicates efficient run-scoring with a balanced&nbsp;approach.</li>
+          <li><strong>60–79:</strong> Average – Shows steady scoring but lacks&nbsp;aggressiveness.</li>
+          <li><strong>Below 60:</strong> Below Average – Reflects slow scoring and potential difficulty in rotating the&nbsp;strike.</li>
         </ul>
 
         <h3>Explanation:</h3>
-        <p>These universal categories are applicable across all match formats, providing a standard metric to evaluate a batsman’s efficiency regardless of whether it’s Test, ODI, or T20 cricket. While format-specific considerations exist, these benchmarks help in generalized comparisons.</p>
+        <p>These universal categories are applicable across all match formats, providing a standard metric to evaluate a batsman’s efficiency regardless of whether it’s Test, ODI, or T20 cricket. While format-specific considerations exist, these benchmarks help in generalized&nbsp;comparisons.</p>
 
         <h2 id="improve">How can I improve my strike rate in cricket?</h2>
         <p>To <strong><em><a href="https://blog.cricheroes.com/three-ways-to-improve-your-batting-strike-rate/?utm_source=blog&amp;utm_medium=strike-rate-calculator&amp;utm_campaign=organic" target="_blank" rel="noreferrer noopener">improve your batting strike rate:</a></em></strong></p>
         <ol>
-          <li><strong>Improve shot selection</strong> – Identify gaps and play aggressive yet smart shots.</li>
-          <li><strong>Practice power-hitting</strong> – Work on hitting boundaries effectively.</li>
-          <li><strong>Rotate strike</strong> – Minimize dot balls by taking singles and doubles.</li>
-          <li><strong>Focus on fitness</strong> – Enhance speed between the wickets.</li>
-          <li><strong>Analyze bowlers</strong> – Adapt strategies to target weaker deliveries.</li>
+          <li><strong>Improve shot selection</strong> – Identify gaps and play aggressive yet smart&nbsp;shots.</li>
+          <li><strong>Practice power-hitting</strong> – Work on hitting boundaries&nbsp;effectively.</li>
+          <li><strong>Rotate strike</strong> – Minimize dot balls by taking singles and&nbsp;doubles.</li>
+          <li><strong>Focus on fitness</strong> – Enhance speed between the&nbsp;wickets.</li>
+          <li><strong>Analyze bowlers</strong> – Adapt strategies to target weaker&nbsp;deliveries.</li>
         </ol>
 
         <h2 id="calculator">What is a batting strike rate calculator in cricket?</h2>
-        <p>A <strong>batting strike rate calculator</strong> is an online or manual tool that allows players and analysts to quickly calculate a batsman’s strike rate. By entering the total runs scored and balls faced, the calculator instantly provides the strike rate. It’s widely used in cricket analytics for evaluating player performance.</p>
+        <p>A <strong>batting strike rate calculator</strong> is an online or manual tool that allows players and analysts to quickly calculate a batsman’s strike rate. By entering the total runs scored and balls faced, the calculator instantly provides the strike rate. It’s widely used in cricket analytics for evaluating player&nbsp;performance.</p>
       </article>
 
       <section class="sr-faq-section" aria-labelledby="sr-faq-title">
@@ -2159,53 +2165,53 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="sr-faq">
           <details>
             <summary>How to calculate batting strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">Divide total runs by total balls faced and multiply by 100.</p>
+            <p class="sr-faq-a">Divide total runs by total balls faced and multiply by&nbsp;100.</p>
           </details>
           <details>
             <summary>What is the strike rate in batting?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">Batting strike rate is the number of runs a batsman scores per 100 balls faced, indicating their scoring efficiency.</p>
+            <p class="sr-faq-a">Batting strike rate is the number of runs a batsman scores per 100 balls faced, indicating their scoring&nbsp;efficiency.</p>
           </details>
           <details>
             <summary>What is the meaning of 200 strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">A strike rate of 200 means the batsman scores 200 runs per 100 balls, indicating an exceptionally fast scoring rate..</p>
+            <p class="sr-faq-a">A strike rate of 200 means the batsman scores 200 runs per 100 balls, indicating an exceptionally fast scoring&nbsp;rate..</p>
           </details>
           <details>
             <summary>What is 100 strike rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">A strike rate of 100 means the batsman scores exactly 1 run per ball faced (100 runs per 100 balls).</p>
+            <p class="sr-faq-a">A strike rate of 100 means the batsman scores exactly 1 run per ball faced (100 runs per 100&nbsp;balls).</p>
           </details>
           <details>
             <summary>How do you calculate strike rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">To calculate strike rate: Divide total runs scored by total balls faced and multiply by 100.</p>
+            <p class="sr-faq-a">To calculate strike rate: Divide total runs scored by total balls faced and multiply by&nbsp;100.</p>
           </details>
           <details>
             <summary>What is a good strike rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">A good strike rate varies by format:</p>
+            <p class="sr-faq-a">A good strike rate varies by&nbsp;format:</p>
             <ul class="sr-faq-list">
-              <li>Test: 50–70</li>
-              <li>ODI: 80–100</li>
-              <li>T20: 130+.</li>
+              <li>Test:&nbsp;50–70</li>
+              <li>ODI:&nbsp;80–100</li>
+              <li>T20:&nbsp;130+.</li>
             </ul>
           </details>
           <details>
             <summary>Which batsman has the highest strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">Andre Russell in T20s (min qualification).</p>
+            <p class="sr-faq-a">Andre Russell in T20s (min&nbsp;qualification).</p>
           </details>
           <details>
             <summary>What does 100% strike rate mean?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">A 100% strike rate means the batsman scores exactly 1 run per ball faced.</p>
+            <p class="sr-faq-a">A 100% strike rate means the batsman scores exactly 1 run per ball&nbsp;faced.</p>
           </details>
           <details>
             <summary>What is Virat Kohli’s strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">Virat Kohli’s strike rate varies by format:</p>
+            <p class="sr-faq-a">Virat Kohli’s strike rate varies by&nbsp;format:</p>
             <ul class="sr-faq-list">
-              <li>ODI: ~93</li>
-              <li>T20I: ~138</li>
-              <li>Test: ~55 (as of 2023).</li>
+              <li>ODI:&nbsp;~93</li>
+              <li>T20I:&nbsp;~138</li>
+              <li>Test: ~55 (as of&nbsp;2023).</li>
             </ul>
           </details>
           <details>
             <summary>What is the IPL strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="sr-faq-a">The IPL strike rate measures how many runs a player scores per 100 balls in IPL matches, highlighting their effectiveness in the tournament.</p>
+            <p class="sr-faq-a">The IPL strike rate measures how many runs a player scores per 100 balls in IPL matches, highlighting their effectiveness in the&nbsp;tournament.</p>
           </details>
         </div>
       </section>

@@ -174,6 +174,12 @@
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-tool-qscore) { text-wrap: pretty; }
+:is(#ch-tool-qscore) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -849,7 +855,7 @@
   <div class="ch-qscore-header">
     <div class="qs-ds-hero-text">
     <h1>Tournament leaderboard</h1>
-    <p class="ch-qscore-sub">Check the quality score and overall rank of every cricket tournament on CricHeroes. Search by tournament, organiser or city.</p>
+    <p class="ch-qscore-sub">Check the quality score and overall rank of every cricket tournament on CricHeroes. Search by tournament, organiser or&nbsp;city.</p>
     </div>
     <svg class="qs-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a leaderboard with the top three tournaments ranked by quality score">
       <rect class="qs-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -879,7 +885,7 @@
   <div class="ch-qscore-explain">
     <h3>How do we rank tournaments?</h3>
     <div class="ch-qscore-explain-body">
-      <p class="ch-qscore-explain-intro">Every tournament is scored on five equally weighted criteria — 20% each.</p>
+      <p class="ch-qscore-explain-intro">Every tournament is scored on five equally weighted criteria — 20%&nbsp;each.</p>
       <div class="ch-qscore-crit-row">
         <div class="ch-qscore-crit-text">
           <div class="ch-qscore-crit-name">Tournament view</div>
@@ -915,7 +921,7 @@
         </div>
         <div class="ch-qscore-crit-pct">20%</div>
       </div>
-      <p class="ch-qscore-explain-foot">Better organised tournaments create better cricket experiences.</p>
+      <p class="ch-qscore-explain-foot">Better organised tournaments create better cricket&nbsp;experiences.</p>
     </div>
   </div>
 

@@ -795,7 +795,13 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          follow the device setting by itself, because the blog around it is light.
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
-      :is([data-theme="dark"], .theme-dark) :is(#nrr-hero, #nrr-container, #nrr-content, body:has(> #nrr-hero)) {
+      /* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#nrr-hero, #nrr-container, #nrr-content) { text-wrap: pretty; }
+:is(#nrr-hero, #nrr-container, #nrr-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
+:is([data-theme="dark"], .theme-dark) :is(#nrr-hero, #nrr-container, #nrr-content, body:has(> #nrr-hero)) {
         color-scheme: dark;
         --rgb-secondary-30: 116 191 188;
 
@@ -1998,7 +2004,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     <header id="nrr-hero">
       <div class="nrr-hero-text">
         <h1>Net run rate calculator</h1>
-        <p class="nrr-hero-lead">Calculate your team's net run rate instantly with CricHeroes</p>
+        <p class="nrr-hero-lead">Calculate your team's net run rate instantly with&nbsp;CricHeroes</p>
       </div>
       <svg class="nrr-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: your team's run rate line stays above the opposition's, and the gap between them is the net run rate">
         <defs>
@@ -2064,7 +2070,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <div class="nrr-form-group">
             <label for="nrr-total-overs-faced">Total overs faced</label>
             <input id="nrr-total-overs-faced" placeholder="e.g. 19.4" autocomplete="off" aria-describedby="nrr-ds-help-faced">
-            <p class="nrr-ds-helper" id="nrr-ds-help-faced">Overs.balls · 7.3 means 7 overs and 3 balls</p>
+            <p class="nrr-ds-helper" id="nrr-ds-help-faced">Overs.balls · 7.3 means 7 overs and 3&nbsp;balls</p>
           </div>
         </div>
 
@@ -2082,12 +2088,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <div class="nrr-form-group">
             <label for="nrr-total-overs-bowled">Total overs bowled</label>
             <input id="nrr-total-overs-bowled" placeholder="e.g. 20" autocomplete="off" aria-describedby="nrr-ds-help-bowled">
-            <p class="nrr-ds-helper" id="nrr-ds-help-bowled">Overs.balls · 8.2 means 8 overs and 2 balls</p>
+            <p class="nrr-ds-helper" id="nrr-ds-help-bowled">Overs.balls · 8.2 means 8 overs and 2&nbsp;balls</p>
           </div>
         </div>
       </div>
 
-      <p class="nrr-ds-note">Note: Super Over not counted in NRR calculations.</p>
+      <p class="nrr-ds-note">Note: Super Over not counted in NRR&nbsp;calculations.</p>
 
       <button id="nrr-calculate-btn" onclick="nrrCalculate()">
         <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
@@ -2134,33 +2140,33 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div id="nrr-content">
       <article class="nrr-prose">
         <h2 id="what">What is net run rate (NRR) in cricket?</h2>
-        <p>Net run rate (NRR) is a crucial metric used in cricket to determine the performance of teams in a tournament. It is used to break ties in points, especially in league stages. NRR calculates the difference between the average runs scored per over by a team and the average runs conceded per over.</p>
+        <p>Net run rate (NRR) is a crucial metric used in cricket to determine the performance of teams in a tournament. It is used to break ties in points, especially in league stages. NRR calculates the difference between the average runs scored per over by a team and the average runs conceded per&nbsp;over.</p>
 
         <h2 id="how">How to calculate net run rate?</h2>
-        <p>Net run rate is calculated using the following formula:</p>
+        <p>Net run rate is calculated using the following&nbsp;formula:</p>
         <div class="nrr-formula" role="img" aria-label="NRR equals total runs scored by team divided by total overs faced, minus total runs conceded by team divided by total overs bowled">
           <span class="nrr-formula-term">NRR</span><span>=</span>
           <span class="nrr-frac"><span>Total runs scored by team</span><span>Total overs faced</span></span><span>−</span>
           <span class="nrr-frac"><span>Total runs conceded by team</span><span>Total overs bowled</span></span>
         </div>
         <ul>
-          <li><strong>Total runs scored:</strong> sum of runs scored by the team in all matches.</li>
-          <li><strong>Total overs faced:</strong> total number of overs the team has faced while batting.</li>
-          <li><strong>Total runs conceded:</strong> sum of runs given away by the team in all matches.</li>
-          <li><strong>Total overs bowled:</strong> total number of overs the team has bowled in all matches.</li>
+          <li><strong>Total runs scored:</strong> sum of runs scored by the team in all&nbsp;matches.</li>
+          <li><strong>Total overs faced:</strong> total number of overs the team has faced while&nbsp;batting.</li>
+          <li><strong>Total runs conceded:</strong> sum of runs given away by the team in all&nbsp;matches.</li>
+          <li><strong>Total overs bowled:</strong> total number of overs the team has bowled in all&nbsp;matches.</li>
         </ul>
-        <p>Overs are counted in balls, so 19.4 overs means 19 overs and 4 balls. If a team is all out, use the full quota of overs for that innings.</p>
+        <p>Overs are counted in balls, so 19.4 overs means 19 overs and 4 balls. If a team is all out, use the full quota of overs for that&nbsp;innings.</p>
 
 
         
 <h2 id="manual">Don’t want to calculate net run rate (NRR) manually?</h2>
-        <p>If you don’t want to calculate net run rate (NRR) manually, you can use <a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=net-run-rate-calculator" target="_blank" rel="noopener">CricHeroes</a> to score your cricket tournaments for free and get automatic NRR calculations. But wait, there’s more! With CricHeroes, you not only get NRR automatically, but you also unlock a host of other free features:</p>
+        <p>If you don’t want to calculate net run rate (NRR) manually, you can use <a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=net-run-rate-calculator" target="_blank" rel="noopener">CricHeroes</a> to score your cricket tournaments for free and get automatic NRR calculations. But wait, there’s more! With CricHeroes, you not only get NRR automatically, but you also unlock a host of other free&nbsp;features:</p>
         <ul>
-          <li><strong>No more pen and paper:</strong> track scores digitally and efficiently.</li>
-          <li><strong>Live scoring:</strong> keep your audience engaged with real-time updates.</li>
-          <li><strong>CricInsights:</strong> get in-depth analysis of matches, players and opponents.</li>
-          <li><strong>Profile management:</strong> manage and track your profile, team profile and stats with ease.</li>
-          <li><strong>Cricket community:</strong> enter the world of the entire cricket community and unite with them.</li>
+          <li><strong>No more pen and paper:</strong> track scores digitally and&nbsp;efficiently.</li>
+          <li><strong>Live scoring:</strong> keep your audience engaged with real-time&nbsp;updates.</li>
+          <li><strong>CricInsights:</strong> get in-depth analysis of matches, players and&nbsp;opponents.</li>
+          <li><strong>Profile management:</strong> manage and track your profile, team profile and stats with&nbsp;ease.</li>
+          <li><strong>Cricket community:</strong> enter the world of the entire cricket community and unite with&nbsp;them.</li>
         </ul>
         <div class="nrr-stores">
           <a class="nrr-store" href="https://cricheroes.page.link/chdownloadv2?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=net-run-rate-calculator" target="_blank" rel="noopener" aria-label="Download CricHeroes on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
@@ -2169,21 +2175,21 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
         <h2 id="importance">Importance of net run rate in cricket tournaments</h2>
         <ul>
-          <li><strong>Tie-breaker:</strong> NRR is often used as a tie-breaker in league stages to rank teams with equal points.</li>
-          <li><strong>Fair representation:</strong> it provides a fair measure of a team’s overall performance, considering both batting and bowling.</li>
-          <li><strong>Influences strategies:</strong> teams strategise during matches to improve their NRR, especially towards the end of tournaments.</li>
+          <li><strong>Tie-breaker:</strong> NRR is often used as a tie-breaker in league stages to rank teams with equal&nbsp;points.</li>
+          <li><strong>Fair representation:</strong> it provides a fair measure of a team’s overall performance, considering both batting and&nbsp;bowling.</li>
+          <li><strong>Influences strategies:</strong> teams strategise during matches to improve their NRR, especially towards the end of&nbsp;tournaments.</li>
         </ul>
 
 
         <h2 id="works">How does our NRR calculator work?</h2>
-        <p>Our NRR calculator simplifies the complex calculation by automatically computing the net run rate based on the inputs you provide. Simply enter the total runs scored, total overs faced, total runs conceded and total overs bowled, and the calculator will do the rest.</p>
+        <p>Our NRR calculator simplifies the complex calculation by automatically computing the net run rate based on the inputs you provide. Simply enter the total runs scored, total overs faced, total runs conceded and total overs bowled, and the calculator will do the&nbsp;rest.</p>
 
         <h2 id="benefits">Benefits of using our NRR calculator</h2>
         <ul>
-          <li><strong>Ease of use:</strong> simple and user-friendly interface.</li>
-          <li><strong>Accurate results:</strong> ensures precise NRR calculation based on the latest formulas.</li>
-          <li><strong>Time-saving:</strong> eliminates the need for manual calculations.</li>
-          <li><strong>Instant results:</strong> get your NRR calculated instantly, helping you plan better for upcoming matches.</li>
+          <li><strong>Ease of use:</strong> simple and user-friendly&nbsp;interface.</li>
+          <li><strong>Accurate results:</strong> ensures precise NRR calculation based on the latest&nbsp;formulas.</li>
+          <li><strong>Time-saving:</strong> eliminates the need for manual&nbsp;calculations.</li>
+          <li><strong>Instant results:</strong> get your NRR calculated instantly, helping you plan better for upcoming&nbsp;matches.</li>
         </ul>
       </article>
 
@@ -2192,23 +2198,23 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="nrr-faq">
           <details>
             <summary>What is a good net run rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="nrr-faq-a">A good NRR generally indicates a strong team performance. A positive NRR means the team scores runs faster than they concede, while a negative NRR suggests the opposite.</p>
+            <p class="nrr-faq-a">A good NRR generally indicates a strong team performance. A positive NRR means the team scores runs faster than they concede, while a negative NRR suggests the&nbsp;opposite.</p>
           </details>
           <details>
             <summary>Can a team with a lower NRR qualify for the playoffs?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="nrr-faq-a">Yes, a team with a lower NRR can still qualify if they have more points than other teams. NRR is only used when teams have the same number of points.</p>
+            <p class="nrr-faq-a">Yes, a team with a lower NRR can still qualify if they have more points than other teams. NRR is only used when teams have the same number of&nbsp;points.</p>
           </details>
           <details>
             <summary>How does rain affect NRR calculations?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="nrr-faq-a">Rain-affected matches, particularly in limited-overs formats, are adjusted according to the Duckworth-Lewis method. This method ensures that NRR remains fair and reflective of team performance.</p>
+            <p class="nrr-faq-a">Rain-affected matches, particularly in limited-overs formats, are adjusted according to the Duckworth-Lewis method. This method ensures that NRR remains fair and reflective of team&nbsp;performance.</p>
           </details>
           <details>
             <summary>Does the NRR carry over in knockout stages?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="nrr-faq-a">No, NRR is typically only relevant in the league stages of tournaments. In knockout stages, teams are ranked based on wins and losses.</p>
+            <p class="nrr-faq-a">No, NRR is typically only relevant in the league stages of tournaments. In knockout stages, teams are ranked based on wins and&nbsp;losses.</p>
           </details>
           <details>
             <summary>How can a team improve its NRR?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="nrr-faq-a">To improve NRR, a team should focus on winning matches by large margins, either by scoring more runs quickly or by restricting the opposing team to fewer runs.</p>
+            <p class="nrr-faq-a">To improve NRR, a team should focus on winning matches by large margins, either by scoring more runs quickly or by restricting the opposing team to fewer&nbsp;runs.</p>
           </details>
         </div>
       </section>

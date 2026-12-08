@@ -791,6 +791,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#rrr-hero, #rrr-container, #rrr-content) { text-wrap: pretty; }
+:is(#rrr-hero, #rrr-container, #rrr-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1974,7 +1980,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     <header id="rrr-hero">
       <div class="rrr-hero-text">
         <h1>Required run rate calculator</h1>
-        <p class="rrr-hero-lead">Calculate RRR instantly with CricHeroes</p>
+        <p class="rrr-hero-lead">Calculate RRR instantly with&nbsp;CricHeroes</p>
       </div>
       <svg class="rrr-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: the chasing team's score line climbing towards a dashed target line, with the required run rate for the remaining overs">
         <rect class="rrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -2084,7 +2090,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div id="error-message" role="alert"><i class="ic rrr-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span class="rrr-error-text">Please enter valid values for all fields.</span></div>
 
       <div class="other-tools">
-        <p>More tools for cricketers</p>
+        <p>More tools for&nbsp;cricketers</p>
         <div>
         <a href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noreferrer noopener">
           Strike Rate Calculator
@@ -2102,12 +2108,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div id="rrr-content">
       <article class="rrr-prose">
         <h2 id="what">What is required run rate (RRR) in cricket?</h2>
-        <p>Required Run Rate (RRR) is one of the most important metrics during a cricket chase. It represents the number of runs a batting team must score per over to successfully reach the target set by the opposition.</p>
-        <p>Every cricket fan, player, and captain keeps an eye on the RRR—it often decides whether the chase is comfortable, challenging, or nearly impossible.</p>
+        <p>Required Run Rate (RRR) is one of the most important metrics during a cricket chase. It represents the number of runs a batting team must score per over to successfully reach the target set by the&nbsp;opposition.</p>
+        <p>Every cricket fan, player, and captain keeps an eye on the RRR—it often decides whether the chase is comfortable, challenging, or nearly&nbsp;impossible.</p>
 
 
         <h2 id="how">How to calculate required run rate?</h2>
-        <p>Required Run Rate is calculated using the following simple formula:</p>
+        <p>Required Run Rate is calculated using the following simple&nbsp;formula:</p>
         <div class="rrr-formula" role="img" aria-label="Required run rate equals target runs minus current runs, divided by remaining overs">
           <span class="rrr-formula-term">Required run rate</span><span>=</span>
           <span class="rrr-frac"><span>Target runs − Current runs</span><span>Remaining overs</span></span>
@@ -2115,67 +2121,67 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
         <h3>Components of RRR calculation:</h3>
         <ul>
-          <li><strong>Remaining overs</strong>: number of overs left in the innings (can include partial overs like 10.2)</li>
-          <li><strong>Target runs</strong>: the total runs needed to win the match</li>
-          <li><strong>Current runs</strong>: runs already scored by the batting team</li>
+          <li><strong>Remaining overs</strong>: number of overs left in the innings (can include partial overs like&nbsp;10.2)</li>
+          <li><strong>Target runs</strong>: the total runs needed to win the&nbsp;match</li>
+          <li><strong>Current runs</strong>: runs already scored by the batting&nbsp;team</li>
         </ul>
 
 
         <h2 id="importance">Importance of required run rate in cricket matches</h2>
         <ul>
-          <li><strong>Strategic planning</strong>: RRR helps teams plan their batting strategy and decide when to attack or consolidate</li>
-          <li><strong>Pressure assessment</strong>: indicates the pressure level - higher RRR means more aggressive batting required</li>
-          <li><strong>Captain's decision</strong>: assists captains in field placements and bowling changes</li>
-          <li><strong>Fan engagement</strong>: keeps spectators informed about match situation and required effort</li>
+          <li><strong>Strategic planning</strong>: RRR helps teams plan their batting strategy and decide when to attack or&nbsp;consolidate</li>
+          <li><strong>Pressure assessment</strong>: indicates the pressure level - higher RRR means more aggressive batting&nbsp;required</li>
+          <li><strong>Captain's decision</strong>: assists captains in field placements and bowling&nbsp;changes</li>
+          <li><strong>Fan engagement</strong>: keeps spectators informed about match situation and required&nbsp;effort</li>
         </ul>
 
         <h2 id="works">How does our required run rate calculator work?</h2>
-        <p>Our Required Run Rate calculator simplifies the chase calculation by automatically computing the RRR based on match situation. Simply enter the target runs, current runs, and remaining overs, and the calculator will instantly show:</p>
+        <p>Our Required Run Rate calculator simplifies the chase calculation by automatically computing the RRR based on match situation. Simply enter the target runs, current runs, and remaining overs, and the calculator will instantly&nbsp;show:</p>
         <ul>
-          <li>Required run rate per over</li>
-          <li>Total runs still needed</li>
-          <li>Difficulty assessment of the chase</li>
+          <li>Required run rate per&nbsp;over</li>
+          <li>Total runs still&nbsp;needed</li>
+          <li>Difficulty assessment of the&nbsp;chase</li>
         </ul>
 
         <h2 id="benefits">Benefits of using our RRR calculator</h2>
         <ul>
-          <li><strong>Ease of use</strong>: simple and intuitive interface designed for cricket enthusiasts</li>
-          <li><strong>Accurate results</strong>: ensures precise RRR calculation with decimal over support</li>
-          <li><strong>Time-saving</strong>: eliminates manual calculations during live matches</li>
-          <li><strong>Instant results</strong>: get immediate feedback on chase difficulty and strategy</li>
-          <li><strong>Match analysis</strong>: understand the pressure and required effort for successful chase</li>
+          <li><strong>Ease of use</strong>: simple and intuitive interface designed for cricket&nbsp;enthusiasts</li>
+          <li><strong>Accurate results</strong>: ensures precise RRR calculation with decimal over&nbsp;support</li>
+          <li><strong>Time-saving</strong>: eliminates manual calculations during live&nbsp;matches</li>
+          <li><strong>Instant results</strong>: get immediate feedback on chase difficulty and&nbsp;strategy</li>
+          <li><strong>Match analysis</strong>: understand the pressure and required effort for successful&nbsp;chase</li>
         </ul>
 
         <h2 id="levels">Understanding RRR difficulty levels</h2>
 
         <h3>Easy chase (RRR ≤ 6.0)</h3>
         <ul>
-          <li>Comfortable run rate requiring singles and occasional boundaries</li>
-          <li>Low pressure situation with good chance of success</li>
+          <li>Comfortable run rate requiring singles and occasional&nbsp;boundaries</li>
+          <li>Low pressure situation with good chance of&nbsp;success</li>
         </ul>
 
         <h3>Manageable chase (RRR 6.1-8.0)</h3>
         <ul>
-          <li>Requires consistent scoring with regular boundaries</li>
-          <li>Moderate pressure requiring focused batting</li>
+          <li>Requires consistent scoring with regular&nbsp;boundaries</li>
+          <li>Moderate pressure requiring focused&nbsp;batting</li>
         </ul>
 
         <h3>Challenging chase (RRR 8.1-12.0)</h3>
         <ul>
-          <li>Demands aggressive batting with frequent boundaries</li>
-          <li>High pressure situation requiring calculated risks</li>
+          <li>Demands aggressive batting with frequent&nbsp;boundaries</li>
+          <li>High pressure situation requiring calculated&nbsp;risks</li>
         </ul>
 
         <h3>Difficult chase (RRR 12.1-15.0)</h3>
         <ul>
-          <li>Requires power hitting and maximum aggression</li>
-          <li>Very high pressure needing exceptional batting performance</li>
+          <li>Requires power hitting and maximum&nbsp;aggression</li>
+          <li>Very high pressure needing exceptional batting&nbsp;performance</li>
         </ul>
 
         <h3>Extremely difficult (RRR &gt; 15.0)</h3>
         <ul>
-          <li>Nearly impossible without consistent big hits</li>
-          <li>Requires miracle batting performance</li>
+          <li>Nearly impossible without consistent big&nbsp;hits</li>
+          <li>Requires miracle batting&nbsp;performance</li>
         </ul>
       </article>
 
@@ -2184,37 +2190,37 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="rrr-faq">
           <details>
             <summary>What is considered a good required run rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="rrr-faq-a">A Required Run Rate (RRR) below 6 runs per over is generally considered manageable in most formats. However, this depends on factors like pitch conditions, bowling quality, and batting depth.</p>
+            <p class="rrr-faq-a">A Required Run Rate (RRR) below 6 runs per over is generally considered manageable in most formats. However, this depends on factors like pitch conditions, bowling quality, and batting&nbsp;depth.</p>
           </details>
           <details>
             <summary>How do partial overs affect required run rate (RRR) calculation?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="rrr-faq-a">Partial overs (like 10.2) are converted to decimal format. For example, 10.2 overs = 10.33 overs (2 balls out of 6 = 0.33).</p>
+            <p class="rrr-faq-a">Partial overs (like 10.2) are converted to decimal format. For example, 10.2 overs = 10.33 overs (2 balls out of 6 =&nbsp;0.33).</p>
           </details>
           <details>
             <summary>Does RRR change during the innings?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="rrr-faq-a">Yes, Required Run Rate (RRR) changes after every ball. As runs are scored and overs are bowled, the required run rate is recalculated based on the updated situation.</p>
+            <p class="rrr-faq-a">Yes, Required Run Rate (RRR) changes after every ball. As runs are scored and overs are bowled, the required run rate is recalculated based on the updated&nbsp;situation.</p>
           </details>
           <details>
             <summary>What happens if RRR becomes very high?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="rrr-faq-a">High Required Run Rate (RRR) (above 12-15) indicates a very difficult chase requiring aggressive batting, power hitting, and taking calculated risks.</p>
+            <p class="rrr-faq-a">High Required Run Rate (RRR) (above 12-15) indicates a very difficult chase requiring aggressive batting, power hitting, and taking calculated&nbsp;risks.</p>
           </details>
           <details>
             <summary>How can teams manage high required run rate situations?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="rrr-faq-a">Teams can manage high RRR by:</p>
+            <p class="rrr-faq-a">Teams can manage high RRR&nbsp;by:</p>
             <ul class="rrr-faq-list">
-              <li>Promoting power hitters up the order</li>
-              <li>Taking calculated risks against weaker bowlers</li>
-              <li>Maximizing scoring opportunities in fielding restrictions</li>
-              <li>Maintaining partnerships while scoring quickly</li>
+              <li>Promoting power hitters up the&nbsp;order</li>
+              <li>Taking calculated risks against weaker&nbsp;bowlers</li>
+              <li>Maximizing scoring opportunities in fielding&nbsp;restrictions</li>
+              <li>Maintaining partnerships while scoring&nbsp;quickly</li>
             </ul>
           </details>
           <details>
             <summary>Is RRR used in Test cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="rrr-faq-a">RRR is primarily used in limited-overs cricket (T20, ODI). In Test cricket, time and overs remaining are more relevant than run rate requirements.</p>
+            <p class="rrr-faq-a">RRR is primarily used in limited-overs cricket (T20, ODI). In Test cricket, time and overs remaining are more relevant than run rate&nbsp;requirements.</p>
           </details>
           <details>
             <summary>How accurate is RRR in predicting match outcomes?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="rrr-faq-a">While Required Run Rate (RRR) provides valuable insight into chase difficulty, match outcomes depend on various factors including pitch conditions, bowling quality, batting form, and pressure handling ability.</p>
+            <p class="rrr-faq-a">While Required Run Rate (RRR) provides valuable insight into chase difficulty, match outcomes depend on various factors including pitch conditions, bowling quality, batting form, and pressure handling&nbsp;ability.</p>
           </details>
         </div>
       </section>

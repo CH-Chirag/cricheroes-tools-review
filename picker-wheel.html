@@ -847,6 +847,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
    --bg-toast, --wheel-seg-*, --wheel-label, --wheel-pointer-*, --confetti-white)
    keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#cricheroes-picker-wheel, #ch-pw-content) { text-wrap: pretty; }
+:is(#cricheroes-picker-wheel, #ch-pw-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -2909,7 +2915,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   <div id="ch-pw-header">
     <div class="ch-pw-hero-text">
       <h1>Cricket picker <span>wheel</span></h1>
-      <p>Spin to pick a name, player, or random choice</p>
+      <p>Spin to pick a name, player, or random&nbsp;choice</p>
     </div>
     <svg class="ch-pw-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a six-slice picker wheel with a pointer at the top landing on one slice, and a chip showing the picked name">
       <rect class="ch-pw-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -3173,7 +3179,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </button>
     </div>
     <div class="ch-sec-mbody">
-      <p class="ch-sec-mhint">One name per line, or separated by commas. We&rsquo;ll remove duplicates automatically.</p>
+      <p class="ch-sec-mhint">One name per line, or separated by commas. We&rsquo;ll remove duplicates&nbsp;automatically.</p>
       <textarea id="ch-pw-paste-textarea" class="ch-paste-textarea" placeholder="Rohit Sharma&#10;Virat Kohli&#10;KL Rahul&#10;Jasprit Bumrah&#10;Ravindra Jadeja"></textarea>
       <div class="ch-paste-stats" id="ch-pw-paste-stats">0 names detected</div>
       <div class="ch-sec-mactions">
@@ -4207,34 +4213,34 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <!-- CONTENT (live article, approved layout) -->
 <div id="ch-pw-content">
 <article class="ch-pw-prose">
-<p>Cricket teams make plenty of small calls before a ball is bowled. Who opens the batting? Who bowls the first over? Who fields at point? Most teams settle these with a quick chat or a coin toss. The CricHeroes <strong>picker wheel</strong> gives you a faster, fairer way. Add the names, tap spin, and let the wheel pick for you.</p>
-<p>This online picker wheel works on any device. No app. No login. No setup. Type the names of your players, paste a list, or pick a ready-made cricket template. The wheel spins, lands on one name, and the call is done. Use it for batting order, fielding spots, player of the match, or any group decision where two or more options feel equal.</p>
+<p>Cricket teams make plenty of small calls before a ball is bowled. Who opens the batting? Who bowls the first over? Who fields at point? Most teams settle these with a quick chat or a coin toss. The CricHeroes <strong>picker wheel</strong> gives you a faster, fairer way. Add the names, tap spin, and let the wheel pick for&nbsp;you.</p>
+<p>This online picker wheel works on any device. No app. No login. No setup. Type the names of your players, paste a list, or pick a ready-made cricket template. The wheel spins, lands on one name, and the call is done. Use it for batting order, fielding spots, player of the match, or any group decision where two or more options feel&nbsp;equal.</p>
 
-<p>Captains, scorers, coaches, and gully cricket groups can all use the same tool. The pick is random every spin. The result is on screen for everyone to see. And if you score your match on CricHeroes, the rest of your stats stay where they belong, in your match record.</p>
+<p>Captains, scorers, coaches, and gully cricket groups can all use the same tool. The pick is random every spin. The result is on screen for everyone to see. And if you score your match on CricHeroes, the rest of your stats stay where they belong, in your match&nbsp;record.</p>
 <h2 id="ch-pw-why">Why use the CricHeroes picker wheel</h2>
-<p>Every match starts with a few small choices. A picker wheel turns those choices into a fast, visible, random pick that the whole team can trust. No bias. No long debate. No need to flip a coin five times for five different calls.</p>
-<p>The CricHeroes picker wheel is built around the calls grassroots cricket teams make every weekend. Six cricket templates load in one tap, so you do not have to type the same player names every match. The wheel handles up to 100 names per spin, with options to shuffle, clear, mute the sound, or remove the winner after each spin. Pair it with the CricHeroes scoring app, and the pick stays on the field while the runs stay on your profile.</p>
+<p>Every match starts with a few small choices. A picker wheel turns those choices into a fast, visible, random pick that the whole team can trust. No bias. No long debate. No need to flip a coin five times for five different&nbsp;calls.</p>
+<p>The CricHeroes picker wheel is built around the calls grassroots cricket teams make every weekend. Six cricket templates load in one tap, so you do not have to type the same player names every match. The wheel handles up to 100 names per spin, with options to shuffle, clear, mute the sound, or remove the winner after each spin. Pair it with the CricHeroes scoring app, and the pick stays on the field while the runs stay on your&nbsp;profile.</p>
 <h2 id="ch-pw-how">How to use this picker wheel</h2>
-<p>The wheel is built for speed. Most users get from a blank page to a result in under thirty seconds.</p>
+<p>The wheel is built for speed. Most users get from a blank page to a result in under thirty&nbsp;seconds.</p>
 <ol>
-<li>Pick a template or add your own names. Use a quick-start template like <em>Who opens batting</em> or type names into the input box on the right.</li>
-<li>Add or paste your list. Press Enter after each name, or tap <em>Paste list of names</em> to drop a full squad in one go.</li>
-<li>Choose your settings. Toggle <em>Remove winner after spin</em> if you want the wheel to keep going until one name is left.</li>
-<li>Tap <em>Spin the wheel</em>. The wheel spins for a couple of seconds and lands on one name.</li>
-<li>Read the result and act on it. The picked name shows below the wheel. Use it for the toss call, the batting order, or whatever decision you brought to the page.</li>
+<li>Pick a template or add your own names. Use a quick-start template like <em>Who opens batting</em> or type names into the input box on the&nbsp;right.</li>
+<li>Add or paste your list. Press Enter after each name, or tap <em>Paste list of names</em> to drop a full squad in one&nbsp;go.</li>
+<li>Choose your settings. Toggle <em>Remove winner after spin</em> if you want the wheel to keep going until one name is&nbsp;left.</li>
+<li>Tap <em>Spin the wheel</em>. The wheel spins for a couple of seconds and lands on one&nbsp;name.</li>
+<li>Read the result and act on it. The picked name shows below the wheel. Use it for the toss call, the batting order, or whatever decision you brought to the&nbsp;page.</li>
 </ol>
-<p>If the result needs a tie-breaker, tap spin again. There is no limit on the number of spins per session.</p>
+<p>If the result needs a tie-breaker, tap spin again. There is no limit on the number of spins per&nbsp;session.</p>
 <h2 id="ch-pw-templates">Cricket templates on the picker wheel</h2>
-<p>Six ready-made templates load common cricket lists in one tap. Each template fits a different moment in a match.</p>
-<p><strong>Who opens batting.</strong> Loads your top order so the wheel can pick the opening pair. Useful when two or three batters all want the new ball.</p>
-<p><strong>Who bowls first.</strong> Picks the bowler for the first over. Captains use this when the opening bowler debate runs too long.</p>
-<p><strong>Batting order.</strong> Loads the full eleven so the wheel can set the order from one to eleven. Turn on <em>Remove winner after spin</em> and the wheel keeps going until every player has a slot.</p>
-<p><strong>Pick a fielder.</strong> Settles fielding placements like silly point, fine leg, or short third. The wheel picks who stands where.</p>
-<p><strong>Player of the match.</strong> Helps post-match when two or three players have a strong case. The wheel makes the final call clean and visible.</p>
-<p><strong>Gully cricket rules.</strong> Loads the basics for street and tennis-ball games. Tip-and-run, full overs, one-bounce-one-hand, and the rest.</p>
+<p>Six ready-made templates load common cricket lists in one tap. Each template fits a different moment in a&nbsp;match.</p>
+<p><strong>Who opens batting.</strong> Loads your top order so the wheel can pick the opening pair. Useful when two or three batters all want the new&nbsp;ball.</p>
+<p><strong>Who bowls first.</strong> Picks the bowler for the first over. Captains use this when the opening bowler debate runs too&nbsp;long.</p>
+<p><strong>Batting order.</strong> Loads the full eleven so the wheel can set the order from one to eleven. Turn on <em>Remove winner after spin</em> and the wheel keeps going until every player has a&nbsp;slot.</p>
+<p><strong>Pick a fielder.</strong> Settles fielding placements like silly point, fine leg, or short third. The wheel picks who stands&nbsp;where.</p>
+<p><strong>Player of the match.</strong> Helps post-match when two or three players have a strong case. The wheel makes the final call clean and&nbsp;visible.</p>
+<p><strong>Gully cricket rules.</strong> Loads the basics for street and tennis-ball games. Tip-and-run, full overs, one-bounce-one-hand, and the&nbsp;rest.</p>
 <p>You can edit any template after loading it. Add a player, remove one, or change a name by tapping it in the <em>On the wheel</em> list.</p>
 <h2 id="ch-pw-use-cases">Cricket use cases for the picker wheel</h2>
-<p>A picker wheel fits a lot of cricket moments. The list below covers the most common ones.</p>
+<p>A picker wheel fits a lot of cricket moments. The list below covers the most common&nbsp;ones.</p>
 <div class="ch-pw-table">
 <table>
 <thead>
@@ -4246,57 +4252,57 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <tbody>
 <tr>
 <td>Pre-match</td>
-<td>Who calls <a href="https://blog.cricheroes.com/flip-a-coin">heads or tails</a> for the toss</td>
+<td>Who calls <a href="https://blog.cricheroes.com/flip-a-coin">heads or tails</a> for the&nbsp;toss</td>
 </tr>
 <tr>
-<td>First innings start</td>
-<td>Who opens the batting</td>
+<td>First innings&nbsp;start</td>
+<td>Who opens the&nbsp;batting</td>
 </tr>
 <tr>
-<td>Full batting line-up</td>
-<td>Order from one to eleven</td>
+<td>Full batting&nbsp;line-up</td>
+<td>Order from one to&nbsp;eleven</td>
 </tr>
 <tr>
-<td>Death overs</td>
-<td>Who bowls the 19th and 20th</td>
+<td>Death&nbsp;overs</td>
+<td>Who bowls the 19th and&nbsp;20th</td>
 </tr>
 <tr>
-<td>Fielding setup</td>
-<td>Who fields at silly point or fine leg</td>
+<td>Fielding&nbsp;setup</td>
+<td>Who fields at silly point or fine&nbsp;leg</td>
 </tr>
 <tr>
 <td>Post-match</td>
-<td>Player of the match pick</td>
+<td>Player of the match&nbsp;pick</td>
 </tr>
 <tr>
-<td>Net practice</td>
-<td>Who bats first in the nets</td>
+<td>Net&nbsp;practice</td>
+<td>Who bats first in the&nbsp;nets</td>
 </tr>
 <tr>
-<td>Gully and tennis-ball games</td>
-<td>Format and rule choices</td>
+<td>Gully and tennis-ball&nbsp;games</td>
+<td>Format and rule&nbsp;choices</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The same picker wheel handles all of these. The only thing that changes is the list of names or options you load into it.</p>
+<p>The same picker wheel handles all of these. The only thing that changes is the list of names or options you load into&nbsp;it.</p>
 <h2 id="ch-pw-features">Features built for cricket teams</h2>
-<p>The CricHeroes picker wheel is a generic spin-to-pick tool with cricket layered on top. The base mechanics are familiar. The cricket templates and the link to the scoring app are what make it different.</p>
+<p>The CricHeroes picker wheel is a generic spin-to-pick tool with cricket layered on top. The base mechanics are familiar. The cricket templates and the link to the scoring app are what make it&nbsp;different.</p>
 <p><strong>Wheel controls.</strong> <em>Shuffle</em> randomises the order before you spin. <em>Clear</em> resets the list. The sound toggle mutes the spin if you are running the wheel from a phone at the ground. Each player on the wheel can be edited or removed by tapping their name in the <em>On the wheel</em> list.</p>
-<p><strong>Mobile-friendly design.</strong> The wheel renders cleanly on a phone, a tablet, and a desktop browser. The spin button sits in the centre, large enough to tap with one finger. Names rotate around the wheel in red and teal, easy to read in daylight or under floodlights.</p>
-<p><strong>Pairs with the CricHeroes scoring app.</strong> Once the wheel picks a name, the rest of the match flow stays inside CricHeroes. Open the app, set up the match, and score it ball by ball. The picker wheel sets the moment. The scoring app records what happens next.</p>
-<p><strong>Need a coin toss?</strong> The page links to the CricHeroes flip a coin tool in one tap, so you can move from picking the caller to flipping the coin in two clicks.</p>
+<p><strong>Mobile-friendly design.</strong> The wheel renders cleanly on a phone, a tablet, and a desktop browser. The spin button sits in the centre, large enough to tap with one finger. Names rotate around the wheel in red and teal, easy to read in daylight or under&nbsp;floodlights.</p>
+<p><strong>Pairs with the CricHeroes scoring app.</strong> Once the wheel picks a name, the rest of the match flow stays inside CricHeroes. Open the app, set up the match, and score it ball by ball. The picker wheel sets the moment. The scoring app records what happens&nbsp;next.</p>
+<p><strong>Need a coin toss?</strong> The page links to the CricHeroes flip a coin tool in one tap, so you can move from picking the caller to flipping the coin in two&nbsp;clicks.</p>
 <h2 id="ch-pw-tips">Tips for a fair, clean pick every time</h2>
-<p>A picker wheel is only as fair as the inputs. Three small habits keep the call clean.</p>
+<p>A picker wheel is only as fair as the inputs. Three small habits keep the call&nbsp;clean.</p>
 <ul>
-<li>Confirm the list before you spin. Once a name is missing, the pick is biased even if the wheel is random. Read out the <em>On the wheel</em> list to your team before tapping spin.</li>
-<li>Spin once per call. Re-spinning until you like the result kills the fairness. One spin, one pick, one decision.</li>
-<li>Record the result immediately. Take a screenshot or log it in your CricHeroes match notes. The pick is only useful if everyone remembers what it said.</li>
+<li>Confirm the list before you spin. Once a name is missing, the pick is biased even if the wheel is random. Read out the <em>On the wheel</em> list to your team before tapping&nbsp;spin.</li>
+<li>Spin once per call. Re-spinning until you like the result kills the fairness. One spin, one pick, one&nbsp;decision.</li>
+<li>Record the result immediately. Take a screenshot or log it in your CricHeroes match notes. The pick is only useful if everyone remembers what it&nbsp;said.</li>
 </ul>
-<p>If a player joins late, add their name to the wheel before the next call. If a player drops out, clear the list and start fresh. A clean list keeps the pick credible.</p>
+<p>If a player joins late, add their name to the wheel before the next call. If a player drops out, clear the list and start fresh. A clean list keeps the pick&nbsp;credible.</p>
 <h2 id="ch-pw-score">Spin once. Score the rest.</h2>
-<p>Cricket is full of small calls that decide big moments. A picker wheel is the fastest fair way to settle them, whether you are picking an opener, ordering a batting line-up, or naming the player of the match. Add the names, tap spin, and move on with the game.</p>
-<p>Once the wheel makes the call, the match is yours to play. Set it up on the CricHeroes scoring app and let the runs, wickets, and overs build a record your team can be proud of. Your cricket matters.</p>
+<p>Cricket is full of small calls that decide big moments. A picker wheel is the fastest fair way to settle them, whether you are picking an opener, ordering a batting line-up, or naming the player of the match. Add the names, tap spin, and move on with the&nbsp;game.</p>
+<p>Once the wheel makes the call, the match is yours to play. Set it up on the CricHeroes scoring app and let the runs, wickets, and overs build a record your team can be proud of. Your cricket&nbsp;matters.</p>
 <div class="ch-pw-stores">
 <a class="ch-pw-store" href="https://crhero.link/blog/CV1U" target="_blank" rel="noopener" aria-label="Download CricHeroes on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
 <a class="ch-pw-store" href="https://crhero.link/blog/CV1U" target="_blank" rel="noopener" aria-label="Get CricHeroes on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
@@ -4308,15 +4314,15 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <div class="ch-pw-faq">
 <details>
 <summary><span>Is this picker wheel free to use?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">Yes. The CricHeroes picker wheel is free for everyone. There is no sign-up, no login, no app download, and no usage limit. Spin as many times as you need on any device.</p>
+<p class="ch-pw-faq-a">Yes. The CricHeroes picker wheel is free for everyone. There is no sign-up, no login, no app download, and no usage limit. Spin as many times as you need on any&nbsp;device.</p>
 </details>
 <details>
 <summary><span>How does this picker wheel work?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">This picker wheel runs a random number generator on every spin. You add names, tap spin, and the wheel rotates for a couple of seconds before stopping on one name. Each spin is fresh, so no name has a higher chance of winning than another.</p>
+<p class="ch-pw-faq-a">This picker wheel runs a random number generator on every spin. You add names, tap spin, and the wheel rotates for a couple of seconds before stopping on one name. Each spin is fresh, so no name has a higher chance of winning than&nbsp;another.</p>
 </details>
 <details>
 <summary><span>Can I use the picker wheel for cricket matches?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">Yes. The picker wheel has six built-in cricket templates for batting order, opening pair, bowling order, fielding, player of the match, and gully cricket rules. Tap a template, add your players, and spin to settle any team call.</p>
+<p class="ch-pw-faq-a">Yes. The picker wheel has six built-in cricket templates for batting order, opening pair, bowling order, fielding, player of the match, and gully cricket rules. Tap a template, add your players, and spin to settle any team&nbsp;call.</p>
 </details>
 <details>
 <summary><span>How many names can I add to the picker wheel?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
@@ -4324,27 +4330,27 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 </details>
 <details>
 <summary><span>Why should I use a wheel instead of just picking randomly myself?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">A picker wheel removes bias. When a captain picks a fielder out of habit or favours an opener, the team feels it. A wheel makes the call visible, random, and fair. Everyone sees the same spin land on the same name.</p>
+<p class="ch-pw-faq-a">A picker wheel removes bias. When a captain picks a fielder out of habit or favours an opener, the team feels it. A wheel makes the call visible, random, and fair. Everyone sees the same spin land on the same&nbsp;name.</p>
 </details>
 <details>
 <summary><span>Does the picker wheel work on a phone?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">Yes. The picker wheel is built mobile-first. Tap the centre of the wheel to spin. The names, the controls, and the result list all fit on a standard phone screen, so you can run it from the boundary rope.</p>
+<p class="ch-pw-faq-a">Yes. The picker wheel is built mobile-first. Tap the centre of the wheel to spin. The names, the controls, and the result list all fit on a standard phone screen, so you can run it from the boundary&nbsp;rope.</p>
 </details>
 <details>
 <summary><span>What is the <em>Remove winner after spin</em> setting?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">Turn on <em>Remove winner after spin</em> and the wheel takes the picked name out of the list after each spin. This is the setting to use for batting order, fielding rotation, or any pick where the same name should not come up twice.</p>
+<p class="ch-pw-faq-a">Turn on <em>Remove winner after spin</em> and the wheel takes the picked name out of the list after each spin. This is the setting to use for batting order, fielding rotation, or any pick where the same name should not come up&nbsp;twice.</p>
 </details>
 <details>
 <summary><span>Can I save my list of names for next time?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">The picker wheel does not save lists between sessions. If you use the same squad every weekend, paste the list from your team&#8217;s WhatsApp group or notes app each match. For a saved squad with full stats, set up your team on the CricHeroes scoring app.</p>
+<p class="ch-pw-faq-a">The picker wheel does not save lists between sessions. If you use the same squad every weekend, paste the list from your team&#8217;s WhatsApp group or notes app each match. For a saved squad with full stats, set up your team on the CricHeroes scoring&nbsp;app.</p>
 </details>
 <details>
 <summary><span>Is the result on the picker wheel really random?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">Yes. Every spin runs a fresh random pick, so the result is not weighted, predicted, or repeated. The colours and the order on the wheel do not affect the outcome. The same name has the same chance every spin, regardless of where it sits on the wheel.</p>
+<p class="ch-pw-faq-a">Yes. Every spin runs a fresh random pick, so the result is not weighted, predicted, or repeated. The colours and the order on the wheel do not affect the outcome. The same name has the same chance every spin, regardless of where it sits on the&nbsp;wheel.</p>
 </details>
 <details>
 <summary><span>What is the difference between a picker wheel and a coin toss?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">A picker wheel handles three or more options. A coin toss handles two. Use the picker wheel for batting order, player picks, or fielding spots. Use the flip a coin tool when the call is just heads or tails. Both are free on CricHeroes.</p>
+<p class="ch-pw-faq-a">A picker wheel handles three or more options. A coin toss handles two. Use the picker wheel for batting order, player picks, or fielding spots. Use the flip a coin tool when the call is just heads or tails. Both are free on&nbsp;CricHeroes.</p>
 </details>
 </div>
 </section>

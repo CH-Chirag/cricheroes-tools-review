@@ -809,6 +809,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-tool-toolslist) { text-wrap: pretty; }
+:is(#ch-tool-toolslist) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1148,7 +1154,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <div class="ch-toolslist-header">
     <div class="tl-ds-hero-text">
     <h1>Cricket tools and calculators</h1>
-    <p class="ch-toolslist-subtitle">Everything you need to plan, play, and run your cricket game — all in one place.</p>
+    <p class="ch-toolslist-subtitle">Everything you need to plan, play, and run your cricket game — all in one&nbsp;place.</p>
     </div>
     <svg class="tl-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a grid of cricket tool tiles with the first one highlighted">
       <rect class="tl-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -1188,7 +1194,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <span class="ch-toolslist-badge">Calculator</span>
       </div>
       <h2 class="ch-toolslist-card-title">Cricket calculators</h2>
-      <p class="ch-toolslist-card-desc">Run rate, required rate, strike rate, and more — every cricket calculator you need in one hub.</p>
+      <p class="ch-toolslist-card-desc">Run rate, required rate, strike rate, and more — every cricket calculator you need in one&nbsp;hub.</p>
       <span class="ch-toolslist-card-cta">
         Explore calculators
         <i class="ic" data-ic="right-arrow" data-s="16"></i>
@@ -1204,7 +1210,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <span class="ch-toolslist-badge">Match day</span>
       </div>
       <h2 class="ch-toolslist-card-title">Online toss</h2>
-      <p class="ch-toolslist-card-desc">Flip a virtual coin to decide bat or bowl — fair, fast, and ready when you don't have a coin handy.</p>
+      <p class="ch-toolslist-card-desc">Flip a virtual coin to decide bat or bowl — fair, fast, and ready when you don't have a coin&nbsp;handy.</p>
       <span class="ch-toolslist-card-cta">
         Toss now
         <i class="ic" data-ic="right-arrow" data-s="16"></i>
@@ -1220,7 +1226,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <span class="ch-toolslist-badge">Teams</span>
       </div>
       <h2 class="ch-toolslist-card-title">Cricket team generator</h2>
-      <p class="ch-toolslist-card-desc">Split players into fair, random, or balanced teams in seconds — then copy, download, or share the sides.</p>
+      <p class="ch-toolslist-card-desc">Split players into fair, random, or balanced teams in seconds — then copy, download, or share the&nbsp;sides.</p>
       <span class="ch-toolslist-card-cta">
         Generate teams
         <i class="ic" data-ic="right-arrow" data-s="16"></i>
@@ -1236,7 +1242,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <span class="ch-toolslist-badge">Fun</span>
       </div>
       <h2 class="ch-toolslist-card-title">Cricket quiz</h2>
-      <p class="ch-toolslist-card-desc">Test your cricket knowledge — players, records, rules, and moments from across the cricketing world.</p>
+      <p class="ch-toolslist-card-desc">Test your cricket knowledge — players, records, rules, and moments from across the cricketing&nbsp;world.</p>
       <span class="ch-toolslist-card-cta">
         Take the quiz
         <i class="ic" data-ic="right-arrow" data-s="16"></i>
@@ -1252,7 +1258,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <span class="ch-toolslist-badge">Planner</span>
       </div>
       <h2 class="ch-toolslist-card-title">Tournament budget planner</h2>
-      <p class="ch-toolslist-card-desc">Plan ground hire, kit, balls, umpires, and prizes — get a clear cost estimate for your next tournament.</p>
+      <p class="ch-toolslist-card-desc">Plan ground hire, kit, balls, umpires, and prizes — get a clear cost estimate for your next&nbsp;tournament.</p>
       <span class="ch-toolslist-card-cta">
         Plan your budget
         <i class="ic" data-ic="right-arrow" data-s="16"></i>
@@ -1270,7 +1276,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <span class="ch-toolslist-badge">Random</span>
   </div>
   <h2 class="ch-toolslist-card-title">Picker wheel</h2>
-  <p class="ch-toolslist-card-desc">Spin to pick teams, batting order, opener, or man of the match — quick, fair, and fully random.</p>
+  <p class="ch-toolslist-card-desc">Spin to pick teams, batting order, opener, or man of the match — quick, fair, and fully&nbsp;random.</p>
   <span class="ch-toolslist-card-cta">
     Spin the wheel
         <i class="ic" data-ic="right-arrow" data-s="16"></i>
@@ -1286,7 +1292,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <span class="ch-toolslist-badge">Scheduler</span>
       </div>
       <h2 class="ch-toolslist-card-title">Cricket schedule maker</h2>
-      <p class="ch-toolslist-card-desc">Generate round-robin or knockout fixtures in seconds — add your teams and get a clean, ready-to-share match schedule.</p>
+      <p class="ch-toolslist-card-desc">Generate round-robin or knockout fixtures in seconds — add your teams and get a clean, ready-to-share match&nbsp;schedule.</p>
       <span class="ch-toolslist-card-cta">
         Create your schedule
         <i class="ic" data-ic="right-arrow" data-s="16"></i>

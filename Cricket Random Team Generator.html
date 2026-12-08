@@ -851,6 +851,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          --store-badge-bg, --team-dot-*, --share-* for the downloadable image)
          keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-tool-teamgen, #ch-teamgen-content) { text-wrap: pretty; }
+:is(#ch-tool-teamgen, #ch-teamgen-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -2704,7 +2710,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     </span>
     <div class="ch-teamgen-ds-hero-text">
       <h2>Cricket <span class="ch-teamgen-accent">team</span> generator</h2>
-      <p>Free online cricket team generator — split players into random, balanced teams in seconds.</p>
+      <p>Free online cricket team generator — split players into random, balanced teams in&nbsp;seconds.</p>
     </div>
     <svg class="ch-teamgen-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a list of ten players dealt into two even teams of five, each with a captain">
       <rect class="ch-teamgen-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -2770,7 +2776,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         </div>
 
         <div class="ch-teamgen-inputfoot">
-          <p class="ch-teamgen-tip" id="ch-teamgen-quicktip">Optional: *Name = captain · Name|8 = skill (1–10)</p>
+          <p class="ch-teamgen-tip" id="ch-teamgen-quicktip">Optional: *Name = captain · Name|8 = skill&nbsp;(1–10)</p>
           <div class="ch-teamgen-footactions">
             <!-- CHANGE 5: compact save-squad action, only shown when players exist -->
             <button type="button" class="ch-teamgen-savequick ch-btn-teamgen-savequick" id="ch-teamgen-savequick">
@@ -2882,7 +2888,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             <label for="ch-teamgen-teamnames">Team names (optional)</label>
             <!-- CHANGE 9: placeholder updated to match design -->
             <input type="text" id="ch-teamgen-teamnames" placeholder="e.g. Team A, Team B, Team C">
-            <p class="ch-teamgen-tip">You can also rename any team after generating.</p>
+            <p class="ch-teamgen-tip">You can also rename any team after&nbsp;generating.</p>
           </div>
 
         </div>
@@ -2957,7 +2963,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
   <!-- ===== Other tools ===== -->
   <div class="ch-teamgen-tools">
-    <p class="ch-teamgen-toolstitle">Try our other tools for cricketers!</p>
+    <p class="ch-teamgen-toolstitle">Try our other tools for&nbsp;cricketers!</p>
     <div class="ch-teamgen-toollinks">
       <a href="Cricket%20Calculators.html">Cricket Calculators</a>
       <span class="ch-teamgen-toolsep">|</span>
@@ -5094,65 +5100,65 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <article class="ch-teamgen-prose">
 <h2 id="tg-cricket-team-generator-split-players-into-fair-teams">Cricket team generator: split players into fair teams</h2>
 
-<p>Picking teams from memory ends the same way every weekend. Two captains grab their friends, the sides look lopsided, and someone always sits out. A cricket team generator fixes that in seconds. Drop in your player names, choose how many teams you want, and get fair sides you can download, copy, or send straight to your group. This page shows you how the tool works, how to build balanced sides, and every way to use it before your next match.</p>
+<p>Picking teams from memory ends the same way every weekend. Two captains grab their friends, the sides look lopsided, and someone always sits out. A cricket team generator fixes that in seconds. Drop in your player names, choose how many teams you want, and get fair sides you can download, copy, or send straight to your group. This page shows you how the tool works, how to build balanced sides, and every way to use it before your next&nbsp;match.</p>
 
 <h2 id="tg-what-is-a-cricket-team-generator">What is a cricket team generator?</h2>
 
-<p>A cricket team generator is a free online tool that splits a list of players into random or balanced teams in seconds. You enter the names, choose how many sides you want, and the tool divides everyone evenly. It saves you from arguing over picks and stops the same players from stacking one team every week.</p>
+<p>A cricket team generator is a free online tool that splits a list of players into random or balanced teams in seconds. You enter the names, choose how many sides you want, and the tool divides everyone evenly. It saves you from arguing over picks and stops the same players from stacking one team every&nbsp;week.</p>
 
 
-<p>Think of it as a fair coin toss for your whole squad. Instead of two captains taking turns and leaving the weaker players for last, every name goes into one pool. The tool shuffles that pool and deals out even sides, the same way you would deal a deck of cards. This is why so many grassroots groups now use a random team generator for gully games, practice, and weekend tournaments.</p>
+<p>Think of it as a fair coin toss for your whole squad. Instead of two captains taking turns and leaving the weaker players for last, every name goes into one pool. The tool shuffles that pool and deals out even sides, the same way you would deal a deck of cards. This is why so many grassroots groups now use a random team generator for gully games, practice, and weekend&nbsp;tournaments.</p>
 
 <h2 id="tg-how-to-use-the-cricket-team-generator">How to use the cricket team generator</h2>
 
-<p>To use the tool, type or paste your player names, set how many teams you need, then press generate. As you add names, the tool suggests a split in advance, so you can see the sides forming before you commit. You can generate again for a fresh shuffle, rename each team, and then save, download, or share the result. There is no sign-up and no cost.</p>
+<p>To use the tool, type or paste your player names, set how many teams you need, then press generate. As you add names, the tool suggests a split in advance, so you can see the sides forming before you commit. You can generate again for a fresh shuffle, rename each team, and then save, download, or share the result. There is no sign-up and no&nbsp;cost.</p>
 
 
 <ol>
-<li>Add your players. Type names one per line, or paste a full list straight from your group chat.</li>
+<li>Add your players. Type names one per line, or paste a full list straight from your group&nbsp;chat.</li>
 
-<li>Save the squad if it is a regular group. Store the list once, then load it next week in one tap.</li>
+<li>Save the squad if it is a regular group. Store the list once, then load it next week in one&nbsp;tap.</li>
 
-<li>Set your split. Choose the number of teams, or set players per side and let the tool balance the count.</li>
+<li>Set your split. Choose the number of teams, or set players per side and let the tool balance the&nbsp;count.</li>
 
-<li>Turn on the options you want. Balance by skill, mark captains, add a vice captain, or hold back substitutes.</li>
+<li>Turn on the options you want. Balance by skill, mark captains, add a vice captain, or hold back&nbsp;substitutes.</li>
 
-<li>Generate. Press the button to create your teams, then rename any side if you like.</li>
+<li>Generate. Press the button to create your teams, then rename any side if you&nbsp;like.</li>
 
-<li>Save and share. Download an image or CSV, copy the teams, or send them on WhatsApp.</li>
+<li>Save and share. Download an image or CSV, copy the teams, or send them on&nbsp;WhatsApp.</li>
 </ol>
 
-<p>Most sides are ready before the toss. If a split looks uneven, generate again until both teams feel fair.</p>
+<p>Most sides are ready before the toss. If a split looks uneven, generate again until both teams feel&nbsp;fair.</p>
 
 <h2 id="tg-how-the-random-team-generator-splits-players-fairly">How the random team generator splits players fairly</h2>
 
-<p>A good random team generator does more than throw names into buckets. It uses a proper shuffle so every player has an equal chance of landing on any side. No name is favoured, no order is fixed, and no team ends up short. That fairness is the whole point of the tool.</p>
+<p>A good random team generator does more than throw names into buckets. It uses a proper shuffle so every player has an equal chance of landing on any side. No name is favoured, no order is fixed, and no team ends up short. That fairness is the whole point of the&nbsp;tool.</p>
 
-<p>Here is what happens under the hood, in plain terms:</p>
+<p>Here is what happens under the hood, in plain&nbsp;terms:</p>
 
 <ul>
-<li>Every name enters one shared pool, with no ranking or seeding by default.</li>
+<li>Every name enters one shared pool, with no ranking or seeding by&nbsp;default.</li>
 
-<li>The tool shuffles the pool using a random order, so past results never affect the next split.</li>
+<li>The tool shuffles the pool using a random order, so past results never affect the next&nbsp;split.</li>
 
-<li>Players are dealt out evenly, so team sizes stay equal or differ by one when numbers are odd.</li>
+<li>Players are dealt out evenly, so team sizes stay equal or differ by one when numbers are&nbsp;odd.</li>
 
-<li>Nobody is placed twice, and nobody is left out of the count.</li>
+<li>Nobody is placed twice, and nobody is left out of the&nbsp;count.</li>
 </ul>
 
-<p>The result is a split you can trust. When a group sees that the same tool decides every side, the usual arguing about favouritism stops. That trust is why a team randomiser works better than letting two mates pick their friends.</p>
+<p>The result is a split you can trust. When a group sees that the same tool decides every side, the usual arguing about favouritism stops. That trust is why a team randomiser works better than letting two mates pick their&nbsp;friends.</p>
 
 <h2 id="tg-random-or-balanced-which-split-should-you-pick">Random or balanced: which split should you pick?</h2>
 
-<p>Choose random when you want pure luck and a quick split. Choose &#8216;balanced&#8217; when skill gaps matter and you want a fair contest. A balanced cricket team generator spreads your stronger and newer players across both sides, so one team does not carry all the big hitters.</p>
+<p>Choose random when you want pure luck and a quick split. Choose &#8216;balanced&#8217; when skill gaps matter and you want a fair contest. A balanced cricket team generator spreads your stronger and newer players across both sides, so one team does not carry all the big&nbsp;hitters.</p>
 
 <h3>When to use a random split</h3>
 
-<p>A random split suits casual games where everyone is roughly the same standard. Gully cricket, tape ball nights, and net sessions rarely need seeding. You just want two even sides, fast, so the game can start. Random is also the fairest choice when nobody wants to feel judged on skill.</p>
+<p>A random split suits casual games where everyone is roughly the same standard. Gully cricket, tape ball nights, and net sessions rarely need seeding. You just want two even sides, fast, so the game can start. Random is also the fairest choice when nobody wants to feel judged on&nbsp;skill.</p>
 
 <h3>When to use balanced teams</h3>
 
-<p>Balanced teams suit league practice, club trials, and serious matches. If your group mixes strong club players with weekend beginners, a random split can accidentally stack one side. Balanced mode spreads that talent so both teams have a real chance. The closer the contest, the better the cricket.</p>
+<p>Balanced teams suit league practice, club trials, and serious matches. If your group mixes strong club players with weekend beginners, a random split can accidentally stack one side. Balanced mode spreads that talent so both teams have a real chance. The closer the contest, the better the&nbsp;cricket.</p>
 
 <div class="ch-teamgen-table">
 <table>
@@ -5165,42 +5171,42 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 </thead>
 <tbody>
 <tr>
-<td>Random split</td>
-<td>Casual gully cricket, tape ball, net sessions</td>
-<td>Shuffles all names and divides them evenly</td>
+<td>Random&nbsp;split</td>
+<td>Casual gully cricket, tape ball, net&nbsp;sessions</td>
+<td>Shuffles all names and divides them&nbsp;evenly</td>
 </tr>
 <tr>
-<td>Balanced teams</td>
-<td>League practice, club trials, serious matches</td>
-<td>Spreads batters, bowlers, and beginners across sides</td>
+<td>Balanced&nbsp;teams</td>
+<td>League practice, club trials, serious&nbsp;matches</td>
+<td>Spreads batters, bowlers, and beginners across&nbsp;sides</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-<p>Both options keep team sizes equal, whether you run two sides or split a large squad into four.</p>
+<p>Both options keep team sizes equal, whether you run two sides or split a large squad into&nbsp;four.</p>
 
 <h2 id="tg-how-to-make-balanced-cricket-teams">How to make balanced cricket teams</h2>
 
-<p>To make balanced cricket teams, turn on &#8216;Balance teams by skill&#8217; before you generate. The tool then spreads your stronger and newer players across both sides, so one team does not carry all the talent. A fair match needs batting and bowling on both teams, not everything stacked on one.</p>
+<p>To make balanced cricket teams, turn on &#8216;Balance teams by skill&#8217; before you generate. The tool then spreads your stronger and newer players across both sides, so one team does not carry all the talent. A fair match needs batting and bowling on both teams, not everything stacked on&nbsp;one.</p>
 
-<p>Follow these steps for an even contest:</p>
+<p>Follow these steps for an even&nbsp;contest:</p>
 
 <ul>
-<li>Turn on Balanced teams by skill, so the split accounts for strength, not just numbers.</li>
+<li>Turn on Balanced teams by skill, so the split accounts for strength, not just&nbsp;numbers.</li>
 
-<li>Mark your stronger players, letting the tool share them fairly across sides.</li>
+<li>Mark your stronger players, letting the tool share them fairly across&nbsp;sides.</li>
 
-<li>Set the number of teams, then generate and check the mix on each side.</li>
+<li>Set the number of teams, then generate and check the mix on each&nbsp;side.</li>
 
-<li>Regenerate if one team still looks heavy, then commit to the result.</li>
+<li>Regenerate if one team still looks heavy, then commit to the&nbsp;result.</li>
 </ul>
 
-<p>Balance by skill does the sorting for you, but a quick human check still helps. Look at each side and ask one question. Could this team bat, bowl, and field a full game on its own? If yes, you have a fair match.</p>
+<p>Balance by skill does the sorting for you, but a quick human check still helps. Look at each side and ask one question. Could this team bat, bowl, and field a full game on its own? If yes, you have a fair&nbsp;match.</p>
 
 <h2 id="tg-team-sizes-and-formats-it-supports">Team sizes and formats it supports</h2>
 
-<p>The tool handles any format, from a five-a-side gully game to a full 11 vs 11 fixture. You are not locked into eleven players. Set the exact team size your ground and numbers allow, and the tool builds sides to match.</p>
+<p>The tool handles any format, from a five-a-side gully game to a full 11 vs 11 fixture. You are not locked into eleven players. Set the exact team size your ground and numbers allow, and the tool builds sides to&nbsp;match.</p>
 
 <div class="ch-teamgen-table">
 <table>
@@ -5213,80 +5219,80 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 </thead>
 <tbody>
 <tr>
-<td>Gully or street cricket</td>
-<td>4 to 8</td>
-<td>Quick evening games with whoever turns up</td>
+<td>Gully or street&nbsp;cricket</td>
+<td>4 to&nbsp;8</td>
+<td>Quick evening games with whoever turns&nbsp;up</td>
 </tr>
 <tr>
-<td>Box or turf cricket</td>
-<td>6 to 8</td>
-<td>Indoor and small ground formats</td>
+<td>Box or turf&nbsp;cricket</td>
+<td>6 to&nbsp;8</td>
+<td>Indoor and small ground&nbsp;formats</td>
 </tr>
 <tr>
-<td>Tape ball cricket</td>
-<td>7 to 11</td>
-<td>Fast-paced local matches</td>
+<td>Tape ball&nbsp;cricket</td>
+<td>7 to&nbsp;11</td>
+<td>Fast-paced local&nbsp;matches</td>
 </tr>
 <tr>
-<td>Full match</td>
-<td>11 vs 11</td>
-<td>League, club, and tournament games</td>
+<td>Full&nbsp;match</td>
+<td>11 vs&nbsp;11</td>
+<td>League, club, and tournament&nbsp;games</td>
 </tr>
 <tr>
-<td>Large squad split</td>
-<td>20 to 40 into 3 or 4 teams</td>
-<td>Practice camps and academy sessions</td>
+<td>Large squad&nbsp;split</td>
+<td>20 to 40 into 3 or 4&nbsp;teams</td>
+<td>Practice camps and academy&nbsp;sessions</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-<p>Because you control the numbers, the same tool works as a two-team generator for a friendly or a squad builder for a whole tournament. Odd numbers are handled cleanly, so a group of 15 splits into sides of 8 and 7 without any fuss.</p>
+<p>Because you control the numbers, the same tool works as a two-team generator for a friendly or a squad builder for a whole tournament. Odd numbers are handled cleanly, so a group of 15 splits into sides of 8 and 7 without any&nbsp;fuss.</p>
 
 <h3>Handle extra players and substitutes</h3>
 
-<p>When your numbers do not divide evenly, you decide what happens to the spare players. Keep extra players as substitutes, and the tool holds them back so both teams stay the same size. Turn that setting off, and the extras join the sides instead, which makes the teams uneven by a player or two.</p>
+<p>When your numbers do not divide evenly, you decide what happens to the spare players. Keep extra players as substitutes, and the tool holds them back so both teams stay the same size. Turn that setting off, and the extras join the sides instead, which makes the teams uneven by a player or&nbsp;two.</p>
 
 <ul>
-<li>Substitutions on: teams stay equal, and spares wait to rotate in.</li>
+<li>Substitutions on: teams stay equal, and spares wait to rotate&nbsp;in.</li>
 
-<li>Substitutes off: everyone plays, but one side may have an extra body.</li>
+<li>Substitutes off: everyone plays, but one side may have an extra&nbsp;body.</li>
 </ul>
 
-<p>For a competitive game, subs keep both teams equal and the contest fair. For a casual match where everyone wants to bat, letting the extras join works fine.</p>
+<p>For a competitive game, subs keep both teams equal and the contest fair. For a casual match where everyone wants to bat, letting the extras join works&nbsp;fine.</p>
 
 <h2 id="tg-name-your-teams-and-pick-a-captain">Name your teams and pick a captain</h2>
 
-<p>After the split, you can rename each side, pick a captain, and set who bats first. These touches turn a random shuffle into a proper fixture. Rename Team 1 into your local side, or borrow a cricket team name generator idea for a fun weekend match.</p>
+<p>After the split, you can rename each side, pick a captain, and set who bats first. These touches turn a random shuffle into a proper fixture. Rename Team 1 into your local side, or borrow a cricket team name generator idea for a fun weekend&nbsp;match.</p>
 
 <h3>Cricket team name ideas</h3>
 
-<p>Good team names add energy before a ball is bowled. If you are stuck, here are ideas that work well for grassroots sides:</p>
+<p>Good team names add energy before a ball is bowled. If you are stuck, here are ideas that work well for grassroots&nbsp;sides:</p>
 
 <ul>
-<li>Gully Gladiators, Pitch Pirates, and Boundary Boys for street games.</li>
+<li>Gully Gladiators, Pitch Pirates, and Boundary Boys for street&nbsp;games.</li>
 
-<li>Sixer Squad, Yorker Kings, and Powerplay Panthers for tape ball nights.</li>
+<li>Sixer Squad, Yorker Kings, and Powerplay Panthers for tape ball&nbsp;nights.</li>
 
-<li>Cover Drive Club, Spin Doctors, and The Duck Hunters for a bit of banter.</li>
+<li>Cover Drive Club, Spin Doctors, and The Duck Hunters for a bit of&nbsp;banter.</li>
 </ul>
 
-<p>Pick a name that fits your ground and your group. A shared name, even a silly one, makes a casual side feel like a team.</p>
+<p>Pick a name that fits your ground and your group. A shared name, even a silly one, makes a casual side feel like a&nbsp;team.</p>
 <p>Check out: <strong><a href="https://blog.cricheroes.com/cricket-team-names/">cricket team names for 2026</a></strong> </p>
 
 <h3>Pick a captain and vice captain</h3>
 
-<p>The tool works as a cricket captain generator with three choices. Pick one random captain per team, choose your own by marking players in the list, or run the game with no captains at all. Whichever you pick, leaders are set as the sides are split, which settles the toss before the first ball.</p>
+<p>The tool works as a cricket captain generator with three choices. Pick one random captain per team, choose your own by marking players in the list, or run the game with no captains at all. Whichever you pick, leaders are set as the sides are split, which settles the toss before the first&nbsp;ball.</p>
 
-<p>You can also add a vice captain, giving each team a second leader. That backup sets the field when the skipper is batting and steps up if the captain has to leave early.</p>
+<p>You can also add a vice captain, giving each team a second leader. That backup sets the field when the skipper is batting and steps up if the captain has to leave&nbsp;early.</p>
 
 <h3>Set a batting order</h3>
 
-<p>You can shuffle the batting order so nobody always opens and nobody always bats last. A random order keeps things fair for mixed groups, where the same player often ends up at number eleven. Rotating the order gives everyone a proper turn with the bat.</p>
+<p>You can shuffle the batting order so nobody always opens and nobody always bats last. A random order keeps things fair for mixed groups, where the same player often ends up at number eleven. Rotating the order gives everyone a proper turn with the&nbsp;bat.</p>
 
 <h2 id="tg-save-download-and-share-your-teams">Save, download, and share your teams</h2>
 
-<p>Once your sides are set, you do not have to write anything down. The tool saves your teams in the formats grassroots groups actually use, so the sides reach the ground before you do.</p>
+<p>Once your sides are set, you do not have to write anything down. The tool saves your teams in the formats grassroots groups actually use, so the sides reach the ground before you&nbsp;do.</p>
 
 <div class="ch-teamgen-table">
 <table>
@@ -5300,63 +5306,63 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <tbody>
 <tr>
 <td>Image</td>
-<td>A clean picture of both teams</td>
-<td>Sharing in a group chat</td>
+<td>A clean picture of both&nbsp;teams</td>
+<td>Sharing in a group&nbsp;chat</td>
 </tr>
 <tr>
-<td>CSV file</td>
-<td>A spreadsheet of names and sides</td>
-<td>Tournament records and planning</td>
+<td>CSV&nbsp;file</td>
+<td>A spreadsheet of names and&nbsp;sides</td>
+<td>Tournament records and&nbsp;planning</td>
 </tr>
 <tr>
-<td>Copy as text</td>
-<td>Plain text you can paste anywhere</td>
-<td>Quick messages and notes</td>
+<td>Copy as&nbsp;text</td>
+<td>Plain text you can paste&nbsp;anywhere</td>
+<td>Quick messages and&nbsp;notes</td>
 </tr>
 <tr>
-<td>WhatsApp share</td>
-<td>Teams sent to your group in one tap</td>
-<td>Match day coordination</td>
+<td>WhatsApp&nbsp;share</td>
+<td>Teams sent to your group in one&nbsp;tap</td>
+<td>Match day&nbsp;coordination</td>
 </tr>
 </tbody>
 </table>
 </div>
 
-<p>Sharing on WhatsApp is the most used option, since most cricket groups already plan matches there. One message, and every player knows their side, their captain, and where to be.</p>
+<p>Sharing on WhatsApp is the most used option, since most cricket groups already plan matches there. One message, and every player knows their side, their captain, and where to&nbsp;be.</p>
 
 <h2 id="tg-save-and-load-your-squad">Save and load your squad</h2>
 
-<p>If you play with the same group every week, you do not need to type names again. Save your squad once, and the tool stores the full list for next time. When you return, load the saved squad in one tap and go straight to generating sides.</p>
+<p>If you play with the same group every week, you do not need to type names again. Save your squad once, and the tool stores the full list for next time. When you return, load the saved squad in one tap and go straight to generating&nbsp;sides.</p>
 
 <ul>
-<li>Save a squad after adding your players, then name it so it is easy to find later.</li>
+<li>Save a squad after adding your players, then name it so it is easy to find&nbsp;later.</li>
 
-<li>Load a saved squad next week without retyping a single name.</li>
+<li>Load a saved squad next week without retyping a single&nbsp;name.</li>
 
-<li>Keep separate squads for different groups, like your Sunday side and your office team.</li>
+<li>Keep separate squads for different groups, like your Sunday side and your office&nbsp;team.</li>
 </ul>
 
-<p>This is what turns a one off team randomiser into a proper squad builder for a regular group. Your core players stay ready, and you only edit the list when someone joins or drops out.</p>
+<p>This is what turns a one off team randomiser into a proper squad builder for a regular group. Your core players stay ready, and you only edit the list when someone joins or drops&nbsp;out.</p>
 
 <h2 id="tg-where-a-team-generator-helps-beyond-cricket">Where a team generator helps beyond cricket</h2>
 
-<p>A team generator is not only for cricket. The same tool works as a squad builder, team randomiser, or group generator for any sport, classroom, or event. If you need to split people into fair groups, it does the job.</p>
+<p>A team generator is not only for cricket. The same tool works as a squad builder, team randomiser, or group generator for any sport, classroom, or event. If you need to split people into fair groups, it does the&nbsp;job.</p>
 
 <ul>
-<li>Sports days and five a side football, where captains need even sides fast.</li>
+<li>Sports days and five a side football, where captains need even sides&nbsp;fast.</li>
 
-<li>Classrooms and workshops, where a teacher splits students into project groups.</li>
+<li>Classrooms and workshops, where a teacher splits students into project&nbsp;groups.</li>
 
-<li>Office events and team building, where nobody wants to pick sides by hand.</li>
+<li>Office events and team building, where nobody wants to pick sides by&nbsp;hand.</li>
 
-<li>Board game and quiz nights, where random teams keep things friendly.</li>
+<li>Board game and quiz nights, where random teams keep things&nbsp;friendly.</li>
 </ul>
 
-<p>The cricket features stay useful outside cricket too. Custom team names, random captains, and shareable results work for any group. Enter your names, set your groups, and split them the same way you would for a match.</p>
+<p>The cricket features stay useful outside cricket too. Custom team names, random captains, and shareable results work for any group. Enter your names, set your groups, and split them the same way you would for a&nbsp;match.</p>
 
 <h2 id="tg-cricket-team-generator-vs-picking-sides-by-hand">Cricket team generator vs picking sides by hand</h2>
 
-<p>Picking sides by hand feels normal, but it rarely ends well. The last few players always feel unwanted, and the stronger captain usually builds the stronger team. A cricket team generator removes both problems in one step.</p>
+<p>Picking sides by hand feels normal, but it rarely ends well. The last few players always feel unwanted, and the stronger captain usually builds the stronger team. A cricket team generator removes both problems in one&nbsp;step.</p>
 
 <div class="ch-teamgen-table">
 <table>
@@ -5370,14 +5376,14 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 </thead>
 <tbody>
 <tr>
-<td>Picking by hand</td>
-<td>Depends on the captains</td>
-<td>Slow, turn by turn</td>
+<td>Picking by&nbsp;hand</td>
+<td>Depends on the&nbsp;captains</td>
+<td>Slow, turn by&nbsp;turn</td>
 <td>Common</td>
 </tr>
 <tr>
-<td>Cricket team generator</td>
-<td>Equal chance for all</td>
+<td>Cricket team&nbsp;generator</td>
+<td>Equal chance for&nbsp;all</td>
 <td>Seconds</td>
 <td>Rare</td>
 </tr>
@@ -5385,35 +5391,35 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 </table>
 </div>
 
-<p>The tool is not about replacing captains. It is about starting the match on fair terms, so the game is decided on the pitch and not during selection.</p>
+<p>The tool is not about replacing captains. It is about starting the match on fair terms, so the game is decided on the pitch and not during&nbsp;selection.</p>
 
 <h2 id="tg-tips-for-fair-teams-every-time">Tips for fair teams every time</h2>
 
-<p>A few habits make every split feel fair, whether you use random or balanced mode:</p>
+<p>A few habits make every split feel fair, whether you use random or balanced&nbsp;mode:</p>
 
 <ul>
-<li>Add everyone before you generate, so nobody is squeezed in after sides are set.</li>
+<li>Add everyone before you generate, so nobody is squeezed in after sides are&nbsp;set.</li>
 
-<li>Use balanced mode when skill gaps are wide, and random mode when they are not.</li>
+<li>Use balanced mode when skill gaps are wide, and random mode when they are&nbsp;not.</li>
 
-<li>Regenerate once or twice if a side looks stacked, then commit to the result.</li>
+<li>Regenerate once or twice if a side looks stacked, then commit to the&nbsp;result.</li>
 
-<li>Share the teams in your group chat so the split is public and agreed by all.</li>
+<li>Share the teams in your group chat so the split is public and agreed by&nbsp;all.</li>
 </ul>
 
-<p>The goal is simple. Fewer arguments, faster starts, and more overs bowled. When the tool decides the sides, everyone accepts the teams and gets on with the game.</p>
+<p>The goal is simple. Fewer arguments, faster starts, and more overs bowled. When the tool decides the sides, everyone accepts the teams and gets on with the&nbsp;game.</p>
 
 <h2 id="tg-built-for-grassroots-cricketers">Built for grassroots cricketers</h2>
 
-<p><a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=cricket-team-generator"><strong>CricHeroes</strong></a> has scored more than 10 million matches for over 49 million cricketers around the world. This cricket team generator comes from the same place grassroots players already trust for live scoring, stats, and tournaments. It is built for the gully, the club, and the local league, not the boardroom.</p>
+<p><a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=cricket-team-generator"><strong>CricHeroes</strong></a> has scored more than 10 million matches for over 49 million cricketers around the world. This cricket team generator comes from the same place grassroots players already trust for live scoring, stats, and tournaments. It is built for the gully, the club, and the local league, not the&nbsp;boardroom.</p>
 
-<p>When your teams are set, you can take the next step and record the match <strong><a href="https://cricheroes.com/live-matches?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=cricket-team-generator">ball by ball</a>.</strong> Track every player, keep a real stat line, and build a cricket profile that lasts beyond a single Sunday. Fair teams start the game. Good records make it matter.</p>
+<p>When your teams are set, you can take the next step and record the match <strong><a href="https://cricheroes.com/live-matches?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=cricket-team-generator">ball by ball</a>.</strong> Track every player, keep a real stat line, and build a cricket profile that lasts beyond a single Sunday. Fair teams start the game. Good records make it&nbsp;matter.</p>
 
 <h2 id="tg-fair-teams-in-a-minute">Fair teams in a minute</h2>
 
-<p>Fair teams take one minute, not ten arguments. Random mode gives you a quick shuffle, balanced mode keeps the contest even, and every result can be saved or shared before you reach the ground. Whether it is a gully game or a full tournament, even sides make for better cricket.</p>
+<p>Fair teams take one minute, not ten arguments. Random mode gives you a quick shuffle, balanced mode keeps the contest even, and every result can be saved or shared before you reach the ground. Whether it is a gully game or a full tournament, even sides make for better&nbsp;cricket.</p>
 
-<p>Your next tournament deserves more than a WhatsApp scorecard. Set it up on CricHeroes, build your teams, and give every player a stat line they can be proud of. Your cricket matters.</p>
+<p>Your next tournament deserves more than a WhatsApp scorecard. Set it up on CricHeroes, build your teams, and give every player a stat line they can be proud of. Your cricket&nbsp;matters.</p>
 </article>
 
 <section class="ch-teamgen-faq-section" aria-labelledby="ch-teamgen-faq-title">
@@ -5421,55 +5427,55 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <div class="ch-teamgen-faq">
 <details>
 <summary>What is a cricket team generator?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">A cricket team generator is a free online tool that splits a list of players into random or balanced teams. You enter names, choose the number of sides, and it divides everyone evenly in seconds. It saves you from picking teams by hand before every match.</p>
+<p class="ch-teamgen-faq-a">A cricket team generator is a free online tool that splits a list of players into random or balanced teams. You enter names, choose the number of sides, and it divides everyone evenly in seconds. It saves you from picking teams by hand before every&nbsp;match.</p>
 </details>
 <details>
 <summary>How do I split players into two teams?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">Enter every player name, set the number of teams to two, then press generate. The tool shuffles the full list and divides it into two even sides. If a side looks stacked, generate again or switch to balanced mode for a fairer contest.</p>
+<p class="ch-teamgen-faq-a">Enter every player name, set the number of teams to two, then press generate. The tool shuffles the full list and divides it into two even sides. If a side looks stacked, generate again or switch to balanced mode for a fairer&nbsp;contest.</p>
 </details>
 <details>
 <summary>Is the team generator free to use?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">Yes, the team generator is completely free with no sign up and no limit on how many times you generate. You can create teams, rename them, and download or share the result at no cost. It works on both mobile and desktop browsers.</p>
+<p class="ch-teamgen-faq-a">Yes, the team generator is completely free with no sign up and no limit on how many times you generate. You can create teams, rename them, and download or share the result at no cost. It works on both mobile and desktop&nbsp;browsers.</p>
 </details>
 <details>
 <summary>Can I make balanced teams instead of fully random ones?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">Yes. Balanced mode spreads stronger and newer players across both sides, so no team carries all the talent. A random split is faster and better for casual games, while balanced teams suit league practice and serious matches where a fair contest matters.</p>
+<p class="ch-teamgen-faq-a">Yes. Balanced mode spreads stronger and newer players across both sides, so no team carries all the talent. A random split is faster and better for casual games, while balanced teams suit league practice and serious matches where a fair contest&nbsp;matters.</p>
 </details>
 <details>
 <summary>How many players or teams can I add?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">You can add as many players as you like and split them into two or more teams. Whether you have 8 friends for gully cricket or a squad of 30 for a tournament, the tool divides them into even groups you can name and save.</p>
+<p class="ch-teamgen-faq-a">You can add as many players as you like and split them into two or more teams. Whether you have 8 friends for gully cricket or a squad of 30 for a tournament, the tool divides them into even groups you can name and&nbsp;save.</p>
 </details>
 <details>
 <summary>Can I download or share the teams?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">Yes. You can save your teams as an image or CSV file, copy them as plain text, or share them on WhatsApp. This makes it easy to send the sides to your group chat, so everyone knows their team before reaching the ground.</p>
+<p class="ch-teamgen-faq-a">Yes. You can save your teams as an image or CSV file, copy them as plain text, or share them on WhatsApp. This makes it easy to send the sides to your group chat, so everyone knows their team before reaching the&nbsp;ground.</p>
 </details>
 <details>
 <summary>Does it work for gully and tape ball cricket?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">Yes, this is one of the most common uses. For gully cricket, tape ball, and box cricket, you often have uneven crowds and no fixed sides. The tool splits everyone into fair teams in seconds, so games start faster and nobody feels left out.</p>
+<p class="ch-teamgen-faq-a">Yes, this is one of the most common uses. For gully cricket, tape ball, and box cricket, you often have uneven crowds and no fixed sides. The tool splits everyone into fair teams in seconds, so games start faster and nobody feels left&nbsp;out.</p>
 </details>
 <details>
 <summary>Can I pick a captain for each team?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">Yes. The tool can act as a cricket captain generator, choosing a captain and even a vice captain for each side at random. This settles the toss and leadership before the first ball, which helps when nobody wants to volunteer.</p>
+<p class="ch-teamgen-faq-a">Yes. The tool can act as a cricket captain generator, choosing a captain and even a vice captain for each side at random. This settles the toss and leadership before the first ball, which helps when nobody wants to&nbsp;volunteer.</p>
 </details>
 <details>
 <summary>Can I generate cricket team names too?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">Yes. You can rename each side to anything you like or use cricket team name generator-style ideas for fun weekend matches. Names like Gully Gladiators or Sixer Squad give a casual game the feel of a real fixture.</p>
+<p class="ch-teamgen-faq-a">Yes. You can rename each side to anything you like or use cricket team name generator-style ideas for fun weekend matches. Names like Gully Gladiators or Sixer Squad give a casual game the feel of a real&nbsp;fixture.</p>
 </details>
 <details>
 <summary>How does the random team generator keep it fair?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">The random team generator uses a proper shuffle, so every player has an equal chance of landing on any side. Past results never affect the next split, and team sizes stay even. This is why the tool is trusted to settle sides without favouritism.</p>
+<p class="ch-teamgen-faq-a">The random team generator uses a proper shuffle, so every player has an equal chance of landing on any side. Past results never affect the next split, and team sizes stay even. This is why the tool is trusted to settle sides without&nbsp;favouritism.</p>
 </details>
 <details>
 <summary>Can I use it for a full tournament?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">Yes. You can build several balanced squads at once, name each one, and download the full list as a CSV file. This works well for weekend tournaments and academy camps. For fixtures, points tables, and live scores, you can then run the event on CricHeroes.</p>
+<p class="ch-teamgen-faq-a">Yes. You can build several balanced squads at once, name each one, and download the full list as a CSV file. This works well for weekend tournaments and academy camps. For fixtures, points tables, and live scores, you can then run the event on&nbsp;CricHeroes.</p>
 </details>
 <details>
 <summary>Can I save my squad and reuse it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">Yes. You can save your squad once and load it next time in a single tap, so you never retype the same names. This helps regular groups who play weekly. Keep separate saved squads for different teams, such as your Sunday side and your office group.</p>
+<p class="ch-teamgen-faq-a">Yes. You can save your squad once and load it next time in a single tap, so you never retype the same names. This helps regular groups who play weekly. Keep separate saved squads for different teams, such as your Sunday side and your office&nbsp;group.</p>
 </details>
 <details>
 <summary>What happens to extra players when teams are uneven?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-<p class="ch-teamgen-faq-a">You choose. Keep extra players as substitutes, and the tool holds them back so both teams stay equal. Turn that setting off, and the spares join the sides, which makes the teams uneven by a player or two. Subs are the fairer option for competitive games.</p>
+<p class="ch-teamgen-faq-a">You choose. Keep extra players as substitutes, and the tool holds them back so both teams stay equal. Turn that setting off, and the spares join the sides, which makes the teams uneven by a player or two. Subs are the fairer option for competitive&nbsp;games.</p>
 </details>
 </div>
 </section>

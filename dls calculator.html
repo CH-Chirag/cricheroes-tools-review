@@ -790,6 +790,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#dls-hero, .dlsCalc, #dls-content) { text-wrap: pretty; }
+:is(#dls-hero, .dlsCalc, #dls-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -2017,7 +2023,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     <header id="dls-hero">
       <div class="dls-hero-text">
         <h1>DLS calculator</h1>
-        <p class="dls-hero-lead">Calculate DLS instantly with CricHeroes</p>
+        <p class="dls-hero-lead">Calculate DLS instantly with&nbsp;CricHeroes</p>
       </div>
       <svg class="dls-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: rain cuts a 20-over chase to 16 overs, so the target of 180 is revised to 152 with the DLS method">
         <rect class="dls-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -2283,212 +2289,212 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <div id="dls-content">
       <article class="dls-prose">
-        <p>Cricket is unpredictable, and rain interruptions can change the course of a match. The Duckworth Lewis Calculator helps adjust targets in rain-affected games using the DLS (Duckworth-Lewis-Stern) Method. Whether you&#8217;re a player, umpire, or tournament organizer, Our <strong>DLS Calculator</strong> is in accordance with the <strong>ICC DLS Calculator 5.0</strong>, ensuring accurate and fair target adjustments for rain-affected matches.</p>
+        <p>Cricket is unpredictable, and rain interruptions can change the course of a match. The Duckworth Lewis Calculator helps adjust targets in rain-affected games using the DLS (Duckworth-Lewis-Stern) Method. Whether you&#8217;re a player, umpire, or tournament organizer, Our <strong>DLS Calculator</strong> is in accordance with the <strong>ICC DLS Calculator 5.0</strong>, ensuring accurate and fair target adjustments for rain-affected&nbsp;matches.</p>
 
-<p>DLS stands for Duckworth-Lewis-Stern, the official ICC method used to calculate revised targets and par scores in rain-affected cricket matches. Our DLS Calculator instantly computes the DLS (Duckworth-Lewis-Stern) revised target or par score for T20, ODI, and IPL matches, following ICC DLS Calculator 5.0 standards. No complex formulas, no manual math, just enter your match details and get an accurate result in seconds.</p>
+<p>DLS stands for Duckworth-Lewis-Stern, the official ICC method used to calculate revised targets and par scores in rain-affected cricket matches. Our DLS Calculator instantly computes the DLS (Duckworth-Lewis-Stern) revised target or par score for T20, ODI, and IPL matches, following ICC DLS Calculator 5.0 standards. No complex formulas, no manual math, just enter your match details and get an accurate result in&nbsp;seconds.</p>
 
         <h2 id="dls-what-is-the-dls-method-in">What is the DLS method in cricket?</h2>
-        <p>The <a href="https://blog.cricheroes.com/what-is-dls-aka-duckworth-lewis-method-in-cricket-how-is-it-calculated/">DLS method in cricket</a> adjusts the chasing team’s target when rain or another interruption reduces the available overs. It considers both overs remaining and wickets in hand, rather than reducing the target in direct proportion to overs lost.</p>
-        <p>Unlike the old Average Run Rate method, the DLS method adjusts targets using <strong>two resources</strong>: overs remaining and wickets in hand. This is why a team 40 for 0 after 10 overs is treated very differently from a team 40 for 6 after 10 overs, even though both have scored the same runs.</p>
-        <p>Our DLS calculator is built on the latest ICC DLS 5.0 resource tables, so the output matches what an official scorer would enter on a match day.</p>
+        <p>The <a href="https://blog.cricheroes.com/what-is-dls-aka-duckworth-lewis-method-in-cricket-how-is-it-calculated/">DLS method in cricket</a> adjusts the chasing team’s target when rain or another interruption reduces the available overs. It considers both overs remaining and wickets in hand, rather than reducing the target in direct proportion to overs&nbsp;lost.</p>
+        <p>Unlike the old Average Run Rate method, the DLS method adjusts targets using <strong>two resources</strong>: overs remaining and wickets in hand. This is why a team 40 for 0 after 10 overs is treated very differently from a team 40 for 6 after 10 overs, even though both have scored the same&nbsp;runs.</p>
+        <p>Our DLS calculator is built on the latest ICC DLS 5.0 resource tables, so the output matches what an official scorer would enter on a match&nbsp;day.</p>
 
         <h2 id="dls-dls-full-form-what-does-dls">DLS full form: what does DLS stand for in cricket?</h2>
         <p>The full form of DLS is <strong>Duckworth-Lewis-Stern</strong>.</p>
-        <p>The three letters are the surnames of the three statisticians who built and maintained the system: Frank Duckworth, Tony Lewis and Steven Stern.</p>
-        <div class="dls-table"><table><thead><tr><th>Letter</th><th>Person</th><th>Role</th></tr></thead><tbody><tr><td>D</td><td>Frank Duckworth</td><td>Co-created the original method in 1997</td></tr><tr><td>L</td><td>Tony Lewis</td><td>Co-created the original method in 1997</td></tr><tr><td>S</td><td>Steven Stern</td><td>Updated the model and became its custodian in 2014</td></tr></tbody></table></div>
-        <p>People still call it the Duckworth Lewis method, or DL method, because that was the name for the first 17 years. The ICC added the S and renamed it the Duckworth Lewis Stern method in November 2014, after Professor Steven Stern reworked the model for modern scoring rates. DLS meaning in cricket has not changed since: it is a resource based fair target system, not a run rate shortcut.</p>
-        <p>Both original creators have since passed away. Tony Lewis died on 15 March 2020 aged 78, and Frank Duckworth died on 21 June 2024 aged 84. Steven Stern remains the custodian of the method.</p>
+        <p>The three letters are the surnames of the three statisticians who built and maintained the system: Frank Duckworth, Tony Lewis and Steven&nbsp;Stern.</p>
+        <div class="dls-table"><table><thead><tr><th>Letter</th><th>Person</th><th>Role</th></tr></thead><tbody><tr><td>D</td><td>Frank&nbsp;Duckworth</td><td>Co-created the original method in&nbsp;1997</td></tr><tr><td>L</td><td>Tony&nbsp;Lewis</td><td>Co-created the original method in&nbsp;1997</td></tr><tr><td>S</td><td>Steven&nbsp;Stern</td><td>Updated the model and became its custodian in&nbsp;2014</td></tr></tbody></table></div>
+        <p>People still call it the Duckworth Lewis method, or DL method, because that was the name for the first 17 years. The ICC added the S and renamed it the Duckworth Lewis Stern method in November 2014, after Professor Steven Stern reworked the model for modern scoring rates. DLS meaning in cricket has not changed since: it is a resource based fair target system, not a run rate&nbsp;shortcut.</p>
+        <p>Both original creators have since passed away. Tony Lewis died on 15 March 2020 aged 78, and Frank Duckworth died on 21 June 2024 aged 84. Steven Stern remains the custodian of the&nbsp;method.</p>
         <h3>Is it DLS or DSL?</h3>
-        <p>It is DLS, short for Duckworth Lewis Stern. DSL is a common typing slip because the letters sit close together. There is no DSL method in cricket. If you searched DSL full form in cricket, you were looking for DLS.</p>
+        <p>It is DLS, short for Duckworth Lewis Stern. DSL is a common typing slip because the letters sit close together. There is no DSL method in cricket. If you searched DSL full form in cricket, you were looking for&nbsp;DLS.</p>
 
         <h2 id="dls-who-created-the-dls-method">Who created the DLS method?</h2>
-        <p>The method was first introduced in 1997 by statisticians <strong>Frank Duckworth and Tony Lewis</strong>. It was created to replace older target-adjustment systems that often produced unfair results.</p>
-        <p>In 2014, Steven Stern updated the system to better handle scoring patterns, especially in shorter formats. After this update, the ICC began using the revised version, known as the Duckworth Lewis Stern (DLS) Method.</p>
+        <p>The method was first introduced in 1997 by statisticians <strong>Frank Duckworth and Tony Lewis</strong>. It was created to replace older target-adjustment systems that often produced unfair&nbsp;results.</p>
+        <p>In 2014, Steven Stern updated the system to better handle scoring patterns, especially in shorter formats. After this update, the ICC began using the revised version, known as the Duckworth Lewis Stern (DLS)&nbsp;Method.</p>
 
         <h2 id="dls-why-the-dls-method-was-needed">Why the DLS method was needed</h2>
         <p>Earlier, cricket used the <strong>Average Run Rate (ARR)</strong> method.</p>
-        <p>ARR caused issues because:</p>
+        <p>ARR caused issues&nbsp;because:</p>
         <ul>
-          <li>It ignored how many wickets a team still had</li>
-          <li>Teams with more batters left were treated the same as teams close to being all out</li>
-          <li>Targets often felt unfair in rain-affected matches</li>
+          <li>It ignored how many wickets a team still&nbsp;had</li>
+          <li>Teams with more batters left were treated the same as teams close to being all&nbsp;out</li>
+          <li>Targets often felt unfair in rain-affected&nbsp;matches</li>
         </ul>
-        <p>The DLS method solved this by including wickets as part of the calculation.</p>
+        <p>The DLS method solved this by including wickets as part of the&nbsp;calculation.</p>
 
         <h2 id="dls-the-core-idea-behind-the-dls">The core idea behind the DLS method</h2>
-        <p>The DLS method is built on one simple idea:</p>
-        <p><strong>Every team starts an innings with 100 percent of its scoring resources.</strong></p>
-        <p>These resources depend on:</p>
+        <p>The DLS method is built on one simple&nbsp;idea:</p>
+        <p><strong>Every team starts an innings with 100 percent of its scoring&nbsp;resources.</strong></p>
+        <p>These resources depend&nbsp;on:</p>
         <ul>
-          <li>Overs remaining</li>
-          <li>Wickets in hand</li>
+          <li>Overs&nbsp;remaining</li>
+          <li>Wickets in&nbsp;hand</li>
         </ul>
-        <p>The system uses official ICC resource tables to assign a resource percentage to each match situation. When overs are lost, the method reduces the available resources and adjusts the target score.</p>
+        <p>The system uses official ICC resource tables to assign a resource percentage to each match situation. When overs are lost, the method reduces the available resources and adjusts the target&nbsp;score.</p>
 
         <h2 id="dls-what-happens-when-rain-interrupts-a">What happens when rain interrupts a match?</h2>
-        <p>When play is stopped due to rain or bad light:</p>
+        <p>When play is stopped due to rain or bad&nbsp;light:</p>
         <ol>
-          <li>The match officials note how many overs and wickets were available before the interruption.</li>
-          <li>The remaining resources are recalculated using the ICC table.</li>
-          <li>The chasing team’s target is revised to match the new resource level.</li>
+          <li>The match officials note how many overs and wickets were available before the&nbsp;interruption.</li>
+          <li>The remaining resources are recalculated using the ICC&nbsp;table.</li>
+          <li>The chasing team’s target is revised to match the new resource&nbsp;level.</li>
         </ol>
         <p>If the interruption happens during the second innings and play cannot resume, the match result is decided using a <strong>par score</strong>.</p>
 
         <h2 id="dls-what-is-dls-par-score">What is DLS par score?</h2>
-        <p>The DLS par score shows the minimum score the batting team must reach at any stage for the result to go in their favour if rain ends the match.</p>
-        <p>In simple terms, it is the <strong>live benchmark score</strong> used during an interrupted chase.</p>
+        <p>The DLS par score shows the minimum score the batting team must reach at any stage for the result to go in their favour if rain ends the&nbsp;match.</p>
+        <p>In simple terms, it is the <strong>live benchmark score</strong> used during an interrupted&nbsp;chase.</p>
         <h3>How is par score different from revised target?</h3>
-        <p>Many people confuse these two terms.</p>
+        <p>Many people confuse these two&nbsp;terms.</p>
         <ul>
-          <li><strong>Revised target</strong> is the final score the chasing team must reach to win after overs are reduced.</li>
-          <li><strong>Par score</strong> is the score the chasing team must be on at a specific moment if the match stops and cannot continue.</li>
+          <li><strong>Revised target</strong> is the final score the chasing team must reach to win after overs are&nbsp;reduced.</li>
+          <li><strong>Par score</strong> is the score the chasing team must be on at a specific moment if the match stops and cannot&nbsp;continue.</li>
         </ul>
-        <p>The par score keeps changing ball by ball based on:</p>
+        <p>The par score keeps changing ball by ball based&nbsp;on:</p>
         <ul>
-          <li>Overs remaining</li>
-          <li>Wickets lost</li>
-          <li>Resource percentage under the DLS method</li>
+          <li>Overs&nbsp;remaining</li>
+          <li>Wickets&nbsp;lost</li>
+          <li>Resource percentage under the DLS&nbsp;method</li>
         </ul>
 
         <h2 id="dls-how-to-use-the-dls-method">How to use the DLS method calculator</h2>
         <ol>
-          <li><strong>Enter first innings score</strong> – Input the total runs scored and overs played by Team A.</li>
-          <li><strong>Provide overs information</strong> – Add the original match overs and the number of overs lost due to rain.</li>
-          <li><strong>Input wickets lost</strong> – If applicable, enter the number of wickets lost at the time of interruption.</li>
-          <li><strong>Calculate revised target</strong> – The <strong>DLS Method Calculator</strong> will instantly display the updated target for Team B.</li>
+          <li><strong>Enter first innings score</strong> – Input the total runs scored and overs played by Team&nbsp;A.</li>
+          <li><strong>Provide overs information</strong> – Add the original match overs and the number of overs lost due to&nbsp;rain.</li>
+          <li><strong>Input wickets lost</strong> – If applicable, enter the number of wickets lost at the time of&nbsp;interruption.</li>
+          <li><strong>Calculate revised target</strong> – The <strong>DLS Method Calculator</strong> will instantly display the updated target for Team&nbsp;B.</li>
         </ol>
-        <p>This process ensures a fair and balanced match outcome even after interruptions!</p>
+        <p>This process ensures a fair and balanced match outcome even after&nbsp;interruptions!</p>
         <h3>DLS calculator for T20 matches</h3>
-        <p>Enter <strong>20</strong> as the starting overs for a full-length T20 match. If the match began with fewer overs, enter that agreed allocation.</p>
+        <p>Enter <strong>20</strong> as the starting overs for a full-length T20 match. If the match began with fewer overs, enter that agreed&nbsp;allocation.</p>
         <h3>DLS method calculator for 50 overs</h3>
-        <p>For a full-length ODI, enter <strong>50</strong> as the starting allocation. Record interruptions in either innings because both can affect the revised target.</p>
+        <p>For a full-length ODI, enter <strong>50</strong> as the starting allocation. Record interruptions in either innings because both can affect the revised&nbsp;target.</p>
         <h3>Using the DLS calculator for the second innings</h3>
-        <p>Enter the overs available <strong>at the start of the chase</strong>, then record overs lost during each interruption separately. For example, a chase that starts with 20 overs and later loses five overs should retain <strong>20</strong> in the starting-overs field.</p>
+        <p>Enter the overs available <strong>at the start of the chase</strong>, then record overs lost during each interruption separately. For example, a chase that starts with 20 overs and later loses five overs should retain <strong>20</strong> in the starting-overs&nbsp;field.</p>
 
         <h2 id="dls-when-is-the-duckworth-lewis-calculator">When is the Duckworth Lewis calculator used?</h2>
-        <p>The <strong>DLS Calculator</strong> is required in:</p>
+        <p>The <strong>DLS Calculator</strong> is required&nbsp;in:</p>
         <ul>
-          <li><strong>Rain-affected matches</strong> – When overs are reduced due to bad weather</li>
-          <li><strong>Bad light or other delays</strong> – Situations affecting match continuation</li>
-          <li><strong>Limited-overs cricket</strong> – Used in <strong>ODIs, T20s, and domestic tournaments</strong></li>
-          <li><strong>Any revised target scenario</strong> – Helps umpires and teams maintain fairness</li>
+          <li><strong>Rain-affected matches</strong> – When overs are reduced due to bad&nbsp;weather</li>
+          <li><strong>Bad light or other delays</strong> – Situations affecting match&nbsp;continuation</li>
+          <li><strong>Limited-overs cricket</strong> – Used in <strong>ODIs, T20s, and domestic&nbsp;tournaments</strong></li>
+          <li><strong>Any revised target scenario</strong> – Helps umpires and teams maintain&nbsp;fairness</li>
         </ul>
 
         <h2 id="dls-dls-method-in-ipl-rules-par">DLS method in IPL: rules, par score, and reserve days</h2>
-        <p>The <strong>DLS method in IPL</strong> works exactly the same way as in T20 internationals. When rain affects an IPL match, officials use the Duckworth Lewis Stern method to calculate a revised target or par score for the chasing team, based on overs remaining and wickets in hand.</p>
-        <p>The rules that make IPL specific are around match validity and playoffs, not the calculation itself.</p>
+        <p>The <strong>DLS method in IPL</strong> works exactly the same way as in T20 internationals. When rain affects an IPL match, officials use the Duckworth Lewis Stern method to calculate a revised target or par score for the chasing team, based on overs remaining and wickets in&nbsp;hand.</p>
+        <p>The rules that make IPL specific are around match validity and playoffs, not the calculation&nbsp;itself.</p>
         <h3>Minimum overs rule in IPL</h3>
-        <p>For a result to be declared in an IPL match:</p>
+        <p>For a result to be declared in an IPL&nbsp;match:</p>
         <ul>
-          <li>Each team must face a <strong>minimum of 5 overs</strong></li>
-          <li>If rain reduces the match after 5 overs have been completed, the DLS method is applied</li>
-          <li>If fewer than 5 overs are possible for the chasing team, the match is abandoned</li>
+          <li>Each team must face a <strong>minimum of 5&nbsp;overs</strong></li>
+          <li>If rain reduces the match after 5 overs have been completed, the DLS method is&nbsp;applied</li>
+          <li>If fewer than 5 overs are possible for the chasing team, the match is&nbsp;abandoned</li>
         </ul>
-        <p>This rule ensures that very short games do not decide results unfairly.</p>
+        <p>This rule ensures that very short games do not decide results&nbsp;unfairly.</p>
         <h3>DLS par score in IPL</h3>
-        <p>The DLS par score in IPL shows the score the batting team needs to be at, right now, for the match to be awarded to them if rain ends play. Par score changes ball-by-ball. If the batting team is above par, they are winning on DLS. If below par, they are losing. Commentators usually flash the par score on screen the moment rain becomes a possibility.</p>
+        <p>The DLS par score in IPL shows the score the batting team needs to be at, right now, for the match to be awarded to them if rain ends play. Par score changes ball-by-ball. If the batting team is above par, they are winning on DLS. If below par, they are losing. Commentators usually flash the par score on screen the moment rain becomes a&nbsp;possibility.</p>
         <h3>Playoffs, qualifiers, and reserve days</h3>
-        <p>IPL playoffs, eliminators, and finals use reserve days. If the match cannot finish on the scheduled day, play moves to the reserve day. If it still cannot finish, DLS is applied if the minimum overs threshold is met. Otherwise, playing conditions decide the result.</p>
+        <p>IPL playoffs, eliminators, and finals use reserve days. If the match cannot finish on the scheduled day, play moves to the reserve day. If it still cannot finish, DLS is applied if the minimum overs threshold is met. Otherwise, playing conditions decide the&nbsp;result.</p>
 
         <h2 id="dls-how-to-calculate-dls-a-worked">How to calculate DLS: a worked example</h2>
-        <p>Here is how the <strong>DLS method calculator</strong> works on a real-world rain-affected match, step by step.</p>
-        <p><strong>Scenario:</strong> Team A batted first and scored 180 in 20 overs. Team B is chasing. After 10 overs, Team B is 80 for 2. Rain stops play. The match is reduced to 15 overs per side.</p>
-        <p><strong>Step 1 — Identify resources used by Team A:</strong> Team A used 100% of its resources (full 20 overs, all 10 wickets available). Team A's total is 180.</p>
-        <p><strong>Step 2 — Identify resources available to Team B before the break:</strong> At 10 overs with 8 wickets in hand, Team B had roughly 65.7% of its resources remaining. They had already used ~34.3%.</p>
-        <p><strong>Step 3 — Identify resources available after the break:</strong> At 5 more overs (15 total) with 8 wickets in hand, Team B has roughly 33.5% of its resources remaining.</p>
-        <p><strong>Step 4 — Calculate total resources Team B will use:</strong> 34.3% (used) + 33.5% (remaining after rain) = 67.8%.</p>
-        <p><strong>Step 5 — Apply the formula:</strong> Revised target = (Team A score) × (Team B resources ÷ Team A resources) + 1. = 180 × (67.8 ÷ 100) + 1 = <strong>123 runs off 15 overs</strong> to win.</p>
-        <p><strong>Step 6 — Par score at resumption:</strong> If rain had ended the match at the 10-over point instead of resuming, the par score would be Team A score × 34.3% = <strong>62</strong>. Team B was on 80, so Team B would have won by DLS.</p>
+        <p>Here is how the <strong>DLS method calculator</strong> works on a real-world rain-affected match, step by&nbsp;step.</p>
+        <p><strong>Scenario:</strong> Team A batted first and scored 180 in 20 overs. Team B is chasing. After 10 overs, Team B is 80 for 2. Rain stops play. The match is reduced to 15 overs per&nbsp;side.</p>
+        <p><strong>Step 1 — Identify resources used by Team A:</strong> Team A used 100% of its resources (full 20 overs, all 10 wickets available). Team A's total is&nbsp;180.</p>
+        <p><strong>Step 2 — Identify resources available to Team B before the break:</strong> At 10 overs with 8 wickets in hand, Team B had roughly 65.7% of its resources remaining. They had already used&nbsp;~34.3%.</p>
+        <p><strong>Step 3 — Identify resources available after the break:</strong> At 5 more overs (15 total) with 8 wickets in hand, Team B has roughly 33.5% of its resources&nbsp;remaining.</p>
+        <p><strong>Step 4 — Calculate total resources Team B will use:</strong> 34.3% (used) + 33.5% (remaining after rain) =&nbsp;67.8%.</p>
+        <p><strong>Step 5 — Apply the formula:</strong> Revised target = (Team A score) × (Team B resources ÷ Team A resources) + 1. = 180 × (67.8 ÷ 100) + 1 = <strong>123 runs off 15 overs</strong> to&nbsp;win.</p>
+        <p><strong>Step 6 — Par score at resumption:</strong> If rain had ended the match at the 10-over point instead of resuming, the par score would be Team A score × 34.3% = <strong>62</strong>. Team B was on 80, so Team B would have won by&nbsp;DLS.</p>
 
         <h2 id="dls-minimum-overs-for-dls-in-t20">Minimum overs for DLS in T20, ODI and IPL</h2>
-        <p>The DLS method only applies once the chasing side has batted a minimum number of overs. Below that threshold there are not enough resources to model, so the match is abandoned with no result.</p>
-        <div class="dls-table"><table><thead><tr><th>Match type</th><th>Minimum overs for the chasing side</th><th>If the threshold is not met</th></tr></thead><tbody><tr><td>T20 international</td><td>5 overs</td><td>Match abandoned, no result</td></tr><tr><td>IPL league match</td><td>5 overs</td><td>Points shared</td></tr><tr><td>T20 World Cup semi final and final</td><td>10 overs</td><td>Reserve day, then playing conditions decide</td></tr><tr><td>ODI and 50 over domestic</td><td>20 overs</td><td>Match abandoned, no result</td></tr><tr><td>Test cricket</td><td>Not applicable</td><td>DLS is never used in Tests</td></tr></tbody></table></div>
-        <p>Two exceptions override the table. If the chasing side is bowled out, or reaches the target early, the result stands whatever the over count.</p>
+        <p>The DLS method only applies once the chasing side has batted a minimum number of overs. Below that threshold there are not enough resources to model, so the match is abandoned with no&nbsp;result.</p>
+        <div class="dls-table"><table><thead><tr><th>Match type</th><th>Minimum overs for the chasing side</th><th>If the threshold is not met</th></tr></thead><tbody><tr><td>T20&nbsp;international</td><td>5&nbsp;overs</td><td>Match abandoned, no&nbsp;result</td></tr><tr><td>IPL league&nbsp;match</td><td>5&nbsp;overs</td><td>Points&nbsp;shared</td></tr><tr><td>T20 World Cup semi final and&nbsp;final</td><td>10&nbsp;overs</td><td>Reserve day, then playing conditions&nbsp;decide</td></tr><tr><td>ODI and 50 over&nbsp;domestic</td><td>20&nbsp;overs</td><td>Match abandoned, no&nbsp;result</td></tr><tr><td>Test&nbsp;cricket</td><td>Not&nbsp;applicable</td><td>DLS is never used in&nbsp;Tests</td></tr></tbody></table></div>
+        <p>Two exceptions override the table. If the chasing side is bowled out, or reaches the target early, the result stands whatever the over&nbsp;count.</p>
 
         <h2 id="dls-is-the-dls-method-used-in">Is the DLS method used in Test cricket?</h2>
-        <p>No. The DLS method is used in limited overs cricket only. Test matches have no fixed overs to lose and no revised target, so a rain hit Test is simply drawn or shortened. Tests use DRS for umpire reviews, which is a different system entirely.</p>
+        <p>No. The DLS method is used in limited overs cricket only. Test matches have no fixed overs to lose and no revised target, so a rain hit Test is simply drawn or shortened. Tests use DRS for umpire reviews, which is a different system&nbsp;entirely.</p>
 
         <h2 id="dls-how-to-check-the-dls-par">How to check the DLS par score in today's match</h2>
-        <p>Par score moves ball by ball, so a live number needs live inputs. Enter the first innings total, the overs the chasing side has faced and the wickets they have lost into the DLS calculator above, and it returns the current par score. If the batting side is above par when rain ends play, they win. Below par, they lose. Level with par is a tie.</p>
+        <p>Par score moves ball by ball, so a live number needs live inputs. Enter the first innings total, the overs the chasing side has faced and the wickets they have lost into the DLS calculator above, and it returns the current par score. If the batting side is above par when rain ends play, they win. Below par, they lose. Level with par is a&nbsp;tie.</p>
 
         <h2 id="dls-how-dls-works-during-ipl-playoffs">How DLS works during IPL playoffs</h2>
-        <p>The DLS method applies in:</p>
+        <p>The DLS method applies&nbsp;in:</p>
         <ul>
-          <li>League matches</li>
+          <li>League&nbsp;matches</li>
           <li>Qualifiers</li>
           <li>Eliminators</li>
           <li>Finals</li>
         </ul>
-        <p>IPL playoff matches usually include <strong>reserve days</strong>. If rain prevents completion on the scheduled day, officials move play to the reserve day.</p>
-        <p>If a match still cannot be finished even after the reserve day:</p>
+        <p>IPL playoff matches usually include <strong>reserve days</strong>. If rain prevents completion on the scheduled day, officials move play to the reserve&nbsp;day.</p>
+        <p>If a match still cannot be finished even after the reserve&nbsp;day:</p>
         <ul>
-          <li>The result may be decided based on playing conditions</li>
-          <li>In some cases, the match may be declared tied or abandoned</li>
+          <li>The result may be decided based on playing&nbsp;conditions</li>
+          <li>In some cases, the match may be declared tied or&nbsp;abandoned</li>
         </ul>
-        <p>The DLS calculation itself remains the same in both league and playoff matches.</p>
+        <p>The DLS calculation itself remains the same in both league and playoff&nbsp;matches.</p>
 
         <h2 id="dls-is-the-dls-method-in-ipl">Is the DLS method in IPL different each season?</h2>
-        <p>No. The <strong>DLS rules in IPL remain consistent</strong> each season. Interest in “DLS method in IPL today” increases during the tournament, but the calculation is always based on ICC guidelines, not specific match results.</p>
+        <p>No. The <strong>DLS rules in IPL remain consistent</strong> each season. Interest in “DLS method in IPL today” increases during the tournament, but the calculation is always based on ICC guidelines, not specific match&nbsp;results.</p>
 
         <h2 id="dls-minimum-overs-for-dls-in-odi">Minimum overs for DLS in ODI and T20 matches</h2>
-        <p>Match officials can apply the DLS Method only after teams complete a minimum number of overs. These limits ensure the match has enough play to produce a fair result.</p>
+        <p>Match officials can apply the DLS Method only after teams complete a minimum number of overs. These limits ensure the match has enough play to produce a fair&nbsp;result.</p>
         <h3>Minimum overs in T20 matches</h3>
-        <p>In T20 cricket:</p>
+        <p>In T20&nbsp;cricket:</p>
         <ul>
-          <li>Each team must face <strong>at least 5 overs</strong></li>
-          <li>Once 5 overs are completed, the DLS method can be applied if rain interrupts the match</li>
-          <li>If the chasing team does not receive 5 overs, the match is abandoned</li>
+          <li>Each team must face <strong>at least 5&nbsp;overs</strong></li>
+          <li>Once 5 overs are completed, the DLS method can be applied if rain interrupts the&nbsp;match</li>
+          <li>If the chasing team does not receive 5 overs, the match is&nbsp;abandoned</li>
         </ul>
-        <p>This rule applies to T20 internationals, IPL matches, and domestic T20 tournaments.</p>
+        <p>This rule applies to T20 internationals, IPL matches, and domestic T20&nbsp;tournaments.</p>
         <h3>Minimum overs in ODI matches</h3>
-        <p>In One Day Internationals:</p>
+        <p>In One Day&nbsp;Internationals:</p>
         <ul>
-          <li>A minimum of <strong>20 overs per innings</strong> is required</li>
-          <li>This applies to full 50-over matches</li>
-          <li>If rain reduces play but teams complete 20 overs, officials apply the DLS Method to revise the target.</li>
+          <li>A minimum of <strong>20 overs per innings</strong> is&nbsp;required</li>
+          <li>This applies to full 50-over&nbsp;matches</li>
+          <li>If rain reduces play but teams complete 20 overs, officials apply the DLS Method to revise the&nbsp;target.</li>
         </ul>
 
         <h2 id="dls-why-choose-our-duckworth-lewis-calculator">Why choose our Duckworth Lewis calculator?</h2>
         <ul>
-          <li><strong>In accordance with ICC DLS calculator 5.0</strong> – Ensures precise and reliable target adjustments.</li>
-          <li><strong>Instant &amp; hassle-free</strong> – No manual calculations; get results in seconds.</li>
-          <li><strong>Fair play for all matches</strong> – Used by players, umpires, and tournament organizers.</li>
-          <li><strong>User-friendly interface</strong> – Simply input match details and get the revised target instantly!</li>
+          <li><strong>In accordance with ICC DLS calculator 5.0</strong> – Ensures precise and reliable target&nbsp;adjustments.</li>
+          <li><strong>Instant &amp; hassle-free</strong> – No manual calculations; get results in&nbsp;seconds.</li>
+          <li><strong>Fair play for all matches</strong> – Used by players, umpires, and tournament&nbsp;organizers.</li>
+          <li><strong>User-friendly interface</strong> – Simply input match details and get the revised target&nbsp;instantly!</li>
         </ul>
 
         <h2 id="dls-don-t-want-to-calculate-dls">Don’t want to calculate DLS manually?</h2>
-        <p>Why go through complicated formulas when our <strong>DLS Calculator</strong> can do it for you in seconds? Just enter the match details, and our tool provides an accurate revised target instantly.</p>
-        <p><strong>But that's not all!</strong> We offer more tools to make cricket scoring and tournament management easier.</p>
+        <p>Why go through complicated formulas when our <strong>DLS Calculator</strong> can do it for you in seconds? Just enter the match details, and our tool provides an accurate revised target&nbsp;instantly.</p>
+        <p><strong>But that's not all!</strong> We offer more tools to make cricket scoring and tournament management&nbsp;easier.</p>
 
         <h2 id="dls-looking-for-more-cricket-tools-try">Looking for more cricket tools? Try CricHeroes!</h2>
-        <p>If you're managing tournaments or tracking match stats, the <strong><a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=dls-calculator">CricHeroes app</a></strong> is your go-to cricket companion.</p>
+        <p>If you're managing tournaments or tracking match stats, the <strong><a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=dls-calculator">CricHeroes app</a></strong> is your go-to cricket&nbsp;companion.</p>
         <h3>With CricHeroes, you get:</h3>
         <ul>
-          <li><strong>Live scoring &amp; updates</strong> – Keep players, officials, and fans informed in real time.</li>
-          <li><strong>Automatic NRR calculation</strong> – Get Net Run Rate updates without manual work.</li>
-          <li><strong>Match &amp; player insights</strong> – Analyze performance, key stats, and rankings.</li>
-          <li><strong>Tournament &amp; team management</strong> – Easily organize fixtures, leaderboards, and results.</li>
-          <li><strong>Cricket community access</strong> – Join a global network of <a href="https://cricheroes.com/community?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=dls-calculator">cricket community</a> players and fans.</li>
+          <li><strong>Live scoring &amp; updates</strong> – Keep players, officials, and fans informed in real&nbsp;time.</li>
+          <li><strong>Automatic NRR calculation</strong> – Get Net Run Rate updates without manual&nbsp;work.</li>
+          <li><strong>Match &amp; player insights</strong> – Analyze performance, key stats, and&nbsp;rankings.</li>
+          <li><strong>Tournament &amp; team management</strong> – Easily organize fixtures, leaderboards, and&nbsp;results.</li>
+          <li><strong>Cricket community access</strong> – Join a global network of <a href="https://cricheroes.com/community?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=dls-calculator">cricket community</a> players and&nbsp;fans.</li>
         </ul>
 
         <h2 id="dls-dls-vs-drs-what-s-the">DLS vs DRS: what's the difference?</h2>
-        <p>These two sound alike but do completely different jobs.</p>
-        <div class="dls-table"><table><thead><tr><th>Term</th><th>Full form</th><th>Purpose</th><th>When used</th></tr></thead><tbody><tr><td><strong>DLS</strong></td><td>Duckworth Lewis Stern</td><td>Revises targets in rain-affected matches</td><td>Limited-overs cricket only (T20, ODI, IPL)</td></tr><tr><td><strong>DRS</strong></td><td>Decision Review System</td><td>Allows players to challenge umpire decisions</td><td>All formats including Tests</td></tr></tbody></table></div>
-        <p>DLS is a <strong>calculation</strong>. <a href="https://blog.cricheroes.com/drs-in-cricket-rules-and-how-it-works/" type="post" id="4804">DRS</a> is a <strong>review</strong>. They share three letters and nothing else.</p>
+        <p>These two sound alike but do completely different&nbsp;jobs.</p>
+        <div class="dls-table"><table><thead><tr><th>Term</th><th>Full form</th><th>Purpose</th><th>When used</th></tr></thead><tbody><tr><td><strong>DLS</strong></td><td>Duckworth Lewis&nbsp;Stern</td><td>Revises targets in rain-affected&nbsp;matches</td><td>Limited-overs cricket only (T20, ODI,&nbsp;IPL)</td></tr><tr><td><strong>DRS</strong></td><td>Decision Review&nbsp;System</td><td>Allows players to challenge umpire&nbsp;decisions</td><td>All formats including&nbsp;Tests</td></tr></tbody></table></div>
+        <p>DLS is a <strong>calculation</strong>. <a href="https://blog.cricheroes.com/drs-in-cricket-rules-and-how-it-works/" type="post" id="4804">DRS</a> is a <strong>review</strong>. They share three letters and nothing&nbsp;else.</p>
 
         <h2 id="dls-how-umpires-and-scorers-apply-the">How umpires and scorers apply the DLS method on match day</h2>
-        <p>On the field the DLS method is a checklist, not a debate. When rain stops play, officials work through four steps in order.</p>
+        <p>On the field the DLS method is a checklist, not a debate. When rain stops play, officials work through four steps in&nbsp;order.</p>
         <ol>
-          <li><strong>Log the exact state of play.</strong> Overs completed, wickets down and runs scored at the moment the umpires call time. Any error here carries through every later number.</li>
-          <li><strong>Wait out the cut off time.</strong> Playing conditions set the last possible start time that still allows the minimum overs. Officials calculate backwards from it.</li>
-          <li><strong>Set the new over allocation.</strong> Once a restart time is fixed, the reduced overs per side follow from the time remaining.</li>
-          <li><strong>Read the revised target or par score off the DLS table.</strong> The scorer enters the resource percentages and the official DLS software returns the number, which the fourth umpire relays to both dugouts.</li>
+          <li><strong>Log the exact state of play.</strong> Overs completed, wickets down and runs scored at the moment the umpires call time. Any error here carries through every later&nbsp;number.</li>
+          <li><strong>Wait out the cut off time.</strong> Playing conditions set the last possible start time that still allows the minimum overs. Officials calculate backwards from&nbsp;it.</li>
+          <li><strong>Set the new over allocation.</strong> Once a restart time is fixed, the reduced overs per side follow from the time&nbsp;remaining.</li>
+          <li><strong>Read the revised target or par score off the DLS table.</strong> The scorer enters the resource percentages and the official DLS software returns the number, which the fourth umpire relays to both&nbsp;dugouts.</li>
         </ol>
-        <p>The scorer, not the umpire, owns the arithmetic. The umpire owns the timing decisions. That split is why a DLS target can appear on the big screen within a minute of a restart being confirmed.</p>
+        <p>The scorer, not the umpire, owns the arithmetic. The umpire owns the timing decisions. That split is why a DLS target can appear on the big screen within a minute of a restart being&nbsp;confirmed.</p>
 
         <h2 id="dls-try-our-other-cricket-calculators">Try our other cricket calculators!</h2>
-        <p>Take your cricket analysis further with our other essential tools:</p>
-        <p><strong><a href="Net%20Run%20Rate%20Calculator.html">Net Run Rate Calculator</a></strong> – Calculate NRR for your team or tournament.<br><strong><a href="Batting%20strike%20rate%20calculator.html">Batting Strike Rate Calculator</a></strong> – Measure a batsman’s efficiency with ease.<br><strong><a href="Cricket%20Quotient%20Calculator.html">Quotient Calculator</a></strong> – Compute quotient for rankings and tournament standings.</p>
+        <p>Take your cricket analysis further with our other essential&nbsp;tools:</p>
+        <p><strong><a href="Net%20Run%20Rate%20Calculator.html">Net Run Rate Calculator</a></strong> – Calculate NRR for your team or tournament.<br><strong><a href="Batting%20strike%20rate%20calculator.html">Batting Strike Rate Calculator</a></strong> – Measure a batsman’s efficiency with ease.<br><strong><a href="Cricket%20Quotient%20Calculator.html">Quotient Calculator</a></strong> – Compute quotient for rankings and tournament&nbsp;standings.</p>
       </article>
 
       <section class="dls-faq-section" aria-labelledby="dls-faq-title">
@@ -2496,99 +2502,99 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="dls-faq">
           <details>
             <summary>What is the Duckworth Lewis Stern (DLS) method?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">Match officials use the DLS Method in limited-overs cricket to revise target scores when rain or delays interrupt a match. The method adjusts targets based on overs remaining and wickets in hand.</p>
+            <p class="dls-faq-a">Match officials use the DLS Method in limited-overs cricket to revise target scores when rain or delays interrupt a match. The method adjusts targets based on overs remaining and wickets in&nbsp;hand.</p>
           </details>
           <details>
             <summary>What is the full form of DLS in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">DLS full form is Duckworth Lewis Stern, named after statisticians Frank Duckworth, Tony Lewis and Steven Stern. It was called the Duckworth Lewis method until November 2014, when the ICC added Stern's name after he updated the model. You may also see it written as the DL method or the D/L method.</p>
+            <p class="dls-faq-a">DLS full form is Duckworth Lewis Stern, named after statisticians Frank Duckworth, Tony Lewis and Steven Stern. It was called the Duckworth Lewis method until November 2014, when the ICC added Stern's name after he updated the model. You may also see it written as the DL method or the D/L&nbsp;method.</p>
           </details>
           <details>
             <summary>Who created the DLS method?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">Frank Duckworth and Tony Lewis created the method in 1997, and Steven Stern later updated it.</p>
+            <p class="dls-faq-a">Frank Duckworth and Tony Lewis created the method in 1997, and Steven Stern later updated&nbsp;it.</p>
           </details>
           <details>
             <summary>Why is the DLS method used in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">It provides a fair way to revise targets in rain-affected matches by accounting for both overs and wickets, unlike older methods.</p>
+            <p class="dls-faq-a">It provides a fair way to revise targets in rain-affected matches by accounting for both overs and wickets, unlike older&nbsp;methods.</p>
           </details>
           <details>
             <summary>How does the DLS method calculate revised targets?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">The calculation is based on overs remaining, wickets lost, and ICC DLS resource tables that assign a resource percentage to each match situation.</p>
+            <p class="dls-faq-a">The calculation is based on overs remaining, wickets lost, and ICC DLS resource tables that assign a resource percentage to each match&nbsp;situation.</p>
           </details>
           <details>
             <summary>What is the DLS calculator?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">The DLS Calculator is an online tool that calculates revised targets and par scores for interrupted matches using the DLS Method.</p>
+            <p class="dls-faq-a">The DLS Calculator is an online tool that calculates revised targets and par scores for interrupted matches using the DLS&nbsp;Method.</p>
           </details>
           <details>
             <summary>Is this DLS calculator based on ICC rules?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">Yes. The calculator follows official ICC DLS guidelines to ensure accurate results.</p>
+            <p class="dls-faq-a">Yes. The calculator follows official ICC DLS guidelines to ensure accurate&nbsp;results.</p>
           </details>
           <details>
             <summary>What is DLS par score?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">The DLS par score shows the score the chasing team must reach at that moment to win if officials abandon the match.</p>
+            <p class="dls-faq-a">The DLS par score shows the score the chasing team must reach at that moment to win if officials abandon the&nbsp;match.</p>
           </details>
           <details>
             <summary>What does DLS par score mean in a live match?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">It shows whether the batting team is ahead or behind at that moment if play stops due to rain.</p>
+            <p class="dls-faq-a">It shows whether the batting team is ahead or behind at that moment if play stops due to&nbsp;rain.</p>
           </details>
           <details>
             <summary>What is DLS par score in IPL?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">In IPL matches, the DLS par score shows whether the chasing team is winning or losing if play stops and cannot resume.</p>
+            <p class="dls-faq-a">In IPL matches, the DLS par score shows whether the chasing team is winning or losing if play stops and cannot&nbsp;resume.</p>
           </details>
           <details>
             <summary>What is the difference between revised target and par score?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">The revised target is the final score a team must reach to win after overs are reduced. The par score serves as a live reference if play stops during the innings.</p>
+            <p class="dls-faq-a">The revised target is the final score a team must reach to win after overs are reduced. The par score serves as a live reference if play stops during the&nbsp;innings.</p>
           </details>
           <details>
             <summary>How many overs are required for DLS in T20 matches?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">In T20 matches, each team must face at least <strong>5 overs</strong> for the DLS Method to apply.</p>
+            <p class="dls-faq-a">In T20 matches, each team must face at least <strong>5 overs</strong> for the DLS Method to&nbsp;apply.</p>
           </details>
           <details>
             <summary>How many overs are required for DLS in ODI matches?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">In ODI matches, teams must complete at least 20 overs per innings before officials apply the DLS Method.</p>
+            <p class="dls-faq-a">In ODI matches, teams must complete at least 20 overs per innings before officials apply the DLS&nbsp;Method.</p>
           </details>
           <details>
             <summary>Does the DLS method apply to Test cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">No. Cricket uses the DLS Method only in limited-overs formats such as T20 and ODI matches.</p>
+            <p class="dls-faq-a">No. Cricket uses the DLS Method only in limited-overs formats such as T20 and ODI&nbsp;matches.</p>
           </details>
           <details>
             <summary>What is the difference between DLS and DRS?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">Teams use DLS to revise targets in rain-affected matches, while players use DRS to review umpiring decisions. These systems serve different purposes.</p>
+            <p class="dls-faq-a">Teams use DLS to revise targets in rain-affected matches, while players use DRS to review umpiring decisions. These systems serve different&nbsp;purposes.</p>
           </details>
           <details>
             <summary>What is DLS score in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">DLS score means the number the DLS method produces for a rain affected match. It is either a revised target, the total a chasing side must reach after overs are cut, or a par score, the total they need to be on right now for the result to go their way if play ends.</p>
+            <p class="dls-faq-a">DLS score means the number the DLS method produces for a rain affected match. It is either a revised target, the total a chasing side must reach after overs are cut, or a par score, the total they need to be on right now for the result to go their way if play&nbsp;ends.</p>
           </details>
           <details>
             <summary>How is DLS par score calculated in T20?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">The system calculates it using overs remaining, wickets lost, and ICC DLS resource tables.</p>
+            <p class="dls-faq-a">The system calculates it using overs remaining, wickets lost, and ICC DLS resource&nbsp;tables.</p>
           </details>
           <details>
             <summary>What is DLS method in IPL?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">In the IPL, officials apply the DLS Method to revise targets when rain interrupts play, using the same ICC rules as other T20 matches.</p>
+            <p class="dls-faq-a">In the IPL, officials apply the DLS Method to revise targets when rain interrupts play, using the same ICC rules as other T20&nbsp;matches.</p>
           </details>
           <details>
             <summary>What is DLS method in cricket in Hindi?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">DLS Method ka full form Duckworth Lewis Stern hai. Yeh limited-overs cricket mein rain delay ke baad target revise karne ke liye use hota hai.</p>
+            <p class="dls-faq-a">DLS Method ka full form Duckworth Lewis Stern hai. Yeh limited-overs cricket mein rain delay ke baad target revise karne ke liye use hota&nbsp;hai.</p>
           </details>
           <details>
             <summary>How many overs are needed for DLS in an ODI?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">Each side must face at least <strong>20 overs</strong> in an ODI before the DLS method can decide a result. Below 20 overs the match is abandoned with no result, unless the chasing side is bowled out or reaches the target.</p>
+            <p class="dls-faq-a">Each side must face at least <strong>20 overs</strong> in an ODI before the DLS method can decide a result. Below 20 overs the match is abandoned with no result, unless the chasing side is bowled out or reaches the&nbsp;target.</p>
           </details>
           <details>
             <summary>Is the DLS method used in Test cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">No. DLS applies to limited overs cricket only. Tests have no over limit to reduce, so rain simply shortens the match or forces a draw.</p>
+            <p class="dls-faq-a">No. DLS applies to limited overs cricket only. Tests have no over limit to reduce, so rain simply shortens the match or forces a&nbsp;draw.</p>
           </details>
           <details>
             <summary>What is the DLS formula?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a"><strong>Revised target = Team 1 score × (Team 2 resources / Team 1 resources) + 1.</strong> Resources come from the official ICC table and depend on overs remaining and wickets in hand.</p>
+            <p class="dls-faq-a"><strong>Revised target = Team 1 score × (Team 2 resources / Team 1 resources) + 1.</strong> Resources come from the official ICC table and depend on overs remaining and wickets in&nbsp;hand.</p>
           </details>
           <details>
             <summary>What is a DLS resource percentage?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">A resource percentage is how much scoring capacity a side has left, based on overs remaining and wickets in hand. A full innings with no wickets down is <strong>100%</strong>. The DLS method compares both sides' percentages to set a fair target.</p>
+            <p class="dls-faq-a">A resource percentage is how much scoring capacity a side has left, based on overs remaining and wickets in hand. A full innings with no wickets down is <strong>100%</strong>. The DLS method compares both sides' percentages to set a fair&nbsp;target.</p>
           </details>
           <details>
             <summary>Why is the DLS method sometimes seen as unfair?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">The common complaint is that DLS assumes an average scoring pattern, so a side that had a specific plan for the closing overs can feel short changed. The counter is that it accounts for wickets in hand, which the old Average Run Rate method ignored completely, and it has been the fairest available option since 1997.</p>
+            <p class="dls-faq-a">The common complaint is that DLS assumes an average scoring pattern, so a side that had a specific plan for the closing overs can feel short changed. The counter is that it accounts for wickets in hand, which the old Average Run Rate method ignored completely, and it has been the fairest available option since&nbsp;1997.</p>
           </details>
           <details>
             <summary>Is the DLS method the same as the DL method?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
@@ -2596,7 +2602,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           </details>
           <details>
             <summary>Can I use the DLS calculator for local and club matches?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="dls-faq-a">Yes. Enter your match overs, first innings score, overs lost and wickets down, and the DLS calculator returns the revised target for any format from a <strong>50 over league game</strong> to an <strong>8 over gully match</strong>. Tournament organisers running fixtures on CricHeroes can log the revised target straight onto the scorecard.</p>
+            <p class="dls-faq-a">Yes. Enter your match overs, first innings score, overs lost and wickets down, and the DLS calculator returns the revised target for any format from a <strong>50 over league game</strong> to an <strong>8 over gully match</strong>. Tournament organisers running fixtures on CricHeroes can log the revised target straight onto the&nbsp;scorecard.</p>
           </details>
         </div>
       </section>

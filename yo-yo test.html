@@ -704,6 +704,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
    --toast-bg, --card-field, --card-pitch, --card-award) keep their light values
    on purpose; the share-card canvas is a downloadable image and stays light. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-yoyo) { text-wrap: pretty; }
+:is(#ch-yoyo) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1904,7 +1910,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <header class="ch-yoyo-head ch-yoyo-hero-v8">
   <div class="ch-yoyo-ds-hero-text">
   <h1>Yo-Yo test calculator</h1>
-  <p>Run your test, understand your score and track your cricket fitness.</p>
+  <p>Run your test, understand your score and track your cricket&nbsp;fitness.</p>
   </div>
   <svg class="ch-yoyo-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a 20 metre shuttle between two cones, run out and back, with a 5 metre recovery zone behind the start line">
     <rect class="ch-yoyo-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -1930,7 +1936,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 </header>
 <div class="ch-yoyo-tool-body">
 
-  <p class="ch-yoyo-msg ch-yoyo-bad" id="ch-yoyo-nojs" role="status">Loading calculator… If it does not load, refresh the page or contact the site owner.</p>
+  <p class="ch-yoyo-msg ch-yoyo-bad" id="ch-yoyo-nojs" role="status">Loading calculator… If it does not load, refresh the page or contact the site&nbsp;owner.</p>
   <p class="ch-yoyo-msg ch-yoyo-bad" id="ch-yoyo-storage" role="status" hidden></p>
   <button type="button" id="ch-yoyo-recover-data" hidden class="ch-btn-yoyo-recover-data">Download unreadable data for recovery</button>
   <p class="ch-yoyo-msg" id="ch-yoyo-notice" role="status" aria-live="polite" hidden></p>
@@ -1945,20 +1951,20 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <button type="button" class="ch-yoyo-tab ch-btn-yoyo-tab-saved" role="tab" data-mode="saved" id="ch-yoyo-tab-saved"
             aria-selected="false" tabindex="-1" aria-controls="ch-yoyo-saved"><i class="ic ch-yoyo-mode-icon" data-ic="my-performance" data-s="20" aria-hidden="true"></i><span class="ch-yoyo-mode-label">Progress<span class="ch-yoyo-tab-n" id="ch-yoyo-count" hidden>0</span></span></button>
 </div>
-<p id="ch-yoyo-mode-hint" class="ch-yoyo-mode-hint" aria-live="polite">Set up your cones, warm up, then start the test. Already tested? Choose Enter score.</p>
+<p id="ch-yoyo-mode-hint" class="ch-yoyo-mode-hint" aria-live="polite">Set up your cones, warm up, then start the test. Already tested? Choose Enter&nbsp;score.</p>
 
   <!-- ============================ LIVE TEST ============================ -->
   <section class="ch-yoyo-card" id="ch-yoyo-live-card" role="tabpanel" aria-labelledby="ch-yoyo-tab-live" tabindex="0">
     <h2 id="ch-yoyo-live-heading" tabindex="-1">Run the test now</h2>
 
     <div id="ch-yoyo-live-setup">
-      <p class="ch-yoyo-note" style="margin-top:var(--sp-8)">The tool plays the beeps and keeps the count. Run 20 m out and 20 m back on each beep, then jog for 10 seconds. It speeds up at every level. Set the cones out first.</p>
+      <p class="ch-yoyo-note" style="margin-top:var(--sp-8)">The tool plays the beeps and keeps the count. Run 20 m out and 20 m back on each beep, then jog for 10 seconds. It speeds up at every level. Set the cones out&nbsp;first.</p>
       <div class="ch-yoyo-live-checks">
-        <p><strong>Before you start</strong></p>
+        <p><strong>Before you&nbsp;start</strong></p>
         <ul role="list">
-          <li>Cones at 0 m, 20 m and 5 m behind the start line.</li>
-          <li>Phone volume up and silent mode off. The five-second count-in beeps three times, so you will know straight away if it cannot be heard.</li>
-          <li>Player warmed up for 10 to 15 minutes.</li>
+          <li>Cones at 0 m, 20 m and 5 m behind the start&nbsp;line.</li>
+          <li>Phone volume up and silent mode off. The five-second count-in beeps three times, so you will know straight away if it cannot be&nbsp;heard.</li>
+          <li>Player warmed up for 10 to 15&nbsp;minutes.</li>
         </ul>
       </div>
       <div class="ch-yoyo-actions">
@@ -1967,7 +1973,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </div>
       <div class="ch-yoyo-warm" id="ch-yoyo-warm" hidden>
         <p class="ch-yoyo-warm-left" id="ch-yoyo-warm-left">10:00</p>
-        <p class="ch-yoyo-note" id="ch-yoyo-warm-note">Warm-up running. Start the test when it finishes, or stop it early.</p>
+        <p class="ch-yoyo-note" id="ch-yoyo-warm-note">Warm-up running. Start the test when it finishes, or stop it&nbsp;early.</p>
         <div class="ch-yoyo-actions">
           <button type="button" id="ch-yoyo-warm-stop" class="ch-btn-yoyo-warm-stop">Stop the warm-up</button>
         </div>
@@ -1988,8 +1994,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           </div>
 
           <div class="ch-yoyo-preflight">
-            <p><strong>Can you hear it at the far cone?</strong></p>
-            <p class="ch-yoyo-note">Start the beeps, walk to the far cone, and check you can still hear them.</p>
+            <p><strong>Can you hear it at the far&nbsp;cone?</strong></p>
+            <p class="ch-yoyo-note">Start the beeps, walk to the far cone, and check you can still hear&nbsp;them.</p>
             <div class="ch-yoyo-actions">
               <button type="button" id="ch-yoyo-preflight-btn" class="ch-btn-yoyo-preflight-btn">Play test beeps</button>
               <button type="button" id="ch-yoyo-fullscreen" class="ch-btn-yoyo-fullscreen">Full screen</button>
@@ -2002,8 +2008,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <div id="ch-yoyo-live-rpe" hidden>
       <h3>How did that feel?</h3>
-      <p class="ch-yoyo-note">Optional, and saved with the result. It gives the number context a month later.</p>
-      <p class="ch-yoyo-sublabel" style="margin-top:var(--sp-16)">Effort out of 10</p>
+      <p class="ch-yoyo-note">Optional, and saved with the result. It gives the number context a month&nbsp;later.</p>
+      <p class="ch-yoyo-sublabel" style="margin-top:var(--sp-16)">Effort out of&nbsp;10</p>
       <div class="ch-yoyo-rpe" id="ch-yoyo-rpe-scale" role="radiogroup" aria-label="Effort out of 10"></div>
       <div class="ch-yoyo-field" style="margin-top:var(--sp-16)">
         <label for="ch-yoyo-rpe-last">How did the last two levels feel?</label>
@@ -2023,7 +2029,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <div id="ch-yoyo-live-run" hidden>
       <div class="ch-yoyo-stage" id="ch-yoyo-stage" data-phase="ready">
-        <p class="ch-yoyo-now" id="ch-yoyo-live-now"><b id="ch-yoyo-live-nowscore">—</b><span id="ch-yoyo-live-nowleft">Waiting to start</span></p>
+        <p class="ch-yoyo-now" id="ch-yoyo-live-now"><b id="ch-yoyo-live-nowscore">—</b><span id="ch-yoyo-live-nowleft">Waiting to&nbsp;start</span></p>
         <div class="ch-yoyo-ring">
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <circle cx="100" cy="100" r="86" fill="none" style="stroke:var(--fill-grey-medium)" stroke-width="14"/>
@@ -2036,7 +2042,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             <span class="ch-yoyo-ring-lbl" id="ch-yoyo-live-phase">Get ready</span>
           </div>
         </div>
-        <p class="ch-yoyo-live-cue" id="ch-yoyo-live-cue" aria-live="assertive">Get into position behind the start line</p>
+        <p class="ch-yoyo-live-cue" id="ch-yoyo-live-cue" aria-live="assertive">Get into position behind the start&nbsp;line</p>
       </div>
 
       <div class="ch-yoyo-live-stats">
@@ -2052,8 +2058,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <button type="button" id="ch-yoyo-live-finish" class="ch-btn-yoyo-live-finish">Finish test</button>
         <button type="button" class="ch-yoyo-quiet ch-btn-yoyo-live-restart" id="ch-yoyo-live-restart">Restart test</button>
       </div>
-      <p class="ch-yoyo-safety" role="note"><strong>This is a maximal test.</strong> Stop immediately if the player is unwell, in pain, dizzy or in distress, or if the ground becomes unsafe in heat or rain. Tap Finish test to stop immediately and keep the score so far.</p>
-      <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">Tap missed the line when the player does not get back in time. The first tap is a warning; the second ends the test, exactly as the protocol says.</p>
+      <p class="ch-yoyo-safety" role="note"><strong>This is a maximal test.</strong> Stop immediately if the player is unwell, in pain, dizzy or in distress, or if the ground becomes unsafe in heat or rain. Tap Finish test to stop immediately and keep the score so&nbsp;far.</p>
+      <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">Tap missed the line when the player does not get back in time. The first tap is a warning; the second ends the test, exactly as the protocol&nbsp;says.</p>
     </div>
   </section>
 
@@ -2065,9 +2071,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <h3 id="ch-yoyo-q-level">Level</h3>
       <button type="button" class="ch-yoyo-icon" data-help="level" aria-expanded="false" aria-controls="ch-yoyo-help-level" aria-label="Help with the level">?</button>
     </div>
-    <p class="ch-yoyo-hint">The number before the dot. For 16.1, choose 16.</p>
+    <p class="ch-yoyo-hint">The number before the dot. For 16.1, choose&nbsp;16.</p>
     <div class="ch-yoyo-help" id="ch-yoyo-help-level" role="note" hidden>
-      <p>Use the level of the last shuttle the player <strong>fully completed</strong>, not the run they were stopped during. The test ends after two failures to reach the line in time.</p>
+      <p>Use the level of the last shuttle the player <strong>fully completed</strong>, not the run they were stopped during. The test ends after two failures to reach the line in&nbsp;time.</p>
     </div>
     <fieldset>
       <legend class="ch-yoyo-sr">Level reached</legend>
@@ -2080,9 +2086,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <h3 id="ch-yoyo-q-shuttle">Shuttle</h3>
       <button type="button" class="ch-yoyo-icon" data-help="shuttle" aria-expanded="false" aria-controls="ch-yoyo-help-shuttle" aria-label="Help with the shuttle">?</button>
     </div>
-    <p class="ch-yoyo-hint" id="ch-yoyo-shuttle-hint">Choose a level to see its shuttles.</p>
+    <p class="ch-yoyo-hint" id="ch-yoyo-shuttle-hint">Choose a level to see its&nbsp;shuttles.</p>
     <div class="ch-yoyo-help" id="ch-yoyo-help-shuttle" role="note" hidden>
-      <p>The number after the dot. One shuttle is <strong>20 m out and 20 m back</strong>, so 40 m. This is the shuttle within the level, not the total across the whole test.</p>
+      <p>The number after the dot. One shuttle is <strong>20 m out and 20 m back</strong>, so 40 m. This is the shuttle within the level, not the total across the whole&nbsp;test.</p>
     </div>
     <fieldset>
       <legend class="ch-yoyo-sr">Shuttle completed</legend>
@@ -2098,7 +2104,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- live result -->
     <div class="ch-yoyo-result ch-yoyo-waiting" id="ch-yoyo-result" aria-live="polite" aria-atomic="true">
-      <p class="ch-yoyo-note">Tap a level and a shuttle to see the result.</p>
+      <p class="ch-yoyo-note">Tap a level and a shuttle to see the&nbsp;result.</p>
     </div>
 
     <div class="ch-yoyo-actions ch-yoyo-noprint" id="ch-yoyo-result-actions" hidden>
@@ -2110,17 +2116,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <button type="button" class="ch-yoyo-primary ch-btn-yoyo-share-img" id="ch-yoyo-share-img">Save and download</button>
         <button type="button" class="ch-btn-yoyo-clear" id="ch-yoyo-clear">New test</button>
       </div>
-      <p class="ch-yoyo-note">Add the player name to save your result and download your card.</p>
+      <p class="ch-yoyo-note">Add the player name to save your result and download your&nbsp;card.</p>
     </section>
     <p class="ch-yoyo-note ch-yoyo-noprint" id="ch-yoyo-logo-note" hidden>
-      The embedded logo could not load. Allow data images in your site security settings, then try downloading again.
+      The embedded logo could not load. Allow data images in your site security settings, then try downloading&nbsp;again.
     </p>
-    <p id="ch-yoyo-score-note" class="ch-yoyo-score-note" hidden>Score distance follows the test schedule. After a warned miss, it can differ from the distance physically run.</p>
+    <p id="ch-yoyo-score-note" class="ch-yoyo-score-note" hidden>Score distance follows the test schedule. After a warned miss, it can differ from the distance physically&nbsp;run.</p>
     <canvas id="ch-yoyo-card-canvas" width="1080" height="1350" class="ch-yoyo-sr"></canvas>
 
 <form id="ch-yoyo-save-form" novalidate hidden style="margin-top:var(--sp-16);padding-top:var(--sp-16);border-top:1px solid var(--fill-grey-low)">
       <h3 id="ch-yoyo-save-heading" tabindex="-1">Who is this result for?</h3>
-      <p id="ch-yoyo-save-intro">Add the player name to save this test or make a personalised card.</p>
+      <p id="ch-yoyo-save-intro">Add the player name to save this test or make a personalised&nbsp;card.</p>
       <p class="ch-yoyo-msg ch-yoyo-bad" id="ch-yoyo-save-error" role="alert" hidden></p>
       <div class="ch-yoyo-stack" style="margin-top:var(--sp-16)">
         <div class="ch-yoyo-field">
@@ -2128,7 +2134,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <input id="ch-yoyo-name" type="text" maxlength="80" autocomplete="off" list="ch-yoyo-players"
                  placeholder="Enter player name" aria-describedby="ch-yoyo-name-help" required>
           <datalist id="ch-yoyo-players"></datalist>
-          <p class="ch-yoyo-note" id="ch-yoyo-name-help">This name appears on your card and identifies your saved results.</p>
+          <p class="ch-yoyo-note" id="ch-yoyo-name-help">This name appears on your card and identifies your saved&nbsp;results.</p>
         </div>
         <div class="ch-yoyo-field">
           <label for="ch-yoyo-date">Test date</label>
@@ -2178,7 +2184,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             </label>
           </div>
         </details>
-        <p class="ch-yoyo-mini" id="ch-yoyo-save-privacy">Saved in this browser on this device only, not to a CricHeroes account. Anyone else using this browser can see it.</p>
+        <p class="ch-yoyo-mini" id="ch-yoyo-save-privacy">Saved in this browser on this device only, not to a CricHeroes account. Anyone else using this browser can see&nbsp;it.</p>
       </div>
       <div class="ch-yoyo-actions">
         <button type="button" class="ch-yoyo-primary ch-btn-yoyo-save-submit" id="ch-yoyo-save-submit">Save result</button>
@@ -2199,32 +2205,32 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <summary>Test settings<i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
       <div class="ch-yoyo-foldbody">
         <div class="ch-yoyo-sub">
-          <p class="ch-yoyo-sublabel">Test version</p>
+          <p class="ch-yoyo-sublabel">Test&nbsp;version</p>
           <div class="ch-yoyo-seg" id="ch-yoyo-seg-version" role="group" aria-label="Test version">
             <button type="button" data-v="IR1" aria-pressed="true" class="ch-btn-yoyo-action">Level 1 (IR1)</button>
             <button type="button" data-v="IR2" aria-pressed="false" class="ch-btn-yoyo-action">Level 2 (IR2)</button>
           </div>
-          <p class="ch-yoyo-note" id="ch-yoyo-version-note" style="margin-top:var(--sp-8)">IR1 is the standard for cricket. Leave this as it is unless your coach said IR2.</p>
+          <p class="ch-yoyo-note" id="ch-yoyo-version-note" style="margin-top:var(--sp-8)">IR1 is the standard for cricket. Leave this as it is unless your coach said&nbsp;IR2.</p>
         </div>
         <div class="ch-yoyo-sub">
-          <p class="ch-yoyo-sublabel">Rating bands</p>
+          <p class="ch-yoyo-sublabel">Rating&nbsp;bands</p>
           <div class="ch-yoyo-seg" id="ch-yoyo-seg-bands" role="group" aria-label="Rating bands">
             <button type="button" data-g="male" aria-pressed="true" class="ch-btn-yoyo-action">Men's</button>
             <button type="button" data-g="female" aria-pressed="false" class="ch-btn-yoyo-action">Women's</button>
           </div>
         </div>
         <div class="ch-yoyo-sub">
-          <p class="ch-yoyo-sublabel">Know the distance instead?</p>
-          <p class="ch-yoyo-note">Coaches often have the metres rather than the label. Type the distance and the matching score is selected.</p>
+          <p class="ch-yoyo-sublabel">Know the distance&nbsp;instead?</p>
+          <p class="ch-yoyo-note">Coaches often have the metres rather than the label. Type the distance and the matching score is&nbsp;selected.</p>
           <div style="margin-top:var(--sp-12)">
             <label for="ch-yoyo-bydist">Distance in metres</label>
             <input type="number" id="ch-yoyo-bydist" inputmode="numeric" min="0" max="3640" step="40"
                    placeholder="e.g. 1560" autocomplete="off">
-            <p class="ch-yoyo-note" id="ch-yoyo-bydist-note">Distance is always a multiple of 40 m, because one shuttle is 20 m out and 20 m back.</p>
+            <p class="ch-yoyo-note" id="ch-yoyo-bydist-note">Distance is always a multiple of 40 m, because one shuttle is 20 m out and 20 m&nbsp;back.</p>
           </div>
 
-          <p class="ch-yoyo-sublabel" style="margin-top:var(--sp-24)">Coach target</p>
-          <p class="ch-yoyo-note">Set a target agreed with your coach and the result compares against that instead of the reference score.</p>
+          <p class="ch-yoyo-sublabel" style="margin-top:var(--sp-24)">Coach&nbsp;target</p>
+          <p class="ch-yoyo-note">Set a target agreed with your coach and the result compares against that instead of the reference&nbsp;score.</p>
           <div style="margin-top:var(--sp-12)">
             <label for="ch-yoyo-target">Target score</label>
             <input id="ch-yoyo-target" type="text" inputmode="decimal" maxlength="5" placeholder="For example, 16.1">
@@ -2236,8 +2242,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           </div>
         </div>
         <div class="ch-yoyo-sub">
-          <p class="ch-yoyo-sublabel">No full shuttle completed</p>
-          <p class="ch-yoyo-note">Use this if the player stopped before finishing a single 40 m shuttle.</p>
+          <p class="ch-yoyo-sublabel">No full shuttle&nbsp;completed</p>
+          <p class="ch-yoyo-note">Use this if the player stopped before finishing a single 40 m&nbsp;shuttle.</p>
           <div class="ch-yoyo-actions"><button type="button" id="ch-yoyo-zero" class="ch-btn-yoyo-zero">Record a zero result</button></div>
         </div>
       </div>
@@ -2247,14 +2253,14 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <!-- ============================ SAVED RESULTS ============================ -->
   <section class="ch-yoyo-card" id="ch-yoyo-saved" role="tabpanel" aria-labelledby="ch-yoyo-tab-saved" tabindex="0" hidden>
     <h2 id="ch-yoyo-saved-heading" tabindex="-1">Progress</h2>
-    <p class="ch-yoyo-note" style="margin-top:var(--sp-4)">Saved on this device only. Pick a player to see how they are going.</p>
+    <p class="ch-yoyo-note" style="margin-top:var(--sp-4)">Saved on this device only. Pick a player to see how they are&nbsp;going.</p>
 
     <div class="ch-yoyo-blank" id="ch-yoyo-saved-empty">
       <span class="ch-yoyo-blank-i" aria-hidden="true">
         <i class="ic" data-ic="my-performance" data-s="24" aria-hidden="true"></i>
       </span>
       <h3>Nothing saved yet</h3>
-      <p class="ch-yoyo-note">Run a test or enter a score, add a player name, and it appears here with a running-distance graph.</p>
+      <p class="ch-yoyo-note">Run a test or enter a score, add a player name, and it appears here with a running-distance&nbsp;graph.</p>
       <div class="ch-yoyo-actions" style="justify-content:center">
         <button type="button" class="ch-yoyo-primary ch-btn-yoyo-live" data-mode="live">Run the test</button>
         <button type="button" data-mode="calc" class="ch-btn-yoyo-calc">Enter a score</button>
@@ -2265,7 +2271,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <section class="ch-yoyo-journey" id="ch-yoyo-journey" aria-labelledby="ch-yoyo-journey-h">
     <div id="ch-yoyo-journey-empty">
       <h2 id="ch-yoyo-journey-h">Track your progress</h2>
-      <p class="ch-yoyo-j-lead">No test saved yet. Run the test or enter a score you already have, then save it to see your progress here.</p>
+      <p class="ch-yoyo-j-lead">No test saved yet. Run the test or enter a score you already have, then save it to see your progress&nbsp;here.</p>
       <div class="ch-yoyo-actions">
         <button type="button" class="ch-yoyo-primary ch-btn-yoyo-live" data-mode="live">Test yourself</button>
       </div>
@@ -2308,14 +2314,14 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <figure class="ch-yoyo-chart" id="ch-yoyo-chart" hidden>
       <figcaption id="ch-yoyo-chart-cap">Running distance across tests</figcaption>
       <div id="ch-yoyo-chart-draw"></div>
-      <p class="ch-yoyo-mini" id="ch-yoyo-chart-foot">Each point is one test. The latest 12 are shown; exact figures are listed below.</p>
+      <p class="ch-yoyo-mini" id="ch-yoyo-chart-foot">Each point is one test. The latest 12 are shown; exact figures are listed&nbsp;below.</p>
     </figure>
     <ol class="ch-yoyo-list" id="ch-yoyo-list" aria-label="Saved tests"></ol>
     <button type="button" class="ch-yoyo-text ch-btn-yoyo-more" id="ch-yoyo-more" hidden>Show more results</button>
 
     <div id="ch-yoyo-overview-wrap" hidden>
       <h3 style="margin-top:var(--sp-24)">Squad overview</h3>
-      <p class="ch-yoyo-note" style="margin-top:var(--sp-4)">Tap a name to see just their tests.</p>
+      <p class="ch-yoyo-note" style="margin-top:var(--sp-4)">Tap a name to see just their&nbsp;tests.</p>
       <div class="ch-yoyo-table-wrap" role="region" aria-label="Squad overview" tabindex="0">
         <table>
           <caption class="ch-yoyo-sr">Latest score, best score, number of tests and change for each saved player</caption>
@@ -2338,7 +2344,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <button type="button" id="ch-yoyo-csv" class="ch-btn-yoyo-csv">Export CSV</button>
           <button type="button" id="ch-yoyo-import" class="ch-btn-yoyo-import">Import backup</button>
         </div>
-        <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">Backups cover every player. The CSV follows the player filter above. Importing never overwrites an existing test. Use a backup to move records to another device.</p>
+        <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">Backups cover every player. The CSV follows the player filter above. Importing never overwrites an existing test. Use a backup to move records to another&nbsp;device.</p>
         <input id="ch-yoyo-file" type="file" accept=".json,application/json" aria-label="Choose a backup file" hidden>
         <input id="ch-yoyo-csvfile" type="file" accept=".csv,text/csv" aria-label="Choose a CSV of results" hidden>
       </div>
@@ -2348,42 +2354,42 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <!-- ============================ HOW TO USE ============================ -->
   <section class="ch-yoyo-guide" aria-labelledby="ch-yoyo-guide-heading">
     <h2 id="ch-yoyo-guide-heading">How to use the Yo-Yo test calculator</h2>
-    <p class="ch-yoyo-guide-intro">There are three ways in, depending on whether the test has already been run. Every route ends with the same thing: a level and shuttle score, the running distance behind it, and a fitness rating.</p>
+    <p class="ch-yoyo-guide-intro">There are three ways in, depending on whether the test has already been run. Every route ends with the same thing: a level and shuttle score, the running distance behind it, and a fitness&nbsp;rating.</p>
 
     <div class="ch-yoyo-opts">
 
       <article class="ch-yoyo-opt-card">
         <div class="ch-yoyo-opt-head"><span class="ch-yoyo-opt-badge">A</span>
           <div><h3>Enter a score you already have</h3>
-          <p class="ch-yoyo-note">For a test your coach has already recorded.</p></div>
+          <p class="ch-yoyo-note">For a test your coach has already&nbsp;recorded.</p></div>
         </div>
         <ol class="ch-yoyo-opt-steps">
           <li>Open the <strong>Enter score</strong> tab.</li>
-          <li>Tap the <strong>level</strong> the player finished on — the number before the dot.</li>
-          <li>Tap the <strong>shuttle</strong> inside that level — the number after the dot.</li>
+          <li>Tap the <strong>level</strong> the player finished on — the number before the&nbsp;dot.</li>
+          <li>Tap the <strong>shuttle</strong> inside that level — the number after the&nbsp;dot.</li>
         </ol>
         <div class="ch-yoyo-example">
-          <p class="ch-yoyo-example-t">Worked example</p>
+          <p class="ch-yoyo-example-t">Worked&nbsp;example</p>
           <p class="ch-yoyo-example-in">Player finished on level <b>16</b>, shuttle <b>1</b></p>
           <dl class="ch-yoyo-example-out">
             <div><dt>Score</dt><dd>16.1</dd></div>
-            <div><dt>Distance</dt><dd>1,120 m</dd></div>
+            <div><dt>Distance</dt><dd>1,120&nbsp;m</dd></div>
             <div><dt>Shuttles</dt><dd>28</dd></div>
             <div><dt>Rating</dt><dd>Average</dd></div>
           </dl>
-          <p class="ch-yoyo-example-note">1,120 m sits in the 1,040 to 1,480 m band on the men's IR1 table, which is rated average. Good starts at 1,520 m, or a score of 17.3.</p>
+          <p class="ch-yoyo-example-note">1,120 m sits in the 1,040 to 1,480 m band on the men's IR1 table, which is rated average. Good starts at 1,520 m, or a score of&nbsp;17.3.</p>
         </div>
       </article>
 
       <article class="ch-yoyo-opt-card">
         <div class="ch-yoyo-opt-head"><span class="ch-yoyo-opt-badge">B</span>
           <div><h3>Run the test now</h3>
-          <p class="ch-yoyo-note">The tool keeps time and counts for you.</p></div>
+          <p class="ch-yoyo-note">The tool keeps time and counts for&nbsp;you.</p></div>
         </div>
         <ol class="ch-yoyo-opt-steps">
-          <li>Set the cones out, then open the <strong>Run test</strong> tab and press start.</li>
-          <li>A five-second count-in plays, then the player runs on each beep.</li>
-          <li>Tap <strong>missed the line</strong> when the player does not get back in time. The first tap is a warning, the second ends the test.</li>
+          <li>Set the cones out, then open the <strong>Run test</strong> tab and press&nbsp;start.</li>
+          <li>A five-second count-in plays, then the player runs on each&nbsp;beep.</li>
+          <li>Tap <strong>missed the line</strong> when the player does not get back in time. The first tap is a warning, the second ends the&nbsp;test.</li>
         </ol>
         <div class="ch-yoyo-course" role="img" aria-label="Recovery cone five metres behind the start cone, and the turn cone twenty metres in front of it.">
           <div class="ch-yoyo-course-line">
@@ -2395,31 +2401,31 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           </div>
         </div>
         <ul role="list" class="ch-yoyo-loop">
-          <li>Run 20 m out</li>
-          <li>Run 20 m back</li>
-          <li>Jog the 10-second recovery</li>
-          <li>Repeat, faster each level</li>
+          <li>Run 20 m&nbsp;out</li>
+          <li>Run 20 m&nbsp;back</li>
+          <li>Jog the 10-second&nbsp;recovery</li>
+          <li>Repeat, faster each&nbsp;level</li>
         </ul>
-        <p class="ch-yoyo-note">Along the way the tool gives you the beeps, a spoken announcement at every new level, a running score and distance, and the warning count.</p>
+        <p class="ch-yoyo-note">Along the way the tool gives you the beeps, a spoken announcement at every new level, a running score and distance, and the warning&nbsp;count.</p>
       </article>
 
       <article class="ch-yoyo-opt-card">
         <div class="ch-yoyo-opt-head"><span class="ch-yoyo-opt-badge">C</span>
           <div><h3>Save a player and track progress</h3>
-          <p class="ch-yoyo-note">Keep a history and get a card to share.</p></div>
+          <p class="ch-yoyo-note">Keep a history and get a card to&nbsp;share.</p></div>
         </div>
         <ol class="ch-yoyo-opt-steps">
           <li>With a score on screen, press <strong>Save and download</strong>.</li>
-          <li>Enter the player name. The test date, age, playing role, team and coach notes are under test date and details.</li>
-          <li>Press <strong>Save and download</strong>. Your test is saved and your card downloads.</li>
+          <li>Enter the player name. The test date, age, playing role, team and coach notes are under test date and&nbsp;details.</li>
+          <li>Press <strong>Save and download</strong>. Your test is saved and your card&nbsp;downloads.</li>
         </ol>
-        <p class="ch-yoyo-note">The test appears under the <strong>Progress</strong> tab with a running-distance graph, the change since the last test, and a squad overview once you have more than one player. Typing a name you have used before adds the test to that player rather than creating a duplicate.</p>
+        <p class="ch-yoyo-note">The test appears under the <strong>Progress</strong> tab with a running-distance graph, the change since the last test, and a squad overview once you have more than one player. Typing a name you have used before adds the test to that player rather than creating a&nbsp;duplicate.</p>
       </article>
 
     </div>
 
     <h3 class="ch-yoyo-table-h">Yo-Yo IR1 score to distance chart</h3>
-    <p class="ch-yoyo-note">Common scores, with the men's rating band for each. The scheduled shuttle number × 40 m gives the score distance for any score not listed.</p>
+    <p class="ch-yoyo-note">Common scores, with the men's rating band for each. The scheduled shuttle number × 40 m gives the score distance for any score not&nbsp;listed.</p>
     <div class="ch-yoyo-table-wrap" role="region" aria-label="Yo-Yo IR1 score to distance chart" tabindex="0">
       <table id="ch-yoyo-chart-table">
         <caption class="ch-yoyo-sr">Yo-Yo IR1 scores with speed, scheduled shuttles, score distance, estimated VO2 max and men's rating band</caption>
@@ -2428,42 +2434,42 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <th scope="col">Distance</th><th scope="col">Est. VO<sub>2</sub> max</th><th scope="col">Men's rating</th>
         </tr></thead>
         <tbody>
-          <tr><td>14.1</td><td>14.5 km/h</td><td>12</td><td>480 m</td><td>40.4</td><td>Poor</td></tr>
-          <tr><td>15.1</td><td>15.0 km/h</td><td>20</td><td>800 m</td><td>43.1</td><td>Below average</td></tr>
-          <tr><td>16.1</td><td>15.5 km/h</td><td>28</td><td>1,120 m</td><td>45.8</td><td>Average</td></tr>
-          <tr><td>17.1</td><td>16.0 km/h</td><td>36</td><td>1,440 m</td><td>48.5</td><td>Average</td></tr>
-          <tr><td>17.4</td><td>16.0 km/h</td><td>39</td><td>1,560 m</td><td>49.5</td><td>Good</td></tr>
-          <tr><td>18.1</td><td>16.5 km/h</td><td>44</td><td>1,760 m</td><td>51.2</td><td>Good</td></tr>
-          <tr><td>19.1</td><td>17.0 km/h</td><td>52</td><td>2,080 m</td><td>53.9</td><td>Excellent</td></tr>
-          <tr><td>20.1</td><td>17.5 km/h</td><td>60</td><td>2,400 m</td><td>56.6</td><td>Excellent</td></tr>
-          <tr><td>21.1</td><td>18.0 km/h</td><td>68</td><td>2,720 m</td><td>59.2</td><td>Elite</td></tr>
-          <tr><td>23.8</td><td>19.0 km/h</td><td>91</td><td>3,640 m</td><td>67.0</td><td>Elite</td></tr>
+          <tr><td>14.1</td><td>14.5&nbsp;km/h</td><td>12</td><td>480&nbsp;m</td><td>40.4</td><td>Poor</td></tr>
+          <tr><td>15.1</td><td>15.0&nbsp;km/h</td><td>20</td><td>800&nbsp;m</td><td>43.1</td><td>Below&nbsp;average</td></tr>
+          <tr><td>16.1</td><td>15.5&nbsp;km/h</td><td>28</td><td>1,120&nbsp;m</td><td>45.8</td><td>Average</td></tr>
+          <tr><td>17.1</td><td>16.0&nbsp;km/h</td><td>36</td><td>1,440&nbsp;m</td><td>48.5</td><td>Average</td></tr>
+          <tr><td>17.4</td><td>16.0&nbsp;km/h</td><td>39</td><td>1,560&nbsp;m</td><td>49.5</td><td>Good</td></tr>
+          <tr><td>18.1</td><td>16.5&nbsp;km/h</td><td>44</td><td>1,760&nbsp;m</td><td>51.2</td><td>Good</td></tr>
+          <tr><td>19.1</td><td>17.0&nbsp;km/h</td><td>52</td><td>2,080&nbsp;m</td><td>53.9</td><td>Excellent</td></tr>
+          <tr><td>20.1</td><td>17.5&nbsp;km/h</td><td>60</td><td>2,400&nbsp;m</td><td>56.6</td><td>Excellent</td></tr>
+          <tr><td>21.1</td><td>18.0&nbsp;km/h</td><td>68</td><td>2,720&nbsp;m</td><td>59.2</td><td>Elite</td></tr>
+          <tr><td>23.8</td><td>19.0&nbsp;km/h</td><td>91</td><td>3,640&nbsp;m</td><td>67.0</td><td>Elite</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">Ratings are the men's IR1 normative bands; the women's bands are lower and the tool switches between them. 16.1 and 17.1 are widely reported reference scores in adult men's cricket, not pass marks, and boards revise them.</p>
+    <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">Ratings are the men's IR1 normative bands; the women's bands are lower and the tool switches between them. 16.1 and 17.1 are widely reported reference scores in adult men's cricket, not pass marks, and boards revise&nbsp;them.</p>
 
     <h3 class="ch-yoyo-table-h">What is a good Yo-Yo test score for cricket players?</h3>
-    <p class="ch-yoyo-note">A good score depends on the player's role, age, training history and level of competition. Cricket asks for repeated sprints, quick recovery between efforts and endurance across a long day, so the demands differ by role. The figures below are a common academy starting point, not published standards — agree the actual target with your coach.</p>
+    <p class="ch-yoyo-note">A good score depends on the player's role, age, training history and level of competition. Cricket asks for repeated sprints, quick recovery between efforts and endurance across a long day, so the demands differ by role. The figures below are a common academy starting point, not published standards — agree the actual target with your&nbsp;coach.</p>
     <div class="ch-yoyo-roles">
       <article class="ch-yoyo-role">
         <h4>Fast bowlers</h4>
-        <ul role="list"><li>High aerobic capacity</li><li>Repeat sprint ability</li><li>Recovery between spells</li></ul>
+        <ul role="list"><li>High aerobic&nbsp;capacity</li><li>Repeat sprint&nbsp;ability</li><li>Recovery between&nbsp;spells</li></ul>
         <p class="ch-yoyo-role-t">Common starting target <b>17.1</b></p>
       </article>
       <article class="ch-yoyo-role">
         <h4>All-rounders</h4>
-        <ul role="list"><li>Bowling endurance</li><li>Batting fitness</li><li>Fielding speed</li></ul>
+        <ul role="list"><li>Bowling&nbsp;endurance</li><li>Batting&nbsp;fitness</li><li>Fielding&nbsp;speed</li></ul>
         <p class="ch-yoyo-role-t">Common starting target <b>17.1</b></p>
       </article>
       <article class="ch-yoyo-role">
         <h4>Batters</h4>
-        <ul role="list"><li>Running between the wickets</li><li>Concentration deep into an innings</li><li>Quick singles and twos</li></ul>
+        <ul role="list"><li>Running between the&nbsp;wickets</li><li>Concentration deep into an&nbsp;innings</li><li>Quick singles and&nbsp;twos</li></ul>
         <p class="ch-yoyo-role-t">Common starting target <b>16.1</b></p>
       </article>
       <article class="ch-yoyo-role">
         <h4>Wicket-keepers</h4>
-        <ul role="list"><li>Lower-body endurance</li><li>Repeated explosive movement</li><li>Sharpness in the final hour</li></ul>
+        <ul role="list"><li>Lower-body&nbsp;endurance</li><li>Repeated explosive&nbsp;movement</li><li>Sharpness in the final&nbsp;hour</li></ul>
         <p class="ch-yoyo-role-t">Common starting target <b>16.1</b></p>
       </article>
     </div>
@@ -2473,106 +2479,106 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </span>
       <div>
         <h4>Juniors are not small adults</h4>
-        <p>The rating bands here, and figures such as 16.1 and 17.1, come from adult tables. They do not apply to under-13, under-16 or under-19 players: a 14-year-old can be perfectly fit for their age and still be labelled poor on an adult scale.</p>
-        <p>For juniors, use a target set by their coach and compare each player against their own earlier tests. The tool shows a caution automatically as soon as you enter an age under 18.</p>
+        <p>The rating bands here, and figures such as 16.1 and 17.1, come from adult tables. They do not apply to under-13, under-16 or under-19 players: a 14-year-old can be perfectly fit for their age and still be labelled poor on an adult&nbsp;scale.</p>
+        <p>For juniors, use a target set by their coach and compare each player against their own earlier tests. The tool shows a caution automatically as soon as you enter an age under&nbsp;18.</p>
       </div>
     </aside>
 
     <h3 class="ch-yoyo-table-h">Is my Yo-Yo score good for cricket?</h3>
-    <p class="ch-yoyo-note">There is no single answer, because standards vary by team, country, age group and which protocol was run. What follows is where a score sits against the figures boards have actually been reported as using — not a grading scale.</p>
+    <p class="ch-yoyo-note">There is no single answer, because standards vary by team, country, age group and which protocol was run. What follows is where a score sits against the figures boards have actually been reported as using — not a grading&nbsp;scale.</p>
     <div class="ch-yoyo-table-wrap" role="region" aria-label="Where a score sits against reported cricket marks" tabindex="0">
       <table>
         <caption class="ch-yoyo-sr">Yo-Yo IR1 scores against publicly reported cricket board marks</caption>
         <thead><tr><th scope="col">Your score</th><th scope="col">Distance</th><th scope="col">Where it sits</th></tr></thead>
         <tbody>
-          <tr><td>Below 16.1</td><td>Under 1,120 m</td><td>Below every reported board mark</td></tr>
-          <tr><td>16.1</td><td>1,120 m</td><td>India's earlier reported mark</td></tr>
-          <tr><td>17.1</td><td>1,440 m</td><td>India's current reported mark</td></tr>
-          <tr><td>17.4</td><td>1,560 m</td><td>Pakistan, as reported</td></tr>
-          <tr><td>19</td><td>2,080 m</td><td>West Indies, as reported</td></tr>
-          <tr><td>20.1</td><td>2,400 m</td><td>New Zealand, as reported</td></tr>
-          <tr><td>21</td><td>2,720 m</td><td>Australia, as reported</td></tr>
+          <tr><td>Below&nbsp;16.1</td><td>Under 1,120&nbsp;m</td><td>Below every reported board&nbsp;mark</td></tr>
+          <tr><td>16.1</td><td>1,120&nbsp;m</td><td>India's earlier reported&nbsp;mark</td></tr>
+          <tr><td>17.1</td><td>1,440&nbsp;m</td><td>India's current reported&nbsp;mark</td></tr>
+          <tr><td>17.4</td><td>1,560&nbsp;m</td><td>Pakistan, as&nbsp;reported</td></tr>
+          <tr><td>19</td><td>2,080&nbsp;m</td><td>West Indies, as&nbsp;reported</td></tr>
+          <tr><td>20.1</td><td>2,400&nbsp;m</td><td>New Zealand, as&nbsp;reported</td></tr>
+          <tr><td>21</td><td>2,720&nbsp;m</td><td>Australia, as&nbsp;reported</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">These are selection reference points for senior men's international cricket, publicly reported and revised from time to time. They are not pass marks for club or academy cricket, they do not apply to juniors or to women's cricket, and they say nothing about whether a player is selectable. Confirm the current figure with your own board or association, and set a personal target with your coach.</p>
+    <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">These are selection reference points for senior men's international cricket, publicly reported and revised from time to time. They are not pass marks for club or academy cricket, they do not apply to juniors or to women's cricket, and they say nothing about whether a player is selectable. Confirm the current figure with your own board or association, and set a personal target with your&nbsp;coach.</p>
 
     <h3 class="ch-yoyo-table-h">How long does the Yo-Yo test take?</h3>
-    <p class="ch-yoyo-note">Between about 10 and 20 minutes for most players, including the count-in but not the warm-up. It is self-limiting: a fitter player runs longer, because the test only ends when they can no longer keep pace. A player finishing around 17.1 will be running for roughly 14 minutes. Allow 30 to 40 minutes per player in total once warm-up, briefing and cool-down are included.</p>
+    <p class="ch-yoyo-note">Between about 10 and 20 minutes for most players, including the count-in but not the warm-up. It is self-limiting: a fitter player runs longer, because the test only ends when they can no longer keep pace. A player finishing around 17.1 will be running for roughly 14 minutes. Allow 30 to 40 minutes per player in total once warm-up, briefing and cool-down are&nbsp;included.</p>
 
     <h3 class="ch-yoyo-table-h">Yo-Yo test rules for cricket</h3>
     <dl class="ch-yoyo-rules">
-      <div><dt>Score distance</dt><dd>20 m out and 20 m back, so 40 m per shuttle</dd></div>
-      <div><dt>Recovery distance</dt><dd>5 m out and back, behind the start line</dd></div>
-      <div><dt>Recovery time</dt><dd>10 seconds between every shuttle</dd></div>
-      <div><dt>Pace</dt><dd>Set by the audio, getting faster at each new level</dd></div>
-      <div><dt>Turning</dt><dd>A foot must touch on or over the line</dd></div>
-      <div><dt>Ending the test</dt><dd>Two missed lines: the first is a warning, the second ends it</dd></div>
+      <div><dt>Score distance</dt><dd>20 m out and 20 m back, so 40 m per&nbsp;shuttle</dd></div>
+      <div><dt>Recovery distance</dt><dd>5 m out and back, behind the start&nbsp;line</dd></div>
+      <div><dt>Recovery time</dt><dd>10 seconds between every&nbsp;shuttle</dd></div>
+      <div><dt>Pace</dt><dd>Set by the audio, getting faster at each new&nbsp;level</dd></div>
+      <div><dt>Turning</dt><dd>A foot must touch on or over the&nbsp;line</dd></div>
+      <div><dt>Ending the test</dt><dd>Two missed lines: the first is a warning, the second ends&nbsp;it</dd></div>
     </dl>
 
     <h3 class="ch-yoyo-table-h">Why cricket teams use the Yo-Yo test</h3>
     <div class="ch-yoyo-benefits">
-      <article><h4>It measures match fitness</h4><p>It shows how well a player recovers between repeated high-intensity efforts, which is what a bowling spell or a long fielding session actually is.</p></article>
-      <article><h4>It tracks improvement</h4><p>The same test under the same conditions gives a number you can compare, so a pre-season block can be judged rather than guessed at.</p></article>
-      <article><h4>It helps coaches compare</h4><p>One protocol across an academy, club or professional squad, with results that mean the same thing for every player.</p></article>
-      <article><h4>It exposes gaps</h4><p>A score that drops off late, or plateaus across a season, points at endurance work that needs doing.</p></article>
+      <article><h4>It measures match fitness</h4><p>It shows how well a player recovers between repeated high-intensity efforts, which is what a bowling spell or a long fielding session actually&nbsp;is.</p></article>
+      <article><h4>It tracks improvement</h4><p>The same test under the same conditions gives a number you can compare, so a pre-season block can be judged rather than guessed&nbsp;at.</p></article>
+      <article><h4>It helps coaches compare</h4><p>One protocol across an academy, club or professional squad, with results that mean the same thing for every&nbsp;player.</p></article>
+      <article><h4>It exposes gaps</h4><p>A score that drops off late, or plateaus across a season, points at endurance work that needs&nbsp;doing.</p></article>
     </div>
 
     <h3 class="ch-yoyo-table-h">How to improve your Yo-Yo test score</h3>
-    <p class="ch-yoyo-note">General training directions, not a prescription. Build the actual programme with a qualified strength and conditioning coach, especially for juniors or anyone returning from injury.</p>
+    <p class="ch-yoyo-note">General training directions, not a prescription. Build the actual programme with a qualified strength and conditioning coach, especially for juniors or anyone returning from&nbsp;injury.</p>
     <div class="ch-yoyo-train">
-      <article><h4>Interval running</h4><p>Repeated hard efforts with short recovery, which is the exact demand the test measures. A common starting structure is 30 seconds hard, 30 seconds easy, repeated 10 to 15 times, built up gradually.</p></article>
-      <article><h4>Aerobic base</h4><p>Longer steady running, cycling or swimming across the week. The base is what lets a player recover inside those 10-second breaks late in the test.</p></article>
-      <article><h4>Strength work</h4><p>Squats, lunges and core work support the repeated deceleration and turning the test demands, and protect against soft-tissue injury.</p></article>
-      <article><h4>Recovery</h4><p>Sleep, hydration and sensible nutrition. Testing a tired or dehydrated player gives a number that says more about the last 24 hours than about their fitness.</p></article>
+      <article><h4>Interval running</h4><p>Repeated hard efforts with short recovery, which is the exact demand the test measures. A common starting structure is 30 seconds hard, 30 seconds easy, repeated 10 to 15 times, built up&nbsp;gradually.</p></article>
+      <article><h4>Aerobic base</h4><p>Longer steady running, cycling or swimming across the week. The base is what lets a player recover inside those 10-second breaks late in the&nbsp;test.</p></article>
+      <article><h4>Strength work</h4><p>Squats, lunges and core work support the repeated deceleration and turning the test demands, and protect against soft-tissue&nbsp;injury.</p></article>
+      <article><h4>Recovery</h4><p>Sleep, hydration and sensible nutrition. Testing a tired or dehydrated player gives a number that says more about the last 24 hours than about their&nbsp;fitness.</p></article>
     </div>
 
     <h3 class="ch-yoyo-table-h">Things that look like bugs but are not</h3>
-    <p class="ch-yoyo-note">Five things people report as faults that are actually the protocol working correctly.</p>
+    <p class="ch-yoyo-note">Five things people report as faults that are actually the protocol working&nbsp;correctly.</p>
     <ul role="list" class="ch-yoyo-notbugs">
-      <li><b>Levels skip 6, 7, 8 and 10.</b> That is the official IR1 labelling, not missing options.</li>
-      <li><b>16.8 is followed by 17.1.</b> The score is a label, not a decimal, so there is no 16.9.</li>
-      <li><b>Shuttle counts elsewhere look double.</b> Some sources count each 20 m leg separately. This tool follows Bangsbo and TheYoYoTest in counting one shuttle as the full 40 m out-and-back. Both arrive at 16.1 = 1,120 m. Score distance follows the last successfully completed scheduled shuttle, even after an earlier warned miss. It is not a measurement of the metres physically run.</li>
-      <li><b>Results vanish in a preview or private window.</b> Storage is blocked there. The tool detects it and warns you; use download backup.</li>
-      <li><b>The beeps sound different from the official track.</b> The Run test tab generates its own tones using the published speed table; it does not play the official commercial recording.</li>
+      <li><b>Levels skip 6, 7, 8 and 10.</b> That is the official IR1 labelling, not missing&nbsp;options.</li>
+      <li><b>16.8 is followed by 17.1.</b> The score is a label, not a decimal, so there is no&nbsp;16.9.</li>
+      <li><b>Shuttle counts elsewhere look double.</b> Some sources count each 20 m leg separately. This tool follows Bangsbo and TheYoYoTest in counting one shuttle as the full 40 m out-and-back. Both arrive at 16.1 = 1,120 m. Score distance follows the last successfully completed scheduled shuttle, even after an earlier warned miss. It is not a measurement of the metres physically&nbsp;run.</li>
+      <li><b>Results vanish in a preview or private window.</b> Storage is blocked there. The tool detects it and warns you; use download&nbsp;backup.</li>
+      <li><b>The beeps sound different from the official track.</b> The Run test tab generates its own tones using the published speed table; it does not play the official commercial&nbsp;recording.</li>
     </ul>
 
     <h3 class="ch-yoyo-table-h">Known limitations</h3>
-    <p class="ch-yoyo-note">None of these change the score the tool gives you. They are the honest edges of the method and the data behind it, grouped by what they affect.</p>
+    <p class="ch-yoyo-note">None of these change the score the tool gives you. They are the honest edges of the method and the data behind it, grouped by what they&nbsp;affect.</p>
 
     <div class="ch-yoyo-lims">
       <section class="ch-yoyo-lim">
         <h4><span class="ch-yoyo-lim-tag">The ratings</span></h4>
         <ul role="list">
-          <li><b>Adult tables only.</b> The bands come from general adult data, with IR2 drawing on Schmitz and colleagues. They are guides, not clinical cut-offs, and they are wrong for juniors.</li>
-          <li><b>40 m gaps between labels.</b> The published bands leave holes, for example between 1,960 m and 2,000 m. A distance that falls in a gap is given the lower band.</li>
-          <li><b>Board figures are as reported.</b> Sources sometimes differ by a shuttle, such as West Indies quoted as 19 or 19.1, and boards revise them without notice.</li>
+          <li><b>Adult tables only.</b> The bands come from general adult data, with IR2 drawing on Schmitz and colleagues. They are guides, not clinical cut-offs, and they are wrong for&nbsp;juniors.</li>
+          <li><b>40 m gaps between labels.</b> The published bands leave holes, for example between 1,960 m and 2,000 m. A distance that falls in a gap is given the lower&nbsp;band.</li>
+          <li><b>Board figures are as reported.</b> Sources sometimes differ by a shuttle, such as West Indies quoted as 19 or 19.1, and boards revise them without&nbsp;notice.</li>
         </ul>
       </section>
 
       <section class="ch-yoyo-lim">
         <h4><span class="ch-yoyo-lim-tag">The live test</span></h4>
         <ul role="list">
-          <li><b>Generated tones, not the official track.</b> The timing follows the published speed table, but the sound is synthesised rather than the commercial Yo-Yo recording.</li>
-          <li><b>Two failures in total.</b> That follows Bangsbo's wording. Some coaches instead count two consecutive misses, which gives a slightly different end point.</li>
-          <li><b>It cannot watch the player.</b> Turning short of the line, or standing still in the recovery, is for the coach to call. The tool only keeps time.</li>
+          <li><b>Generated tones, not the official track.</b> The timing follows the published speed table, but the sound is synthesised rather than the commercial Yo-Yo&nbsp;recording.</li>
+          <li><b>Two failures in total.</b> That follows Bangsbo's wording. Some coaches instead count two consecutive misses, which gives a slightly different end&nbsp;point.</li>
+          <li><b>It cannot watch the player.</b> Turning short of the line, or standing still in the recovery, is for the coach to call. The tool only keeps&nbsp;time.</li>
         </ul>
       </section>
 
       <section class="ch-yoyo-lim">
         <h4><span class="ch-yoyo-lim-tag">Your saved data</span></h4>
         <ul role="list">
-          <li><b>One device only.</b> Results never sync. Moving them means exporting a backup and importing it on the other device.</li>
-          <li><b>Browser storage can be cleared.</b> Clearing site data, private browsing or a preview frame will lose them. The tool warns you when storage is unavailable.</li>
+          <li><b>One device only.</b> Results never sync. Moving them means exporting a backup and importing it on the other&nbsp;device.</li>
+          <li><b>Browser storage can be cleared.</b> Clearing site data, private browsing or a preview frame will lose them. The tool warns you when storage is&nbsp;unavailable.</li>
         </ul>
       </section>
 
       <section class="ch-yoyo-lim ch-yoyo-lim-safety">
         <h4><span class="ch-yoyo-lim-tag ch-yoyo-lim-tag-red">Safety</span></h4>
         <ul role="list">
-          <li><b>This is a maximal test.</b> Do not run it if a player is unwell, in pain, dizzy or in distress, and stop if the ground becomes unsafe in heat or rain.</li>
-          <li><b>Juniors need supervision.</b> Age-appropriate supervision, and a target set by their coach rather than an adult benchmark.</li>
-          <li><b>Not medical advice.</b> Anyone returning from injury or illness should be cleared by a qualified physiotherapist or doctor first.</li>
+          <li><b>This is a maximal test.</b> Do not run it if a player is unwell, in pain, dizzy or in distress, and stop if the ground becomes unsafe in heat or&nbsp;rain.</li>
+          <li><b>Juniors need supervision.</b> Age-appropriate supervision, and a target set by their coach rather than an adult&nbsp;benchmark.</li>
+          <li><b>Not medical advice.</b> Anyone returning from injury or illness should be cleared by a qualified physiotherapist or doctor&nbsp;first.</li>
         </ul>
       </section>
     </div>
@@ -2582,21 +2588,21 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <!-- ============================ FAQ ============================ -->
   <section class="ch-yoyo-faq" aria-labelledby="ch-yoyo-faq-heading">
     <h2 id="ch-yoyo-faq-heading">Frequently asked questions</h2>
-    <p class="ch-yoyo-faq-intro">Everything about running the Yo-Yo test, reading the score and where your data goes.</p>
+    <p class="ch-yoyo-faq-intro">Everything about running the Yo-Yo test, reading the score and where your data&nbsp;goes.</p>
 
     <div class="ch-yoyo-faq-list">
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>What is the Yo-Yo test in cricket?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>The Yo-Yo intermittent recovery test measures how well a player repeats high-intensity running with only short recovery — the exact demand of bowling a long spell, running hard between the wickets or chasing to the boundary. The player runs 20 m out and 20 m back in time with beeps that keep getting faster, taking a 10-second jog recovery over 5 m between every shuttle. It ends when they fail to reach the line in time twice.</p>
-          <p>Cricket boards use level 1 (IR1). Level 2 (IR2) starts faster and suits athletes who are already well conditioned.</p>
+          <p>The Yo-Yo intermittent recovery test measures how well a player repeats high-intensity running with only short recovery — the exact demand of bowling a long spell, running hard between the wickets or chasing to the boundary. The player runs 20 m out and 20 m back in time with beeps that keep getting faster, taking a 10-second jog recovery over 5 m between every shuttle. It ends when they fail to reach the line in time&nbsp;twice.</p>
+          <p>Cricket boards use level 1 (IR1). Level 2 (IR2) starts faster and suits athletes who are already well&nbsp;conditioned.</p>
         </div>
       </details>
 
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>How do I set up and run the Yo-Yo test?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>Mark two cone lines 20 m apart, plus a recovery cone 5 m behind the start. You need about 25 m of flat, dry outfield.</p>
+          <p>Mark two cone lines 20 m apart, plus a recovery cone 5 m behind the start. You need about 25 m of flat, dry&nbsp;outfield.</p>
           <div class="ch-yoyo-figure">
             <svg viewBox="0 0 720 190" role="img" aria-label="Course diagram showing a recovery line five metres behind the start line and a turn line twenty metres in front of it.">
               <rect x="0" y="0" width="720" height="190" rx="8" style="fill:var(--diagram-bg)"/>
@@ -2627,84 +2633,84 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             </svg>
           </div>
           <ol class="ch-yoyo-faq-steps">
-            <li>Warm up for 10 to 15 minutes with jogging, mobility and a few build-up strides.</li>
-            <li>Choose Run test to use the built-in beeps and timer, or play verified Yo-Yo IR1 or IR2 audio. Make sure the beeps can be heard at the turn line.</li>
-            <li>Run on the beep: 20 m out, turn with a foot on or over the line, 20 m back.</li>
-            <li>Jog the 10-second recovery out to the 5 m cone and back. No standing still.</li>
-            <li>Call a warning the first time the player misses the line and end the test on the second. Note the last shuttle finished in time.</li>
+            <li>Warm up for 10 to 15 minutes with jogging, mobility and a few build-up&nbsp;strides.</li>
+            <li>Choose Run test to use the built-in beeps and timer, or play verified Yo-Yo IR1 or IR2 audio. Make sure the beeps can be heard at the turn&nbsp;line.</li>
+            <li>Run on the beep: 20 m out, turn with a foot on or over the line, 20 m&nbsp;back.</li>
+            <li>Jog the 10-second recovery out to the 5 m cone and back. No standing&nbsp;still.</li>
+            <li>Call a warning the first time the player misses the line and end the test on the second. Note the last shuttle finished in&nbsp;time.</li>
           </ol>
-          <p>Keep conditions the same each time — same time of day, same surface, similar weather, at least 24 hours after a hard session — or repeat tests are not comparable. This is a maximal test: check readiness with a qualified coach and stop if the player is unwell, in pain or dizzy. Juniors need age-appropriate supervision.</p>
+          <p>Keep conditions the same each time — same time of day, same surface, similar weather, at least 24 hours after a hard session — or repeat tests are not comparable. This is a maximal test: check readiness with a qualified coach and stop if the player is unwell, in pain or dizzy. Juniors need age-appropriate&nbsp;supervision.</p>
         </div>
       </details>
 
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>How is the Yo-Yo score calculated?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>The score is a label, not a decimal. <strong>16.1 means level 16, shuttle 1</strong> — so 16.8 is followed by 17.1, not by 16.9.</p>
-          <p><strong>Score distance = scheduled shuttle number × 40 m.</strong> Use the last successfully completed shuttle in the full test schedule, not just within the final level: 16.1 corresponds to 28 scheduled shuttles or 1,120 m. An earlier warned miss does not subtract from this reported score distance. Recovery jogs are not counted.</p>
-          <p>The IR1 schedule runs 5.1, 9.1, 11.1 to 11.2, 12.1 to 12.3, 13.1 to 13.4, then eight shuttles per level from 14 to 23, topping out at 23.8 or 3,640 m. IR2 runs 11.1, 15.1, 17.1 to 17.2, 18.1 to 18.3, 19.1 to 19.4, then eight per level from 20 to 29, also topping out at 3,640 m.</p>
+          <p>The score is a label, not a decimal. <strong>16.1 means level 16, shuttle 1</strong> — so 16.8 is followed by 17.1, not by&nbsp;16.9.</p>
+          <p><strong>Score distance = scheduled shuttle number × 40 m.</strong> Use the last successfully completed shuttle in the full test schedule, not just within the final level: 16.1 corresponds to 28 scheduled shuttles or 1,120 m. An earlier warned miss does not subtract from this reported score distance. Recovery jogs are not&nbsp;counted.</p>
+          <p>The IR1 schedule runs 5.1, 9.1, 11.1 to 11.2, 12.1 to 12.3, 13.1 to 13.4, then eight shuttles per level from 14 to 23, topping out at 23.8 or 3,640 m. IR2 runs 11.1, 15.1, 17.1 to 17.2, 18.1 to 18.3, 19.1 to 19.4, then eight per level from 20 to 29, also topping out at 3,640&nbsp;m.</p>
         </div>
       </details>
 
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>What is a good Yo-Yo score for a cricketer?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>The two comparisons worth making are a target your coach has set and the player's own earlier results under similar conditions. A single test does not measure every part of cricket fitness.</p>
-          <p><strong>Reference scores, not pass marks.</strong> Widely reported figures for adult men's cricket include 16.1 (1,120 m) and 17.1 (1,440 m), the latter reported for India from 2021. Boards revise these, they do not apply to juniors or to women's cricket, and they are not automatic selection rules. Confirm the current mark with your board or association.</p>
-          <p>The fitness rating bands in the full breakdown come from the Topend Sports and TheYoYoTest.com normative tables, with the IR2 bands drawing on Schmitz and colleagues (2018). Treat them as practical guides rather than validated clinical cut-offs.</p>
+          <p>The two comparisons worth making are a target your coach has set and the player's own earlier results under similar conditions. A single test does not measure every part of cricket&nbsp;fitness.</p>
+          <p><strong>Reference scores, not pass marks.</strong> Widely reported figures for adult men's cricket include 16.1 (1,120 m) and 17.1 (1,440 m), the latter reported for India from 2021. Boards revise these, they do not apply to juniors or to women's cricket, and they are not automatic selection rules. Confirm the current mark with your board or&nbsp;association.</p>
+          <p>The fitness rating bands in the full breakdown come from the Topend Sports and TheYoYoTest.com normative tables, with the IR2 bands drawing on Schmitz and colleagues (2018). Treat them as practical guides rather than validated clinical&nbsp;cut-offs.</p>
         </div>
       </details>
 
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>How is estimated VO<sub>2</sub> max worked out from a Yo-Yo score?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>From the total distance, using the published formulas: IR1 is distance × 0.0084 + 36.4, and IR2 is distance × 0.0136 + 45.3. It is an estimate from a field test, not a laboratory measurement, so use it to track change over time rather than as an absolute figure.</p>
+          <p>From the total distance, using the published formulas: IR1 is distance × 0.0084 + 36.4, and IR2 is distance × 0.0136 + 45.3. It is an estimate from a field test, not a laboratory measurement, so use it to track change over time rather than as an absolute&nbsp;figure.</p>
         </div>
       </details>
 
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>Where are my saved Yo-Yo results kept?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>In this browser on this device. Nothing is sent to a server by this tool and nothing syncs to a CricHeroes account. Anyone using the same browser profile can see them, and clearing site data, switching browsers or using private browsing can remove access.</p>
-          <p>Use download backup to keep a JSON copy, or export CSV to share with a coach. Keep those files secure because they contain player details. If browser storage is blocked or full, the tool warns you and keeps results only while the page stays open.</p>
+          <p>In this browser on this device. Nothing is sent to a server by this tool and nothing syncs to a CricHeroes account. Anyone using the same browser profile can see them, and clearing site data, switching browsers or using private browsing can remove&nbsp;access.</p>
+          <p>Use download backup to keep a JSON copy, or export CSV to share with a coach. Keep those files secure because they contain player details. If browser storage is blocked or full, the tool warns you and keeps results only while the page stays&nbsp;open.</p>
         </div>
       </details>
 
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>Which sources is this Yo-Yo calculator based on?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>The level, shuttle, speed and distance tables and the VO<sub>2</sub> max formulas follow Bangsbo, Iaia and Krustrup (2008), <cite>The Yo-Yo intermittent recovery test: a useful tool for evaluation of physical performance in intermittent sports</cite>, Sports Medicine 38(1), pages 37 to 51.</p>
-          <p>This tool is for training and selection guidance and is not medical advice. Anyone returning from injury or illness should be cleared by a qualified physiotherapist or doctor, and training programmes should be built with a qualified strength and conditioning coach.</p>
+          <p>The level, shuttle, speed and distance tables and the VO<sub>2</sub> max formulas follow Bangsbo, Iaia and Krustrup (2008), <cite>The Yo-Yo intermittent recovery test: a useful tool for evaluation of physical performance in intermittent sports</cite>, Sports Medicine 38(1), pages 37 to&nbsp;51.</p>
+          <p>This tool is for training and selection guidance and is not medical advice. Anyone returning from injury or illness should be cleared by a qualified physiotherapist or doctor, and training programmes should be built with a qualified strength and conditioning&nbsp;coach.</p>
         </div>
       </details>
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>Can a beginner use the Yo-Yo test calculator?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>Yes. Beginners, academy players, club cricketers and professionals can all use it, because the calculator simply converts a completed score into distance and a rating. What changes with standard is the target you compare against, not the maths.</p>
-          <p>If you are new to the test, treat your first result as a baseline rather than a judgement, and compare future tests against it. For juniors, ignore the adult rating band and use a target set by the coach.</p>
+          <p>Yes. Beginners, academy players, club cricketers and professionals can all use it, because the calculator simply converts a completed score into distance and a rating. What changes with standard is the target you compare against, not the&nbsp;maths.</p>
+          <p>If you are new to the test, treat your first result as a baseline rather than a judgement, and compare future tests against it. For juniors, ignore the adult rating band and use a target set by the&nbsp;coach.</p>
         </div>
       </details>
 
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>What is the highest Yo-Yo test score?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>The IR1 table ends at <strong>23.8</strong>, which is 91 scheduled shuttles or 3,640 m. IR2 also ends at 3,640 m, reached at 29.8. In practice almost nobody reaches the end of either table; the highest scores reported in professional sport sit well below it.</p>
+          <p>The IR1 table ends at <strong>23.8</strong>, which is 91 scheduled shuttles or 3,640 m. IR2 also ends at 3,640 m, reached at 29.8. In practice almost nobody reaches the end of either table; the highest scores reported in professional sport sit well below&nbsp;it.</p>
         </div>
       </details>
 
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>Is the Yo-Yo test important for cricket?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>It is useful because the demand matches the sport. Cricket is repeated sprinting with short, uncontrolled recovery — a bowling spell, running between the wickets, chasing to the rope — and that is exactly what the test measures.</p>
-          <p>It is not a complete picture of cricket fitness. It says nothing about strength, throwing, agility or skill under fatigue, so treat it as one measure among several.</p>
+          <p>It is useful because the demand matches the sport. Cricket is repeated sprinting with short, uncontrolled recovery — a bowling spell, running between the wickets, chasing to the rope — and that is exactly what the test&nbsp;measures.</p>
+          <p>It is not a complete picture of cricket fitness. It says nothing about strength, throwing, agility or skill under fatigue, so treat it as one measure among&nbsp;several.</p>
         </div>
       </details>
 
       <details class="ch-yoyo-faq-item" name="ch-yoyo-faq">
         <summary><span>How often should cricketers do the Yo-Yo test?</span><i class="ic ch-yoyo-chev" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
         <div class="ch-yoyo-faq-body">
-          <p>Every four to eight weeks is common. That is long enough for training to show up in the result and short enough to catch a decline, without the fatigue cost of testing maximally too often.</p>
-          <p>Keep the conditions the same each time — same surface, similar time of day and weather, at least 24 hours after a hard session — or the comparison is not meaningful.</p>
+          <p>Every four to eight weeks is common. That is long enough for training to show up in the result and short enough to catch a decline, without the fatigue cost of testing maximally too&nbsp;often.</p>
+          <p>Keep the conditions the same each time — same surface, similar time of day and weather, at least 24 hours after a hard session — or the comparison is not&nbsp;meaningful.</p>
         </div>
       </details>
 

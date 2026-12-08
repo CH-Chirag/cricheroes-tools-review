@@ -821,6 +821,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
            --bg-toast, --chart-seg-*, --health-*) keep their light values on purpose.
            The PDF export (jsPDF) keeps its own fixed print colours. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-wrap) { text-wrap: pretty; }
+:is(#ch-wrap) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1418,7 +1424,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div class="tbp-hero-text">
       <img src="https://blog.cricheroes.com/wp-content/uploads/2024/06/logo-new-1.png" alt="CricHeroes">
       <h2>Tournament budget planner</h2>
-      <p class="tbp-hero-lead">Plan your cricket tournament's income, expenses and entry fee with CricHeroes</p>
+      <p class="tbp-hero-lead">Plan your cricket tournament's income, expenses and entry fee with&nbsp;CricHeroes</p>
       </div>
       <svg class="tbp-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: income bars standing taller than expense bars across three tournaments, leaving a 20% margin">
         <rect class="tbp-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -1571,7 +1577,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <div>
             <label class="ch-lbl" for="otherStaff">Other staff total cost</label>
             <input type="number" id="otherStaff" class="ch-inp calc" placeholder="e.g. 1500" min="0" inputmode="decimal" data-vf="0">
-            <span class="ch-hint">e.g. security, ground staff, volunteers</span>
+            <span class="ch-hint">e.g. security, ground staff,&nbsp;volunteers</span>
           </div>
           <div class="ch-officials-total-row">
             <span class="ch-officials-total-lbl">Officials &amp; staff total</span>
@@ -1635,7 +1641,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
                   <div class="ch-ttp-row"><span class="ch-ttp-lbl">Formula</span><span class="ch-ttp-val">(expenses − other) ÷ fee</span></div>
                   <div class="ch-ttp-sep"></div>
                   <div class="ch-ttp-answer"><span class="ch-ttp-answer-lbl">Teams needed</span><span class="ch-ttp-answer-val" id="ttBreakCalc">—<span class="ch-ttp-answer-unit"> teams</span></span></div>
-                  <p class="ch-ttp-desc">The minimum number of teams whose entry fees, together with sponsorship and other income, cover all expenses.</p>
+                  <p class="ch-ttp-desc">The minimum number of teams whose entry fees, together with sponsorship and other income, cover all&nbsp;expenses.</p>
                 </div>
               </span>
             </span>
@@ -1668,7 +1674,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
                   <div class="ch-ttp-row"><span class="ch-ttp-lbl">Formula</span><span class="ch-ttp-val">(profit ÷ expenses) × 100</span></div>
                   <div class="ch-ttp-sep"></div>
                   <div class="ch-ttp-answer"><span class="ch-ttp-answer-lbl">ROI</span><span class="ch-ttp-answer-val" id="ttRoiCalc">—<span class="ch-ttp-answer-unit">%</span></span></div>
-                  <p class="ch-ttp-desc">Return on every unit of money spent. Positive = profit. Negative = loss.</p>
+                  <p class="ch-ttp-desc">Return on every unit of money spent. Positive = profit. Negative =&nbsp;loss.</p>
                 </div>
               </span>
             </span>

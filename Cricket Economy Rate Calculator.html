@@ -795,6 +795,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
          Static tokens (--label-static-white, --btn-label-primary-prominent,
          --store-badge-bg) keep their light values on purpose. */
 
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#er-hero, #er-container, #er-content) { text-wrap: pretty; }
+:is(#er-hero, #er-container, #er-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -1978,7 +1984,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     <header id="er-hero">
       <div class="er-hero-text">
         <h1>Cricket economy rate calculator</h1>
-        <p class="er-hero-lead">Calculate economy rate instantly with CricHeroes</p>
+        <p class="er-hero-lead">Calculate economy rate instantly with&nbsp;CricHeroes</p>
       </div>
       <svg class="er-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: bars showing the runs a bowler concedes in each over, with a dashed line marking the economy rate">
         <rect class="er-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -2073,7 +2079,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </div>
       <div id="error-message" role="alert"><i class="ic er-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span class="er-error-text">Please enter valid values for all fields.</span></div>
       <div class="other-tools">
-        <p>More tools for cricketers</p>
+        <p>More tools for&nbsp;cricketers</p>
         <div>
         <a href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noreferrer noopener">
           Strike Rate Calculator
@@ -2088,11 +2094,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div id="er-content">
       <article class="er-prose">
         <h2 id="what">What is economy rate in cricket?</h2>
-        <p>Economy Rate in cricket shows how many runs a bowler gives away per over. It highlights how effective a bowler is at controlling the scoring. A lower economy rate means the bowler is tough to score against, while a higher economy rate suggests the batter is finding runs easily.</p>
-        <p>For any bowler, captain, or fan, the economy rate is a simple yet powerful number that tells the story of bowling performance in a match.</p>
+        <p>Economy Rate in cricket shows how many runs a bowler gives away per over. It highlights how effective a bowler is at controlling the scoring. A lower economy rate means the bowler is tough to score against, while a higher economy rate suggests the batter is finding runs&nbsp;easily.</p>
+        <p>For any bowler, captain, or fan, the economy rate is a simple yet powerful number that tells the story of bowling performance in a&nbsp;match.</p>
 
         <h2 id="how">How to calculate economy rate?</h2>
-        <p>The formula to calculate economy rate is straightforward:</p>
+        <p>The formula to calculate economy rate is&nbsp;straightforward:</p>
         <div class="er-formula" role="img" aria-label="Economy rate equals runs conceded divided by overs bowled">
           <span class="er-formula-term">Economy rate</span><span>=</span>
           <span class="er-frac"><span>Runs conceded</span><span>Overs bowled</span></span>
@@ -2100,43 +2106,43 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
         <h3>Components of the calculation:</h3>
         <ul>
-          <li><strong>Runs conceded:</strong> the total runs given by the bowler.</li>
-          <li><strong>Overs bowled:</strong> the overs delivered, including partial overs (e.g., 3.4 overs).</li>
+          <li><strong>Runs conceded:</strong> the total runs given by the&nbsp;bowler.</li>
+          <li><strong>Overs bowled:</strong> the overs delivered, including partial overs (e.g., 3.4&nbsp;overs).</li>
         </ul>
 
 
         <h2 id="importance">Why is economy rate important in cricket?</h2>
         <ul>
-          <li><strong>Performance indicator:</strong> helps judge how well a bowler is containing runs.</li>
-          <li><strong>Captain’s choice:</strong> assists captains in deciding bowling changes and field placements.</li>
-          <li><strong>Match impact:</strong> can shift momentum—economical spells build pressure on batters.</li>
-          <li><strong>Fan understanding:</strong> makes it easier for viewers to compare bowlers’ effectiveness.</li>
+          <li><strong>Performance indicator:</strong> helps judge how well a bowler is containing&nbsp;runs.</li>
+          <li><strong>Captain’s choice:</strong> assists captains in deciding bowling changes and field&nbsp;placements.</li>
+          <li><strong>Match impact:</strong> can shift momentum—economical spells build pressure on&nbsp;batters.</li>
+          <li><strong>Fan understanding:</strong> makes it easier for viewers to compare bowlers’&nbsp;effectiveness.</li>
         </ul>
 
         <h2 id="works">How does our economy rate calculator work?</h2>
-        <p>Our calculator takes the runs conceded and overs bowled, and instantly shows the bowler’s economy rate. With just two inputs, you’ll quickly see:</p>
+        <p>Our calculator takes the runs conceded and overs bowled, and instantly shows the bowler’s economy rate. With just two inputs, you’ll quickly&nbsp;see:</p>
         <ul>
-          <li>Economy rate per over</li>
-          <li>How efficient the bowler has been</li>
-          <li>A clear view of their role in the match</li>
+          <li>Economy rate per&nbsp;over</li>
+          <li>How efficient the bowler has&nbsp;been</li>
+          <li>A clear view of their role in the&nbsp;match</li>
         </ul>
 
         <h2 id="benefits">Benefits of using our economy rate calculator</h2>
         <ul>
-          <li><strong>Quick and easy:</strong> enter two numbers, get instant results.</li>
-          <li><strong>Accurate:</strong> works with decimal overs for precise calculations.</li>
-          <li><strong>Real-time use:</strong> perfect during live matches.</li>
-          <li><strong>Comparisons made simple:</strong> quickly compare bowlers in the same match.</li>
-          <li><strong>Saves time:</strong> no manual math required.</li>
+          <li><strong>Quick and easy:</strong> enter two numbers, get instant&nbsp;results.</li>
+          <li><strong>Accurate:</strong> works with decimal overs for precise&nbsp;calculations.</li>
+          <li><strong>Real-time use:</strong> perfect during live&nbsp;matches.</li>
+          <li><strong>Comparisons made simple:</strong> quickly compare bowlers in the same&nbsp;match.</li>
+          <li><strong>Saves time:</strong> no manual math&nbsp;required.</li>
         </ul>
 
         <h2 id="levels">Understanding economy rate levels</h2>
         <ul>
-          <li><strong>Excellent (≤ 4.0):</strong> bowler is extremely hard to score against.</li>
-          <li><strong>Good (4.1 – 6.0):</strong> restricts flow of runs, builds steady pressure.</li>
-          <li><strong>Average (6.1 – 8.0):</strong> allows singles and the odd boundary, manageable.</li>
-          <li><strong>Expensive (8.1 – 10.0):</strong> conceding frequent runs, pressure rising.</li>
-          <li><strong>Very expensive (&gt; 10.0):</strong> bowler is leaking runs, batter fully dominating.</li>
+          <li><strong>Excellent (≤ 4.0):</strong> bowler is extremely hard to score&nbsp;against.</li>
+          <li><strong>Good (4.1 – 6.0):</strong> restricts flow of runs, builds steady&nbsp;pressure.</li>
+          <li><strong>Average (6.1 – 8.0):</strong> allows singles and the odd boundary,&nbsp;manageable.</li>
+          <li><strong>Expensive (8.1 – 10.0):</strong> conceding frequent runs, pressure&nbsp;rising.</li>
+          <li><strong>Very expensive (&gt; 10.0):</strong> bowler is leaking runs, batter fully&nbsp;dominating.</li>
         </ul>
       </article>
 
@@ -2145,30 +2151,30 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="er-faq">
           <details>
             <summary>What is considered a good economy rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="er-faq-a">In T20s, below 7 runs per over is generally good. In ODIs, under 5 runs per over is strong.</p>
+            <p class="er-faq-a">In T20s, below 7 runs per over is generally good. In ODIs, under 5 runs per over is&nbsp;strong.</p>
           </details>
           <details>
             <summary>How do partial overs affect economy rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="er-faq-a">Partial overs are converted to decimals. For example, 3.4 overs = 3.67 overs (4 balls = 0.67 of an over).</p>
+            <p class="er-faq-a">Partial overs are converted to decimals. For example, 3.4 overs = 3.67 overs (4 balls = 0.67 of an&nbsp;over).</p>
           </details>
           <details>
             <summary>Why is economy rate important in T20 cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="er-faq-a">Because every run matters in short formats. A bowler who keeps the economy low is as valuable as a wicket-taker.</p>
+            <p class="er-faq-a">Because every run matters in short formats. A bowler who keeps the economy low is as valuable as a&nbsp;wicket-taker.</p>
           </details>
           <details>
             <summary>Can a bowler be economical without taking wickets?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="er-faq-a">Yes. A bowler’s economy shows how many runs they concede, not wickets taken. They may control runs even without dismissals.</p>
+            <p class="er-faq-a">Yes. A bowler’s economy shows how many runs they concede, not wickets taken. They may control runs even without&nbsp;dismissals.</p>
           </details>
           <details>
             <summary>What is the difference between economy rate and bowling strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
             <ul class="er-faq-list">
-              <li><strong>Economy rate:</strong> runs conceded per over.</li>
-              <li><strong>Bowling strike rate:</strong> balls bowled per wicket.</li>
+              <li><strong>Economy rate:</strong> runs conceded per&nbsp;over.</li>
+              <li><strong>Bowling strike rate:</strong> balls bowled per&nbsp;wicket.</li>
             </ul>
           </details>
           <details>
             <summary>Do spinners or fast bowlers usually have better economy rates?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-            <p class="er-faq-a">Spinners often have better economy rates in limited overs cricket because they rely on control and variation. Fast bowlers can sometimes be more expensive due to pace, but effective ones balance both.</p>
+            <p class="er-faq-a">Spinners often have better economy rates in limited overs cricket because they rely on control and variation. Fast bowlers can sometimes be more expensive due to pace, but effective ones balance&nbsp;both.</p>
           </details>
         </div>
       </section>
