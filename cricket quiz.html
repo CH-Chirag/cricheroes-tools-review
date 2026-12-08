@@ -1075,22 +1075,25 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   margin: calc(-1 * var(--sp-8)) 0 0;
   padding: 0;
 }
-/* Welcome top · heading on the left, certificate nudge on the right; they stack when there's no room */
+/* Welcome top · heading and line first, certificate nudge below at full width. Side by side (review, 8 Dec 2026)
+   each half was too narrow: the heading, the line and the nudge all broke onto a second line. */
 #ch-quiz-module-root .ch-welcome-top {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sp-16) var(--sp-24);
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sp-16);
 }
 #ch-quiz-module-root .ch-welcome-text {
-  flex: 1 1 280px;
+  flex: none;
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--sp-4);
 }
 #ch-quiz-module-root .ch-welcome-text .ch-subtitle { margin: 0; }
-#ch-quiz-module-root .ch-welcome-top .ch-usp-banner { flex: 1 1 320px; width: auto; }
+/* no single word left alone on the last line when the text has to wrap (phones) */
+#ch-quiz-module-root .ch-welcome-top :is(.ch-title, .ch-subtitle, .ch-usp-desc) { text-wrap: balance; }
+#ch-quiz-module-root .ch-welcome-top .ch-usp-banner { flex: none; width: auto; }
 /* Certificate nudge · tonal teal */
 #ch-quiz-module-root .ch-usp-banner {
   width: 100%;
@@ -1104,7 +1107,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   text-align: left;
   gap: var(--sp-12);
 }
-#ch-quiz-module-root .ch-usp-icon { display: inline-flex; flex: none; color: var(--label-secondary-high); }
+#ch-quiz-module-root .ch-usp-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-sm); background-color: var(--fill-secondary-low); color: var(--label-secondary-high); }
 #ch-quiz-module-root .ch-usp-icon .ic { width: 24px; height: 24px; }
 /* Library icons (DS 2.0 section 15) */
 #ch-quiz-module-root .ic, #quiz-content .ic { display: inline-flex; flex: none; color: inherit; }
