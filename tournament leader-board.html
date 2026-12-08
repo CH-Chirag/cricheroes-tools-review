@@ -1,0 +1,1344 @@
+<style>
+  /* ===== WordPress post fit (applies only inside the blog's .entry-content) =====
+     The theme's article card already pads the page, so the tool blocks use its
+     full width, and the theme's ".entry-content h2" style (red bar, padding,
+     Ubuntu font, margins) is kept off the tool's own headings.
+     The CricHeroes banner WordPress adds (#chnNudge) keeps its own styling.
+     (":is(..., #ch-wp-fit-x)" only raises specificity; that id is never used.) */
+  .entry-content > :is([id]:not(script):not(style):not(link), #ch-wp-fit-x) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(h1, h2, h3, h4, h5, h6):not(:where(#chnNudge *)) {
+    border-left: 0;
+    padding-left: 0;
+    margin: revert;
+    font-family: inherit;
+    font-size: revert;
+    font-weight: revert;
+    line-height: revert;
+    color: revert;
+  }
+  /* The theme forces 1.5em under every list and 1em above a paragraph after a
+     list (both !important), on top of the tool's own 20px gap. Every tool sets
+     its own list bottom margin to 0, so cancel the theme's extra space. */
+  .entry-content > [id] :is(ul, ol):not(:where(#chnNudge *)) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(ul, ol) + p:not(:where(#chnNudge *, #ch-yoyo *)) { margin-top: 0 !important; }
+  .entry-content > [id] .wp-block-image figure { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .entry-content > [id] .wp-block-image :is(a, img) { max-width: 100%; height: auto; }
+  .entry-content > #ch-tool-challenge > .container > :first-child { margin-top: 0 !important; }
+  /* Same outer box on every page: these tools wrap their content one level
+     deeper with their own side margins / top gap, so they started narrower or
+     lower than the rest. */
+  .entry-content > #ch-tool-calculators > main.wrap,
+  .entry-content > #ch-tool-winprob-wrap > #ch-tool-winprob { margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .entry-content > #cricket-toss-pro > .content-layer > .header-section:first-child { margin-top: 0 !important; }
+  /* Schedule Maker loads Tailwind, whose .container rule also hits the theme's
+     ".site.container" wrapper and widens the whole blog layout. Keep the theme's width. */
+  .site.grid-container.container { max-width: 1200px; }
+/* Dropdowns: no browser arrow; the icon library's right-arrow (16px, turned down) sits on the right.
+   It is a background image, so it keeps one fixed colour (same as the win probability calculator). */
+#ch-tool-qscore#ch-tool-qscore select {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  padding-right: 40px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='255.17 819.16 12.84 12.84' fill='none'%3E%3Cg fill='rgba(11,11,11,.6)' transform='rotate(90 261.590 825.580)'%3E%3Cpath d='M259.705 822.113C259.846 821.943 260.099 821.92 260.27 822.062H260.27C260.271 822.062 260.271 822.063 260.272 822.063C260.274 822.065 260.276 822.067 260.279 822.07C260.285 822.075 260.295 822.082 260.306 822.092C260.33 822.112 260.365 822.142 260.409 822.179C260.498 822.254 260.624 822.362 260.776 822.492C261.079 822.753 261.483 823.107 261.889 823.478C262.293 823.848 262.703 824.241 263.016 824.58C263.171 824.748 263.31 824.911 263.412 825.056C263.463 825.129 263.512 825.206 263.549 825.282C263.582 825.351 263.624 825.458 263.624 825.58C263.624 825.702 263.582 825.809 263.549 825.878C263.512 825.954 263.463 826.031 263.412 826.103C263.31 826.249 263.171 826.412 263.016 826.58C262.703 826.918 262.293 827.312 261.889 827.682C261.483 828.053 261.079 828.407 260.776 828.668C260.624 828.798 260.498 828.906 260.409 828.98C260.365 829.018 260.33 829.047 260.306 829.067C260.295 829.077 260.285 829.085 260.279 829.09C260.276 829.093 260.274 829.095 260.272 829.096C260.271 829.097 260.271 829.098 260.27 829.098H260.27C260.099 829.24 259.846 829.217 259.705 829.047C259.563 828.877 259.586 828.623 259.756 828.481C259.757 828.481 259.757 828.48 259.758 828.48C259.759 828.478 259.762 828.477 259.765 828.474C259.771 828.469 259.779 828.462 259.791 828.452C259.814 828.433 259.848 828.404 259.892 828.368C259.979 828.294 260.103 828.188 260.252 828.06C260.551 827.802 260.949 827.455 261.346 827.091C261.745 826.726 262.137 826.35 262.426 826.036C262.572 825.878 262.684 825.745 262.757 825.641C262.773 825.618 262.783 825.597 262.794 825.58C262.783 825.563 262.773 825.542 262.757 825.519C262.684 825.415 262.572 825.282 262.426 825.124C262.137 824.81 261.745 824.434 261.346 824.069C260.949 823.705 260.551 823.358 260.252 823.1C260.103 822.972 259.979 822.866 259.892 822.792C259.848 822.756 259.814 822.727 259.791 822.708C259.779 822.698 259.771 822.691 259.765 822.686C259.762 822.683 259.759 822.681 259.758 822.68L259.755 822.678C259.586 822.536 259.563 822.283 259.705 822.113Z'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px 16px !important;
+  cursor: pointer;
+}
+</style>
+<!-- CricHeroes Tool: Tournament quality score leaderboard (auto month tabs) -->
+
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   CH Web Design System tokens (scoped to the tool so they
+   never clash with the page's own :root tokens)
+   ========================================================= */
+#ch-tool-qscore {
+  /* Tier 1 · foundations */
+  --brand-black: #0B0B0B;
+  --brand-primary-70: #8C151C;
+  --brand-secondary-60: #157975;
+  --rgb-primary: 226 28 40;
+  --rgb-secondary: 24 149 143;
+  --rgb-grey: 142 142 147;
+  --rgb-black: 11 11 11;
+  --rgb-white: 254 255 255;
+
+  /* Tier 2 · surfaces */
+  --bg-primary: #FEFFFF;
+  --bg-secondary: #F2F2F7;
+  --bg-primary-elevated: #FEFFFF;
+
+  /* Tier 2 · labels (text-safe steps only) */
+  --label-grey-high: rgb(var(--rgb-black) / 1);
+  --label-grey-medium: rgb(var(--rgb-black) / 0.60);
+  --label-primary-high: rgb(var(--rgb-primary) / 1);
+  --label-secondary-high: rgb(var(--rgb-secondary) / 1);
+  --label-static-white: rgb(var(--rgb-white) / 1);
+
+  /* Tier 2 · fills */
+  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+  --fill-secondary-prominent: rgb(var(--rgb-secondary) / 1);
+  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08);
+
+  /* Tier 2 · feedback */
+  --feedback-error-label: var(--brand-primary-70);
+  --feedback-icon-error: rgb(var(--rgb-primary) / 1);
+  --feedback-overlay-error: rgb(var(--rgb-primary) / 0.18);
+
+  /* Tier 3 · buttons */
+  --btn-bg-primary-prominent: rgb(var(--rgb-secondary));
+  --btn-bg-primary-hover: var(--brand-secondary-60);
+  --btn-bg-primary-disable: rgb(var(--rgb-secondary) / 0.20);
+  --btn-label-primary-prominent: rgb(var(--rgb-white));
+  --btn-label-primary-text-prominent: rgb(var(--rgb-secondary));
+  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.12);
+  --btn-bg-grey-hover: rgb(var(--rgb-grey) / 0.20);
+  --btn-label-grey-prominent: rgb(var(--rgb-black));
+
+  /* Tier 3 · icons */
+  --icon-grey-prominent: rgb(var(--rgb-black));
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+  --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-xs: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing (4pt grid) */
+  --sp-2: 2px;
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-40: 40px;
+  --sp-48: 48px;
+  --container-standard: 1040px;
+
+  /* Type */
+  --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ch-font-headline-lg: 40px;
+  --ch-font-headline-md: 32px;
+  --ch-font-headline-sm: 28px;
+  --ch-font-title-lg: 24px;
+  --ch-font-title-md: 20px;
+  --ch-font-title-sm: 18px;
+  --ch-font-body-lg: 18px;
+  --ch-font-body-md: 16px;
+  --ch-font-body-sm: 14px;
+  --ch-font-label-lg: 16px;
+  --ch-font-label-md: 14px;
+  --ch-font-label-sm: 12px;
+
+  color-scheme: light;
+}
+
+      /* Dark theme (ready, not active). Every colour on this page comes from the
+         tokens above, so a dark theme only has to redefine them, e.g.
+           html[data-theme="dark"] :is(#ch-tool-qscore) {
+             color-scheme: dark;
+             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
+             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
+             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
+           }
+         Values come from the CricHeroes design team (no dark palette exists yet).
+         Static tokens (--label-static-white, --btn-label-primary-prominent,
+         --store-badge-bg) keep their light values on purpose. */
+#ch-tool-qscore,
+#ch-tool-qscore * {
+  box-sizing: border-box;
+}
+
+/* Page block · no backdrop; the hero and every section below are bordered white cards */
+#ch-tool-qscore {
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-md);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--label-grey-high);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  width: calc(100% - (2 * var(--sp-32)));
+  max-width: var(--container-standard);
+  margin: var(--sp-24) auto;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero · the tool's existing header restyled as the approved hero card (white parabola at 35%) */
+#ch-tool-qscore .ch-qscore-header {
+  --parabola-img: url("data:image/webp;base64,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");
+  --parabola-opacity: var(--hero-parabola-opacity, 0.35);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+  padding: var(--sp-40) var(--sp-32);
+  border: 1px solid var(--hero-border, var(--fill-grey-low));
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-24);
+  font-family: var(--font-primary);
+  color: var(--label-grey-high);
+  text-align: left;
+  background: none;
+  background-color: var(--hero-bg, var(--bg-primary));
+}
+#ch-tool-qscore .ch-qscore-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: var(--parabola-img);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--parabola-opacity);
+  pointer-events: none;
+}
+#ch-tool-qscore .ch-qscore-header::after { content: none; }
+#ch-tool-qscore .ch-qscore-header .qs-ds-hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+#ch-tool-qscore .ch-qscore-header h1 {
+  position: static;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-headline-md) !important;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  text-align: left;
+  color: var(--label-grey-high);
+}
+#ch-tool-qscore .ch-qscore-header .qs-ds-hero-text > p {
+  position: static;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-lg);
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  color: var(--label-grey-medium);
+}
+#ch-tool-qscore .ch-qscore-header .qs-ds-hero-text > p a { color: var(--label-secondary-high); font-weight: 500; text-decoration: none; }
+#ch-tool-qscore .ch-qscore-header .qs-ds-hero-text > p a:hover { color: var(--btn-bg-primary-hover); text-decoration: underline; }
+#ch-tool-qscore .ch-qscore-header .qs-ds-hero-text > p a:focus-visible { outline: none; border-radius: var(--radius-xs); box-shadow: var(--focus-ring); }
+
+/* Hero illustration */
+.qs-ds-hero-art { flex-shrink: 0; width: 240px; height: auto; display: block; font-family: var(--font-primary); }
+.qs-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+.qs-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+.qs-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+.qs-ds-art-panel { fill: var(--fill-grey-muted); }
+.qs-ds-art-tonal { fill: var(--fill-secondary-muted); }
+.qs-ds-art-teal { fill: var(--fill-secondary-prominent); }
+.qs-ds-art-grey { fill: var(--fill-grey-high); }
+.qs-ds-art-line { fill: none; stroke: var(--fill-secondary-prominent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.qs-ds-art-outline { fill: var(--fill-secondary-muted); stroke: var(--fill-secondary-prominent); stroke-width: 1.5; }
+.qs-ds-art-chip { fill: var(--fill-secondary-muted); }
+.qs-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+.qs-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+.qs-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+.qs-ds-art-num { font-size: 12px; font-weight: 700; fill: var(--label-secondary-high); text-anchor: middle; }
+
+@media (max-width: 599px) {
+  #ch-tool-qscore .ch-qscore-header {
+    padding: var(--sp-32) var(--sp-20);
+    gap: var(--sp-16);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #ch-tool-qscore .ch-qscore-header .qs-ds-hero-art { width: 100%; max-width: 320px; }
+  #ch-tool-qscore .ch-qscore-header h1 { font-size: var(--ch-font-headline-sm) !important; }
+  #ch-tool-qscore .ch-qscore-header .qs-ds-hero-text > p { font-size: var(--ch-font-body-md); }
+}
+
+/* How ranking works · bordered card */
+#ch-tool-qscore .ch-qscore-explain {
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--bg-primary-elevated);
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  padding: var(--sp-24);
+}
+#ch-tool-qscore .ch-qscore-explain h3 {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-title-md);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--label-grey-high);
+}
+#ch-tool-qscore .ch-qscore-explain-body {
+  padding: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#ch-tool-qscore .ch-qscore-explain-intro {
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-sm);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--label-grey-medium);
+  margin: var(--sp-4) 0 var(--sp-8);
+  padding: 0;
+  display: inline-flex;
+  width: 100%;
+}
+#ch-tool-qscore .ch-qscore-crit-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  padding: var(--sp-12) 0;
+  border-bottom: 1px solid var(--fill-grey-low);
+  width: calc(50% - var(--sp-12));
+}
+#ch-tool-qscore .ch-qscore-crit-row:last-of-type { border-bottom: 0; }
+#ch-tool-qscore .ch-qscore-crit-text { flex: 1 1 auto; min-width: 0; }
+#ch-tool-qscore .ch-qscore-crit-name {
+  font-size: var(--ch-font-body-md);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--label-grey-high);
+}
+#ch-tool-qscore .ch-qscore-crit-desc {
+  font-size: var(--ch-font-body-sm);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--label-grey-medium);
+  margin-top: var(--sp-2);
+}
+#ch-tool-qscore .ch-qscore-crit-pct {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 56px;
+  padding: 0 var(--sp-12);
+  background-color: var(--fill-secondary-muted);
+  color: var(--label-secondary-high);
+  font-size: var(--ch-font-label-md);
+  font-weight: 600;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+#ch-tool-qscore .ch-qscore-explain-foot {
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-sm);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--label-grey-high);
+  margin: var(--sp-12) 0 0;
+  padding: 0;
+  display: inline-flex;
+  width: 100%;
+}
+
+/* Stat tiles · tonal teal result panels */
+#ch-tool-qscore .ch-qscore-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-16);
+  margin: 0;
+}
+#ch-tool-qscore .ch-qscore-stat {
+  min-width: 0;
+  background-color: var(--fill-secondary-muted);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  padding: var(--sp-20) var(--sp-16);
+  text-align: center;
+}
+#ch-tool-qscore .ch-qscore-stat .ch-num {
+  font-size: var(--ch-font-title-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 32px;
+  color: var(--label-grey-high);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#ch-tool-qscore .ch-qscore-stat .ch-lbl {
+  font-size: var(--ch-font-body-sm);
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--label-grey-medium);
+  margin-top: var(--sp-4);
+}
+
+/* Last updated */
+#ch-tool-qscore .ch-qscore-updatebar {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: var(--ch-font-body-sm);
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--label-grey-medium);
+}
+#ch-tool-qscore .ch-qscore-updatebar b { font-weight: 600; color: var(--label-grey-high); }
+
+/* Section heading */
+#ch-tool-qscore .ch-qscore-prompt {
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-title-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--label-grey-high);
+  margin: var(--sp-16) 0 0;
+  padding: 0;
+}
+
+/* Sticky search · opaque so rows scroll underneath it */
+#ch-tool-qscore .ch-qscore-searchsticky {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--bg-primary);
+  padding: var(--sp-8) 0;
+  margin: calc(-1 * var(--sp-8)) 0;
+  border: 0;
+}
+#ch-tool-qscore .ch-qscore-search-wrap { position: relative; width: 100%; }
+#ch-tool-qscore .ch-qscore-search-icon {
+  position: absolute;
+  left: var(--sp-16);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  stroke: var(--label-grey-medium);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#ch-tool-qscore .ch-qscore-search {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0 var(--sp-16) 0 var(--sp-48);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-md);
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--label-grey-high);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--fill-grey-high);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#ch-tool-qscore .ch-qscore-search::placeholder { color: var(--label-grey-medium); font-weight: 400; opacity: 1; }
+#ch-tool-qscore .ch-qscore-search:focus {
+  border-color: var(--fill-secondary-prominent);
+  outline: none;
+  box-shadow: var(--focus-ring-input);
+}
+
+/* Filters · inset panel */
+#ch-tool-qscore .ch-qscore-filterbar {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--sp-16);
+  margin: 0;
+  padding: var(--sp-16);
+  background-color: var(--fill-grey-muted);
+  border-radius: var(--radius-md);
+}
+#ch-tool-qscore .ch-city,
+#ch-tool-qscore .ch-month { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-8); flex: 1 1 240px; max-width: 320px; min-width: 0; }
+#ch-tool-qscore .ch-month { display: none; }
+#ch-tool-qscore .ch-month.ch-show { display: flex; }
+/* Field label · 14px/500, sentence case */
+#ch-tool-qscore .ch-qscore-filterlabel {
+  display: block;
+  margin: 0;
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--label-grey-high);
+  white-space: nowrap;
+}
+#ch-tool-qscore .ch-qscore-cityfield {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+#ch-tool-qscore .ch-qscore-cityselect {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0 var(--sp-40) 0 var(--sp-16);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-md);
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--label-grey-high);
+  background-color: var(--bg-primary);
+  background-image: none;
+  border: 1px solid var(--fill-grey-high);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  filter: none;
+  text-overflow: ellipsis;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#ch-tool-qscore .ch-qscore-cityselect:focus {
+  outline: none;
+  border-color: var(--fill-secondary-prominent);
+  box-shadow: var(--focus-ring-input);
+}
+#ch-tool-qscore .ch-qscore-cityfield.ch-active .ch-qscore-cityselect {
+  color: var(--label-grey-high);
+  font-weight: 500;
+}
+
+/* Meta */
+#ch-tool-qscore .ch-qscore-meta {
+  margin: 0 0 0 auto;
+  align-self: center;
+  font-size: var(--ch-font-body-sm);
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--label-grey-medium);
+}
+
+/* Status */
+#ch-tool-qscore .ch-qscore-status {
+  font-size: var(--ch-font-body-sm);
+  font-weight: 500;
+  line-height: 20px;
+  padding: var(--sp-12) var(--sp-16);
+  border-radius: var(--radius-sm);
+  margin: 0;
+  display: none;
+}
+#ch-tool-qscore .ch-qscore-status.ch-info { display: block; background-color: var(--fill-secondary-muted); color: var(--label-grey-high); }
+#ch-tool-qscore .ch-qscore-status.ch-error { display: block; background-color: var(--feedback-overlay-error); color: var(--feedback-error-label); }
+#ch-tool-qscore .ch-qscore-link { color: var(--label-secondary-high); text-decoration: underline; font-weight: 500; }
+#ch-tool-qscore .ch-qscore-link:hover { color: var(--btn-bg-primary-hover); }
+
+/* Board · bordered card */
+#ch-tool-qscore .ch-qscore-board {
+  background-color: var(--bg-primary-elevated);
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  overflow: hidden;
+}
+/* Table header · the one place uppercase stays */
+#ch-tool-qscore .ch-qscore-listhead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  background-color: var(--fill-grey-muted);
+  padding: var(--sp-12) var(--sp-24);
+  font-size: var(--ch-font-label-sm);
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--label-grey-medium);
+  border-bottom: 1px solid var(--fill-grey-low);
+}
+#ch-tool-qscore .ch-qscore-listhead .ch-h-sr { flex: 0 0 auto; width: 48px; text-align: center; }
+#ch-tool-qscore .ch-qscore-listhead .ch-h-name { flex: 1 1 auto; min-width: 0; }
+#ch-tool-qscore .ch-qscore-listhead .ch-h-score { flex: 0 0 auto; min-width: 96px; text-align: right; }
+
+#ch-tool-qscore .ch-qscore-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  padding: var(--sp-16) var(--sp-24);
+  border-bottom: 1px solid var(--fill-grey-low);
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+#ch-tool-qscore .ch-qscore-row:last-child { border-bottom: 0; }
+#ch-tool-qscore .ch-qscore-row:hover { background-color: var(--fill-grey-muted); }
+
+/* Rank cell */
+#ch-tool-qscore .ch-qscore-rankcell {
+  flex: 0 0 auto;
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+#ch-tool-qscore .ch-qscore-rank-num {
+  font-weight: 600;
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  color: var(--label-grey-medium);
+  font-variant-numeric: tabular-nums;
+}
+#ch-tool-qscore .ch-qscore-medal {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+/* Top three · tonal teal */
+#ch-tool-qscore .ch-medal-1,
+#ch-tool-qscore .ch-medal-2,
+#ch-tool-qscore .ch-medal-3 { background-color: var(--fill-secondary-muted); color: var(--label-secondary-high); }
+
+/* Info */
+#ch-tool-qscore .ch-qscore-info { flex: 1 1 auto; min-width: 0; }
+#ch-tool-qscore .ch-qscore-line1 {
+  font-size: var(--ch-font-body-md);
+  font-weight: 600;
+  color: var(--label-grey-high);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#ch-tool-qscore .ch-qscore-line2 {
+  font-size: var(--ch-font-body-sm);
+  margin-top: var(--sp-2);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--label-grey-medium);
+}
+#ch-tool-qscore .ch-qscore-org { color: var(--label-grey-medium); font-weight: 500; }
+#ch-tool-qscore .ch-qscore-dot { color: var(--label-grey-medium); margin: 0 var(--sp-4); }
+#ch-tool-qscore .ch-qscore-city2 { color: var(--label-grey-medium); font-weight: 400; display: inline-flex; align-items: center; }
+#ch-tool-qscore .ch-qscore-pin {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin-right: var(--sp-4);
+  stroke: var(--label-grey-medium);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Score · numeric cell, right-aligned */
+#ch-tool-qscore .ch-qscore-score-chip {
+  flex: 0 0 auto;
+  min-width: 96px;
+  text-align: right;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: var(--ch-font-title-md);
+  line-height: 24px;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+#ch-tool-qscore .ch-score-5,
+#ch-tool-qscore .ch-score-4,
+#ch-tool-qscore .ch-score-3,
+#ch-tool-qscore .ch-score-2,
+#ch-tool-qscore .ch-score-1 { background: none; color: var(--label-grey-high); }
+
+#ch-tool-qscore .ch-qscore-empty {
+  text-align: center;
+  padding: var(--sp-32) var(--sp-16);
+  font-size: var(--ch-font-body-sm);
+  line-height: 1.5;
+  color: var(--label-grey-medium);
+  font-weight: 400;
+}
+
+/* Load more */
+#ch-tool-qscore .ch-qscore-morewrap { margin: 0; display: flex; gap: var(--sp-12); justify-content: center; flex-wrap: wrap; }
+#ch-tool-qscore .ch-btn-qscore-readmore,
+#ch-tool-qscore .ch-btn-qscore-loadall {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin: 0;
+  padding: 0 var(--sp-16);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+#ch-tool-qscore .ch-btn-qscore-readmore:focus-visible,
+#ch-tool-qscore .ch-btn-qscore-loadall:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+/* Secondary action · grey tonal */
+#ch-tool-qscore .ch-btn-qscore-loadall {
+  background-color: var(--btn-bg-grey-prominent);
+  color: var(--btn-label-grey-prominent);
+}
+#ch-tool-qscore .ch-btn-qscore-loadall:hover { background-color: var(--btn-bg-grey-hover); }
+/* Primary action · teal */
+#ch-tool-qscore .ch-btn-qscore-readmore {
+  background-color: var(--btn-bg-primary-prominent);
+  color: var(--btn-label-primary-prominent);
+}
+#ch-tool-qscore .ch-btn-qscore-readmore:hover { background-color: var(--btn-bg-primary-hover); }
+#ch-tool-qscore .ch-btn-qscore-readmore:disabled { background-color: var(--btn-bg-primary-disable); color: var(--btn-label-primary-text-prominent); cursor: default; }
+
+@media (max-width: 599px) {
+  #ch-tool-qscore {
+    width: calc(100% - (2 * var(--sp-16)));
+    margin: var(--sp-16) auto;
+  }
+  #ch-tool-qscore .ch-qscore-explain { padding: var(--sp-16); }
+  #ch-tool-qscore .ch-qscore-crit-row { width: 100%; }
+  #ch-tool-qscore .ch-qscore-stats { gap: var(--sp-8); }
+  #ch-tool-qscore .ch-qscore-stat { padding: var(--sp-12) var(--sp-8); }
+  #ch-tool-qscore .ch-qscore-stat .ch-num { font-size: var(--ch-font-title-md); line-height: 28px; }
+  #ch-tool-qscore .ch-qscore-stat .ch-lbl { font-size: var(--ch-font-label-sm); line-height: 16px; }
+  #ch-tool-qscore .ch-qscore-prompt { font-size: var(--ch-font-title-md); }
+  #ch-tool-qscore .ch-city,
+  #ch-tool-qscore .ch-month { flex-basis: 100%; max-width: none; }
+  #ch-tool-qscore .ch-qscore-meta { margin-left: 0; }
+  #ch-tool-qscore .ch-qscore-listhead { gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); }
+  #ch-tool-qscore .ch-qscore-listhead .ch-h-sr { width: 40px; }
+  #ch-tool-qscore .ch-qscore-listhead .ch-h-score { min-width: 56px; }
+  #ch-tool-qscore .ch-qscore-row { gap: var(--sp-12); padding: var(--sp-12) var(--sp-16); }
+  #ch-tool-qscore .ch-qscore-rankcell { width: 40px; }
+  #ch-tool-qscore .ch-qscore-line1 { font-size: var(--ch-font-body-sm); }
+  #ch-tool-qscore .ch-qscore-line2 { font-size: var(--ch-font-label-sm); }
+  #ch-tool-qscore .ch-qscore-pin { width: 12px; height: 12px; }
+  #ch-tool-qscore .ch-qscore-score-chip { min-width: 56px; font-size: var(--ch-font-title-sm); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ch-tool-qscore * { transition: none !important; }
+}
+</style>
+
+<div id="ch-tool-qscore">
+
+  <div class="ch-qscore-header">
+    <div class="qs-ds-hero-text">
+    <h1>Tournament leaderboard</h1>
+    <p class="ch-qscore-sub">Check the quality score and overall rank of every cricket tournament on CricHeroes. Search by tournament, organiser or city.</p>
+    </div>
+    <svg class="qs-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a leaderboard with the top three tournaments ranked by quality score">
+      <rect class="qs-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
+      <rect class="qs-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/>
+      <text class="qs-ds-art-chip-label" x="30" y="32">Score</text>
+      <text class="qs-ds-art-chip-value" x="72" y="32">92</text>
+      <path class="qs-ds-art-grid" d="M16 88H224M16 122H224"/>
+      <circle class="qs-ds-art-tonal" cx="30" cy="70" r="11"/>
+      <text class="qs-ds-art-num" x="30" y="74">1</text>
+      <rect class="qs-ds-art-grey" x="52" y="62" width="96" height="6" rx="3"/>
+      <rect class="qs-ds-art-panel" x="52" y="74" width="56" height="4" rx="2"/>
+      <rect class="qs-ds-art-teal" x="184" y="64" width="40" height="12" rx="6"/>
+      <circle class="qs-ds-art-tonal" cx="30" cy="105" r="11"/>
+      <text class="qs-ds-art-num" x="30" y="109">2</text>
+      <rect class="qs-ds-art-grey" x="52" y="97" width="80" height="6" rx="3"/>
+      <rect class="qs-ds-art-panel" x="52" y="109" width="48" height="4" rx="2"/>
+      <rect class="qs-ds-art-teal" x="192" y="99" width="32" height="12" rx="6"/>
+      <circle class="qs-ds-art-tonal" cx="30" cy="139" r="11"/>
+      <text class="qs-ds-art-num" x="30" y="143">3</text>
+      <rect class="qs-ds-art-grey" x="52" y="131" width="88" height="6" rx="3"/>
+      <rect class="qs-ds-art-panel" x="52" y="143" width="40" height="4" rx="2"/>
+      <rect class="qs-ds-art-teal" x="200" y="133" width="24" height="12" rx="6"/>
+    </svg>
+  </div>
+
+  <!-- Static (no toggle) ranking criteria panel -->
+  <div class="ch-qscore-explain">
+    <h3>How do we rank tournaments?</h3>
+    <div class="ch-qscore-explain-body">
+      <p class="ch-qscore-explain-intro">Every tournament is scored on five equally weighted criteria — 20% each.</p>
+      <div class="ch-qscore-crit-row">
+        <div class="ch-qscore-crit-text">
+          <div class="ch-qscore-crit-name">Tournament view</div>
+          <div class="ch-qscore-crit-desc">Increase your tournament's views to earn more points. Every 1,000 views = 1 mark, and 20,000+ views will earn you the maximum 20 marks in this criterion.</div>
+        </div>
+        <div class="ch-qscore-crit-pct">20%</div>
+      </div>
+      <div class="ch-qscore-crit-row">
+        <div class="ch-qscore-crit-text">
+          <div class="ch-qscore-crit-name">Scheduled matches</div>
+          <div class="ch-qscore-crit-desc">Schedule your matches at least 12 hours before the match start time to improve your ranking.</div>
+        </div>
+        <div class="ch-qscore-crit-pct">20%</div>
+      </div>
+      <div class="ch-qscore-crit-row">
+        <div class="ch-qscore-crit-text">
+          <div class="ch-qscore-crit-name">Player experience</div>
+          <div class="ch-qscore-crit-desc">Earn more 5-star ratings from your teams and players to improve your Tournament Leaderboard score. Get 20+ 5-star ratings to earn the maximum 20 marks in this criterion.</div>
+        </div>
+        <div class="ch-qscore-crit-pct">20%</div>
+      </div>
+      <div class="ch-qscore-crit-row">
+        <div class="ch-qscore-crit-text">
+          <div class="ch-qscore-crit-name">Match officials</div>
+          <div class="ch-qscore-crit-desc">Add scorers, umpires, and commentators to every match. You can add official or committee members in these roles to improve your rank.</div>
+        </div>
+        <div class="ch-qscore-crit-pct">20%</div>
+      </div>
+      <div class="ch-qscore-crit-row">
+        <div class="ch-qscore-crit-text">
+          <div class="ch-qscore-crit-name">Live streaming</div>
+          <div class="ch-qscore-crit-desc">Live stream your matches using a mobile or camera to earn points and improve your ranking.</div>
+        </div>
+        <div class="ch-qscore-crit-pct">20%</div>
+      </div>
+      <p class="ch-qscore-explain-foot">Better organised tournaments create better cricket experiences.</p>
+    </div>
+  </div>
+
+  <div class="ch-qscore-stats">
+    <div class="ch-qscore-stat">
+      <div class="ch-num" id="ch-qscore-stat-total">—</div>
+      <div class="ch-lbl">Total tournaments</div>
+    </div>
+    <div class="ch-qscore-stat">
+      <div class="ch-num" id="ch-qscore-stat-top">—</div>
+      <div class="ch-lbl">Top score</div>
+    </div>
+    <div class="ch-qscore-stat">
+      <div class="ch-num" id="ch-qscore-stat-avg">—</div>
+      <div class="ch-lbl">Average score</div>
+    </div>
+  </div>
+
+  <div class="ch-qscore-updatebar">
+    <span id="ch-qscore-updated">Loading data…</span>
+  </div>
+
+  <h2 class="ch-qscore-prompt">
+    <span>Check your tournament quality score</span>
+  </h2>
+
+  <div class="ch-qscore-searchsticky">
+    <div class="ch-qscore-search-wrap">
+      <svg class="ch-qscore-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="text" id="ch-qscore-search" class="ch-qscore-search" placeholder="Search tournament, organiser or city" autocomplete="off" aria-label="Search tournaments by name, organiser or city">
+    </div>
+  </div>
+
+  <div class="ch-qscore-filterbar">
+    <div class="ch-month" id="ch-qscore-monthwrap">
+      <span class="ch-qscore-filterlabel">Month</span>
+      <div class="ch-qscore-cityfield ch-active">
+        <select id="ch-qscore-month" class="ch-qscore-cityselect" aria-label="Select month"></select>
+      </div>
+    </div>
+    <div class="ch-city">
+      <span class="ch-qscore-filterlabel">Filter by city</span>
+      <div class="ch-qscore-cityfield" id="ch-qscore-cityfield">
+        <select id="ch-qscore-city" class="ch-qscore-cityselect" aria-label="Filter by city">
+          <option value="">All cities</option>
+        </select>
+      </div>
+    </div>
+    <div class="ch-qscore-meta">
+      <span class="ch-qscore-count" id="ch-qscore-count"></span>
+    </div>
+  </div>
+
+  <div class="ch-qscore-status" id="ch-qscore-status"></div>
+
+  <div class="ch-qscore-board">
+    <div class="ch-qscore-listhead">
+      <span class="ch-h-sr">Rank</span>
+      <span class="ch-h-name">Tournament &amp; organiser</span>
+      <span class="ch-h-score">Quality score</span>
+    </div>
+    <div id="ch-qscore-list">
+      <div class="ch-qscore-empty">Loading leaderboard...</div>
+    </div>
+  </div>
+
+  <div class="ch-qscore-morewrap" id="ch-qscore-morewrap" style="display:none">
+    <button type="button" class="ch-btn-qscore-readmore" id="ch-qscore-more">Load more</button>
+    <button type="button" class="ch-btn-qscore-loadall" id="ch-qscore-loadall">Show all</button>
+  </div>
+</div>
+
+<script>
+(function() {
+
+  var MANUAL_TABS = [
+    { label: "November 2026", gid: "889630478" },
+    { label: "October 2026", gid: "1478598402" },
+    { label: "September 2026", gid: "1892667156" },
+    { label: "August 2026", gid: "1984058697" },
+    { label: "July 2026", gid: "332765035" },
+    { label: "June 2026", gid: "0" },
+    { label: "May 2026",  gid: "508159040" }
+  ];
+
+  var SHEET_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRSWB4uwGiDIzxLbP6YRcYamv6BxBqnStQeQcZSy-wVsmxt42j8jlg_Mvs02Zm6Gg2wqnhLpgXfSIHJ/pub";
+
+  var PAGE_SIZE = 20;
+  var PIN_SVG = '<svg class="ch-qscore-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
+  var MONTH_NAMES = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+
+  var searchEl     = document.getElementById('ch-qscore-search');
+  var citySelectEl = document.getElementById('ch-qscore-city');
+  var cityFieldEl  = document.getElementById('ch-qscore-cityfield');
+  var monthWrapEl  = document.getElementById('ch-qscore-monthwrap');
+  var monthSelectEl= document.getElementById('ch-qscore-month');
+  var listEl       = document.getElementById('ch-qscore-list');
+  var countEl      = document.getElementById('ch-qscore-count');
+  var updatedEl    = document.getElementById('ch-qscore-updated');
+  var statusEl     = document.getElementById('ch-qscore-status');
+  var statTotalEl  = document.getElementById('ch-qscore-stat-total');
+  var statTopEl    = document.getElementById('ch-qscore-stat-top');
+  var statAvgEl    = document.getElementById('ch-qscore-stat-avg');
+  var moreWrapEl   = document.getElementById('ch-qscore-morewrap');
+  var moreBtnEl    = document.getElementById('ch-qscore-more');
+  var loadAllEl    = document.getElementById('ch-qscore-loadall');
+  /* NOTE: howtoEl / howbodyEl removed — panel is now always visible, no toggle needed */
+
+  var allData = [];
+  var sortKey = 'score';
+  var sortDir = 'desc';
+  var visibleCount = PAGE_SIZE;
+  var feedbackOnLoad = false;
+  var selectedCity = '';
+  var tabs = [];
+  var activeTabIndex = 0;
+
+  function setStatus(msg, type, isHtml) {
+    if (msg === '') { statusEl.className = 'ch-qscore-status'; statusEl.textContent = ''; return; }
+    if (isHtml === true) { statusEl.innerHTML = msg; } else { statusEl.textContent = msg; }
+    statusEl.className = 'ch-qscore-status ' + (type === 'error' ? 'ch-error' : 'ch-info');
+  }
+
+  function decodeEntities(s) {
+    var t = document.createElement('textarea'); t.innerHTML = s; return t.value;
+  }
+
+  function tabSortValue(label, fallbackOrder) {
+    var lower = label.toLowerCase();
+    var monthIdx = -1;
+    for (var m = 0; m < MONTH_NAMES.length; m++) {
+      if (lower.indexOf(MONTH_NAMES[m]) !== -1) { monthIdx = m; break; }
+      if (monthIdx === -1 && lower.indexOf(MONTH_NAMES[m].substring(0,3)) !== -1) { monthIdx = m; }
+    }
+    if (monthIdx === -1) { return fallbackOrder; }
+    var year = new Date().getFullYear();
+    var ym = label.match(/(19|20)\d{2}/);
+    if (ym) { year = parseInt(ym[0], 10); }
+    return year * 12 + monthIdx;
+  }
+
+  function parseTabsFromPubHtml(html) {
+    var found = [], seen = {};
+    function add(gid, raw) {
+      var label = decodeEntities(raw.replace(/<[^>]*>/g,'')).trim();
+      if (!label || seen[gid]) { return; }
+      seen[gid] = true; found.push({ gid: gid, label: label });
+    }
+    var m;
+    var re1 = /sheet-button-(\d+)[^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/g;
+    while ((m = re1.exec(html))) { add(m[1], m[2]); }
+    if (!found.length) {
+      var re2 = /id=["']?sheet-button-(\d+)["']?[^>]*>([\s\S]*?)<\/(?:li|td|span|div)>/g;
+      while ((m = re2.exec(html))) { add(m[1], m[2]); }
+    }
+    if (!found.length) {
+      var re3 = /<a[^>]*[?&;]gid=(\d+)[^>]*>([\s\S]*?)<\/a>/g;
+      while ((m = re3.exec(html))) { add(m[1], m[2]); }
+    }
+    return found;
+  }
+
+  function parseCSV(text) {
+    var rows=[], row=[], field='', inQ=false;
+    for (var i=0; i<text.length; i++) {
+      var c=text.charAt(i);
+      if (inQ) {
+        if (c==='"') { if (text.charAt(i+1)==='"') { field+='"'; i++; } else { inQ=false; } }
+        else { field+=c; }
+      } else {
+        if (c==='"') { inQ=true; }
+        else if (c===',') { row.push(field); field=''; }
+        else if (c==='\n') { row.push(field); rows.push(row); row=[]; field=''; }
+        else if (c!=='\r') { field+=c; }
+      }
+    }
+    row.push(field); rows.push(row);
+    return rows;
+  }
+
+  function rowIsEmpty(r) {
+    for (var k=0; k<r.length; k++) { if (r[k] && r[k].trim()) { return false; } }
+    return true;
+  }
+
+  function findColumn(headers, keyword, fallback) {
+    for (var k=0; k<headers.length; k++) { if (headers[k].toLowerCase().indexOf(keyword)!==-1) { return k; } }
+    return fallback;
+  }
+
+  function safeCell(row, idx) {
+    if (idx<0) { return ''; }
+    return (row[idx]||'').trim();
+  }
+
+  function numVal(n) { return isNaN(n) ? -Infinity : n; }
+
+  function tabsFromIndexRows(rows) {
+    var clean = rows.filter(function(r){ return !rowIsEmpty(r); });
+    if (clean.length < 2) { return []; }
+    var h = clean[0];
+    var gIdx = findColumn(h,'gid',-1);
+    if (gIdx===-1) { return []; }
+    var lIdx = findColumn(h,'month',-1);
+    if (lIdx===-1) { lIdx = findColumn(h,'label',-1); }
+    if (lIdx===-1) { lIdx = findColumn(h,'name',-1); }
+    if (lIdx===-1) { lIdx = (gIdx===0) ? 1 : 0; }
+    var out = [];
+    for (var b=1; b<clean.length; b++) {
+      var label=safeCell(clean[b],lIdx), gid=safeCell(clean[b],gIdx);
+      if (label && /^\d+$/.test(gid)) { out.push({gid:gid,label:label}); }
+    }
+    return out;
+  }
+
+  function tryIndexTab() {
+    var url = SHEET_BASE + '?output=csv&_cb=' + Date.now();
+    return fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok){throw new Error('bad');} return r.text(); }).then(function(t){ return tabsFromIndexRows(parseCSV(t)); });
+  }
+
+  function fetchTabsFrom(url) {
+    return fetch(url+(url.indexOf('?')===-1?'?':'&')+'_cb='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok){throw new Error('bad');} return r.text(); })
+      .then(function(html){ return parseTabsFromPubHtml(html); });
+  }
+
+  function discoverTabs() {
+    return fetchTabsFrom(SHEET_BASE+'html').then(function(found){
+      if (found.length>
+<meta name="robots" content="noindex, nofollow">0) { return found; }
+      return fetchTabsFrom(SHEET_BASE+'html?widget=true&headers=false');
+    }).catch(function(){ return fetchTabsFrom(SHEET_BASE+'html?widget=true&headers=false'); })
+    .then(function(found){
+      found.forEach(function(t,i){ t.sortValue=tabSortValue(t.label,i); });
+      found.sort(function(a,z){ return z.sortValue-a.sortValue; });
+      return found;
+    });
+  }
+
+  function buildMonthOptions() {
+    var html='';
+    tabs.forEach(function(t,i){ html+='<option value="'+i+'">'+escapeHtml(t.label)+'</option>'; });
+    monthSelectEl.innerHTML=html;
+    monthSelectEl.value=''+activeTabIndex;
+    monthWrapEl.classList[tabs.length>0?'add':'remove']('ch-show');
+  }
+
+  function csvUrlForActiveTab() {
+    if (!tabs.length) { return SHEET_BASE+'?output=csv'; }
+    return SHEET_BASE+'?gid='+tabs[activeTabIndex].gid+'&single=true&output=csv';
+  }
+
+  function buildData(rows) {
+    var clean = rows.filter(function(r){ return !rowIsEmpty(r); });
+    if (!clean.length) { return []; }
+    var h=clean[0];
+    var tIdx=findColumn(h,'tournament',0), oIdx=findColumn(h,'organ',1),
+        cIdx=findColumn(h,'city',2),       sIdx=findColumn(h,'quality',3);
+    var items=[];
+    for (var b=1; b<clean.length; b++) {
+      var r=clean[b];
+      var tN=safeCell(r,tIdx), oN=safeCell(r,oIdx), cN=safeCell(r,cIdx), sR=safeCell(r,sIdx);
+      items.push({tournament:tN,organiser:oN,city:cN,scoreRaw:sR,score:parseFloat(sR),
+        tLower:tN.toLowerCase(),oLower:oN.toLowerCase(),cLower:cN.toLowerCase(),rank:null});
+    }
+    var ranked=items.slice().sort(function(a,z){ return numVal(z.score)-numVal(a.score); });
+    var prevScore=null, prevRank=0;
+    ranked.forEach(function(it,pos){
+      if (isNaN(it.score)) { it.rank=null; return; }
+      var r=pos+1;
+      if (prevScore!==null && it.score===prevScore) { r=prevRank; }
+      it.rank=r; prevScore=it.score; prevRank=r;
+    });
+    return items;
+  }
+
+  function formatNum(n) { return ''+Math.round(n*100)/100; }
+
+  function computeStats() {
+    var total=allData.length, sum=0, counted=0, top=-Infinity;
+    allData.forEach(function(d){ if(!isNaN(d.score)){ sum+=d.score; counted++; if(d.score>top){top=d.score;} } });
+    statTotalEl.textContent=total;
+    if (counted>0) { statTopEl.textContent=formatNum(top); statAvgEl.textContent=formatNum(sum/counted); }
+    else { statTopEl.textContent='\u2014'; statAvgEl.textContent='\u2014'; }
+  }
+
+  function matchesQuery(item,q) {
+    if(!q){return true;}
+    return item.tLower.indexOf(q)!==-1||item.oLower.indexOf(q)!==-1||item.cLower.indexOf(q)!==-1;
+  }
+  function matchesCity(item) {
+    if(!selectedCity){return true;}
+    return item.cLower.indexOf(selectedCity.toLowerCase())!==-1;
+  }
+  function updateCityActive() { cityFieldEl.classList[selectedCity?'add':'remove']('ch-active'); }
+
+  function buildCityOptions() {
+    var seen={}, list=[];
+    allData.forEach(function(d){
+      if(!d.city){return;}
+      d.city.split(',').forEach(function(p){
+        var t=p.trim(); if(!t){return;}
+        var l=t.toLowerCase(); if(!seen[l]){seen[l]=true;list.push(t);}
+      });
+    });
+    list.sort(function(a,z){ return a.toLowerCase()<z.toLowerCase()?-1:1; });
+    var html='<option value="">All cities</option>';
+    list.forEach(function(n){ html+='<option value="'+escapeHtml(n)+'">'+escapeHtml(n)+'</option>'; });
+    citySelectEl.innerHTML=html;
+    citySelectEl.value=selectedCity;
+    if(citySelectEl.value!==selectedCity){selectedCity='';citySelectEl.value='';}
+    updateCityActive();
+  }
+
+  function compareItems(a,z,key,dir) {
+    var res=0;
+    if(key==='score'){
+      var sa=numVal(a.score),sz=numVal(z.score);
+      res=sa<sz?-1:sa>sz?1:0;
+    } else {
+      var av=key==='city'?a.cLower:key==='tournament'?a.tLower:a.oLower;
+      var zv=key==='city'?z.cLower:key==='tournament'?z.tLower:z.oLower;
+      res=av<zv?-1:av>zv?1:0;
+    }
+    return dir==='desc'?-res:res;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function scoreClass(n) {
+    if(isNaN(n)){return 'ch-score-1';}
+    if(n>=85){return 'ch-score-5';} if(n>=80){return 'ch-score-4';}
+    if(n>=75){return 'ch-score-3';} if(n>=70){return 'ch-score-2';}
+    return 'ch-score-1';
+  }
+
+  function rankCellHtml(it) {
+    if(it.rank===null){return '<span class="ch-qscore-rank-num">&mdash;</span>';}
+    if(it.rank<=3){return '<span class="ch-qscore-medal ch-medal-'+it.rank+'">'+it.rank+'</span>';}
+    return '<span class="ch-qscore-rank-num">'+it.rank+'</span>';
+  }
+
+  function sublineHtml(it) {
+    var p='';
+    if(it.organiser){p+='<span class="ch-qscore-org">'+escapeHtml(it.organiser)+'</span>';}
+    if(it.organiser&&it.city){p+='<span class="ch-qscore-dot">&middot;</span>';}
+    if(it.city){p+='<span class="ch-qscore-city2">'+PIN_SVG+escapeHtml(it.city)+'</span>';}
+    return p||'<span class="ch-qscore-org">&mdash;</span>';
+  }
+
+  function rowHtml(it) {
+    var scoreText=it.scoreRaw?escapeHtml(it.scoreRaw):'\u2014';
+    return '<div class="ch-qscore-row">'+
+      '<div class="ch-qscore-rankcell">'+rankCellHtml(it)+'</div>'+
+      '<div class="ch-qscore-info">'+
+        '<div class="ch-qscore-line1">'+(it.tournament?escapeHtml(it.tournament):'&mdash;')+'</div>'+
+        '<div class="ch-qscore-line2">'+sublineHtml(it)+'</div>'+
+      '</div>'+
+      '<div class="ch-qscore-score-chip '+scoreClass(it.score)+'">'+scoreText+'</div>'+
+    '</div>';
+  }
+
+  function render() {
+    var q=searchEl.value.trim().toLowerCase();
+    var filtered=allData.filter(function(d){ return matchesQuery(d,q)&&matchesCity(d); });
+    filtered.sort(function(a,z){ return compareItems(a,z,sortKey,sortDir); });
+    var shown=Math.min(visibleCount,filtered.length);
+    listEl.innerHTML=filtered.length===0
+      ?'<div class="ch-qscore-empty">No matching tournaments found.</div>'
+      :filtered.slice(0,shown).map(rowHtml).join('');
+    if(filtered.length>visibleCount){
+      moreBtnEl.textContent='Load more ('+(filtered.length-visibleCount)+' more)';
+      loadAllEl.textContent='Show all ('+filtered.length+')';
+      moreWrapEl.style.display='flex';
+    } else { moreWrapEl.style.display='none'; }
+    var active=q||selectedCity;
+    countEl.textContent=active
+      ?'Showing '+shown+' of '+filtered.length+' matches'
+      :'Showing '+shown+' of '+allData.length+' tournaments';
+  }
+
+  function two(n){ return n<10?'0'+n:''+n; }
+  function setUpdatedNow() {
+    var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],d=new Date();
+    updatedEl.innerHTML='Last updated: <b>'+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear()+', '+two(d.getHours())+':'+two(d.getMinutes())+'</b>';
+  }
+
+  function showLoadError() {
+    var url=csvUrlForActiveTab();
+    setStatus('Could not load the leaderboard. Make sure the sheet is published as "Entire Document" (File > Share > Publish to web). You can <a class="ch-qscore-link" href="'+url+'" target="_blank" rel="noopener">open the data source</a> to check, then reload.','error',true);
+    updatedEl.textContent='Data not loaded yet';
+  }
+
+  function attemptLoad(tryCount) {
+    var requestedTab=activeTabIndex;
+    fetch(csvUrlForActiveTab()+'&_cb='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok){throw new Error('bad');} return r.text(); })
+      .then(function(text){
+        if(requestedTab!==activeTabIndex){return;}
+        allData=buildData(parseCSV(text));
+        buildCityOptions(); setUpdatedNow(); computeStats(); render();
+        if(feedbackOnLoad){
+          setStatus('Leaderboard updated just now.','info');
+          setTimeout(function(){ setStatus('',''); },2500);
+        } else { setStatus('',''); }
+      })
+      .catch(function(){
+        if(requestedTab!==activeTabIndex){return;}
+        if(tryCount<1){ setTimeout(function(){ attemptLoad(tryCount+1); },1200); return; }
+        showLoadError();
+        listEl.innerHTML='<div class="ch-qscore-empty">Data unavailable.</div>';
+      });
+  }
+
+  function loadData(showFeedback) {
+    feedbackOnLoad=!!showFeedback;
+    if(feedbackOnLoad){ setStatus('Refreshing\u2026','info'); }
+    else { listEl.innerHTML='<div class="ch-qscore-empty">Loading leaderboard...</div>'; }
+    attemptLoad(0);
+  }
+
+  /* Events */
+  searchEl.addEventListener('input',function(){ visibleCount=PAGE_SIZE; render(); });
+  citySelectEl.addEventListener('change',function(){ selectedCity=citySelectEl.value; updateCityActive(); visibleCount=PAGE_SIZE; render(); });
+  monthSelectEl.addEventListener('change',function(){
+    var idx=parseInt(monthSelectEl.value,10); if(isNaN(idx)){idx=0;}
+    activeTabIndex=idx; searchEl.value=''; selectedCity=''; updateCityActive(); visibleCount=PAGE_SIZE; loadData(false);
+  });
+  moreBtnEl.addEventListener('click',function(){ visibleCount+=PAGE_SIZE; render(); });
+  loadAllEl.addEventListener('click',function(){ visibleCount=allData.length; render(); });
+
+  /* Init */
+  function useTabs(found) {
+    tabs=found;
+    tabs.forEach(function(t,i){ if(t.sortValue===undefined){t.sortValue=tabSortValue(t.label,i);} });
+    tabs.sort(function(a,z){ return z.sortValue-a.sortValue; });
+    activeTabIndex=0; buildMonthOptions(); loadData(false);
+  }
+
+  function noTabsFallback(reason) {
+    if(window.console){ console.warn('CricHeroes leaderboard: tab detection failed ('+reason+').'); }
+    if(MANUAL_TABS.length>0){ useTabs(MANUAL_TABS.slice()); return; }
+    tabs=[]; monthWrapEl.classList.remove('ch-show'); loadData(false);
+  }
+
+  function tryAutoDetect() {
+    discoverTabs().then(function(found){
+      if(!found.length){ noTabsFallback('no tabs found'); return; }
+      useTabs(found);
+    }).catch(function(e){ noTabsFallback('fetch error: '+e.message); });
+  }
+
+  tryIndexTab().then(function(idxTabs){
+    if(idxTabs.length>0){ useTabs(idxTabs); return; }
+    if(MANUAL_TABS.length>0){ useTabs(MANUAL_TABS.slice()); return; }
+    tryAutoDetect();
+  }).catch(function(){
+    if(MANUAL_TABS.length>0){ useTabs(MANUAL_TABS.slice()); return; }
+    tryAutoDetect();
+  });
+
+})();
+</script>

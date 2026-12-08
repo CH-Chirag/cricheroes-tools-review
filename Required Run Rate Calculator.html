@@ -1,0 +1,1671 @@
+<style>
+  /* ===== WordPress post fit (applies only inside the blog's .entry-content) =====
+     The theme's article card already pads the page, so the tool blocks use its
+     full width, and the theme's ".entry-content h2" style (red bar, padding,
+     Ubuntu font, margins) is kept off the tool's own headings.
+     The CricHeroes banner WordPress adds (#chnNudge) keeps its own styling.
+     (":is(..., #ch-wp-fit-x)" only raises specificity; that id is never used.) */
+  .entry-content > :is([id]:not(script):not(style):not(link), #ch-wp-fit-x) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  /* Tool posts: the article padding is the page margin, DS 2.0 grid 40 / 24 / 16 (as on the approved
+     Net run rate page), so every tool's hero sits the same distance from the header and the edges. */
+  .inside-article:has(> .entry-content > [id]) { padding: 40px !important; }
+  @media (max-width: 1199px) { .inside-article:has(> .entry-content > [id]) { padding: 24px !important; } }
+  @media (max-width: 599px) { .inside-article:has(> .entry-content > [id]) { padding: 16px !important; } }
+  /* Less space under the blog header: the post card starts one DS page margin below it (the theme
+     leaves 60px). The theme clears the header with 105px on #primary; this adjusts the rest on .site-main.
+     From 1025px the card lines up with the sidebar's top edge. */
+  html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 0 !important; }
+  @media (max-width: 1024px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 53px !important; } }
+  @media (max-width: 768px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -16px !important; } }
+  @media (max-width: 599px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -24px !important; } }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(h1, h2, h3, h4, h5, h6):not(:where(#chnNudge *)) {
+    border-left: 0;
+    padding-left: 0;
+    margin: revert;
+    font-family: inherit;
+    font-size: revert;
+    font-weight: revert;
+    line-height: revert;
+    color: revert;
+  }
+  /* The theme forces 1.5em under every list and 1em above a paragraph after a
+     list (both !important), on top of the tool's own 20px gap. Every tool sets
+     its own list bottom margin to 0, so cancel the theme's extra space. */
+  .entry-content > [id] :is(ul, ol):not(:where(#chnNudge *)) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(ul, ol) + p:not(:where(#chnNudge *, #ch-yoyo *)) { margin-top: 0 !important; }
+  .entry-content > [id] .wp-block-image figure { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .entry-content > [id] .wp-block-image :is(a, img) { max-width: 100%; height: auto; }
+  .entry-content > #ch-tool-challenge > .container > :first-child { margin-top: 0 !important; }
+  /* Same outer box on every page: these tools wrap their content one level
+     deeper with their own side margins / top gap, so they started narrower or
+     lower than the rest. */
+  .entry-content > #ch-tool-calculators > main.wrap,
+  .entry-content > #ch-tool-winprob-wrap > #ch-tool-winprob { margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .entry-content > #cricket-toss-pro > .content-layer > .header-section:first-child { margin-top: 0 !important; }
+  /* Schedule Maker loads Tailwind, whose .container rule also hits the theme's
+     ".site.container" wrapper and widens the whole blog layout. Keep the theme's width. */
+  .site.grid-container.container { max-width: 1200px; }
+</style>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Required Run Rate Calculator</title>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet"> -->
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
+    <style>
+      /* =========================================================
+         CH Web Design System tokens (scoped to the tool and its
+         content so they never clash with the page's own :root tokens)
+         ========================================================= */
+      #rrr-hero,
+      #rrr-container,
+      #rrr-content {
+        /* Tier 1 · foundations */
+        --brand-black: #0B0B0B;
+        --brand-primary-70: #8C151C;
+        --brand-secondary-60: #157975;
+        --rgb-primary: 226 28 40;
+        --rgb-secondary: 24 149 143;
+        --rgb-grey: 142 142 147;
+        --rgb-black: 11 11 11;
+        --rgb-white: 254 255 255;
+
+        /* Tier 2 · surfaces */
+        --bg-primary: #FEFFFF;
+        --bg-secondary: #F2F2F7;
+        --bg-primary-elevated: #FEFFFF;
+
+        /* Tier 2 · labels (text-safe steps only) */
+        --label-grey-high: rgb(var(--rgb-black) / 1);
+        --label-grey-medium: rgb(var(--rgb-black) / 0.60);
+        --label-primary-high: rgb(var(--rgb-primary) / 1);
+        --label-secondary-high: rgb(var(--rgb-secondary) / 1);
+        --label-static-white: rgb(var(--rgb-white) / 1);
+
+        /* Tier 2 · fills */
+        --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+        --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+        --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+        --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+        --fill-secondary-prominent: rgb(var(--rgb-secondary) / 1);
+        --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+        --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08);
+
+        /* Tier 2 · feedback */
+        --feedback-error-label: var(--brand-primary-70);
+        --feedback-icon-error: rgb(var(--rgb-primary) / 1);
+        --feedback-overlay-error: rgb(var(--rgb-primary) / 0.18);
+
+        /* Tier 3 · buttons */
+        --btn-bg-primary-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-primary-hover: var(--brand-secondary-60);
+        --btn-bg-primary-disable: rgb(var(--rgb-secondary) / 0.20);
+        --btn-label-primary-prominent: rgb(var(--rgb-white));
+        --btn-label-primary-text-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.12);
+        --btn-bg-grey-hover: rgb(var(--rgb-grey) / 0.20);
+        --btn-label-grey-prominent: rgb(var(--rgb-black));
+
+        /* Tier 3 · icons */
+        --icon-grey-prominent: rgb(var(--rgb-black));
+
+        /* Dark-theme ready: colours that used raw brand values now go through tokens */
+        --chart-cat-1: rgb(var(--rgb-secondary));
+        --chart-cat-4: rgb(var(--rgb-grey));
+        --store-badge-bg: var(--brand-black);
+        --store-badge-bg-hover: rgb(var(--rgb-black) / 0.85);
+
+        /* Focus */
+        --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+        --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
+
+        /* Radius */
+        --radius-sm: 8px;
+        --radius-xs: 4px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-full: 9999px;
+
+        /* Spacing (4pt grid) */
+        --sp-2: 2px;
+        --sp-4: 4px;
+        --sp-8: 8px;
+        --sp-12: 12px;
+        --sp-16: 16px;
+        --sp-20: 20px;
+        --sp-24: 24px;
+        --sp-32: 32px;
+        --sp-40: 40px;
+        --sp-48: 48px;
+        --container-standard: 1040px;
+
+        /* Type */
+        --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+        --ch-font-headline-lg: 40px;
+        --ch-font-headline-md: 32px;
+        --ch-font-headline-sm: 28px;
+        --ch-font-title-lg: 24px;
+        --ch-font-title-md: 20px;
+        --ch-font-title-sm: 18px;
+        --ch-font-body-lg: 18px;
+        --ch-font-body-md: 16px;
+        --ch-font-body-sm: 14px;
+        --ch-font-label-lg: 16px;
+        --ch-font-label-md: 14px;
+        --ch-font-label-sm: 12px;
+
+        color-scheme: light;
+      }
+
+      /* Dark theme (ready, not active). Every colour on this page comes from the
+         tokens above, so a dark theme only has to redefine them, e.g.
+           html[data-theme="dark"] :is(#rrr-hero, #rrr-container, #rrr-content) {
+             color-scheme: dark;
+             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
+             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
+             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
+           }
+         Values come from the CricHeroes design team (no dark palette exists yet).
+         Static tokens (--label-static-white, --btn-label-primary-prominent,
+         --store-badge-bg) keep their light values on purpose. */
+      /* =========================================================
+         Styling
+         ========================================================= */
+      #rrr-hero,
+      #rrr-hero *,
+      #rrr-container,
+      #rrr-container *,
+      #rrr-content,
+      #rrr-content * {
+        box-sizing: border-box;
+      }
+
+      #rrr-container {
+        font-family: var(--font-primary);
+        background-color: var(--bg-primary-elevated);
+        color: var(--label-grey-high);
+        margin: var(--sp-24) auto;
+        max-width: var(--container-standard);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        box-shadow: none;
+        padding: var(--sp-24);
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Hero · white parabola at the mid tier (35%) */
+      #rrr-hero {
+        --parabola-img: url("data:image/webp;base64,UklGRrYPAABXRUJQVlA4IKoPAACQNwGdASoABdACPpVKpE0lp6OloTbIKPASiWlu4Vef08VxLzodQLnj1Ybs3TBJw3e5njTsiMfvOigDiBAgQIECBAgQIECAT/hvuk0GkFixYsWLFjBQOjbZgMeQwHqSWkgRBAl3euOie9JAgQIECBAgQIECBGbg6eCur8Ip/CixqvIGhJcURhPcI/o3W6bU4vnxLlIxOenGqkwFqQWLFixYsWLGYqtUnFCmtmxQA6PYgHwwxGUtmtSEUnvfBJeXIn/2MV2zlixYsWLBnX98IxPzt5jGDNR1ORhhN7At45jd9yW04IQNFD4xOhJEcA4zYgHwi/kDuHeRAx+RN813QJNTQnzp06dOhk03iBaGmbYXF9zv6iHCnYetQXnRpJJIFdDtd/nlgmd72ffjpd6eQYzfSvz61OFKeHonvSQIECA+GIzYDit6B4YNQa0oXI0rqONGjYDsoLLBm0oWL3+6wgLJ1u4bi0jTqBHa9EcDgEmNixYsWDihx0PUm3VABbPXkz7/lSkwpvfzp9D5UevDMElnEssRc/ExdRlO60dEm1uKF9gCx7cCjie9JAgJikoJDFG8iVkw83TCZ0tnzZQCfbDipQVEVOVOdZ8ZhVyWNtVHBl3pGQfZbGddTy5cuVnojvrfjxH2rxt0fAVvkiR8KOso4oAsQUcWLAwiECSYWaGk5VG2cCmJ14g7+UYCvke57pBYsHD5f8+RFe4YKEk8Gc+X9G0yM+M4qhEKi3XXdJgjcNvZ0wPOC90PVYZal2r0kCBAgJjzXZnFmT/rQ2KlC0icKS4WLx06IypAwtS1BZw7fXInm8P8Kmk+gTkOg2eMvC57PSQID6jmQs8CkQUwSr4oyUL3FDgGi90i60UX1TxuoPskSmRQnm3350+D2HoqVwmSvzp06dOnRvAYsAjrcoNsoWMSI90+bIRWoYOSdYQ6gIgQ72T9PAg2H04gD1Q7ebfu0scneuOie/Q+INCDkaLiJOAdNhxB2Vn0c0UjEeAp4hPsBhWZ5rMTMx9w3LqE1gkbi0kCBAUYNwfAT/hyXUHnyYmLPgG9XLepJS0f/XrjEpLAQmDMM23tuohxkveJjFNGXJsy8V+dOnb+Y+WLAyVtNchjRhZITZzgB2rwzBSpvyZeFz4k/Qdia0MZcD50jehjAUxzavSQIEDo1pgDHemgRd3l6pwT8zzpAvoEqHXHf4lu/vJxUpoL4nhH1R8rYQSrW7PCvzp06dO332rFpXMlwm5cuEvk8BBFsgt7SZ5DmGDBq6pppkdkt6z6z7be4pVM6BCOJ70kCBDMUKtn2s/LaeviII8X5J0WmrbHIt116YuZO9LLQmoLMGQIIMp6k5bYo+bGgQID5c1kDYzJCh8elpi7yIIZfZA4rH+VOW58ydpNsjX3vk48XkN0kP8nhEuexYsWLFiwhz+qkfLl+tkwFHjYmGtmkH8teYHr8HroHFd76TnJWPgwWNhJDRS1g+ypUiBAgQIEGuPXsp8ENmGMWAug+Mm9UkpBdeT8RihSjWUKjpVypeJaypYtwErbwnsiXpbRaKCblOXK1WEP9vM7L1UJFxP9hBTNAk+6qrsHlvh5rBB8e2YW9l6vTuw+cE46KN02P03I6w1x0T6oqOW3qBIIcmWMWAuhKlljolFvtdiXXxjC95OGR7e2YN5b5GKfiPV8bvgmtl7ZNqUCWtr26QZewBqkJ4LjIq52YiM1z9Ic+70jkDUvI+1LO0zMKb8CO1BUdN1y2bs6nH4aoNz40Zv14yqmFsWrvkvYNeca4+K2DFiAe5IVxoEUmOVqjfSXvhml3+0i2jhmCtYk8BJHSr84cUvqU7gntw25kF4TKm9bdqIXO3ieaxfXBeae9xJUqhEoqaNNUnRipcT9mjNAB10mbywdCbGaMTF+Q4FVd2yQYoxk6xynRGudp2tvAhD4YbyzO2umaJosNI8twKeEf75w6zl7SokfM6hkWFroCuQYKUmJbAY5CtHILua1jRiFql0yxOhIMQZbFADXIh983m32j8zCdI6/oAF6nhYFq3xkv1dAtSSIuBAUFF9GVIhuLRG9JGUeYVvUwsThncb8PZM72SqiINdDPfq9XpzwTMRsZw51c5d8+F5wXLFumuFR+drvo46D72vGDx6MiDAEuBVoy/NqcYTgmLk1Wf9TXKV/32+fXY2Bx3BA8JoNUotmfjlF6SLCmaDpwSVHWISPXHyjtjPC37bZO3qeacQpQWOiPhTFC1n8epEc3Hs4ZvLOih/OGR/8W3Iia/nKo822MXlq/XwYhcmQ5IhSygsScUqP3+r2wfAvr5ZUzHn0ql/JxNY7MzPfnuMd6uXnguomBT2QEVjcWlXNGVQwzHiMl50kipz+24cb5dgj5CTqs4h8C148FOpooXMWbvkyzdeNWUadTcgcKrYH+DR/oHGQd4l/b6sgBBTwagCBnY3qjUdZ9U6PmTCRzml5GFCLks56eDsEt6OdDMGKDCC0OjSnV6vPcYHsQVmWvqBntxk+ntWKNmD+OpEvtjhLhnOGHe+DFgkrgxVGCEPjuG5WqPYPz8NGsXylTDN8FnyN4ygw0/PGACkYnCq/Gv6QDOhuAkNHeA/okZ3lg6E2IuxQ7Ior4Hjvq/eJb3MXuXdnwK2LBOZelIiBBFiLQXVNoGuXQMtDgFBWQlNGDoMogeLu0jr8Muh+vupzt7guDwYy0QFoSTPxzaWvEHSHvFTCUzdX9OVj5+LUvv1eqrer1ee//BsIoJlhXMuYYfTNNQWow5EPwHJXqix/mdW/63g/3rkwc1wo+MmdidYiNpEvM3ow4nvSs66RyDRXSRkPt8VsEn36L4QADCOhQFJB6Ba2JTzSxvS7dYULDvEGjirWEEjbHFFSqjjH6nJkUembon16FSYwWla/xFotBocFCAy4OvcSMolFFe/ZMKTc4Ai9AgjBugMBGYqjoGkObmYLopwFtlpIajCsO54W1EA3LFjPfp1bXMXUhZtuen1AxDRElnCwYsJXROt6SricFrvIS51H4FH6WiIhxkdO+5LtRcyjtRbk2P2+OVkw8S9/nTqJc/9mg6BwS9+eMN2Lxjptm/WyQYAFQLRrjonutioj4YngYyB9GWpHf2tg5/GEEjbF8cpwvU8CCBPG9QdwdJHu7QIEDpXxXs9mh9ns9NLMNK4gRmr6tk0aj/YDC7EwFqQWLFtbzFK9NBtEkDewsK7FcQb0x224uCxYsWeFkiQQGLqDT5dG0US72ZYmMpBYsWLFixYpxJfZJAU3MFtvxLGSFAYpE//7JSYZ29JAgKEcW7UkPKRer1Z3SmSJsCBAgQIECBAgQIylk52k/qa7OS2TOt6LKEzvYUd6SBAfAAD+8mxnzenN6c3pzenN6c3pzenN6c3pzenN6c3pzqrR9lHCbaXeoviUIl4YA7zOUc0BlyC/cJs/yq3KB5CXK7R8a2z5zg43PSQBkteG1F6UE56kdIiJlwAgCUShy4t411KJvIwZpwIXDZQ9/xABsgxYIAmFhIcTiLEC6hFGGbu5FE4K74LEYvrm4MFhr6cLDZsYNpFkz6C6WnM1wjPkgXVtNEWwkrRKnGcN08E1LMalpL6vUfKB+0gRuayOQCH9kQ3wfPbZbSZ4HeUN4TecmLVWKj20YkRS95GUYKry7wLAKuAKwSk8oZV1WOkCVfJY7Fu+KbqrGPwtmxa3/h/kGjR9DLWgORIR9O0cMbn/c9agiwglxtx2QJDOFcEzIW0FCOUL5a9nxpRVWA/Wdo1lGUshJUFSYu7VaoLBUHSLBATIdbwKBVqudBA0F/HL1CenBw9mGTdD4US24DtUOAGqg+m6KoPZYBGPp+4IF9ZCwsro8MX65A1sIAD9zBm4dewARXBObRzDxFkPQ15QR1tgpsNMaVStWxSzdXJ9ygQJQetdflAyeeffkF74ySJbfzULU4zatmstAz+6OXvpSzhKK1QsD+3EvlWJ4Qw0PwjUq74bl9ELDpwbycJ8J7FQr9GxKyeCKk/8Q6F8ZiocQsh4s4Q8gfOFhlSEQ8X6ievrM+0hCggJ4U7RhYziqpwYMbRRgQbcmKDT1yFUBFl3wKpmFUkO4fIm1lxLW7DcT/DdxlN1zTgqwTOgFFAfRaFMTGM/NtrRzAu1EnUE0g+fWekkfc1F9e59Ag6Sl3y2KMjeabrpE0X4Wz48WRSJ848LmzB80Hmu9sB8BCMYAhISGsj7OdTmlrER7eieqcoXQXf0x2PhyLiYO3VgwO4dMo89Ni1oQGF6cEyy7Sl/QrUh/PvZ2wvb8D8amo2UP7VLMEql8UOxjWByppGwe6Ey64LzYbkIW1ckCrgHk/l4U01NOZwf6WQE9dB/QFvGvsW/fNhVionBNTpXp7FFlka6nV5X41XdQj8F+iiSknnJAW+8fuyZoKCN9OygNLJBpknQH4w7TezMoGjsjOpZv5nCHdDkvBhawJGrDOsTJqrBoAesbMp3TuO7rTUnUDsezYKDX9k0kA28hpX+UYLNL0lrKGJoahNhlGhI+B7nKyQWglWigcftB4NbOTOs1aulFReS75EToQ0t6VlsiPAo7zOucTg5tDhaDlCnLiP8QldznCL6w/YwfuaRbBYTM4HPgIlH7dqIluOCpxknG9EfrRWd4L0SBiqvYWPaEodBAYbbSDKQnMbuS+aRNkP8QgxzYI8lHzifu+9FmghCz9Uze614RLCQblGDuGJhfzyoUt8br+vsqJIWDXGBp9pFIplRVdRFxIgypFl79MBnESGQUTPrRS0FWkz2Wu2lwZ1Do/evpeNY4FOCOokrO4GTdIPfBZxLpwLMh4hdKupf23YkmC10MkXY3FHSvoiGys/K7wCMYfSexLsR3ZQ0nMMi8DSaQvZOSDGSxJjVt3f1rs7t8UMhFoDgePjbtqelkX1q4QwftvDMGaP3Bv/U43T66e4o+dl1X8DxFWIqQ3xeW2CBsINKl9/ba2c6fofN02MqVTke/59K1QvpODqrZRFi8TkhUTNzDy8YRLkuaNV9IkyVp+E4fGPdoUQwP0/pa772dLIR3B7DesrBGEBqSe+uTtMJsMIXt3lUqQxjL7egFMHe/43o1vEopswQKyalf25scYHN+sLoCH7XKwzey9p/9KvjhxuBi0FXlpFCtDXqWVSI7wfFjF/n5oCFQeKkqJmHFYC3GTDg0h5GvqWNMhDLikZ/Ky9YBZiCL02UmhudXS1qbY84KdiIGOZlAwmJ4IOCspTfCZ+9IDqkSOYM1ciMKzwu/D+3dBrm90b90DpYYX5rjh72lLgNoh1BAALzwIxg23Yl2S/xYlkOKzkalZEB6sHlJ7bc9RMqAMasHiHlryeggXYl4s4En6Zl98r/527zgAA2wAGV6HekiuOCSAAAAA==");
+        --parabola-opacity: var(--hero-parabola-opacity, 0.35);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        max-width: var(--container-standard);
+        margin: var(--sp-24) auto 0;
+        padding: var(--sp-40) var(--sp-32);
+        border: 1px solid var(--hero-border, var(--fill-grey-low));
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-24);
+        font-family: var(--font-primary);
+        color: var(--label-grey-high);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+        background-color: var(--hero-bg, var(--bg-primary));
+      }
+
+      #rrr-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--parabola-img);
+        background-size: cover;
+        background-position: center;
+        opacity: var(--parabola-opacity);
+        pointer-events: none;
+      }
+
+      /* Hero illustration · run-rate gap */
+      .rrr-ds-hero-art {
+        flex-shrink: 0;
+        width: 240px;
+        height: auto;
+        display: block;
+        font-family: var(--font-primary);
+      }
+
+      .rrr-ds-art-card {
+        fill: var(--bg-primary);
+        stroke: var(--fill-grey-low);
+      }
+
+      .rrr-ds-art-grid {
+        fill: none;
+        stroke: var(--fill-grey-low);
+        stroke-dasharray: 4 4;
+      }
+
+      .rrr-ds-art-axis {
+        fill: none;
+        stroke: var(--fill-grey-high);
+      }
+
+      .rrr-ds-art-area {
+        fill: url(#rrr-ds-gap);
+      }
+
+      .rrr-ds-art-stop-top {
+        stop-color: var(--chart-cat-1);
+        stop-opacity: 0.24;
+      }
+
+      .rrr-ds-art-stop-bottom {
+        stop-color: var(--chart-cat-1);
+        stop-opacity: 0.04;
+      }
+
+      .rrr-ds-art-line-you,
+      .rrr-ds-art-line-them,
+      .rrr-ds-art-gap {
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .rrr-ds-art-line-you {
+        stroke: var(--fill-secondary-prominent);
+      }
+
+      .rrr-ds-art-line-them {
+        stroke: var(--chart-cat-4);
+      }
+
+      .rrr-ds-art-gap {
+        stroke: var(--fill-secondary-prominent);
+        stroke-width: 1.5;
+        stroke-dasharray: 2 4;
+      }
+
+      .rrr-ds-art-dot-you {
+        fill: var(--fill-secondary-prominent);
+        stroke: var(--bg-primary);
+        stroke-width: 2;
+      }
+
+      .rrr-ds-art-dot-them {
+        fill: var(--chart-cat-4);
+        stroke: var(--bg-primary);
+        stroke-width: 2;
+      }
+
+      .rrr-ds-art-chip {
+        fill: var(--fill-secondary-muted);
+      }
+
+      .rrr-ds-art-chip-label {
+        font-size: 12px;
+        font-weight: 500;
+        fill: var(--label-grey-medium);
+      }
+
+      .rrr-ds-art-chip-value {
+        font-size: 14px;
+        font-weight: 700;
+        fill: var(--label-secondary-high);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rrr-ds-art-legend {
+        font-size: 12px;
+        font-weight: 400;
+        fill: var(--label-grey-medium);
+      }
+
+      #rrr-hero .rrr-hero-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      #rrr-hero h1 {
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-headline-md);
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        color: var(--label-grey-high);
+      }
+
+      #rrr-hero .rrr-hero-lead {
+        margin: 0;
+        font-size: var(--ch-font-body-lg);
+        line-height: 1.6;
+        color: var(--label-grey-medium);
+      }
+
+      /* Input groups */
+      .rrr-ds-grid {
+        order: 1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: var(--sp-16);
+      }
+
+      .rrr-ds-group {
+        background-color: var(--fill-grey-muted);
+        border-radius: var(--radius-md);
+        padding: var(--sp-16);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+      }
+
+      #rrr-container .rrr-ds-group-title {
+        margin: 0;
+        font-size: var(--ch-font-label-lg);
+        line-height: 24px;
+        font-weight: 700;
+        color: var(--label-grey-high);
+      }
+
+      #rrr-container .rrr-ds-group-sub {
+        display: block;
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        font-weight: 400;
+        color: var(--label-grey-medium);
+      }
+
+      #rrr-container .gp-input-group {
+        margin: 0;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      #rrr-container .gp-input-group label {
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        margin: 0;
+        display: block;
+        color: var(--label-grey-high);
+      }
+
+      #rrr-container .gp-input-group input {
+        width: 100%;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-md);
+        color: var(--label-grey-high);
+        background-color: var(--bg-primary);
+        border: 1px solid var(--fill-grey-high);
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      #rrr-container .gp-input-group input::placeholder {
+        color: var(--label-grey-medium);
+        opacity: 1;
+      }
+
+      #rrr-container .gp-input-group input:focus {
+        border-color: var(--fill-secondary-prominent);
+        box-shadow: var(--focus-ring-input);
+      }
+
+      #rrr-container .rrr-ds-helper {
+        margin: 0;
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        color: var(--label-grey-medium);
+      }
+
+      /* Super Over note under the inputs */
+      #rrr-container .rrr-ds-note {
+        order: 1;
+        margin: 0;
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        color: var(--label-grey-medium);
+      }
+
+      /* DS icon library glyphs (embedded sprite, fill = currentColor) */
+      #rrr-container .ic,
+      #rrr-content .ic {
+        display: inline-flex;
+        flex: none;
+        color: inherit;
+      }
+
+      #rrr-container .ic svg,
+      #rrr-content .ic svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Primary action */
+      #rrr-container #calculate-btn {
+        order: 2;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-8);
+        width: 100%;
+        height: 48px;
+        margin: var(--sp-8) 0 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        background-color: var(--btn-bg-primary-prominent);
+        color: var(--btn-label-primary-prominent);
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      #rrr-container #calculate-btn:hover:not(:disabled) {
+        background-color: var(--btn-bg-primary-hover);
+      }
+
+      #rrr-container #calculate-btn:disabled {
+        background-color: var(--btn-bg-primary-disable);
+        color: var(--btn-label-primary-text-prominent);
+        cursor: progress;
+      }
+
+      #rrr-container #calculate-btn .ic {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* DS 2.0 §14.9 loading: circular spinner, small (20 px, 2 px ring) */
+      #rrr-container #calculate-btn .rrr-ds-spinner {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        border-radius: var(--radius-full);
+        border: 2px solid var(--fill-grey-muted);
+        border-top-color: var(--fill-secondary-prominent);
+        animation: rrr-ds-spin 0.8s linear infinite;
+      }
+
+      @keyframes rrr-ds-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* State swap: calculator icon when ready, spinner while calculating */
+      #rrr-container #calculate-btn .rrr-ic-busy,
+      #rrr-container #calculate-btn:disabled .rrr-ic-idle {
+        display: none;
+      }
+
+      #rrr-container #calculate-btn:disabled .rrr-ic-busy {
+        display: inline-flex;
+      }
+
+      /* Progress bar while the result is being prepared */
+      #rrr-container #calculate-btn:disabled::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: var(--sp-4);
+        background-color: var(--fill-secondary-prominent);
+        transform-origin: left center;
+        animation: rrr-ds-progress 3s linear forwards;
+      }
+
+      /* Error */
+      #rrr-container #error-message {
+        order: 3;
+        margin: 0;
+        padding: var(--sp-12) var(--sp-16);
+        border-radius: var(--radius-sm);
+        background-color: var(--feedback-overlay-error);
+        color: var(--feedback-error-label);
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        font-weight: 500;
+        display: none;
+      }
+
+      #rrr-container #error-message .rrr-ds-icon {
+        width: 16px;
+        height: 16px;
+        margin-right: var(--sp-8);
+        vertical-align: -3px;
+        color: var(--feedback-icon-error);
+      }
+
+      /* Result */
+      #rrr-container #result {
+        order: 4;
+        margin: 0;
+        padding: var(--sp-20) var(--sp-16);
+        font-size: var(--ch-font-title-lg);
+        line-height: 32px;
+        color: var(--label-grey-high);
+        background-color: var(--fill-secondary-muted);
+        border: none;
+        font-weight: 700;
+        border-radius: var(--radius-md);
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        display: none;
+        animation: rrr-ds-reveal 0.24s ease-out;
+      }
+
+      /* Share + reset */
+      #rrr-container #btn-container {
+        order: 5;
+        margin: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: var(--sp-12);
+        display: none;
+      }
+
+      #rrr-container #btn-container > button:nth-of-type(1),
+      #rrr-container #btn-container > button:nth-of-type(2) {
+        flex: 1;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        border: none;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-8);
+        cursor: pointer;
+        background-color: var(--btn-bg-grey-prominent);
+        color: var(--btn-label-grey-prominent);
+        box-shadow: none;
+        transition: background-color 0.15s ease;
+      }
+
+      #rrr-container #btn-container > button:nth-of-type(1) {
+        font-size: 14px !important;
+      }
+
+      #rrr-container #btn-container > button:nth-of-type(1):hover,
+      #rrr-container #btn-container > button:nth-of-type(2):hover {
+        background-color: var(--btn-bg-grey-hover);
+        color: var(--btn-label-grey-prominent);
+        transform: none;
+        box-shadow: none;
+      }
+
+      #rrr-container #btn-container > button:nth-of-type(1) .rrr-ds-btn-icon,
+      #rrr-container #btn-container > button:nth-of-type(2) .rrr-ds-btn-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: var(--icon-grey-prominent);
+      }
+
+      /* Download CTA card - shown and hidden by the calculator script,
+         exactly as in the original tool. */
+      #rrr-container #download-section {
+        order: 5;
+        margin: 0;
+        padding: var(--sp-16);
+        border-radius: var(--radius-md);
+        background-color: var(--fill-grey-muted);
+        text-align: center;
+        display: none;
+      }
+
+      #rrr-container #download-section > div {
+        margin: 0 0 var(--sp-12);
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+      }
+
+      #rrr-container #download-section > div .ic {
+        width: 20px;
+        height: 20px;
+        margin-right: var(--sp-8);
+        vertical-align: middle;
+        color: var(--icon-grey-prominent);
+      }
+
+      #rrr-container #download-section button {
+        width: 100%;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        background: var(--btn-bg-primary-prominent);
+        color: var(--btn-label-primary-prominent);
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+        transform: none;
+        transition: background-color 0.15s ease;
+      }
+
+      #rrr-container #download-section button:hover {
+        background: var(--btn-bg-primary-hover);
+        box-shadow: none;
+        transform: none;
+      }
+
+      #rrr-container #download-section button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      /* Focus · every interactive element */
+      #rrr-container #calculate-btn:focus-visible,
+      #rrr-container #btn-container > button:nth-of-type(1):focus-visible,
+      #rrr-container #btn-container > button:nth-of-type(2):focus-visible,
+      #rrr-container .other-tools a:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      /* Other tools */
+      #rrr-container .other-tools {
+        order: 7;
+        margin: var(--sp-8) 0 0;
+        padding-top: var(--sp-16);
+        border-top: 1px solid var(--fill-grey-low);
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        text-align: left;
+        font-weight: 500;
+        color: var(--label-grey-medium);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-8);
+      }
+
+      #rrr-container .other-tools .rrr-ds-tools-title {
+        flex-basis: 100%;
+      }
+
+      #rrr-container .other-tools a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0 var(--sp-12);
+        border-radius: var(--radius-sm);
+        background-color: var(--fill-secondary-muted);
+        color: var(--label-secondary-high);
+        font-size: var(--ch-font-label-md);
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+
+      #rrr-container .other-tools a:hover {
+        background-color: var(--fill-secondary-low);
+        color: var(--label-secondary-high);
+      }
+
+      @keyframes rrr-ds-progress {
+        from { transform: scaleX(0); }
+        to   { transform: scaleX(1); }
+      }
+
+      @keyframes rrr-ds-reveal {
+        from { opacity: 0; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #rrr-container *,
+        #rrr-container *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        #rrr-container #calculate-btn:disabled::after {
+          display: none;
+        }
+      }
+
+      /* =========================================================
+         Content below the calculator
+         ========================================================= */
+      #rrr-content {
+        font-family: var(--font-primary);
+        color: var(--label-grey-high);
+        max-width: var(--container-standard);
+        margin: var(--sp-32) auto var(--sp-48);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-32);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Article */
+      #rrr-content .rrr-prose {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-20);
+        font-size: var(--ch-font-body-lg);
+        line-height: 1.7;
+        color: var(--label-grey-high);
+      }
+
+      #rrr-content .rrr-prose h2 {
+        margin: var(--sp-12) 0 0;
+        font-size: var(--ch-font-title-lg);
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--label-grey-high);
+        scroll-margin-top: var(--sp-24);
+      }
+
+      #rrr-content .rrr-prose h2:first-child {
+        margin-top: 0;
+      }
+
+      #rrr-content .rrr-prose p {
+        margin: 0;
+      }
+
+      #rrr-content .rrr-prose ul {
+        margin: 0;
+        padding-left: var(--sp-24);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-12);
+      }
+
+      #rrr-content .rrr-prose li {
+        margin: 0;
+      }
+
+      #rrr-content .rrr-prose strong {
+        font-weight: 600;
+      }
+
+      #rrr-content .rrr-prose > p a,
+      #rrr-content .rrr-prose > ul a,
+      #rrr-content .rrr-prose > ol a {
+        color: var(--label-secondary-high);
+        font-weight: 500;
+      }
+
+      /* Formula as a fraction */
+      #rrr-content .rrr-formula {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-12);
+        padding: var(--sp-20);
+        border-radius: var(--radius-md);
+        background-color: var(--fill-grey-muted);
+        font-size: var(--ch-font-body-md);
+        line-height: 1.4;
+        font-weight: 600;
+      }
+
+      #rrr-content .rrr-formula-term {
+        font-size: var(--ch-font-title-md);
+        font-weight: 700;
+      }
+
+      #rrr-content .rrr-frac {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      #rrr-content .rrr-frac > span {
+        padding: 0 var(--sp-4);
+      }
+
+      #rrr-content .rrr-frac > span:first-child {
+        padding-bottom: var(--sp-4);
+        border-bottom: 2px solid var(--label-grey-high);
+      }
+
+      #rrr-content .rrr-frac > span:last-child {
+        padding-top: var(--sp-4);
+      }
+
+      /* App store buttons */
+      #rrr-content .rrr-stores {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--sp-12);
+      }
+
+      #rrr-content a.rrr-store {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sp-12);
+        height: 48px;
+        padding: 0 var(--sp-16);
+        border-radius: var(--radius-sm);
+        background-color: var(--store-badge-bg);
+        color: var(--label-static-white);
+        text-decoration: none;
+      }
+
+      /* Keep the badge content white in every state, whatever the
+         theme or the article link styles say */
+      #rrr-content a.rrr-store,
+      #rrr-content a.rrr-store:link,
+      #rrr-content a.rrr-store:visited,
+      #rrr-content a.rrr-store:hover,
+      #rrr-content a.rrr-store:focus,
+      #rrr-content a.rrr-store:focus-visible,
+      #rrr-content a.rrr-store:active,
+      #rrr-content a.rrr-store *,
+      #rrr-content a.rrr-store:hover *,
+      #rrr-content a.rrr-store:visited * {
+        color: var(--label-static-white) !important;
+        -webkit-text-fill-color: var(--label-static-white) !important;
+        text-decoration: none !important;
+        border-bottom: 0 !important;
+      }
+
+      #rrr-content a.rrr-store svg,
+      #rrr-content a.rrr-store svg path {
+        fill: var(--label-static-white) !important;
+      }
+
+      #rrr-content a.rrr-store:hover {
+        background-color: var(--store-badge-bg-hover);
+      }
+
+      #rrr-content .rrr-store svg {
+        width: 24px;
+        height: 24px;
+        flex: none;
+        fill: currentColor;
+      }
+
+      #rrr-content .rrr-store span {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      #rrr-content .rrr-store small {
+        font-size: var(--ch-font-label-sm);
+        font-weight: 400;
+      }
+
+      #rrr-content .rrr-store b {
+        font-size: var(--ch-font-label-lg);
+        font-weight: 600;
+      }
+
+      /* FAQs */
+      #rrr-content .rrr-faq-section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+      }
+
+      #rrr-content .rrr-faq-section h2 {
+        margin: 0;
+        font-size: var(--ch-font-title-lg);
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--label-grey-high);
+      }
+
+      #rrr-content .rrr-faq {
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-primary);
+        overflow: hidden;
+      }
+
+      #rrr-content .rrr-faq details + details {
+        border-top: 1px solid var(--fill-grey-low);
+      }
+
+      #rrr-content .rrr-faq summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-16);
+        padding: var(--sp-20) var(--sp-24);
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+        cursor: pointer;
+      }
+
+      #rrr-content .rrr-faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      #rrr-content .rrr-faq summary:hover {
+        background-color: var(--fill-grey-muted);
+      }
+
+      #rrr-content .rrr-faq summary .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        color: var(--label-secondary-high);
+        transform: rotate(90deg);
+        transition: transform 0.2s ease;
+      }
+
+      #rrr-content .rrr-faq details[open] summary .ic {
+        transform: rotate(-90deg);
+      }
+
+      #rrr-content .rrr-faq-a {
+        margin: 0;
+        padding: 0 var(--sp-24) var(--sp-20);
+        font-size: var(--ch-font-body-sm);
+        line-height: 1.7;
+        color: var(--label-grey-medium);
+      }
+
+      /* Focus · content links and controls */
+      #rrr-content a:focus-visible,
+      #rrr-content summary:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+        border-radius: var(--radius-sm);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #rrr-content * {
+          transition: none !important;
+        }
+      }
+
+      /* Hero · smaller screens */
+      @media (max-width: 599px) {
+        #rrr-hero {
+          margin-top: var(--sp-16);
+          padding: var(--sp-32) var(--sp-20);
+          gap: var(--sp-16);
+          flex-direction: column;
+          align-items: stretch;
+        }
+        #rrr-hero .rrr-ds-hero-art {
+          width: 100%;
+          max-width: 320px;
+        }
+        #rrr-hero h1 {
+          font-size: var(--ch-font-headline-sm);
+        }
+        #rrr-hero .rrr-hero-lead {
+          font-size: var(--ch-font-body-md);
+        }
+      }
+
+      /* Page gutters · at least 32px on the left and right */
+      #rrr-hero,
+      #rrr-container,
+      #rrr-content {
+        width: calc(100% - (2 * var(--sp-32)));
+        max-width: var(--container-standard);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (max-width: 599px) {
+        #rrr-hero,
+        #rrr-container,
+        #rrr-content {
+          width: calc(100% - (2 * var(--sp-16)));
+        }
+      }
+
+      /* Fields side by side inside a single group */
+      .rrr-ds-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--sp-16);
+      }
+
+      /* Hero illustration - extra shapes */
+      .rrr-ds-art-bar {
+        fill: var(--fill-secondary-prominent);
+      }
+
+      .rrr-ds-art-bar-muted {
+        fill: var(--chart-cat-4);
+      }
+
+      .rrr-ds-art-target {
+        fill: none;
+        stroke: var(--chart-cat-4);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: 6 5;
+      }
+
+      /* Article - sub-sections and numbered lists */
+      #rrr-content .rrr-prose h3 {
+        margin: 0;
+        font-size: var(--ch-font-title-md);
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--label-grey-high);
+      }
+
+      #rrr-content .rrr-prose ol {
+        margin: 0;
+        padding-left: var(--sp-24);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-12);
+      }
+
+      /* FAQ answers that are a list */
+      #rrr-content .rrr-faq-a:not(:last-child) {
+        padding-bottom: var(--sp-8);
+      }
+
+      #rrr-content .rrr-faq-list {
+        margin: 0;
+        padding: 0 var(--sp-24) var(--sp-20) var(--sp-48);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-4);
+        font-size: var(--ch-font-body-sm);
+        line-height: 1.7;
+        color: var(--label-grey-medium);
+      }
+
+      #rrr-content .rrr-faq-list strong {
+        font-weight: 600;
+      }
+
+      /* App-download banner image link (live block) */
+      #rrr-content .rrr-prose .wp-block-image,
+      #rrr-content .rrr-prose figure {
+        margin: 0;
+        text-align: center;
+      }
+
+      #rrr-content .rrr-prose figure img {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--radius-sm);
+        vertical-align: top;
+      }
+
+      /* Result panel stays hidden while it is empty */
+      #rrr-container #result:empty {
+        display: none !important;
+      }
+
+      /* Secondary result lines under the result panel */
+      #rrr-container #runs-needed,
+      #rrr-container #reaction,
+      #rrr-container #cta {
+        order: 4;
+        margin: 0;
+        text-align: center;
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        color: var(--label-grey-medium);
+      }
+
+      #rrr-container #runs-needed:empty,
+      #rrr-container #reaction:empty,
+      #rrr-container #cta:empty {
+        display: none;
+      }
+
+      #rrr-container #cta a {
+        color: var(--label-secondary-high) !important;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      #rrr-container #cta a:hover {
+        text-decoration: underline;
+      }
+
+      /* Other tools - original title paragraph and link row */
+      #rrr-container .other-tools > p {
+        flex-basis: 100%;
+        margin: 0;
+        font: inherit;
+        color: inherit;
+      }
+
+      #rrr-container .other-tools > div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-8);
+      }
+
+      @media (max-width: 480px) {
+        #rrr-container {
+          margin: var(--sp-16) auto;
+          padding: var(--sp-16);
+        }
+        #rrr-container #result {
+          font-size: var(--ch-font-title-md);
+          line-height: 28px;
+        }
+        #rrr-content {
+          margin: var(--sp-24) auto var(--sp-32);
+          gap: var(--sp-24);
+        }
+        #rrr-content .rrr-prose {
+          font-size: var(--ch-font-body-md);
+        }
+        #rrr-content .rrr-prose h2,
+        #rrr-content .rrr-faq-section h2 {
+          font-size: var(--ch-font-title-md);
+        }
+        #rrr-content .rrr-prose h3 {
+          font-size: var(--ch-font-title-sm);
+        }
+        #rrr-content .rrr-formula {
+          flex-direction: column;
+          gap: var(--sp-8);
+          padding: var(--sp-16);
+        }
+        #rrr-content .rrr-frac {
+          font-size: var(--ch-font-body-sm);
+        }
+        #rrr-content .rrr-faq summary {
+          padding: var(--sp-16);
+        }
+        #rrr-content .rrr-faq-a {
+          padding: 0 var(--sp-16) var(--sp-16);
+        }
+        #rrr-content .rrr-faq-list {
+          padding: 0 var(--sp-16) var(--sp-16) var(--sp-32);
+        }
+      }
+      /* Scoring CTA · one row, the same as the approved Net run rate page: icon tile and message on the
+         left, teal text action on the right. A text action, so Calculate stays the only filled teal
+         button in view (DS 2.0: one teal primary per view). */
+      #rrr-container #download-section {
+        padding: var(--sp-16);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-primary);
+        text-align: left;
+      }
+      #rrr-container #download-section .ch-score-row {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-16);
+        margin: 0;
+      }
+      #rrr-container #download-section .ch-score-icon {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-sm);
+        background-color: var(--fill-secondary-low);
+        color: var(--label-secondary-high);
+      }
+      #rrr-container #download-section .ch-score-icon .ic {
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        vertical-align: baseline;
+        color: inherit;
+      }
+      #rrr-container #download-section .ch-score-row .ch-score-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+      }
+      #rrr-container #download-section .ch-score-row button {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-8);
+        width: auto;
+        height: auto;
+        min-height: 44px;
+        margin: 0;
+        padding: 0 var(--sp-12);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        background: none !important;
+        color: var(--brand-secondary-60) !important;
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+      }
+      #rrr-container #download-section .ch-score-row button .ic {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        color: inherit;
+      }
+      #rrr-container #download-section .ch-score-row button:hover {
+        background: var(--fill-secondary-muted) !important;
+      }
+      #rrr-container #download-section .ch-score-row button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      /* Phones: the action wraps under the message, lined up with its text */
+      @media (max-width: 599px) {
+        #rrr-container #download-section .ch-score-row { flex-wrap: wrap; row-gap: var(--sp-4); }
+        #rrr-container #download-section .ch-score-row .ch-score-text { flex-basis: calc(100% - 56px); }
+        /* 40 px icon tile + 16 px gap - 12 px button padding = 44 px */
+        #rrr-container #download-section .ch-score-row button { margin-left: calc(var(--sp-40) + var(--sp-4)); }
+      }
+    </style>
+
+
+    <header id="rrr-hero">
+<meta name="robots" content="noindex, nofollow">
+      <div class="rrr-hero-text">
+        <h1>Required run rate calculator</h1>
+        <p class="rrr-hero-lead">Calculate RRR instantly with CricHeroes</p>
+      </div>
+      <svg class="rrr-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: the chasing team's score line climbing towards a dashed target line, with the required run rate for the remaining overs">
+        <rect class="rrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
+        <path class="rrr-ds-art-grid" d="M24 90H216M24 120H216"/>
+        <path class="rrr-ds-art-axis" d="M24 136H216"/>
+        <path class="rrr-ds-art-target" d="M24 60H216"/>
+        <path class="rrr-ds-art-line-you" d="M24 128 L56 120 L88 114 L120 102 L150 94"/>
+        <path class="rrr-ds-art-gap" d="M150 94 L216 60"/>
+        <circle class="rrr-ds-art-dot-you" cx="150" cy="94" r="4"/>
+        <circle class="rrr-ds-art-dot-them" cx="216" cy="60" r="4"/>
+        <rect class="rrr-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/>
+        <text class="rrr-ds-art-chip-label" x="30" y="32">RRR</text>
+        <text class="rrr-ds-art-chip-value" x="62" y="32">8.40</text>
+        <circle class="rrr-ds-art-dot-you" cx="30" cy="152" r="4"/>
+        <text class="rrr-ds-art-legend" x="40" y="156">Current</text>
+        <circle class="rrr-ds-art-dot-them" cx="104" cy="152" r="4"/>
+        <text class="rrr-ds-art-legend" x="114" y="156">Target</text>
+      </svg>
+    </header>
+
+    <div class="gp-container" id="rrr-container">
+      <!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-bat-Stroke-24" viewBox="16.36 1300.76 19.26 19.26"><g> <path d="M23.6293 1317.21C22.7675 1318.07 21.3704 1318.07 20.5086 1317.21L19.1951 1315.9C18.3184 1315.02 18.3358 1313.59 19.2335 1312.74L25.1614 1307.09C25.5718 1306.7 26.1167 1306.48 26.6834 1306.48L27.1818 1306.48C27.7671 1306.48 28.3291 1306.72 28.7429 1307.13L29.2469 1307.63C29.6606 1308.05 29.8933 1308.61 29.8934 1309.19L29.8934 1310.03C29.8933 1310.62 29.6607 1311.18 29.2469 1311.59L23.6293 1317.21ZM28.6897 1309.19C28.6896 1308.93 28.5838 1308.67 28.3958 1308.48L27.8918 1307.98C27.7037 1307.79 27.4479 1307.69 27.1818 1307.69L26.6834 1307.69C26.4258 1307.69 26.1779 1307.79 25.9914 1307.96L20.0635 1313.61C19.6555 1314 19.6478 1314.65 20.0462 1315.04L21.3597 1316.36C21.7514 1316.75 22.3865 1316.75 22.7782 1316.36L28.3958 1310.74C28.5838 1310.55 28.6896 1310.3 28.6897 1310.03L28.6897 1309.19Z" fill="currentColor" /> <path d="M28.0635 1307.46C28.2985 1307.23 28.6795 1307.23 28.9146 1307.46C29.1496 1307.7 29.1496 1308.08 28.9146 1308.31L26.1058 1311.12C25.8708 1311.36 25.4898 1311.36 25.2547 1311.12C25.0197 1310.89 25.0197 1310.51 25.2547 1310.27L28.0635 1307.46Z" fill="currentColor" /> <path d="M28.9201 1308.1L32.1669 1304.86C32.3456 1304.68 32.3456 1304.39 32.1669 1304.21C31.9882 1304.03 31.6984 1304.03 31.5196 1304.21L28.2727 1307.46L27.4216 1306.61L30.6685 1303.36C31.3174 1302.71 32.3692 1302.71 33.018 1303.36C33.6668 1304.01 33.6669 1305.06 33.018 1305.71L29.7712 1308.95L28.9201 1308.1Z" fill="currentColor" /> <path d="M29.2271 1305.34L30.0782 1304.49L31.8839 1306.3L31.0328 1307.15L29.2271 1305.34Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-info-Stroke-16" viewBox="1200.55 3906.40 12.84 12.84"><g> <path d="M1211.39 3912.83C1211.39 3910.39 1209.41 3908.41 1206.97 3908.41C1204.53 3908.41 1202.56 3910.39 1202.56 3912.83C1202.56 3915.27 1204.53 3917.24 1206.97 3917.24C1209.41 3917.24 1211.39 3915.27 1211.39 3912.83ZM1212.19 3912.83C1212.19 3915.71 1209.85 3918.04 1206.97 3918.04C1204.09 3918.04 1201.76 3915.71 1201.76 3912.83C1201.76 3909.95 1204.09 3907.61 1206.97 3907.61C1209.85 3907.61 1212.19 3909.95 1212.19 3912.83Z" fill="currentColor" /> <path d="M1206.57 3914.75V3912.59C1206.57 3912.36 1206.75 3912.19 1206.97 3912.19C1207.19 3912.19 1207.37 3912.36 1207.37 3912.59V3914.75C1207.37 3914.98 1207.19 3915.15 1206.97 3915.15C1206.75 3915.15 1206.57 3914.98 1206.57 3914.75Z" fill="currentColor" /> <path d="M1206.57 3910.91V3910.9C1206.57 3910.68 1206.75 3910.5 1206.97 3910.5C1207.19 3910.5 1207.37 3910.68 1207.37 3910.9V3910.91C1207.37 3911.13 1207.19 3911.31 1206.97 3911.31C1206.75 3911.31 1206.57 3911.13 1206.57 3910.91Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-refresh-Stroke-20" viewBox="252.79 2136.26 16.05 16.05"><g> <path d="M257.062 2138.69C257.189 2138.7 257.315 2138.71 257.425 2138.73C257.479 2138.73 257.542 2138.75 257.603 2138.77C257.641 2138.78 257.705 2138.8 257.773 2138.85L257.841 2138.9L257.908 2138.96C257.966 2139.03 257.998 2139.1 258.016 2139.15C258.043 2139.22 258.06 2139.29 258.071 2139.34C258.092 2139.46 258.101 2139.59 258.104 2139.72C258.111 2139.98 258.096 2140.29 258.075 2140.58C258.054 2140.87 258.025 2141.15 258.002 2141.36C257.991 2141.47 257.981 2141.56 257.973 2141.62C257.97 2141.65 257.967 2141.67 257.965 2141.69C257.964 2141.7 257.963 2141.71 257.962 2141.71C257.962 2141.71 257.962 2141.71 257.962 2141.72L257.961 2141.72V2141.72C257.925 2141.99 257.674 2142.19 257.4 2142.15C257.125 2142.12 256.931 2141.86 256.966 2141.59V2141.59C256.966 2141.59 256.967 2141.59 256.967 2141.58C256.968 2141.58 256.968 2141.57 256.969 2141.57C256.971 2141.55 256.974 2141.53 256.977 2141.5C256.984 2141.44 256.994 2141.36 257.005 2141.26C257.028 2141.05 257.055 2140.78 257.075 2140.5C257.082 2140.41 257.086 2140.32 257.09 2140.23C257.066 2140.27 257.04 2140.3 257.006 2140.33C255.307 2141.77 254.883 2144.26 255.698 2146.35C256.499 2148.4 258.494 2150.04 261.643 2149.79C261.919 2149.77 262.161 2149.98 262.183 2150.25C262.204 2150.53 261.998 2150.77 261.722 2150.79C258.115 2151.08 255.719 2149.16 254.763 2146.71C253.847 2144.36 254.252 2141.49 256.194 2139.71C255.929 2139.72 255.673 2139.74 255.479 2139.75C255.376 2139.76 255.29 2139.76 255.231 2139.77C255.202 2139.77 255.178 2139.77 255.162 2139.77C255.155 2139.77 255.149 2139.77 255.145 2139.77C255.143 2139.77 255.141 2139.78 255.14 2139.78H255.14C254.864 2139.8 254.62 2139.59 254.596 2139.32C254.573 2139.04 254.777 2138.8 255.053 2138.78H255.056C255.057 2138.78 255.058 2138.78 255.06 2138.78C255.065 2138.77 255.072 2138.77 255.08 2138.77C255.097 2138.77 255.121 2138.77 255.152 2138.77C255.214 2138.76 255.302 2138.76 255.408 2138.75C255.621 2138.73 255.907 2138.72 256.202 2138.7C256.495 2138.69 256.806 2138.68 257.062 2138.69ZM259.897 2137.82C263.524 2137.49 265.922 2139.41 266.874 2141.87C267.778 2144.21 267.379 2147.07 265.479 2148.86C265.713 2148.84 265.938 2148.83 266.113 2148.82C266.218 2148.81 266.305 2148.8 266.366 2148.8C266.396 2148.8 266.42 2148.8 266.437 2148.79C266.444 2148.79 266.45 2148.79 266.455 2148.79C266.457 2148.79 266.458 2148.79 266.459 2148.79H266.461C266.737 2148.77 266.979 2148.98 267.002 2149.25C267.021 2149.49 266.867 2149.71 266.643 2149.77L266.542 2149.79H266.541C266.54 2149.79 266.537 2149.79 266.535 2149.79C266.531 2149.79 266.525 2149.79 266.516 2149.79C266.5 2149.8 266.475 2149.8 266.444 2149.8C266.381 2149.81 266.291 2149.81 266.183 2149.82C265.968 2149.83 265.679 2149.85 265.384 2149.87C265.091 2149.88 264.785 2149.89 264.539 2149.89C264.418 2149.89 264.298 2149.88 264.198 2149.87C264.149 2149.87 264.091 2149.86 264.033 2149.84C264 2149.83 263.867 2149.8 263.756 2149.69C263.685 2149.62 263.651 2149.54 263.637 2149.51C263.62 2149.46 263.61 2149.43 263.604 2149.4C263.592 2149.35 263.585 2149.29 263.581 2149.24C263.572 2149.15 263.569 2149.03 263.568 2148.91C263.567 2148.67 263.577 2148.37 263.591 2148.08C263.605 2147.78 263.622 2147.49 263.636 2147.28C263.643 2147.17 263.649 2147.08 263.654 2147.02C263.656 2146.99 263.658 2146.96 263.659 2146.95C263.66 2146.94 263.66 2146.93 263.661 2146.93V2146.92C263.681 2146.64 263.922 2146.44 264.198 2146.46C264.44 2146.47 264.628 2146.66 264.658 2146.89L264.661 2146.99V2147C264.661 2147 264.661 2147 264.661 2147C264.66 2147 264.66 2147.01 264.66 2147.02C264.659 2147.03 264.657 2147.06 264.654 2147.09C264.65 2147.15 264.644 2147.24 264.637 2147.34C264.623 2147.56 264.607 2147.84 264.593 2148.12C264.59 2148.19 264.588 2148.25 264.585 2148.32C264.596 2148.3 264.606 2148.29 264.618 2148.28C266.318 2146.84 266.751 2144.33 265.939 2142.23C265.142 2140.17 263.149 2138.53 259.987 2138.82C259.712 2138.84 259.468 2138.64 259.443 2138.36C259.418 2138.09 259.622 2137.84 259.897 2137.82Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-right-arrow-Stroke-16" viewBox="255.17 819.16 12.84 12.84"><path d="M259.705 822.113C259.846 821.943 260.099 821.92 260.27 822.062H260.27C260.271 822.062 260.271 822.063 260.272 822.063C260.274 822.065 260.276 822.067 260.279 822.07C260.285 822.075 260.295 822.082 260.306 822.092C260.33 822.112 260.365 822.142 260.409 822.179C260.498 822.254 260.624 822.362 260.776 822.492C261.079 822.753 261.483 823.107 261.889 823.478C262.293 823.848 262.703 824.241 263.016 824.58C263.171 824.748 263.31 824.911 263.412 825.056C263.463 825.129 263.512 825.206 263.549 825.282C263.582 825.351 263.624 825.458 263.624 825.58C263.624 825.702 263.582 825.809 263.549 825.878C263.512 825.954 263.463 826.031 263.412 826.103C263.31 826.249 263.171 826.412 263.016 826.58C262.703 826.918 262.293 827.312 261.889 827.682C261.483 828.053 261.079 828.407 260.776 828.668C260.624 828.798 260.498 828.906 260.409 828.98C260.365 829.018 260.33 829.047 260.306 829.067C260.295 829.077 260.285 829.085 260.279 829.09C260.276 829.093 260.274 829.095 260.272 829.096C260.271 829.097 260.271 829.098 260.27 829.098H260.27C260.099 829.24 259.846 829.217 259.705 829.047C259.563 828.877 259.586 828.623 259.756 828.481C259.757 828.481 259.757 828.48 259.758 828.48C259.759 828.478 259.762 828.477 259.765 828.474C259.771 828.469 259.779 828.462 259.791 828.452C259.814 828.433 259.848 828.404 259.892 828.368C259.979 828.294 260.103 828.188 260.252 828.06C260.551 827.802 260.949 827.455 261.346 827.091C261.745 826.726 262.137 826.35 262.426 826.036C262.572 825.878 262.684 825.745 262.757 825.641C262.773 825.618 262.783 825.597 262.794 825.58C262.783 825.563 262.773 825.542 262.757 825.519C262.684 825.415 262.572 825.282 262.426 825.124C262.137 824.81 261.745 824.434 261.346 824.069C260.949 823.705 260.551 823.358 260.252 823.1C260.103 822.972 259.979 822.866 259.892 822.792C259.848 822.756 259.814 822.727 259.791 822.708C259.779 822.698 259.771 822.691 259.765 822.686C259.762 822.683 259.759 822.681 259.758 822.68L259.755 822.678C259.586 822.536 259.563 822.283 259.705 822.113Z" fill="currentColor" /></symbol>
+<symbol id="ic-right-arrow-Stroke-20" viewBox="253.56 848.05 16.05 16.05"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></symbol>
+<symbol id="ic-share-Stroke-20" viewBox="2387.48 857.68 16.05 16.05"><path d="M2396.57 860.561C2396.76 860.483 2396.97 860.526 2397.12 860.669L2401.8 865.351C2401.99 865.547 2401.99 865.864 2401.8 866.06L2397.12 870.741C2396.97 870.884 2396.76 870.928 2396.57 870.85C2396.38 870.772 2396.26 870.59 2396.26 870.387V867.909H2394.27C2392.92 867.909 2391.85 868.569 2391.1 869.265C2390.72 869.612 2390.44 869.959 2390.24 870.22C2390.15 870.35 2390.08 870.457 2390.03 870.53C2390.01 870.567 2389.99 870.595 2389.98 870.613C2389.97 870.622 2389.97 870.628 2389.97 870.632C2389.96 870.633 2389.96 870.635 2389.96 870.635C2389.85 870.833 2389.62 870.929 2389.4 870.871C2389.18 870.813 2389.03 870.614 2389.03 870.387V868.259C2389.03 865.632 2391.16 863.501 2393.78 863.501H2396.26V861.024C2396.26 860.821 2396.38 860.638 2396.57 860.561ZM2390.03 868.918C2390.15 868.791 2390.28 868.659 2390.42 868.529C2391.28 867.736 2392.58 866.906 2394.27 866.906H2396.76C2397.04 866.906 2397.26 867.131 2397.26 867.407V869.175L2400.73 865.705L2397.26 862.236V864.003C2397.26 864.28 2397.04 864.504 2396.76 864.504H2393.78C2391.71 864.505 2390.03 866.186 2390.03 868.259V868.918Z" fill="currentColor" /></symbol>
+</svg>
+<script>
+/* CricHeroes icon loader (ch-master): <i class="ic" data-ic="slug" data-s="20" data-t="Stroke"></i> -> sprite symbol */
+window.CHIcons = { hydrate: function (root) {
+  (root || document).querySelectorAll('i.ic[data-ic]:not([data-done])').forEach(function (el) {
+    var s = el.dataset.s || '20', t = el.dataset.t || 'Stroke', id = 'ic-' + el.dataset.ic + '-' + t + '-' + s;
+    if (!document.getElementById(id)) { console.warn('CHIcons: not embedded', id); return; }
+    el.dataset.done = '1';
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.style.width) { el.style.width = s + 'px'; el.style.height = s + 'px'; }
+    el.innerHTML = '<svg width="100%" height="100%" focusable="false"><use href="#' + id + '"/></svg>';
+  });
+} };
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
+</script><!-- ch-icons:end -->
+      <div class="rrr-ds-grid">
+        <div class="rrr-ds-group" role="group" aria-labelledby="rrr-ds-target-title">
+          <h2 class="rrr-ds-group-title" id="rrr-ds-target-title">
+            Target
+            <span class="rrr-ds-group-sub">Runs needed to win</span>
+          </h2>
+
+          <div class="gp-input-group">
+            <label for="target">Target runs</label>
+            <input type="number" id="target" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 180" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="rrr-ds-group" role="group" aria-labelledby="rrr-ds-progress-title">
+          <h2 class="rrr-ds-group-title" id="rrr-ds-progress-title">
+            Progress
+            <span class="rrr-ds-group-sub">Where the chase stands now</span>
+          </h2>
+
+          <div class="gp-input-group">
+            <label for="current-runs">Current runs</label>
+            <input type="number" id="current-runs" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 96" autocomplete="off">
+          </div>
+
+          <div class="gp-input-group">
+            <label for="remaining-overs">Remaining overs</label>
+            <input type="number" id="remaining-overs" step="0.1" inputmode="decimal" placeholder="e.g. 10.2" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <button id="calculate-btn" onclick="calculateRequiredRunRate()">
+        <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
+        <i class="ic rrr-ic-idle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
+        <span class="rrr-ds-spinner rrr-ic-busy" aria-hidden="true"></span>
+        <span class="rrr-btn-label">Calculate Required Run Rate</span>
+      </button>
+
+      <div id="result" aria-live="polite"></div>
+      <div id="runs-needed"></div>
+      <div id="reaction"></div>
+      <div id="cta"></div>
+
+      <!-- Download Section -->
+      <div id="download-section" style="display: none;">
+        <div class="ch-score-row">
+          <span class="ch-score-icon"><i class="ic" data-ic="bat" data-s="24" aria-hidden="true"></i></span>
+          <div class="ch-score-text">Score all your matches for FREE!</div>
+          <button onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">Start Scoring Now – It's FREE!<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <div id="btn-container">
+        <button onclick="shareRequiredRunRate()">
+          <i class="ic rrr-ds-btn-icon" data-ic="share" data-s="20" aria-hidden="true"></i>
+          Share Result
+        </button>
+        <button onclick="resetCalculator()">
+          <i class="ic rrr-ds-btn-icon" data-ic="refresh" data-s="20" aria-hidden="true"></i>
+          Reset
+        </button>
+      </div>
+
+      <div id="error-message" role="alert"><i class="ic rrr-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span class="rrr-error-text">Please enter valid values for all fields.</span></div>
+
+      <div class="other-tools">
+        <p>More tools for cricketers</p>
+        <div>
+        <a href="https://blog.cricheroes.com/batting-strike-rate-calculator/" target="_blank" rel="noreferrer noopener">
+          Strike Rate Calculator
+        </a>
+        <a href="https://blog.cricheroes.com/net-run-rate-calculator/" target="_blank" rel="noreferrer noopener">
+          Net Run Rate Calculator
+        </a>
+        <a href="https://blog.cricheroes.com/dls-calculator/" target="_blank" rel="noreferrer noopener">
+          DLS Calculator
+        </a>
+      </div>
+      </div>
+    </div>
+
+    <div id="rrr-content">
+      <article class="rrr-prose">
+        <h2 id="what">What is required run rate (RRR) in cricket?</h2>
+        <p>Required Run Rate (RRR) is one of the most important metrics during a cricket chase. It represents the number of runs a batting team must score per over to successfully reach the target set by the opposition.</p>
+        <p>Every cricket fan, player, and captain keeps an eye on the RRR—it often decides whether the chase is comfortable, challenging, or nearly impossible.</p>
+
+
+        <h2 id="how">How to calculate required run rate?</h2>
+        <p>Required Run Rate is calculated using the following simple formula:</p>
+        <div class="rrr-formula" role="img" aria-label="Required run rate equals target runs minus current runs, divided by remaining overs">
+          <span class="rrr-formula-term">Required run rate</span><span>=</span>
+          <span class="rrr-frac"><span>Target runs − Current runs</span><span>Remaining overs</span></span>
+        </div>
+
+        <h3>Components of RRR calculation:</h3>
+        <ul>
+          <li><strong>Remaining overs</strong>: number of overs left in the innings (can include partial overs like 10.2)</li>
+          <li><strong>Target runs</strong>: the total runs needed to win the match</li>
+          <li><strong>Current runs</strong>: runs already scored by the batting team</li>
+        </ul>
+
+
+        <h2 id="importance">Importance of required run rate in cricket matches</h2>
+        <ul>
+          <li><strong>Strategic planning</strong>: RRR helps teams plan their batting strategy and decide when to attack or consolidate</li>
+          <li><strong>Pressure assessment</strong>: indicates the pressure level - higher RRR means more aggressive batting required</li>
+          <li><strong>Captain's decision</strong>: assists captains in field placements and bowling changes</li>
+          <li><strong>Fan engagement</strong>: keeps spectators informed about match situation and required effort</li>
+        </ul>
+
+        <h2 id="works">How does our required run rate calculator work?</h2>
+        <p>Our Required Run Rate calculator simplifies the chase calculation by automatically computing the RRR based on match situation. Simply enter the target runs, current runs, and remaining overs, and the calculator will instantly show:</p>
+        <ul>
+          <li>Required run rate per over</li>
+          <li>Total runs still needed</li>
+          <li>Difficulty assessment of the chase</li>
+        </ul>
+
+        <h2 id="benefits">Benefits of using our RRR calculator</h2>
+        <ul>
+          <li><strong>Ease of use</strong>: simple and intuitive interface designed for cricket enthusiasts</li>
+          <li><strong>Accurate results</strong>: ensures precise RRR calculation with decimal over support</li>
+          <li><strong>Time-saving</strong>: eliminates manual calculations during live matches</li>
+          <li><strong>Instant results</strong>: get immediate feedback on chase difficulty and strategy</li>
+          <li><strong>Match analysis</strong>: understand the pressure and required effort for successful chase</li>
+        </ul>
+
+        <h2 id="levels">Understanding RRR difficulty levels</h2>
+
+        <h3>Easy chase (RRR ≤ 6.0)</h3>
+        <ul>
+          <li>Comfortable run rate requiring singles and occasional boundaries</li>
+          <li>Low pressure situation with good chance of success</li>
+        </ul>
+
+        <h3>Manageable chase (RRR 6.1-8.0)</h3>
+        <ul>
+          <li>Requires consistent scoring with regular boundaries</li>
+          <li>Moderate pressure requiring focused batting</li>
+        </ul>
+
+        <h3>Challenging chase (RRR 8.1-12.0)</h3>
+        <ul>
+          <li>Demands aggressive batting with frequent boundaries</li>
+          <li>High pressure situation requiring calculated risks</li>
+        </ul>
+
+        <h3>Difficult chase (RRR 12.1-15.0)</h3>
+        <ul>
+          <li>Requires power hitting and maximum aggression</li>
+          <li>Very high pressure needing exceptional batting performance</li>
+        </ul>
+
+        <h3>Extremely difficult (RRR &gt; 15.0)</h3>
+        <ul>
+          <li>Nearly impossible without consistent big hits</li>
+          <li>Requires miracle batting performance</li>
+        </ul>
+      </article>
+
+      <section class="rrr-faq-section" aria-labelledby="rrr-faq-title">
+        <h2 id="rrr-faq-title">FAQs on required run rate (RRR)</h2>
+        <div class="rrr-faq">
+          <details>
+            <summary>What is considered a good required run rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="rrr-faq-a">A Required Run Rate (RRR) below 6 runs per over is generally considered manageable in most formats. However, this depends on factors like pitch conditions, bowling quality, and batting depth.</p>
+          </details>
+          <details>
+            <summary>How do partial overs affect required run rate (RRR) calculation?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="rrr-faq-a">Partial overs (like 10.2) are converted to decimal format. For example, 10.2 overs = 10.33 overs (2 balls out of 6 = 0.33).</p>
+          </details>
+          <details>
+            <summary>Does RRR change during the innings?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="rrr-faq-a">Yes, Required Run Rate (RRR) changes after every ball. As runs are scored and overs are bowled, the required run rate is recalculated based on the updated situation.</p>
+          </details>
+          <details>
+            <summary>What happens if RRR becomes very high?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="rrr-faq-a">High Required Run Rate (RRR) (above 12-15) indicates a very difficult chase requiring aggressive batting, power hitting, and taking calculated risks.</p>
+          </details>
+          <details>
+            <summary>How can teams manage high required run rate situations?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="rrr-faq-a">Teams can manage high RRR by:</p>
+            <ul class="rrr-faq-list">
+              <li>Promoting power hitters up the order</li>
+              <li>Taking calculated risks against weaker bowlers</li>
+              <li>Maximizing scoring opportunities in fielding restrictions</li>
+              <li>Maintaining partnerships while scoring quickly</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Is RRR used in Test cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="rrr-faq-a">RRR is primarily used in limited-overs cricket (T20, ODI). In Test cricket, time and overs remaining are more relevant than run rate requirements.</p>
+          </details>
+          <details>
+            <summary>How accurate is RRR in predicting match outcomes?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="rrr-faq-a">While Required Run Rate (RRR) provides valuable insight into chase difficulty, match outcomes depend on various factors including pitch conditions, bowling quality, batting form, and pressure handling ability.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <script>
+        function calculateRequiredRunRate() {
+            var target = parseFloat(document.getElementById("target").value);
+            var currentRuns = parseFloat(document.getElementById("current-runs").value);
+            var remainingOvers = parseFloat(document.getElementById("remaining-overs").value);
+            var calculateBtn = document.getElementById("calculate-btn");
+            var result = document.getElementById("result");
+            var runsNeeded = document.getElementById("runs-needed");
+            var reaction = document.getElementById("reaction");
+            var cta = document.getElementById("cta");
+            var downloadSection = document.getElementById("download-section");
+            var btnContainer = document.getElementById("btn-container");
+            var errorMessage = document.getElementById("error-message");
+
+            errorMessage.style.display = 'none';
+
+            if (isNaN(target) || isNaN(currentRuns) || isNaN(remainingOvers) || 
+                target < 0 || currentRuns < 0 || remainingOvers <= 0 || currentRuns > target) {
+                errorMessage.style.display = 'block';
+                if (currentRuns > target) {
+                    errorMessage.querySelector(".rrr-error-text").textContent = "Current runs cannot exceed target runs.";
+                } else {
+                    errorMessage.querySelector(".rrr-error-text").textContent = "Please enter valid values for all fields.";
+                }
+                return;
+            }
+
+            calculateBtn.disabled = true;
+            downloadSection.style.display = "block";
+            let countdown = 3;
+            calculateBtn.querySelector(".rrr-btn-label").textContent = `Calculating... ${countdown}s`;
+
+            const interval = setInterval(() => {
+                countdown--;
+                if (countdown > 0) {
+                    calculateBtn.querySelector(".rrr-btn-label").textContent = `Calculating... ${countdown}s`;
+                } else {
+                    clearInterval(interval);
+                    
+                    let runsToGet = target - currentRuns;
+                    let requiredRunRate = runsToGet / remainingOvers;
+                    
+                    if (runsToGet === 0) {
+                        result.textContent = `Target Already Achieved!`;
+                        runsNeeded.textContent = `No more runs needed`;
+                        reaction.innerHTML = "Congratulations! You've reached the target!";
+                        cta.innerHTML = "";
+                    } else {
+                        result.textContent = `Required Run Rate: ${requiredRunRate.toFixed(2)}`;
+                        runsNeeded.textContent = `Runs Needed: ${runsToGet} in ${remainingOvers} overs`;
+                        
+                        let reactionText = requiredRunRate <= 6 ? "Easy target! You've got this!" :
+                            requiredRunRate <= 8 ? "Manageable run rate. Stay focused!" :
+                            requiredRunRate <= 12 ? "Challenging but achievable! Go for it!" :
+                            requiredRunRate <= 15 ? "High run rate needed! Time to attack!" :
+                            "Very challenging target! Need big hits!";
+
+                        let ctaMessage = "";
+
+                        reaction.innerHTML = reactionText;
+                        cta.innerHTML = ctaMessage;
+                    }
+                    
+                    result.style.display = 'block';
+                    btnContainer.style.display = 'flex';
+
+                    // Reset button text
+                    calculateBtn.querySelector(".rrr-btn-label").textContent = "Calculate Required Run Rate";
+                    calculateBtn.disabled = false;
+                }
+            }, 1000);
+        }
+
+        function shareRequiredRunRate() {
+            const resultText = document.getElementById('result').textContent;
+            const runsNeededText = document.getElementById('runs-needed').textContent;
+            const shareMessage = `🏏 Cricket Required Run Rate Analysis\n*${resultText}*\n${runsNeededText}\n\nCalculate Your Required Run Rate for FREE On CricHeroes! 🔥\n\nhttps://blog.cricheroes.com/required-run-rate-calculator/?utm_source=blog&utm_medium=required-run-rate-calculator&utm_campaign=organic`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
+        }
+
+        function resetCalculator() {
+            document.getElementById("target").value = "";
+            document.getElementById("current-runs").value = "";
+            document.getElementById("remaining-overs").value = "";
+            document.getElementById("result").style.display = "none";
+            document.getElementById("result").textContent = "";
+            document.getElementById("runs-needed").textContent = "";
+            document.getElementById("reaction").textContent = "";
+            document.getElementById("cta").textContent = "";
+            document.getElementById("download-section").style.display = "none";
+            document.getElementById("btn-container").style.display = "none";
+            document.getElementById("error-message").style.display = "none";
+
+            var calculateBtn = document.getElementById("calculate-btn");
+            calculateBtn.querySelector(".rrr-btn-label").textContent = "Calculate Required Run Rate";
+            calculateBtn.disabled = false;
+        }
+    </script>

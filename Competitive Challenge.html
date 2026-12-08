@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* ===== WordPress post fit (applies only inside the blog's .entry-content) =====
+     The theme's article card already pads the page, so the tool blocks use its
+     full width, and the theme's ".entry-content h2" style (red bar, padding,
+     Ubuntu font, margins) is kept off the tool's own headings.
+     The CricHeroes banner WordPress adds (#chnNudge) keeps its own styling.
+     (":is(..., #ch-wp-fit-x)" only raises specificity; that id is never used.) */
+  .entry-content > :is([id]:not(script):not(style):not(link), #ch-wp-fit-x) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(h1, h2, h3, h4, h5, h6):not(:where(#chnNudge *)) {
+    border-left: 0;
+    padding-left: 0;
+    margin: revert;
+    font-family: inherit;
+    font-size: revert;
+    font-weight: revert;
+    line-height: revert;
+    color: revert;
+  }
+  /* The theme forces 1.5em under every list and 1em above a paragraph after a
+     list (both !important), on top of the tool's own 20px gap. Every tool sets
+     its own list bottom margin to 0, so cancel the theme's extra space. */
+  .entry-content > [id] :is(ul, ol):not(:where(#chnNudge *)) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(ul, ol) + p:not(:where(#chnNudge *, #ch-yoyo *)) { margin-top: 0 !important; }
+  .entry-content > [id] .wp-block-image figure { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .entry-content > [id] .wp-block-image :is(a, img) { max-width: 100%; height: auto; }
+  .entry-content > #ch-tool-challenge > .container > :first-child { margin-top: 0 !important; }
+  /* Same outer box on every page: these tools wrap their content one level
+     deeper with their own side margins / top gap, so they started narrower or
+     lower than the rest. */
+  .entry-content > #ch-tool-calculators > main.wrap,
+  .entry-content > #ch-tool-winprob-wrap > #ch-tool-winprob { margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .entry-content > #cricket-toss-pro > .content-layer > .header-section:first-child { margin-top: 0 !important; }
+  /* Schedule Maker loads Tailwind, whose .container rule also hits the theme's
+     ".site.container" wrapper and widens the whole blog layout. Keep the theme's width. */
+  .site.grid-container.container { max-width: 1200px; }
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitive Challenge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+
+<style>
+      /* =========================================================
+         CH Web Design System tokens (scoped to the tool and its
+         content so they never clash with the page's own :root tokens)
+         ========================================================= */
+      #ch-tool-challenge {
+        /* Tier 1 · foundations */
+        --brand-black: #0B0B0B;
+        --brand-primary-70: #8C151C;
+        --brand-secondary-60: #157975;
+        --rgb-primary: 226 28 40;
+        --rgb-secondary: 24 149 143;
+        --rgb-grey: 142 142 147;
+        --rgb-black: 11 11 11;
+        --rgb-white: 254 255 255;
+
+        /* Tier 2 · surfaces */
+        --bg-primary: #FEFFFF;
+        --bg-secondary: #F2F2F7;
+        --bg-primary-elevated: #FEFFFF;
+
+        /* Tier 2 · labels (text-safe steps only) */
+        --label-grey-high: rgb(var(--rgb-black) / 1);
+        --label-grey-medium: rgb(var(--rgb-black) / 0.60);
+        --label-primary-high: rgb(var(--rgb-primary) / 1);
+        --label-secondary-high: rgb(var(--rgb-secondary) / 1);
+        --label-static-white: rgb(var(--rgb-white) / 1);
+
+        /* Tier 2 · fills */
+        --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+        --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+        --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+        --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+        --fill-secondary-prominent: rgb(var(--rgb-secondary) / 1);
+        --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+        --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08);
+
+        /* Tier 2 · feedback */
+        --feedback-error-label: var(--brand-primary-70);
+        --feedback-icon-error: rgb(var(--rgb-primary) / 1);
+        --feedback-overlay-error: rgb(var(--rgb-primary) / 0.18);
+
+        /* Tier 3 · buttons */
+        --btn-bg-primary-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-primary-hover: var(--brand-secondary-60);
+        --btn-bg-primary-disable: rgb(var(--rgb-secondary) / 0.20);
+        --btn-label-primary-prominent: rgb(var(--rgb-white));
+        --btn-label-primary-text-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.12);
+        --btn-bg-grey-hover: rgb(var(--rgb-grey) / 0.20);
+        --btn-label-grey-prominent: rgb(var(--rgb-black));
+
+        /* Tier 3 · icons */
+        --icon-grey-prominent: rgb(var(--rgb-black));
+
+        /* Dark-theme ready: colours that used raw brand values now go through tokens */
+        --chart-cat-4: rgb(var(--rgb-grey));
+        --label-secondary-hover: var(--brand-secondary-60);
+
+        /* Focus */
+        --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+        --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
+
+        /* Radius */
+        --radius-sm: 8px;
+        --radius-xs: 4px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-full: 9999px;
+
+        /* Spacing (4pt grid) */
+        --sp-2: 2px;
+        --sp-4: 4px;
+        --sp-8: 8px;
+        --sp-12: 12px;
+        --sp-16: 16px;
+        --sp-20: 20px;
+        --sp-24: 24px;
+        --sp-32: 32px;
+        --sp-40: 40px;
+        --sp-48: 48px;
+        --container-standard: 1040px;
+
+        /* Type */
+        --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+        --ch-font-headline-lg: 40px;
+        --ch-font-headline-md: 32px;
+        --ch-font-headline-sm: 28px;
+        --ch-font-title-lg: 24px;
+        --ch-font-title-md: 20px;
+        --ch-font-title-sm: 18px;
+        --ch-font-body-lg: 18px;
+        --ch-font-body-md: 16px;
+        --ch-font-body-sm: 14px;
+        --ch-font-label-lg: 16px;
+        --ch-font-label-md: 14px;
+        --ch-font-label-sm: 12px;
+
+        color-scheme: light;
+      }
+
+      /* Dark theme (ready, not active). Every colour on this page comes from the
+         tokens above, so a dark theme only has to redefine them, e.g.
+           html[data-theme="dark"] :is(#ch-tool-challenge) {
+             color-scheme: dark;
+             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
+             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
+             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
+           }
+         Values come from the CricHeroes design team (no dark palette exists yet).
+         Static tokens (--label-static-white, --btn-label-primary-prominent,
+         --store-badge-bg) keep their light values on purpose. */
+      #ch-tool-challenge,
+      #ch-tool-challenge * {
+        box-sizing: border-box;
+      }
+
+      /* =========================================================
+         Hero · white card with the white parabola at the mid tier (35%)
+         ========================================================= */
+      #ch-tool-challenge .hero {
+        --parabola-img: url("data:image/webp;base64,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");
+        --parabola-opacity: var(--hero-parabola-opacity, 0.35);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        max-width: var(--container-standard);
+        margin: var(--sp-24) auto 0;
+        padding: var(--sp-40) var(--sp-32);
+        border: 1px solid var(--hero-border, var(--fill-grey-low));
+        border-radius: var(--radius-lg);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-24);
+        font-family: var(--font-primary);
+        color: var(--label-grey-high);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+        background: var(--hero-bg, var(--bg-primary));
+        box-shadow: none;
+      }
+
+      #ch-tool-challenge .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--parabola-img);
+        background-size: cover;
+        background-position: center;
+        opacity: var(--parabola-opacity);
+        pointer-events: none;
+      }
+
+      #ch-tool-challenge .hero .hero-content {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      #ch-tool-challenge .hero-title {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-headline-md);
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        text-align: left;
+        color: var(--label-grey-high);
+        border: 0;
+        background: none;
+      }
+
+      #ch-tool-challenge .hero-sub {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-lg);
+        line-height: 1.6;
+        font-weight: 400;
+        text-align: left;
+        color: var(--label-grey-medium);
+      }
+
+      /* Hero illustration */
+      .challenge-ds-hero-art {
+        flex-shrink: 0;
+        width: 240px;
+        height: auto;
+        display: block;
+        font-family: var(--font-primary);
+      }
+
+      .challenge-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+      .challenge-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+      .challenge-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+      .challenge-ds-art-line-a,
+      .challenge-ds-art-line-b,
+      .challenge-ds-art-mark {
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .challenge-ds-art-line-a { stroke: var(--fill-secondary-prominent); }
+      .challenge-ds-art-line-b { stroke: var(--chart-cat-4); }
+      .challenge-ds-art-mark { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+      .challenge-ds-art-fill-a { fill: var(--fill-secondary-prominent); }
+      .challenge-ds-art-fill-b { fill: var(--chart-cat-4); }
+      .challenge-ds-art-fill-soft { fill: var(--fill-secondary-low); }
+      .challenge-ds-art-fill-muted { fill: var(--fill-grey-high); }
+      .challenge-ds-art-dot-a { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+      .challenge-ds-art-dot-b { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+      .challenge-ds-art-ring-a { fill: var(--bg-primary); stroke: var(--fill-secondary-prominent); stroke-width: 2.5; }
+      .challenge-ds-art-ring-b { fill: var(--bg-primary); stroke: var(--chart-cat-4); stroke-width: 2.5; }
+      .challenge-ds-art-chip { fill: var(--fill-secondary-muted); }
+      .challenge-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+      .challenge-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+      .challenge-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+      .challenge-ds-art-glyph-a { font-size: 20px; font-weight: 700; fill: var(--label-secondary-high); }
+      .challenge-ds-art-glyph-b { font-size: 20px; font-weight: 700; fill: var(--label-grey-medium); }
+
+      /* Hero · smaller screens */
+      @media (max-width: 599px) {
+        #ch-tool-challenge .hero {
+          margin-top: var(--sp-16);
+          padding: var(--sp-32) var(--sp-20);
+          gap: var(--sp-16);
+          flex-direction: column;
+          align-items: stretch;
+        }
+        #ch-tool-challenge .hero .challenge-ds-hero-art {
+          width: 100%;
+          max-width: 320px;
+        }
+        #ch-tool-challenge .hero-title {
+          font-size: var(--ch-font-headline-sm);
+        }
+        #ch-tool-challenge .hero-sub {
+          font-size: var(--ch-font-body-md);
+        }
+      }
+
+      /* Page gutters · at least 32px on the left and right */
+      #ch-tool-challenge {
+        width: calc(100% - (2 * var(--sp-32)));
+        max-width: var(--container-standard);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (max-width: 599px) {
+        #ch-tool-challenge {
+          width: calc(100% - (2 * var(--sp-16)));
+        }
+      }
+
+      /* =========================================================
+         Wrapper · holds the hero card and the tool card
+         ========================================================= */
+      #ch-tool-challenge {
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-md);
+        line-height: 1.5;
+        color: var(--label-grey-high);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* "container" is a generic class a blog theme may style too */
+      #ch-tool-challenge .container {
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      /* Hero · the earlier decorative circles are replaced by the parabola */
+      #ch-tool-challenge .hero-left,
+      #ch-tool-challenge .hero-center,
+      #ch-tool-challenge .hero-right,
+      #ch-tool-challenge .hero-wave {
+        display: none;
+      }
+
+      #ch-tool-challenge .hero-content {
+        position: relative;
+        align-items: flex-start;
+      }
+
+      /* Status pill */
+      #ch-tool-challenge .hero-coming {
+        display: inline-flex;
+        align-items: center;
+        height: 32px;
+        margin: var(--sp-8) 0 0;
+        padding: 0 var(--sp-12);
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        font-style: normal;
+        font-weight: 500;
+        color: var(--label-grey-medium);
+        background-color: var(--fill-grey-muted);
+        border-radius: var(--radius-full);
+      }
+
+      /* =========================================================
+         Tool card
+         ========================================================= */
+      #ch-tool-challenge .challenge-ds-card {
+        margin: var(--sp-24) 0;
+        padding: var(--sp-24);
+        background-color: var(--bg-primary-elevated);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-24);
+      }
+
+      #ch-tool-challenge :is(.light-section, .how-section, .bottom-white) {
+        margin: 0;
+        padding: 0;
+        background: none;
+      }
+
+      /* Section titles */
+      #ch-tool-challenge :is(.section-title, .info-title) {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-title-md);
+        line-height: 1.3;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: none;
+        text-align: left;
+        color: var(--label-grey-high);
+      }
+
+      /* What is · bordered card, image beside the text on wide screens */
+      #ch-tool-challenge .overlap-card {
+        position: relative;
+        margin: 0;
+        background-color: var(--bg-primary);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        box-shadow: none;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+        align-items: center;
+      }
+
+      #ch-tool-challenge .banner {
+        overflow: hidden;
+        border-radius: 0;
+      }
+
+      #ch-tool-challenge .banner img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 0;
+      }
+
+      #ch-tool-challenge .info-content {
+        padding: var(--sp-24);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      #ch-tool-challenge .info-text {
+        margin: 0;
+        font-size: var(--ch-font-body-md);
+        line-height: 1.6;
+        color: var(--label-grey-medium);
+      }
+
+      /* How it works · steps */
+      #ch-tool-challenge .how-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: var(--sp-16);
+      }
+
+      #ch-tool-challenge .how-section .section-title {
+        grid-column: 1 / -1;
+      }
+
+      #ch-tool-challenge .flow-item {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-12);
+        margin: 0;
+      }
+
+      #ch-tool-challenge .flow-icon {
+        flex: 0 0 32px;
+        min-width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background-color: var(--fill-secondary-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--label-secondary-high);
+      }
+
+      #ch-tool-challenge .flow-icon svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      #ch-tool-challenge .flow-text {
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        color: var(--label-grey-high);
+      }
+
+      /* See it in action · inset panel */
+      #ch-tool-challenge .grey-section {
+        margin: 0;
+        padding: var(--sp-16);
+        background-color: var(--fill-grey-muted);
+        border-radius: var(--radius-md);
+      }
+
+      #ch-tool-challenge .grey-section .section-title {
+        font-size: var(--ch-font-label-lg);
+        line-height: 24px;
+      }
+
+      #ch-tool-challenge .demo-note {
+        margin: 0 0 var(--sp-8);
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        color: var(--label-grey-medium);
+      }
+
+      /* Field labels · 14px / 500, sentence case */
+      #ch-tool-challenge .label {
+        margin: 0 0 var(--sp-8);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--label-grey-high);
+      }
+
+      #ch-tool-challenge #categorySection,
+      #ch-tool-challenge #optionSection,
+      #ch-tool-challenge #targetSection {
+        margin-top: var(--sp-16);
+      }
+
+      #ch-tool-challenge #targetSection {
+        max-width: 440px;
+      }
+
+      #ch-tool-challenge .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sp-8);
+      }
+
+      /* Choice chip · tonal, 32 */
+      #ch-tool-challenge .chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 var(--sp-12);
+        border: 0;
+        border-radius: var(--radius-sm);
+        background-color: var(--bg-primary);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--label-grey-medium);
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      #ch-tool-challenge .chip:hover {
+        color: var(--label-grey-high);
+      }
+
+      #ch-tool-challenge .chip.active {
+        background-color: var(--fill-secondary-low);
+        color: var(--label-secondary-high);
+      }
+
+      #ch-tool-challenge .input-box {
+        display: block;
+        width: 100%;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-md);
+        color: var(--label-grey-high);
+        background-color: var(--bg-primary);
+        border: 1px solid var(--fill-grey-high);
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      #ch-tool-challenge .input-box::placeholder {
+        color: var(--label-grey-medium);
+        opacity: 1;
+      }
+
+      #ch-tool-challenge .input-box:focus {
+        border-color: var(--fill-secondary-prominent);
+        box-shadow: var(--focus-ring-input);
+      }
+
+      /* Buttons · 48 */
+      #ch-tool-challenge button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        text-transform: none;
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      #ch-tool-challenge button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      #ch-tool-challenge :is(.btn, .btn-outline-main, .preview-share-btn) {
+        background-color: var(--btn-bg-primary-prominent);
+        color: var(--btn-label-primary-prominent);
+      }
+
+      #ch-tool-challenge :is(.btn, .btn-outline-main, .preview-share-btn):hover {
+        background-color: var(--btn-bg-primary-hover);
+      }
+
+      #ch-tool-challenge .btn {
+        width: 100%;
+      }
+
+      #ch-tool-challenge .btn-outline-main {
+        width: 100%;
+        margin-top: var(--sp-16);
+      }
+
+      /* Preview · bordered white card inside the panel */
+      #ch-tool-challenge .preview-card-new {
+        max-width: 440px;
+        margin: var(--sp-16) 0 0;
+        padding: var(--sp-16);
+        background-color: var(--bg-primary);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        box-shadow: none;
+      }
+
+      #ch-tool-challenge .preview-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+        padding: 0 var(--sp-12);
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--label-secondary-high);
+        background-color: var(--fill-secondary-muted);
+        border-radius: var(--radius-full);
+      }
+
+      #ch-tool-challenge .preview-main-title {
+        margin: var(--sp-12) 0 0;
+        font-size: var(--ch-font-title-md);
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--label-grey-high);
+      }
+
+      #ch-tool-challenge .preview-subtitle {
+        margin: var(--sp-4) 0 0;
+        font-size: var(--ch-font-body-sm);
+        color: var(--label-grey-medium);
+      }
+
+      #ch-tool-challenge .preview-tags {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--sp-8);
+        margin: var(--sp-12) 0 0;
+      }
+
+      #ch-tool-challenge .preview-chip {
+        display: inline-flex;
+        align-items: center;
+        height: 32px;
+        padding: 0 var(--sp-12);
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        font-weight: 500;
+        color: var(--label-grey-medium);
+        background-color: var(--fill-grey-muted);
+        border: 0;
+        border-radius: var(--radius-sm);
+        white-space: nowrap;
+      }
+
+      #ch-tool-challenge .preview-divider {
+        height: 1px;
+        margin: var(--sp-16) 0 var(--sp-12);
+        background-color: var(--fill-grey-low);
+      }
+
+      #ch-tool-challenge .preview-user-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-8);
+      }
+
+      #ch-tool-challenge .preview-user-left {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-12);
+        flex: 1;
+        min-width: 0;
+      }
+
+      #ch-tool-challenge .preview-user-img-wrap {
+        position: relative;
+        flex: 0 0 auto;
+      }
+
+      #ch-tool-challenge .preview-user-img {
+        display: block;
+        width: 48px;
+        height: 48px;
+        margin: 0;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      #ch-tool-challenge .preview-pro {
+        position: absolute;
+        right: calc(var(--sp-8) * -1);
+        top: calc(var(--sp-4) * -1);
+        padding: 0 var(--sp-4);
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        font-weight: 700;
+        color: var(--btn-label-primary-prominent);
+        background-color: var(--fill-secondary-prominent);
+        border-radius: var(--radius-full);
+      }
+
+      #ch-tool-challenge .preview-user-name {
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        font-weight: 700;
+        color: var(--label-grey-high);
+      }
+
+      #ch-tool-challenge .preview-user-role {
+        margin: var(--sp-2) 0 0;
+        font-size: var(--ch-font-label-sm);
+        color: var(--label-grey-medium);
+      }
+
+      #ch-tool-challenge .preview-vs {
+        font-size: var(--ch-font-body-md);
+        font-weight: 700;
+        color: var(--label-grey-high);
+      }
+
+      #ch-tool-challenge .preview-right {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-8);
+      }
+
+      #ch-tool-challenge .preview-right-lines {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      /* Placeholder opponent (skeleton) */
+      #ch-tool-challenge .loader-line {
+        height: 8px;
+        border-radius: var(--radius-full);
+        background-color: var(--fill-grey-high);
+      }
+
+      #ch-tool-challenge .loader-line.one { width: 48px; }
+      #ch-tool-challenge .loader-line.two { width: 64px; }
+
+      #ch-tool-challenge .preview-circle {
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: var(--fill-grey-high);
+      }
+
+      #ch-tool-challenge .preview-btn-row {
+        display: flex;
+        gap: var(--sp-12);
+        margin: var(--sp-16) 0 0;
+      }
+
+      #ch-tool-challenge .preview-edit-btn {
+        flex: 1;
+        background-color: var(--btn-bg-grey-prominent);
+        color: var(--btn-label-grey-prominent);
+      }
+
+      #ch-tool-challenge .preview-edit-btn:hover {
+        background-color: var(--btn-bg-grey-hover);
+      }
+
+      #ch-tool-challenge .preview-share-btn {
+        flex: 1;
+      }
+
+      #ch-tool-challenge .preview-note {
+        margin: var(--sp-12) 0 0;
+        text-align: center;
+        font-size: var(--ch-font-label-sm);
+        color: var(--label-grey-medium);
+      }
+
+      /* Bottom actions */
+      #ch-tool-challenge .bottom-white {
+        padding-top: var(--sp-16);
+        border-top: 1px solid var(--fill-grey-low);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--sp-16);
+      }
+
+      /* Text button */
+      #ch-tool-challenge .suggestion-link {
+        margin: 0;
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--label-secondary-high);
+        cursor: pointer;
+      }
+
+      #ch-tool-challenge .suggestion-link:hover {
+        color: var(--label-secondary-hover);
+        text-decoration: underline;
+      }
+
+      /* Loader */
+      #ch-tool-challenge .hidden {
+        display: none;
+      }
+
+      #ch-tool-challenge .loader-wrap {
+        text-align: center;
+        padding: var(--sp-24) 0;
+      }
+
+      #ch-tool-challenge .loader {
+        width: 32px;
+        height: 32px;
+        margin: auto;
+        border: 4px solid var(--fill-grey-high);
+        border-top: 4px solid var(--fill-secondary-prominent);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      @media (max-width: 599px) {
+        #ch-tool-challenge .overlap-card {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #ch-tool-challenge .info-content {
+          padding: var(--sp-16);
+        }
+      }
+
+      @media (max-width: 480px) {
+        #ch-tool-challenge .challenge-ds-card {
+          margin: var(--sp-16) 0;
+          padding: var(--sp-16);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #ch-tool-challenge button,
+        #ch-tool-challenge .chip,
+        #ch-tool-challenge .input-box {
+          transition: none;
+        }
+      }
+    </style>
+</head>
+
+<body>
+
+<div id="ch-tool-challenge">
+<div class="container">
+
+<div class="hero">
+
+<div class="hero-left"></div>
+<div class="hero-center"></div>
+<div class="hero-right"></div>
+<div class="hero-wave"></div>
+
+<div class="hero-content">
+
+<div class="hero-title">Competitive Challenge</div>
+
+<div class="hero-sub">
+Challenge your friends and settle it on the field. Your performances decide the winner.
+</div>
+
+<div class="hero-coming">
+Coming soon...
+</div>
+
+</div>
+
+<svg class="challenge-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: two players race towards the same target, with your progress bar ahead of your friend's">
+<rect class="challenge-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
+<rect class="challenge-ds-art-chip" x="16" y="14" width="128" height="28" rx="14"/>
+<text class="challenge-ds-art-chip-label" x="30" y="32">Target</text>
+<text class="challenge-ds-art-chip-value" x="76" y="32">50 runs</text>
+<path class="challenge-ds-art-mark" d="M200 56V124"/>
+<circle class="challenge-ds-art-dot-a" cx="32" cy="76" r="8"/>
+<rect class="challenge-ds-art-fill-muted" x="48" y="70" width="152" height="12" rx="6"/>
+<rect class="challenge-ds-art-fill-a" x="48" y="70" width="116" height="12" rx="6"/>
+<circle class="challenge-ds-art-dot-b" cx="32" cy="108" r="8"/>
+<rect class="challenge-ds-art-fill-muted" x="48" y="102" width="152" height="12" rx="6"/>
+<rect class="challenge-ds-art-fill-b" x="48" y="102" width="72" height="12" rx="6"/>
+<path class="challenge-ds-art-axis" d="M24 136H216"/>
+<circle class="challenge-ds-art-dot-a" cx="30" cy="152" r="4"/>
+<text class="challenge-ds-art-legend" x="40" y="156">You</text>
+<circle class="challenge-ds-art-dot-b" cx="84" cy="152" r="4"/>
+<text class="challenge-ds-art-legend" x="94" y="156">Friend</text>
+</svg>
+
+</div>
+
+<div class="challenge-ds-card">
+
+<div class="light-section">
+
+<div class="overlap-card">
+
+<div class="banner">
+
+<img src="https://i.ibb.co/dJX2STWj/16.jpg">
+
+</div>
+
+<div class="info-content">
+
+<div class="info-title">What is Competitive Challenges?</div>
+
+<div class="info-text">
+Create challenges with friends and compete through the matches you play and score on CricHeroes.
+Set a target, track your progress, and see who comes out on top.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="how-section">
+
+<div class="section-title">How it works?</div>
+
+<div class="flow-item">
+
+<div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+
+<div class="flow-text">
+Create a challenge by selecting the type and setting a target.
+</div>
+
+</div>
+
+<div class="flow-item">
+
+<div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+
+<div class="flow-text">
+Invite teammates or friends to join the challenge.
+</div>
+
+</div>
+
+<div class="flow-item">
+
+<div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+
+<div class="flow-text">
+Your match performances automatically count towards the challenge.
+</div>
+
+</div>
+
+<div class="flow-item">
+
+<div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div>
+
+<div class="flow-text">
+Track the leaderboard and find out who finishes on top.
+</div>
+
+</div>
+
+</div>
+
+<div class="grey-section" role="group" aria-labelledby="challenge-ds-demo-title">
+
+<div class="section-title" id="challenge-ds-demo-title">See it in action</div>
+
+<div class="demo-note">
+Take a quick look at how you'll create and join challenges.
+</div>
+
+<div class="label">
+
+</div>
+
+<div class="chips">
+
+<div class="chip main-type"
+onclick="selectMain(this)">
+Head to Head
+</div>
+
+<div class="chip main-type"
+onclick="selectMain(this)">
+Group Challenge
+</div>
+
+</div>
+
+<div id="categorySection"
+class="hidden">
+
+<div class="label">
+Select category
+</div>
+
+<div class="chips">
+
+<div class="chip cat-type"
+onclick="showOptions(this,'bat')">
+Batting
+</div>
+
+<div class="chip cat-type"
+onclick="showOptions(this,'bowl')">
+Bowling
+</div>
+
+</div>
+
+</div>
+
+<div id="optionSection"
+class="hidden">
+
+<div class="label">
+Select challenge type
+</div>
+
+<div class="chips" id="optionsWrap"></div>
+
+</div>
+
+<div id="targetSection"
+class="hidden">
+
+<div class="label" id="challenge-ds-target-label">
+Set the target
+</div>
+
+<input
+type="number"
+class="input-box"
+id="targetInput" placeholder="e.g. 12" aria-labelledby="challenge-ds-target-label">
+
+<button class="btn-outline-main gtm-create-challenge-btn"
+onclick="createChallenge()">
+Create Challenge
+</button>
+
+</div>
+
+<div id="loadingSection"
+class="hidden">
+
+<div class="loader-wrap">
+
+<div class="loader"></div>
+
+</div>
+
+</div>
+
+<div id="successSection"
+class="hidden">
+
+<div class="preview-card-new">
+
+<div class="preview-badge" id="previewTag">
+H2H
+</div>
+
+<div class="preview-main-title">
+Score <span id="previewTarget">12</span>
+<span id="previewMetric">runs</span> challenge
+</div>
+
+<div class="preview-subtitle">
+First to score <span id="previewTarget2">12</span>
+<span id="previewMetric2">runs</span>
+</div>
+
+<div class="preview-tags">
+
+<div class="preview-chip">
+Tennis ball
+</div>
+
+<div class="preview-chip">
+30 days duration
+</div>
+
+</div>
+
+<div class="preview-divider"></div>
+
+<div class="preview-user-row">
+
+<div class="preview-user-left">
+
+<div class="preview-user-img-wrap">
+
+<img
+src="https://i.pravatar.cc/60?img=12"
+class="preview-user-img">
+
+<div class="preview-pro">
+PRO
+</div>
+
+</div>
+
+<div>
+<div class="preview-user-name">
+You
+</div>
+
+<div class="preview-user-role">
+Challenger
+</div>
+</div>
+
+</div>
+
+<div class="preview-vs">
+Vs
+</div>
+
+<div class="preview-right">
+
+<div class="preview-right-lines">
+
+<div class="loader-line one"></div>
+
+<div class="loader-line two"></div>
+
+</div>
+
+<div class="preview-circle"></div>
+
+</div>
+
+</div>
+
+<div class="preview-btn-row">
+
+<button class="preview-edit-btn">
+Edit
+</button>
+
+<button class="preview-share-btn">
+Share
+</button>
+
+</div>
+
+<div class="preview-note">
+Preview only • Sharing will be available after launch
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="bottom-white">
+
+<button
+class="btn gtm-notify-me-btn"
+onclick="window.open('https://forms.gle/JQ3gUaQjxMrAH8L57')">
+Notify me when live
+</button>
+
+<div
+class="suggestion-link gtm-any-suggestion-link"
+onclick="window.open('https://forms.gle/LB7cMmRur4GwTfR38')">
+Any suggestions?
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+let selectedMainType = "Head to Head";
+let selectedOption = "Runs";
+
+function removeActive(className){
+
+document.querySelectorAll("." + className)
+.forEach(el=>{
+el.classList.remove("active");
+});
+
+}
+
+function selectMain(el){
+
+removeActive("main-type");
+
+el.classList.add("active");
+
+selectedMainType = el.innerText;
+
+document
+.getElementById("categorySection")
+.classList.remove("hidden");
+
+}
+
+function showOptions(el,type){
+
+removeActive("cat-type");
+
+el.classList.add("active");
+
+document
+.getElementById("optionSection")
+.classList.remove("hidden");
+
+let options=[];
+
+if(type==="bat"){
+options=["Runs","4s","6s","50s"];
+}else{
+options=["Wickets","Dot Balls","3 Wickets","5 Wickets"];
+}
+
+let html="";
+
+options.forEach(item=>{
+
+html += `
+<div class="chip option-chip"
+onclick="selectOption(this)">
+${item}
+</div>
+`;
+
+});
+
+document
+.getElementById("optionsWrap")
+.innerHTML=html;
+
+}
+
+function selectOption(el){
+
+removeActive("option-chip");
+
+el.classList.add("active");
+
+selectedOption = el.innerText;
+
+document
+.getElementById("targetSection")
+.classList.remove("hidden");
+
+}
+
+function createChallenge(){
+
+let val = document
+.getElementById("targetInput")
+.value;
+
+if(val===""){
+alert("Please enter target");
+return;
+}
+
+document
+.getElementById("loadingSection")
+.classList.remove("hidden");
+
+document
+.getElementById("successSection")
+.classList.add("hidden");
+
+setTimeout(function(){
+
+document
+.getElementById("loadingSection")
+.classList.add("hidden");
+
+let metric = selectedOption.toLowerCase();
+
+document
+.getElementById("previewTarget")
+.innerText = val;
+
+document
+.getElementById("previewTarget2")
+.innerText = val;
+
+document
+.getElementById("previewMetric")
+.innerText = metric;
+
+document
+.getElementById("previewMetric2")
+.innerText = metric;
+
+if(selectedMainType==="Head to Head"){
+document
+.getElementById("previewTag")
+.innerText="H2H";
+}else{
+document
+.getElementById("previewTag")
+.innerText="GROUP";
+}
+
+document
+.getElementById("successSection")
+.classList.remove("hidden");
+
+},1500);
+
+}
+
+</script>
+
+</body>
+</html>

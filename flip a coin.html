@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* ===== WordPress post fit (applies only inside the blog's .entry-content) =====
+     The theme's article card already pads the page, so the tool blocks use its
+     full width, and the theme's ".entry-content h2" style (red bar, padding,
+     Ubuntu font, margins) is kept off the tool's own headings.
+     The CricHeroes banner WordPress adds (#chnNudge) keeps its own styling.
+     (":is(..., #ch-wp-fit-x)" only raises specificity; that id is never used.) */
+  .entry-content > :is([id]:not(script):not(style):not(link), #ch-wp-fit-x) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(h1, h2, h3, h4, h5, h6):not(:where(#chnNudge *)) {
+    border-left: 0;
+    padding-left: 0;
+    margin: revert;
+    font-family: inherit;
+    font-size: revert;
+    font-weight: revert;
+    line-height: revert;
+    color: revert;
+  }
+  /* The theme forces 1.5em under every list and 1em above a paragraph after a
+     list (both !important), on top of the tool's own 20px gap. Every tool sets
+     its own list bottom margin to 0, so cancel the theme's extra space. */
+  .entry-content > [id] :is(ul, ol):not(:where(#chnNudge *)) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(ul, ol) + p:not(:where(#chnNudge *, #ch-yoyo *)) { margin-top: 0 !important; }
+  .entry-content > [id] .wp-block-image figure { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .entry-content > [id] .wp-block-image :is(a, img) { max-width: 100%; height: auto; }
+  .entry-content > #ch-tool-challenge > .container > :first-child { margin-top: 0 !important; }
+  /* Same outer box on every page: these tools wrap their content one level
+     deeper with their own side margins / top gap, so they started narrower or
+     lower than the rest. */
+  .entry-content > #ch-tool-calculators > main.wrap,
+  .entry-content > #ch-tool-winprob-wrap > #ch-tool-winprob { margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .entry-content > #cricket-toss-pro > .content-layer > .header-section:first-child { margin-top: 0 !important; }
+  /* Schedule Maker loads Tailwind, whose .container rule also hits the theme's
+     ".site.container" wrapper and widens the whole blog layout. Keep the theme's width. */
+  .site.grid-container.container { max-width: 1200px; }
+</style>
+<meta charset="UTF-8">
+    <meta name="keywords" content="coin flip online, coin toss, cricket toss coin, flip a coin, heads or tails, toss a coin, random coin flip, virtual coin toss, online coin flipper, digital coin flip, coin flip simulator, coin toss generator, fair coin toss, instant coin flip, flip coin online, coin flipper tool, unbiased coin toss, coin tossing app, random heads or tails, coin toss decision maker, simple coin flip, 50/50 coin flip, probability coin flip, fast coin toss, electronic coin flip, web coin flipper">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
+
+
+
+<div id="cricket-toss-pro">
+
+    <style>
+      /* =========================================================
+         CH Web Design System tokens (scoped to the tool and its
+         content so they never clash with the page's own :root tokens)
+         ========================================================= */
+      #cricket-toss-pro,
+      #toss-content {
+        /* Tier 1 · foundations */
+        --brand-black: #0B0B0B;
+        --brand-primary-70: #8C151C;
+        --brand-secondary-60: #157975;
+        --rgb-primary: 226 28 40;
+        --rgb-secondary: 24 149 143;
+        --rgb-grey: 142 142 147;
+        --rgb-black: 11 11 11;
+        --rgb-white: 254 255 255;
+
+        /* Tier 2 · surfaces */
+        --bg-primary: #FEFFFF;
+        --bg-secondary: #F2F2F7;
+        --bg-primary-elevated: #FEFFFF;
+
+        /* Tier 2 · labels (text-safe steps only) */
+        --label-grey-high: rgb(var(--rgb-black) / 1);
+        --label-grey-medium: rgb(var(--rgb-black) / 0.60);
+        --label-primary-high: rgb(var(--rgb-primary) / 1);
+        --label-secondary-high: rgb(var(--rgb-secondary) / 1);
+        --label-static-white: rgb(var(--rgb-white) / 1);
+
+        /* Tier 2 · fills */
+        --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+        --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+        --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+        --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+        --fill-secondary-prominent: rgb(var(--rgb-secondary) / 1);
+        --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+        --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08);
+
+        /* Tier 2 · feedback */
+        --feedback-error-label: var(--brand-primary-70);
+        --feedback-icon-error: rgb(var(--rgb-primary) / 1);
+        --feedback-overlay-error: rgb(var(--rgb-primary) / 0.18);
+
+        /* Tier 3 · buttons */
+        --btn-bg-primary-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-primary-hover: var(--brand-secondary-60);
+        --btn-bg-primary-disable: rgb(var(--rgb-secondary) / 0.20);
+        --btn-label-primary-prominent: rgb(var(--rgb-white));
+        --btn-label-primary-text-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.12);
+        --btn-bg-grey-hover: rgb(var(--rgb-grey) / 0.20);
+        --btn-label-grey-prominent: rgb(var(--rgb-black));
+
+        /* Tier 3 · icons */
+        --icon-grey-prominent: rgb(var(--rgb-black));
+
+        /* Dark-theme ready: colours that used raw brand values now go through tokens */
+        --chart-cat-4: rgb(var(--rgb-grey));
+        --store-badge-bg: var(--brand-black);
+        --store-badge-bg-hover: rgb(var(--rgb-black) / 0.85);
+        --shadow-soft: rgb(var(--rgb-black) / 0.16);
+
+        /* Focus */
+        --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+        --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
+
+        /* Radius */
+        --radius-sm: 8px;
+        --radius-xs: 4px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-full: 9999px;
+
+        /* Spacing (4pt grid) */
+        --sp-2: 2px;
+        --sp-4: 4px;
+        --sp-8: 8px;
+        --sp-12: 12px;
+        --sp-16: 16px;
+        --sp-20: 20px;
+        --sp-24: 24px;
+        --sp-32: 32px;
+        --sp-40: 40px;
+        --sp-48: 48px;
+        --container-standard: 1040px;
+
+        /* Type */
+        --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+        --ch-font-headline-lg: 40px;
+        --ch-font-headline-md: 32px;
+        --ch-font-headline-sm: 28px;
+        --ch-font-title-lg: 24px;
+        --ch-font-title-md: 20px;
+        --ch-font-title-sm: 18px;
+        --ch-font-body-lg: 18px;
+        --ch-font-body-md: 16px;
+        --ch-font-body-sm: 14px;
+        --ch-font-label-lg: 16px;
+        --ch-font-label-md: 14px;
+        --ch-font-label-sm: 12px;
+
+        color-scheme: light;
+      }
+
+      /* Dark theme (ready, not active). Every colour on this page comes from the
+         tokens above, so a dark theme only has to redefine them, e.g.
+           html[data-theme="dark"] :is(#cricket-toss-pro, #toss-content) {
+             color-scheme: dark;
+             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
+             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
+             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
+           }
+         Values come from the CricHeroes design team (no dark palette exists yet).
+         Static tokens (--label-static-white, --btn-label-primary-prominent,
+         --store-badge-bg) keep their light values on purpose. */
+      #cricket-toss-pro,
+      #cricket-toss-pro *,
+      #toss-content,
+      #toss-content * {
+        box-sizing: border-box;
+      }
+
+      /* =========================================================
+         Hero · white card with the white parabola at the mid tier (35%)
+         ========================================================= */
+      #cricket-toss-pro .header-section {
+        --parabola-img: url("data:image/webp;base64,UklGRrYPAABXRUJQVlA4IKoPAACQNwGdASoABdACPpVKpE0lp6OloTbIKPASiWlu4Vef08VxLzodQLnj1Ybs3TBJw3e5njTsiMfvOigDiBAgQIECBAgQIECAT/hvuk0GkFixYsWLFjBQOjbZgMeQwHqSWkgRBAl3euOie9JAgQIECBAgQIECBGbg6eCur8Ip/CixqvIGhJcURhPcI/o3W6bU4vnxLlIxOenGqkwFqQWLFixYsWLGYqtUnFCmtmxQA6PYgHwwxGUtmtSEUnvfBJeXIn/2MV2zlixYsWLBnX98IxPzt5jGDNR1ORhhN7At45jd9yW04IQNFD4xOhJEcA4zYgHwi/kDuHeRAx+RN813QJNTQnzp06dOhk03iBaGmbYXF9zv6iHCnYetQXnRpJJIFdDtd/nlgmd72ffjpd6eQYzfSvz61OFKeHonvSQIECA+GIzYDit6B4YNQa0oXI0rqONGjYDsoLLBm0oWL3+6wgLJ1u4bi0jTqBHa9EcDgEmNixYsWDihx0PUm3VABbPXkz7/lSkwpvfzp9D5UevDMElnEssRc/ExdRlO60dEm1uKF9gCx7cCjie9JAgJikoJDFG8iVkw83TCZ0tnzZQCfbDipQVEVOVOdZ8ZhVyWNtVHBl3pGQfZbGddTy5cuVnojvrfjxH2rxt0fAVvkiR8KOso4oAsQUcWLAwiECSYWaGk5VG2cCmJ14g7+UYCvke57pBYsHD5f8+RFe4YKEk8Gc+X9G0yM+M4qhEKi3XXdJgjcNvZ0wPOC90PVYZal2r0kCBAgJjzXZnFmT/rQ2KlC0icKS4WLx06IypAwtS1BZw7fXInm8P8Kmk+gTkOg2eMvC57PSQID6jmQs8CkQUwSr4oyUL3FDgGi90i60UX1TxuoPskSmRQnm3350+D2HoqVwmSvzp06dOnRvAYsAjrcoNsoWMSI90+bIRWoYOSdYQ6gIgQ72T9PAg2H04gD1Q7ebfu0scneuOie/Q+INCDkaLiJOAdNhxB2Vn0c0UjEeAp4hPsBhWZ5rMTMx9w3LqE1gkbi0kCBAUYNwfAT/hyXUHnyYmLPgG9XLepJS0f/XrjEpLAQmDMM23tuohxkveJjFNGXJsy8V+dOnb+Y+WLAyVtNchjRhZITZzgB2rwzBSpvyZeFz4k/Qdia0MZcD50jehjAUxzavSQIEDo1pgDHemgRd3l6pwT8zzpAvoEqHXHf4lu/vJxUpoL4nhH1R8rYQSrW7PCvzp06dO332rFpXMlwm5cuEvk8BBFsgt7SZ5DmGDBq6pppkdkt6z6z7be4pVM6BCOJ70kCBDMUKtn2s/LaeviII8X5J0WmrbHIt116YuZO9LLQmoLMGQIIMp6k5bYo+bGgQID5c1kDYzJCh8elpi7yIIZfZA4rH+VOW58ydpNsjX3vk48XkN0kP8nhEuexYsWLFiwhz+qkfLl+tkwFHjYmGtmkH8teYHr8HroHFd76TnJWPgwWNhJDRS1g+ypUiBAgQIEGuPXsp8ENmGMWAug+Mm9UkpBdeT8RihSjWUKjpVypeJaypYtwErbwnsiXpbRaKCblOXK1WEP9vM7L1UJFxP9hBTNAk+6qrsHlvh5rBB8e2YW9l6vTuw+cE46KN02P03I6w1x0T6oqOW3qBIIcmWMWAuhKlljolFvtdiXXxjC95OGR7e2YN5b5GKfiPV8bvgmtl7ZNqUCWtr26QZewBqkJ4LjIq52YiM1z9Ic+70jkDUvI+1LO0zMKb8CO1BUdN1y2bs6nH4aoNz40Zv14yqmFsWrvkvYNeca4+K2DFiAe5IVxoEUmOVqjfSXvhml3+0i2jhmCtYk8BJHSr84cUvqU7gntw25kF4TKm9bdqIXO3ieaxfXBeae9xJUqhEoqaNNUnRipcT9mjNAB10mbywdCbGaMTF+Q4FVd2yQYoxk6xynRGudp2tvAhD4YbyzO2umaJosNI8twKeEf75w6zl7SokfM6hkWFroCuQYKUmJbAY5CtHILua1jRiFql0yxOhIMQZbFADXIh983m32j8zCdI6/oAF6nhYFq3xkv1dAtSSIuBAUFF9GVIhuLRG9JGUeYVvUwsThncb8PZM72SqiINdDPfq9XpzwTMRsZw51c5d8+F5wXLFumuFR+drvo46D72vGDx6MiDAEuBVoy/NqcYTgmLk1Wf9TXKV/32+fXY2Bx3BA8JoNUotmfjlF6SLCmaDpwSVHWISPXHyjtjPC37bZO3qeacQpQWOiPhTFC1n8epEc3Hs4ZvLOih/OGR/8W3Iia/nKo822MXlq/XwYhcmQ5IhSygsScUqP3+r2wfAvr5ZUzHn0ql/JxNY7MzPfnuMd6uXnguomBT2QEVjcWlXNGVQwzHiMl50kipz+24cb5dgj5CTqs4h8C148FOpooXMWbvkyzdeNWUadTcgcKrYH+DR/oHGQd4l/b6sgBBTwagCBnY3qjUdZ9U6PmTCRzml5GFCLks56eDsEt6OdDMGKDCC0OjSnV6vPcYHsQVmWvqBntxk+ntWKNmD+OpEvtjhLhnOGHe+DFgkrgxVGCEPjuG5WqPYPz8NGsXylTDN8FnyN4ygw0/PGACkYnCq/Gv6QDOhuAkNHeA/okZ3lg6E2IuxQ7Ior4Hjvq/eJb3MXuXdnwK2LBOZelIiBBFiLQXVNoGuXQMtDgFBWQlNGDoMogeLu0jr8Muh+vupzt7guDwYy0QFoSTPxzaWvEHSHvFTCUzdX9OVj5+LUvv1eqrer1ee//BsIoJlhXMuYYfTNNQWow5EPwHJXqix/mdW/63g/3rkwc1wo+MmdidYiNpEvM3ow4nvSs66RyDRXSRkPt8VsEn36L4QADCOhQFJB6Ba2JTzSxvS7dYULDvEGjirWEEjbHFFSqjjH6nJkUembon16FSYwWla/xFotBocFCAy4OvcSMolFFe/ZMKTc4Ai9AgjBugMBGYqjoGkObmYLopwFtlpIajCsO54W1EA3LFjPfp1bXMXUhZtuen1AxDRElnCwYsJXROt6SricFrvIS51H4FH6WiIhxkdO+5LtRcyjtRbk2P2+OVkw8S9/nTqJc/9mg6BwS9+eMN2Lxjptm/WyQYAFQLRrjonutioj4YngYyB9GWpHf2tg5/GEEjbF8cpwvU8CCBPG9QdwdJHu7QIEDpXxXs9mh9ns9NLMNK4gRmr6tk0aj/YDC7EwFqQWLFtbzFK9NBtEkDewsK7FcQb0x224uCxYsWeFkiQQGLqDT5dG0US72ZYmMpBYsWLFixYpxJfZJAU3MFtvxLGSFAYpE//7JSYZ29JAgKEcW7UkPKRer1Z3SmSJsCBAgQIECBAgQIylk52k/qa7OS2TOt6LKEzvYUd6SBAfAAD+8mxnzenN6c3pzenN6c3pzenN6c3pzenN6c3pzqrR9lHCbaXeoviUIl4YA7zOUc0BlyC/cJs/yq3KB5CXK7R8a2z5zg43PSQBkteG1F6UE56kdIiJlwAgCUShy4t411KJvIwZpwIXDZQ9/xABsgxYIAmFhIcTiLEC6hFGGbu5FE4K74LEYvrm4MFhr6cLDZsYNpFkz6C6WnM1wjPkgXVtNEWwkrRKnGcN08E1LMalpL6vUfKB+0gRuayOQCH9kQ3wfPbZbSZ4HeUN4TecmLVWKj20YkRS95GUYKry7wLAKuAKwSk8oZV1WOkCVfJY7Fu+KbqrGPwtmxa3/h/kGjR9DLWgORIR9O0cMbn/c9agiwglxtx2QJDOFcEzIW0FCOUL5a9nxpRVWA/Wdo1lGUshJUFSYu7VaoLBUHSLBATIdbwKBVqudBA0F/HL1CenBw9mGTdD4US24DtUOAGqg+m6KoPZYBGPp+4IF9ZCwsro8MX65A1sIAD9zBm4dewARXBObRzDxFkPQ15QR1tgpsNMaVStWxSzdXJ9ygQJQetdflAyeeffkF74ySJbfzULU4zatmstAz+6OXvpSzhKK1QsD+3EvlWJ4Qw0PwjUq74bl9ELDpwbycJ8J7FQr9GxKyeCKk/8Q6F8ZiocQsh4s4Q8gfOFhlSEQ8X6ievrM+0hCggJ4U7RhYziqpwYMbRRgQbcmKDT1yFUBFl3wKpmFUkO4fIm1lxLW7DcT/DdxlN1zTgqwTOgFFAfRaFMTGM/NtrRzAu1EnUE0g+fWekkfc1F9e59Ag6Sl3y2KMjeabrpE0X4Wz48WRSJ848LmzB80Hmu9sB8BCMYAhISGsj7OdTmlrER7eieqcoXQXf0x2PhyLiYO3VgwO4dMo89Ni1oQGF6cEyy7Sl/QrUh/PvZ2wvb8D8amo2UP7VLMEql8UOxjWByppGwe6Ey64LzYbkIW1ckCrgHk/l4U01NOZwf6WQE9dB/QFvGvsW/fNhVionBNTpXp7FFlka6nV5X41XdQj8F+iiSknnJAW+8fuyZoKCN9OygNLJBpknQH4w7TezMoGjsjOpZv5nCHdDkvBhawJGrDOsTJqrBoAesbMp3TuO7rTUnUDsezYKDX9k0kA28hpX+UYLNL0lrKGJoahNhlGhI+B7nKyQWglWigcftB4NbOTOs1aulFReS75EToQ0t6VlsiPAo7zOucTg5tDhaDlCnLiP8QldznCL6w/YwfuaRbBYTM4HPgIlH7dqIluOCpxknG9EfrRWd4L0SBiqvYWPaEodBAYbbSDKQnMbuS+aRNkP8QgxzYI8lHzifu+9FmghCz9Uze614RLCQblGDuGJhfzyoUt8br+vsqJIWDXGBp9pFIplRVdRFxIgypFl79MBnESGQUTPrRS0FWkz2Wu2lwZ1Do/evpeNY4FOCOokrO4GTdIPfBZxLpwLMh4hdKupf23YkmC10MkXY3FHSvoiGys/K7wCMYfSexLsR3ZQ0nMMi8DSaQvZOSDGSxJjVt3f1rs7t8UMhFoDgePjbtqelkX1q4QwftvDMGaP3Bv/U43T66e4o+dl1X8DxFWIqQ3xeW2CBsINKl9/ba2c6fofN02MqVTke/59K1QvpODqrZRFi8TkhUTNzDy8YRLkuaNV9IkyVp+E4fGPdoUQwP0/pa772dLIR3B7DesrBGEBqSe+uTtMJsMIXt3lUqQxjL7egFMHe/43o1vEopswQKyalf25scYHN+sLoCH7XKwzey9p/9KvjhxuBi0FXlpFCtDXqWVSI7wfFjF/n5oCFQeKkqJmHFYC3GTDg0h5GvqWNMhDLikZ/Ky9YBZiCL02UmhudXS1qbY84KdiIGOZlAwmJ4IOCspTfCZ+9IDqkSOYM1ciMKzwu/D+3dBrm90b90DpYYX5rjh72lLgNoh1BAALzwIxg23Yl2S/xYlkOKzkalZEB6sHlJ7bc9RMqAMasHiHlryeggXYl4s4En6Zl98r/527zgAA2wAGV6HekiuOCSAAAAA==");
+        --parabola-opacity: var(--hero-parabola-opacity, 0.35);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        max-width: var(--container-standard);
+        margin: var(--sp-24) auto 0;
+        padding: var(--sp-40) var(--sp-32);
+        border: 1px solid var(--hero-border, var(--fill-grey-low));
+        border-radius: var(--radius-lg);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-24);
+        font-family: var(--font-primary);
+        color: var(--label-grey-high);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+        background: var(--hero-bg, var(--bg-primary));
+        box-shadow: none;
+      }
+
+      #cricket-toss-pro .header-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--parabola-img);
+        background-size: cover;
+        background-position: center;
+        opacity: var(--parabola-opacity);
+        pointer-events: none;
+      }
+
+      #cricket-toss-pro .header-section .toss-hero-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      #cricket-toss-pro .main-title {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-headline-md);
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        text-align: left;
+        color: var(--label-grey-high);
+        border: 0;
+        background: none;
+      }
+
+      #cricket-toss-pro .cth-subtitle {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-lg);
+        line-height: 1.6;
+        font-weight: 400;
+        text-align: left;
+        color: var(--label-grey-medium);
+      }
+
+      /* Hero illustration */
+      .toss-ds-hero-art {
+        flex-shrink: 0;
+        width: 240px;
+        height: auto;
+        display: block;
+        font-family: var(--font-primary);
+      }
+
+      .toss-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+      .toss-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+      .toss-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+      .toss-ds-art-line-a,
+      .toss-ds-art-line-b,
+      .toss-ds-art-mark {
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .toss-ds-art-line-a { stroke: var(--fill-secondary-prominent); }
+      .toss-ds-art-line-b { stroke: var(--chart-cat-4); }
+      .toss-ds-art-mark { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+      .toss-ds-art-fill-a { fill: var(--fill-secondary-prominent); }
+      .toss-ds-art-fill-b { fill: var(--chart-cat-4); }
+      .toss-ds-art-fill-soft { fill: var(--fill-secondary-low); }
+      .toss-ds-art-fill-muted { fill: var(--fill-grey-high); }
+      .toss-ds-art-dot-a { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+      .toss-ds-art-dot-b { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+      .toss-ds-art-ring-a { fill: var(--bg-primary); stroke: var(--fill-secondary-prominent); stroke-width: 2.5; }
+      .toss-ds-art-ring-b { fill: var(--bg-primary); stroke: var(--chart-cat-4); stroke-width: 2.5; }
+      .toss-ds-art-chip { fill: var(--fill-secondary-muted); }
+      .toss-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+      .toss-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+      .toss-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+      .toss-ds-art-glyph-a { font-size: 20px; font-weight: 700; fill: var(--label-secondary-high); }
+      .toss-ds-art-glyph-b { font-size: 20px; font-weight: 700; fill: var(--label-grey-medium); }
+
+      /* Hero · smaller screens */
+      @media (max-width: 599px) {
+        #cricket-toss-pro .header-section {
+          margin-top: var(--sp-16);
+          padding: var(--sp-32) var(--sp-20);
+          gap: var(--sp-16);
+          flex-direction: column;
+          align-items: stretch;
+        }
+        #cricket-toss-pro .header-section .toss-ds-hero-art {
+          width: 100%;
+          max-width: 320px;
+        }
+        #cricket-toss-pro .main-title {
+          font-size: var(--ch-font-headline-sm);
+        }
+        #cricket-toss-pro .cth-subtitle {
+          font-size: var(--ch-font-body-md);
+        }
+      }
+
+      /* Page gutters · at least 32px on the left and right */
+      #cricket-toss-pro,
+        #toss-content {
+        width: calc(100% - (2 * var(--sp-32)));
+        max-width: var(--container-standard);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (max-width: 599px) {
+        #cricket-toss-pro,
+        #toss-content {
+          width: calc(100% - (2 * var(--sp-16)));
+        }
+      }
+
+      /* =========================================================
+         Wrapper · the tool root holds the hero card and the tool card
+         ========================================================= */
+      #cricket-toss-pro {
+        font-family: var(--font-primary) !important;
+        font-size: var(--ch-font-body-md);
+        line-height: 1.5;
+        height: auto;
+        padding: 0;
+        background: none;
+        border-radius: 0;
+        position: relative;
+        color: var(--label-grey-high);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #cricket-toss-pro .content-layer {
+        position: relative;
+        width: 100%;
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      /* Hero · host-page heading rules are forced off the lead line, as before */
+      #cricket-toss-pro .cth-subtitle {
+        font-family: var(--font-primary) !important;
+        font-weight: 400 !important;
+        color: var(--label-grey-medium) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.6 !important;
+        text-align: left !important;
+        letter-spacing: normal !important;
+        text-transform: none !important;
+        border: 0 !important;
+        outline: 0 !important;
+        box-shadow: none !important;
+        background: none !important;
+        position: static !important;
+      }
+
+      #cricket-toss-pro .cth-subtitle::before,
+      #cricket-toss-pro .cth-subtitle::after,
+      #cricket-toss-pro .main-title::before,
+      #cricket-toss-pro .main-title::after {
+        content: none !important;
+        display: none !important;
+      }
+
+      /* =========================================================
+         Tool card
+         ========================================================= */
+      #cricket-toss-pro .toss-ds-card {
+        margin: var(--sp-24) 0;
+        padding: var(--sp-24);
+        background-color: var(--bg-primary-elevated);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--sp-16);
+        text-align: center;
+      }
+
+      /* Hint: pulses between the medium (60%) and high label strengths; the script fades it out on the first flip */
+      #cricket-toss-pro .tap-instruction {
+        margin: 0;
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        color: var(--label-grey-high);
+        animation: pulseText 2s infinite;
+        transition: opacity 0.4s ease;
+      }
+
+      @keyframes pulseText {
+        0%, 100% { opacity: 0.6; }
+        50% { opacity: 1; }
+      }
+
+      /* Coin (functional 3D flip · unchanged) */
+      #cricket-toss-pro .scene {
+        width: 200px;
+        height: 200px;
+        perspective: 1200px;
+        margin: var(--sp-8) 0 var(--sp-24);
+        cursor: pointer;
+        z-index: 100;
+        position: relative;
+      }
+
+      #cricket-toss-pro .coin-wrapper {
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        position: relative;
+      }
+
+      #cricket-toss-pro .coin {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        transform-style: preserve-3d;
+      }
+
+      #cricket-toss-pro .face {
+        position: absolute;
+        width: 100%; height: 100%;
+        border-radius: 50%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-color: transparent;
+      }
+
+      #cricket-toss-pro .face.heads { transform: rotateY(0deg); }
+      #cricket-toss-pro .face.tails { transform: rotateY(180deg) rotateZ(180deg); }
+
+      #cricket-toss-pro .coin-shadow {
+        width: 140px;
+        height: 16px;
+        background: var(--shadow-soft);
+        border-radius: 50%;
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        filter: blur(6px);
+      }
+
+      @keyframes tossUp {
+        0%   { transform: translateY(0) scale(1); }
+        50%  { transform: translateY(-90px) scale(0.95); }
+        100% { transform: translateY(0) scale(1); }
+      }
+
+      @keyframes spinHeads {
+        0%   { transform: rotateX(0); }
+        100% { transform: rotateX(1800deg); }
+      }
+
+      @keyframes spinTails {
+        0%   { transform: rotateX(0); }
+        100% { transform: rotateX(1980deg); }
+      }
+
+      #cricket-toss-pro .anim-toss       { animation: tossUp 2s ease-in-out forwards; }
+      #cricket-toss-pro .anim-spin-heads { animation: spinHeads 2s ease-out forwards; }
+      #cricket-toss-pro .anim-spin-tails { animation: spinTails 2s ease-out forwards; }
+
+      /* Result · fixed-height row so the layout never shifts; the tonal panel appears with the result */
+      #cricket-toss-pro .result-area {
+        height: 72px;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+      }
+
+      #cricket-toss-pro .result-text {
+        min-width: 240px;
+        max-width: 100%;
+        padding: var(--sp-20) var(--sp-16);
+        font-size: var(--ch-font-title-lg);
+        line-height: 32px;
+        font-weight: 700;
+        text-align: center;
+        color: var(--label-grey-high);
+        background-color: var(--fill-secondary-muted);
+        border-radius: var(--radius-md);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: all 0.5s ease;
+      }
+
+      #cricket-toss-pro .result-text.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── Counter strip (Total flips / Heads / Tails) ──
+           CURRENTLY HIDDEN.
+           To SHOW it again in the future: delete the single line
+           `display: none !important;` marked below. Everything else
+           (the fade-in after the first flip) will then work as normal. */
+      #cricket-toss-pro .flip-counter {
+        width: 100%;
+        max-width: 440px;
+        display: flex;
+        align-items: stretch;
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background: var(--bg-primary);
+        overflow: hidden;
+        margin: 0;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+
+        display: none !important; /* ← REMOVE THIS LINE to re-enable the counter */
+      }
+
+      #cricket-toss-pro .flip-counter.visible {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      #cricket-toss-pro .flip-counter-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--sp-16) var(--sp-8);
+      }
+
+      #cricket-toss-pro .flip-counter-item + .flip-counter-item {
+        border-left: 1px solid var(--fill-grey-low);
+      }
+
+      #cricket-toss-pro .flip-counter-value {
+        font-size: var(--ch-font-headline-md);
+        font-weight: 700;
+        color: var(--label-grey-high);
+        line-height: 1;
+        margin: 0 0 var(--sp-4);
+      }
+
+      #cricket-toss-pro .flip-counter-label {
+        font-size: var(--ch-font-body-sm);
+        font-weight: 400;
+        color: var(--label-grey-medium);
+      }
+
+      /* ── CTA section
+           visibility:hidden = invisible but HOLDS its space
+           After first flip → .visible fades it in permanently    ── */
+      #cricket-toss-pro .cta-section {
+        text-align: center;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.8s ease, visibility 0.8s ease;
+      }
+
+      #cricket-toss-pro .cta-section.visible {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      #cricket-toss-pro .cta-text {
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 500;
+        color: var(--label-grey-high);
+        margin: 0 0 var(--sp-12);
+      }
+
+      /* Primary action · teal, 48 */
+      #cricket-toss-pro .buy-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-48);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        text-transform: none;
+        text-decoration: none;
+        color: var(--btn-label-primary-prominent) !important;
+        background-color: var(--btn-bg-primary-prominent);
+        border: 0;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      #cricket-toss-pro .buy-btn:hover {
+        background-color: var(--btn-bg-primary-hover);
+        text-decoration: none;
+      }
+
+      #cricket-toss-pro .buy-btn:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      #cricket-toss-pro .buy-btn::before {
+        content: none;
+      }
+
+      @media (max-width: 480px) {
+        #cricket-toss-pro .toss-ds-card {
+          margin: var(--sp-16) 0;
+          padding: var(--sp-16);
+        }
+        #cricket-toss-pro .result-text {
+          font-size: var(--ch-font-title-md);
+          line-height: 28px;
+        }
+      }
+
+      /* The coin flip itself stays (it is the tool); only the hint pulse and fades are switched off */
+      @media (prefers-reduced-motion: reduce) {
+        #cricket-toss-pro .tap-instruction {
+          animation: none;
+        }
+        #cricket-toss-pro .tap-instruction,
+        #cricket-toss-pro .result-text,
+        #cricket-toss-pro .flip-counter,
+        #cricket-toss-pro .cta-section,
+        #cricket-toss-pro .buy-btn {
+          transition: none;
+        }
+      }
+
+      /* =========================================================
+         Content below the tool
+         ========================================================= */
+      #toss-content {
+        font-family: var(--font-primary);
+        color: var(--label-grey-high);
+        max-width: var(--container-standard);
+        margin: var(--sp-32) auto var(--sp-48);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-32);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Article */
+      #toss-content .toss-prose {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-20);
+        font-size: var(--ch-font-body-lg);
+        line-height: 1.7;
+        color: var(--label-grey-high);
+      }
+
+      #toss-content .toss-prose > h2,
+      #toss-content .toss-prose > h3 {
+        padding: 0;
+        border: 0;
+        background: none;
+        font-family: var(--font-primary);
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: none;
+        text-align: left;
+        color: var(--label-grey-high);
+      }
+
+      #toss-content .toss-prose > h2 {
+        margin: var(--sp-12) 0 0;
+        font-size: var(--ch-font-title-lg);
+        line-height: 1.3;
+        scroll-margin-top: var(--sp-24);
+      }
+
+      #toss-content .toss-prose > h2:first-child {
+        margin-top: 0;
+      }
+
+      #toss-content .toss-prose > h3 {
+        margin: var(--sp-4) 0 0;
+        font-size: var(--ch-font-title-md);
+        line-height: 1.3;
+      }
+
+      #toss-content .toss-prose > p {
+        margin: 0;
+        padding: 0;
+        font-size: inherit;
+        line-height: inherit;
+        color: var(--label-grey-high);
+      }
+
+      #toss-content .toss-prose > ul,
+      #toss-content .toss-prose > ol {
+        margin: 0;
+        padding-left: var(--sp-24);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-12);
+      }
+
+      #toss-content .toss-prose > ul { list-style: disc outside; }
+      #toss-content .toss-prose > ol { list-style: decimal outside; }
+
+      #toss-content .toss-prose > :is(ul, ol) > li {
+        margin: 0;
+        padding: 0;
+        font-size: inherit;
+        line-height: inherit;
+        color: var(--label-grey-high);
+      }
+
+      #toss-content .toss-prose > :is(p, ul, ol) strong {
+        font-weight: 600;
+      }
+
+      #toss-content .toss-prose > :is(p, ul, ol) a {
+        color: var(--label-secondary-high);
+        font-weight: 500;
+      }
+
+      /* Live app-download image link · markup as on the live page */
+      #toss-content .toss-prose > .wp-block-image,
+      #toss-content .toss-prose > .wp-block-image figure {
+        margin: 0;
+        text-align: center;
+      }
+
+      #toss-content .toss-prose > .wp-block-image img {
+        max-width: 100%;
+        height: auto;
+        opacity: 1;
+        border-radius: var(--radius-sm);
+      }
+
+      /* Tables · one bordered card */
+      #toss-content .toss-table {
+        overflow-x: auto;
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-primary);
+      }
+
+      #toss-content .toss-table table {
+        width: 100%;
+        min-width: 480px;
+        margin: 0;
+        border: 0;
+        border-collapse: collapse;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-md);
+        line-height: 1.5;
+        color: var(--label-grey-high);
+        background: none;
+      }
+
+      #toss-content .toss-table th,
+      #toss-content .toss-table td {
+        padding: var(--sp-12) var(--sp-16);
+        border: 0;
+        border-bottom: 1px solid var(--fill-grey-low);
+        text-align: left;
+        vertical-align: top;
+        font-size: var(--ch-font-body-md);
+        font-weight: 400;
+        color: var(--label-grey-high);
+        background: none;
+      }
+
+      #toss-content .toss-table th {
+        background-color: var(--fill-grey-muted);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 600;
+        text-transform: none;
+      }
+
+      #toss-content .toss-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      /* App store buttons */
+      #toss-content .toss-stores {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--sp-12);
+      }
+
+      #toss-content a.toss-store {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sp-12);
+        height: 48px;
+        padding: 0 var(--sp-16);
+        border-radius: var(--radius-sm);
+        background-color: var(--store-badge-bg);
+        color: var(--label-static-white);
+        text-decoration: none;
+      }
+
+      /* Keep the badge content white in every state, whatever the
+         theme or the article link styles say */
+      #toss-content a.toss-store,
+      #toss-content a.toss-store:link,
+      #toss-content a.toss-store:visited,
+      #toss-content a.toss-store:hover,
+      #toss-content a.toss-store:focus,
+      #toss-content a.toss-store:focus-visible,
+      #toss-content a.toss-store:active,
+      #toss-content a.toss-store *,
+      #toss-content a.toss-store:hover *,
+      #toss-content a.toss-store:visited * {
+        color: var(--label-static-white) !important;
+        -webkit-text-fill-color: var(--label-static-white) !important;
+        text-decoration: none !important;
+        border-bottom: 0 !important;
+      }
+
+      #toss-content a.toss-store svg,
+      #toss-content a.toss-store svg path {
+        fill: var(--label-static-white) !important;
+      }
+
+      #toss-content a.toss-store:hover {
+        background-color: var(--store-badge-bg-hover);
+      }
+
+      #toss-content .toss-store svg {
+        width: 24px;
+        height: 24px;
+        flex: none;
+        fill: currentColor;
+      }
+
+      #toss-content .toss-store span {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      #toss-content .toss-store small {
+        font-size: var(--ch-font-label-sm);
+        font-weight: 400;
+      }
+
+      #toss-content .toss-store b {
+        font-size: var(--ch-font-label-lg);
+        font-weight: 600;
+      }
+
+      /* FAQs */
+      #toss-content .toss-faq-section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+      }
+
+      #toss-content .toss-faq-section h2 {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-title-lg);
+        line-height: 1.3;
+        font-weight: 700;
+        text-transform: none;
+        color: var(--label-grey-high);
+      }
+
+      #toss-content .toss-faq {
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-primary);
+        overflow: hidden;
+      }
+
+      #toss-content .toss-faq details + details {
+        border-top: 1px solid var(--fill-grey-low);
+      }
+
+      #toss-content .toss-faq summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-16);
+        padding: var(--sp-20) var(--sp-24);
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+        cursor: pointer;
+      }
+
+      #toss-content .toss-faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      #toss-content .toss-faq summary:hover {
+        background-color: var(--fill-grey-muted);
+      }
+
+      #toss-content .toss-faq summary svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        color: var(--label-secondary-high);
+        transition: transform 0.2s ease;
+      }
+
+      #toss-content .toss-faq details[open] summary svg {
+        transform: rotate(180deg);
+      }
+
+      #toss-content .toss-faq-a {
+        margin: 0;
+        padding: 0 var(--sp-24) var(--sp-20);
+        font-size: var(--ch-font-body-sm);
+        line-height: 1.7;
+        color: var(--label-grey-medium);
+      }
+
+      #toss-content .toss-faq-a strong {
+        font-weight: 600;
+        color: var(--label-grey-high);
+      }
+
+      /* Focus · content links and controls */
+      #toss-content .toss-prose > :is(p, ul, ol) a:focus-visible,
+      #toss-content summary:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+        border-radius: var(--radius-sm);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #toss-content :is(.toss-faq, .toss-table) * {
+          transition: none !important;
+        }
+      }
+
+      @media (max-width: 480px) {
+        #toss-content {
+          margin: var(--sp-24) auto var(--sp-32);
+          gap: var(--sp-24);
+        }
+        #toss-content .toss-prose {
+          font-size: var(--ch-font-body-md);
+        }
+        #toss-content .toss-prose > h2,
+        #toss-content .toss-faq-section h2 {
+          font-size: var(--ch-font-title-md);
+        }
+        #toss-content .toss-prose > h3 {
+          font-size: var(--ch-font-title-sm);
+        }
+        #toss-content .toss-faq summary {
+          padding: var(--sp-16);
+        }
+        #toss-content .toss-faq-a {
+          padding: 0 var(--sp-16) var(--sp-16);
+        }
+      }
+    </style>
+
+    <div class="content-layer">
+
+        <div class="header-section">
+            <div class="toss-hero-text">
+            <h1 class="main-title">Flip a coin</h1>
+            <div class="cth-subtitle">Cricket toss coin by CricHeroes for instant heads or tails</div>
+            </div>
+            <svg class="toss-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a coin flipping between its heads side and its tails side, with even 50 50 odds">
+                <rect class="toss-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
+                <path class="toss-ds-art-axis" d="M24 136H216"/>
+                <path class="toss-ds-art-mark" d="M98 64 Q122 44 146 64"/>
+                <circle class="toss-ds-art-ring-a" cx="80" cy="96" r="30"/>
+                <text class="toss-ds-art-glyph-a" x="80" y="103" text-anchor="middle">H</text>
+                <circle class="toss-ds-art-ring-b" cx="164" cy="96" r="30"/>
+                <text class="toss-ds-art-glyph-b" x="164" y="103" text-anchor="middle">T</text>
+                <rect class="toss-ds-art-chip" x="16" y="14" width="100" height="28" rx="14"/>
+                <text class="toss-ds-art-chip-label" x="30" y="32">Odds</text>
+                <text class="toss-ds-art-chip-value" x="66" y="32">50:50</text>
+                <circle class="toss-ds-art-dot-a" cx="30" cy="152" r="4"/>
+                <text class="toss-ds-art-legend" x="40" y="156">Heads</text>
+                <circle class="toss-ds-art-dot-b" cx="104" cy="152" r="4"/>
+                <text class="toss-ds-art-legend" x="114" y="156">Tails</text>
+            </svg>
+        </div>
+
+        <div class="toss-ds-card">
+
+        <div class="tap-instruction" id="instruction">Tap coin to flip</div>
+
+        <div class="scene" id="scene">
+            <div class="coin-wrapper" id="coin-wrapper">
+                <div class="coin" id="coin">
+                    <div class="face heads" style="background-image: url('https://media.cricheroes.in/blog/Heads@3x.png');"></div>
+                    <div class="face tails" style="background-image: url('https://media.cricheroes.in/blog/Tails@3x.png');"></div>
+                </div>
+            </div>
+            <div class="coin-shadow" id="shadow"></div>
+        </div>
+
+        <div class="result-area">
+            <div class="result-text" id="result"></div>
+        </div>
+
+        <!-- Space always reserved; fades in after first flip -->
+        <div class="flip-counter" id="flip-counter">
+            <div class="flip-counter-item">
+                <div class="flip-counter-value" id="count-total">0</div>
+                <div class="flip-counter-label">Total flips</div>
+            </div>
+            <div class="flip-counter-item">
+                <div class="flip-counter-value" id="count-heads">0</div>
+                <div class="flip-counter-label">Heads</div>
+            </div>
+            <div class="flip-counter-item">
+                <div class="flip-counter-value" id="count-tails">0</div>
+                <div class="flip-counter-label">Tails</div>
+            </div>
+        </div>
+
+        <!-- Space always reserved; fades in after first flip and stays forever -->
+        <div class="cta-section" id="cta-section">
+            <div class="cta-text">This coin could be yours</div>
+            <a href="https://store.cricheroes.com/product/34/cricket-toss-coin" target="_blank" rel="noopener" class="buy-btn" id="gtm-buy-btn">Buy now</a>
+        </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            var scene       = document.getElementById('scene');
+            var coinWrapper = document.getElementById('coin-wrapper');
+            var coin        = document.getElementById('coin');
+            var shadow      = document.getElementById('shadow');
+            var resultEl    = document.getElementById('result');
+            var instruction = document.getElementById('instruction');
+            var flipCounter = document.getElementById('flip-counter');
+            var ctaSection  = document.getElementById('cta-section');
+            var countTotal  = document.getElementById('count-total');
+            var countHeads  = document.getElementById('count-heads');
+            var countTails  = document.getElementById('count-tails');
+
+            var totalFlips = 0;
+            var headsCount = 0;
+            var tailsCount = 0;
+            var hasFlipped = false;
+            var isFlipping = false;
+
+            var flipSound = new Audio("https://media.cricheroes.in/blog/coin_flip.mp3");
+
+            // True independent 50/50 using Web Crypto API
+            function getTrueCoinFlip() {
+                var rand;
+                if (window.crypto && window.crypto.getRandomValues) {
+                    var buf = new Uint32Array(1);
+                    window.crypto.getRandomValues(buf);
+                    rand = buf[0] / 4294967296;
+                } else {
+                    rand = Math.random();
+                }
+                return rand < 0.5;
+            }
+
+            scene.addEventListener('click', function() {
+                if (isFlipping) { return; }
+                isFlipping = true;
+
+                instruction.style.opacity = '0';
+                resultEl.classList.remove('show');
+                resultEl.innerText = "";
+
+                coinWrapper.classList.remove('anim-toss');
+                coin.classList.remove('anim-spin-heads', 'anim-spin-tails');
+                shadow.classList.remove('shadow-shrink');
+
+                void coinWrapper.offsetWidth;
+
+                var isHeads = getTrueCoinFlip();
+
+                flipSound.currentTime = 0;
+                flipSound.play().catch(function() {});
+
+                coinWrapper.classList.add('anim-toss');
+                shadow.classList.add('shadow-shrink');
+
+                if (isHeads) {
+                    coin.classList.add('anim-spin-heads');
+                } else {
+                    coin.classList.add('anim-spin-tails');
+                }
+
+                setTimeout(function() {
+                    totalFlips++;
+                    if (isHeads) {
+                        headsCount++;
+                    } else {
+                        tailsCount++;
+                    }
+                    countTotal.innerText = totalFlips;
+                    countHeads.innerText = headsCount;
+                    countTails.innerText = tailsCount;
+
+                    if (isHeads) {
+                        resultEl.innerText = "It's Heads";
+                    } else {
+                        resultEl.innerText = "It's Tails";
+                    }
+                    resultEl.classList.add('show');
+
+                    // First flip: reveal counter + CTA in-place — no layout shift ever
+                    if (!hasFlipped) {
+                        hasFlipped = true;
+                        flipCounter.classList.add('visible');
+                        ctaSection.classList.add('visible');
+                    }
+
+                    isFlipping = false;
+                }, 2000);
+            });
+        })();
+    </script>
+</div>
+
+    <div id="toss-content">
+      <article class="toss-prose">
+        <h2 id="toss-flip-a-coin-online-toss-a">Flip a coin online: toss a coin for heads or tails</h2>
+        <p>Tap the coin above for an <strong>online toss</strong> and get head or tail in about two seconds. No app, no login, and no physical coin needed.</p>
+        <p>Most local matches start the same way. Both captains are ready, the umpire is waiting, and nobody has a one rupee coin. Toss a coin here instead, and both sides read the result off the same screen.</p>
+        <p>The same tap works whenever you need to flip a coin to settle two options. Call heads or tails first if you want a winner, or switch to Match toss to name both teams and record who bats. Every flip draws a fresh random result, so heads and tails stay even on each toss.</p>
+
+        <h2 id="toss-how-to-do-an-online-toss">How to do an online toss</h2>
+        <p>An online toss comes down to three things: agree the call, tap the coin, read the side that lands. There is no sign up and no limit on flips.</p>
+        <ol>
+          <li>Pick Heads or Tails under Call it, or leave it on No call.</li>
+          <li>Tap the coin at the top of this page, or press Space.</li>
+          <li>Watch it spin for about two seconds.</li>
+          <li>Read the result. If you called a side, the tool tells you whether you won the toss.</li>
+        </ol>
+        <p>The counter under the coin keeps a running tally of heads and tails, and Reset count clears it. Agree the call before the tap, never after. Once the result is on screen, it becomes very easy to argue about what was said.</p>
+
+<h3>Fair results on every flip</h3>
+        <p>Every tap draws a fresh random outcome, so heads and tails stay at even odds no matter how often you flip.</p>
+        <h3>Built for cricket</h3>
+        <p>Captains and umpires need a toss far more often than they have a coin on them. A cricket toss coin that lives in your browser solves that at the boundary rope, on the pitch, or in the car park before a Sunday fixture.</p>
+        <h3>Works on mobile, tablet, and desktop</h3>
+        <p>You can flip a coin on a mobile, tablet, or desktop with a single tap.</p>
+        <h3>When to use a coin flip</h3>
+        <ul>
+          <li>Decide who bats or bowls first in a friendly cricket match.</li>
+          <li>Choose who goes first in a game.Make a yes-or-no decision.</li>
+          <li>Explore heads and tails in a classroom probability exercise.</li>
+        </ul>
+        <h3>Good for more than cricket</h3>
+        <p>Use this coin flip for daily decisions, classroom games, or any time two options feel equal. A coin toss works anywhere heads or tails can settle a choice.</p>
+
+        <h2 id="toss-google-toss-vs-this-online-toss">Google toss vs this online toss</h2>
+        <p>Search "google toss a coin" or "google coin flip" and Google shows its own coin flip widget: one quick flip inside the results page. This online toss is built for the match. It keeps a running heads and tails count, lets you call a side before the flip, and in Match toss mode names the team that won and records bat or bowl. If you score on CricHeroes, you can also do the toss inside the app and log it with the match.</p>
+
+        <h2 id="toss-spin-a-coin-online">Spin a coin online</h2>
+        <p>Is spinning a coin 50 50? On this page, yes. Tap the coin above to spin the coin. The spin is only the animation, and every result is a fresh 50 50 draw.</p>
+        <p>A real coin spun on a table is different. When it spins on its edge, small weight differences between the two faces decide where it falls, so a spun coin can favour one side more than a flipped one. For a real match, flip the coin in the air or use the online toss.</p>
+
+        <h2 id="toss-virtual-toss-for-a-live-match">Virtual toss for a live match</h2>
+        <p>A virtual toss is an online coin flip used in place of a physical coin before a match starts. Digital toss, online toss, toss app, and virtual coin toss all describe the same thing. Any of them works, as long as the result is random and both captains can see it.</p>
+        <h3>Where a digital toss beats a physical coin:</h3>
+        <p>Nobody has to remember to bring a coin to the ground. Both captains watch the same screen, so there is nothing to dispute afterwards. The result is genuinely random, which a thumb flick is not.<br>You can repeat the toss instantly if the first one gets questioned.</p>
+
+        <h2 id="toss-chit-ya-pat-heads-or-tails">Chit ya pat: heads or tails in Hindi</h2>
+        <p>In India, a coin toss is often called "chit ya pat". Chit is heads, the side with the Ashoka Lion Capital. Pat is tails, the side showing the denomination. Call chit or pat before the flip, tap the coin, and see which side lands.</p>
+
+        <h2 id="toss-how-to-flip-a-coin-online">How to flip a coin online</h2>
+        <ol>
+          <li>Choose who calls heads or tails.</li>
+          <li>Tap the coin on this page.</li>
+          <li>Watch it spin for a second.</li>
+          <li>See your heads or tails result.</li>
+          <li>Tap again to flip the coin as many times as you want.</li>
+          <li>Use the result to start your match.</li>
+        </ol>
+        <p>It’s that simple. Whether it’s for a match or a friendly game, this coin flip tool will help you make a quick decision.</p>
+
+        <h2 id="toss-flip-a-coin-more-than-once">Flip a coin more than once: best of three &amp; multi-player tosses</h2>
+        <p>Tap again for each new flip. Use the heads and tails counters to follow the results.</p>
+        <h3>Best of three</h3>
+        <p>Flip the coin three times. The side that appears at least twice wins. If all three flips land on the same side, that side wins. Agree to use best of three before the first flip.</p>
+        <h3>Odd one out</h3>
+        <p>Flip three times, and the flip that differs from the other two wins. Fastest way to pick one person out of three.</p>
+        <h3>Four players or more</h3>
+        <p>Pair up, toss for each pair, then toss between the two winners. Two rounds settles four people, three rounds settles eight.</p>
+        <h3>Two up</h3>
+        <p>Flip the coin twice and call whether the pair lands <strong>both heads, both tails, or one of each</strong>. Popular in Australia, and a decent tiebreaker when one flip feels too thin.</p>
+
+        <h2 id="toss-heads-or-tails-how-to-call">Heads or tails: how to call it right</h2>
+        <p>In a coin toss, heads and tails are the two sides of the coin. The team or person calling picks one side before the coin flip. If the coin lands on the called side, the caller wins the toss.</p>
+        <ul>
+          <li><strong>Heads:</strong> Usually the side with a face, portrait, or emblem.</li>
+          <li><strong>Tails:</strong> The opposite side, often with a number, symbol, or animal.</li>
+          <li><strong>Indian coin toss:</strong> On a one rupee coin, the Ashoka Lion Capital is heads, the numeric "1" is tails.</li>
+        </ul>
+        <p>The caller announces their choice out loud before you tap the coin. After the flip, both players confirm the result before the match starts.</p>
+
+        <h2 id="toss-flip-an-indian-coin-which-side">Flip an Indian coin: which side is head or tail</h2>
+        <p>On an Indian coin, the head and tail are easy to tell apart. The side with the Ashoka Lion Capital is heads, and the side showing the value is tails. In Hindi, the call is chit ya pat: chit for heads, pat for tails.</p>
+        <div class="toss-table"><table><tbody><tr><th>Call</th><th>Hindi</th><th>Indian coin side</th></tr><tr><td>Heads</td><td>Chit (चित)</td><td>Ashoka Lion Capital (National Emblem)</td></tr><tr><td>Tails</td><td>Pat (पट)</td><td>Coin value shown as a numeral</td></tr></tbody></table></div>
+        <p>The rule holds for every coin in circulation: ₹1, ₹2, ₹5, ₹10 and ₹20. Older coins follow it too, but designs have changed several times, so show both captains the coin before the call. For a head tail toss online, there is nothing to check, because the result shows on screen.</p>
+
+        <h2 id="toss-flip-a-coin-for-yes-or">Flip a coin for yes or no</h2>
+        <p>Assign yes to heads and no to tails before you tap, say the mapping out loud, then flip a coin once and take the answer. Deciding which side means what beforehand is the whole trick, because after the result lands it becomes very easy to talk yourself into a rerun.</p>
+        <h3>How to choose head or tail fairly:</h3>
+        <ol>
+          <li>Name the two options first. Heads is yes, tails is no.</li>
+          <li>Both people confirm the mapping out loud.</li>
+          <li>Tap once, and stop there.</li>
+          <li>Read the answer and act on it.</li>
+        </ol>
+        <p>If your gut sinks at the result, that is useful information rather than a reason to flip again. Freud reportedly used a coin this way, telling people to watch their own reaction to the outcome instead of obeying it. So for a genuine two option toss, take the result. For a decision you have been avoiding, watch how you feel when the coin lands.</p>
+
+        <h2 id="toss-is-an-online-coin-toss-really">Is an online coin toss really 50 50?</h2>
+        <p>For an ideal fair coin toss, heads and tails each have a 50% chance. Each independent flip starts with the same odds, so a run of heads does not make tails more likely next time.</p>
+        <p>Physical flips can have a small <strong>same-side bias</strong>. In a study of 350,757 flips, coins landed on the side they started on about 50.8% of the time. When the starting side was randomly determined, the study found heads and tails were approximately equally likely overall. <a href="https://arxiv.org/abs/2310.04153?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=flip-a-coin-online">Read the study</a>.</p>
+        <h3>What that means at the ground:</h3>
+        <ul>
+          <li>On a real coin, the face that starts up has roughly a 1% edge, so keep it hidden from the caller.</li>
+          <li>Each toss is independent. Five heads in a row does not make tails due, a mistake known as the gambler's fallacy.</li>
+          <li>Across 10 flips, a split of 7 and 3 is normal. Results settle near half and half only over thousands of flips.</li>
+        </ul>
+
+        <h2 id="toss-why-does-this-online-toss-help">Why does this online toss help cricket players</h2>
+        <p>Local cricket often runs on a tight schedule. This coin flip tool helps teams begin on schedule. This page saves time by giving you an instant <a href="https://store.cricheroes.com/product/34/cricket-toss-coin?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=flip-a-coin-online"><strong>cricket toss coin</strong></a> that works anywhere, even on the ground.</p>
+        <p>If you score matches on CricHeroes, you can use the in-built virtual toss coin to do your toss before the match and record the result instantly.</p>
+
+        <h2 id="toss-online-coin-toss-for-cricket-and">Online coin toss for cricket and everyday choices</h2>
+        <p>Looking for a quick alternative to a Google coin flip? Tap the coin above for heads or tails. You can use it for everyday decisions or an online cricket toss, with the result visible to both captains.</p>
+
+        <h2 id="toss-what-is-this-coin-toss-used">What is this coin toss used for?</h2>
+        <h3>Cricket matches</h3>
+        <p>Start your game even when you don’t have a coin.</p>
+        <h3>Friendly calls</h3>
+        <p>Pick who bats first or chooses teams.</p>
+        <h3>Daily choices</h3>
+        <p>Use heads or tails when two options feel equal.</p>
+        <h3>Fun challenges</h3>
+        <p>Make small decisions with a quick flip of a coin.</p>
+        <h3>Quick decisions</h3>
+        <p>Use the simple toss a coin action to settle any choice.</p>
+
+        <h2 id="toss-tips-for-fair-coin-toss-use">Tips for fair coin toss use</h2>
+        <ul>
+          <li>Use a single flip for each decision.</li>
+          <li>Make sure both teams are aware of their chosen side before tapping.</li>
+          <li>If the toss decides the batting order, record the result immediately in your CricHeroes scoring app.</li>
+        </ul>
+
+        <h2 id="toss-ready-for-the-next-match">Ready for the next match</h2>
+        <p>Next time the captains walk out and nobody has a coin, open this online toss, call head or tail, and tap. Toss a coin once, and both sides see the same result in two seconds.</p>
+        <p>Running a tournament? The <a href="https://blog.cricheroes.com/dls-calculator/">DLS calculator</a> sets revised targets when rain cuts the overs, and the net run rate calculator keeps the points table honest.</p>
+        <p>The toss is the first entry on the scorecard, not a throwaway moment before the game. Score the match ball by ball on <a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=flip-a-coin-online">CricHeroes</a>, and your team's record starts from the toss.</p>
+
+        <h2 id="toss-coin-toss-in-cricket-rules-every">Coin toss in cricket: rules every captain should know</h2>
+        <p>The coin toss decides which team bats or bowls first. Both captains meet at the pitch. One captain tosses the coin. The other calls heads or tails mid-air. The winner picks to bat, bowl, or field, based on pitch condition and match format.</p>
+        <p>Quick rules to follow:</p>
+        <ul>
+          <li>The call happens before the coin lands.</li>
+          <li>The referee or umpire oversees the toss in official matches.</li>
+          <li>In T20 and ODI formats, the toss is announced publicly before play.</li>
+          <li>For gully or club cricket, any neutral person can supervise the flip.</li>
+        </ul>
+        <p>If you record your match on CricHeroes, the scoring app logs the toss result automatically once you enter it.</p>
+      </article>
+
+      <section class="toss-faq-section" aria-labelledby="toss-faq-title">
+        <h2 id="toss-faq-title">FAQ</h2>
+        <div class="toss-faq">
+          <details>
+            <summary>How do I flip a coin online?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">Tap the coin on this page. It spins for about a second and lands on heads or tails. No sign up, no app, no physical coin, and no limit on flips.</p>
+          </details>
+          <details>
+            <summary>Is this coin toss actually fair?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">Yes. Each flip draws a fresh random result, so heads and tails stay equally likely. A physical coin is slightly less fair, landing on the side it started from about 50.8% of the time in a study of 350,757 flips.</p>
+          </details>
+          <details>
+            <summary>Can I flip a coin 3 times or 10 times in a row?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">Yes. Tap once per flip, with no limit. For best of three, flip three times and take the side that appears twice. Across ten flips, an uneven split like seven and three is normal.</p>
+          </details>
+          <details>
+            <summary>How does a coin toss work in cricket?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">Both captains meet at the pitch. One tosses, the other calls head or tail before the coin lands. Whoever calls correctly chooses to bat or field first. On this page, one captain calls and the other taps.</p>
+          </details>
+          <details>
+            <summary>Can I use this as a cricket toss coin for a real match?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">Yes. Local teams and umpires use this online toss when nobody has brought a coin, and both captains watch the same screen.</p>
+          </details>
+          <details>
+            <summary>Can I use this instead of the Google coin flip?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">Yes. It works the same way as the Google coin toss widget, with a full screen coin and no search results page around it.</p>
+          </details>
+          <details>
+            <summary>How do I flip a coin for a yes or no answer?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">Decide before you tap that heads means yes and tails means no. Say it out loud, flip once, and take the answer. Agreeing the sides beforehand keeps it honest.</p>
+          </details>
+          <details>
+            <summary>What is chit ya pat?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">Chit ya pat is the Hindi name for heads or tails. Chit is heads, the side with the Ashoka Lion Capital. Pat is tails, the side showing the coin value.</p>
+          </details>
+          <details>
+            <summary>Which side of an Indian coin is heads?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">On a one rupee coin, the Ashoka Lion Capital side is heads and the numeral side is tails. Confirm it with both captains first, since Indian coin designs have changed over the years.</p>
+          </details>
+          <details>
+            <summary>Does five heads in a row mean tails is due?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">No. Every coin toss is independent, so the next flip is still even odds whatever came before. Expecting a correction is the gambler's fallacy.</p>
+          </details>
+          <details>
+            <summary>Does this work on my phone, and is it free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">Yes to both. It runs in any phone, tablet, or desktop browser with nothing to install, no cost, and no account.</p>
+          </details>
+          <details>
+            <summary>क्या मैं इसे क्रिकेट टॉस के लिए इस्तेमाल कर सकता हूँ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="toss-faq-a">हाँ। क्रिकेट टॉस के लिए यही सबसे तेज़ ऑनलाइन टॉस है। एक टैप करें, हेड्स या टेल्स देखें और मैच शुरू करें।</p>
+          </details>
+        </div>
+      </section>
+    </div>

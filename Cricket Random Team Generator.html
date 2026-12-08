@@ -1,0 +1,4800 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  /* ===== WordPress post fit (applies only inside the blog's .entry-content) =====
+     The theme's article card already pads the page, so the tool blocks use its
+     full width, and the theme's ".entry-content h2" style (red bar, padding,
+     Ubuntu font, margins) is kept off the tool's own headings.
+     The CricHeroes banner WordPress adds (#chnNudge) keeps its own styling.
+     (":is(..., #ch-wp-fit-x)" only raises specificity; that id is never used.) */
+  .entry-content > :is([id]:not(script):not(style):not(link), #ch-wp-fit-x) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(h1, h2, h3, h4, h5, h6):not(:where(#chnNudge *)) {
+    border-left: 0;
+    padding-left: 0;
+    margin: revert;
+    font-family: inherit;
+    font-size: revert;
+    font-weight: revert;
+    line-height: revert;
+    color: revert;
+  }
+  /* The theme forces 1.5em under every list and 1em above a paragraph after a
+     list (both !important), on top of the tool's own 20px gap. Every tool sets
+     its own list bottom margin to 0, so cancel the theme's extra space. */
+  .entry-content > [id] :is(ul, ol):not(:where(#chnNudge *)) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(ul, ol) + p:not(:where(#chnNudge *, #ch-yoyo *)) { margin-top: 0 !important; }
+  .entry-content > [id] .wp-block-image figure { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .entry-content > [id] .wp-block-image :is(a, img) { max-width: 100%; height: auto; }
+  .entry-content > #ch-tool-challenge > .container > :first-child { margin-top: 0 !important; }
+  /* Same outer box on every page: these tools wrap their content one level
+     deeper with their own side margins / top gap, so they started narrower or
+     lower than the rest. */
+  .entry-content > #ch-tool-calculators > main.wrap,
+  .entry-content > #ch-tool-winprob-wrap > #ch-tool-winprob { margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .entry-content > #cricket-toss-pro > .content-layer > .header-section:first-child { margin-top: 0 !important; }
+  /* Schedule Maker loads Tailwind, whose .container rule also hits the theme's
+     ".site.container" wrapper and widens the whole blog layout. Keep the theme's width. */
+  .site.grid-container.container { max-width: 1200px; }
+/* Dropdowns: no browser arrow; the icon library's right-arrow (16px, turned down) sits on the right.
+   It is a background image, so it keeps one fixed colour (same as the win probability calculator). */
+#ch-tool-teamgen#ch-tool-teamgen select {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  padding-right: 40px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='255.17 819.16 12.84 12.84' fill='none'%3E%3Cg fill='rgba(11,11,11,.6)' transform='rotate(90 261.590 825.580)'%3E%3Cpath d='M259.705 822.113C259.846 821.943 260.099 821.92 260.27 822.062H260.27C260.271 822.062 260.271 822.063 260.272 822.063C260.274 822.065 260.276 822.067 260.279 822.07C260.285 822.075 260.295 822.082 260.306 822.092C260.33 822.112 260.365 822.142 260.409 822.179C260.498 822.254 260.624 822.362 260.776 822.492C261.079 822.753 261.483 823.107 261.889 823.478C262.293 823.848 262.703 824.241 263.016 824.58C263.171 824.748 263.31 824.911 263.412 825.056C263.463 825.129 263.512 825.206 263.549 825.282C263.582 825.351 263.624 825.458 263.624 825.58C263.624 825.702 263.582 825.809 263.549 825.878C263.512 825.954 263.463 826.031 263.412 826.103C263.31 826.249 263.171 826.412 263.016 826.58C262.703 826.918 262.293 827.312 261.889 827.682C261.483 828.053 261.079 828.407 260.776 828.668C260.624 828.798 260.498 828.906 260.409 828.98C260.365 829.018 260.33 829.047 260.306 829.067C260.295 829.077 260.285 829.085 260.279 829.09C260.276 829.093 260.274 829.095 260.272 829.096C260.271 829.097 260.271 829.098 260.27 829.098H260.27C260.099 829.24 259.846 829.217 259.705 829.047C259.563 828.877 259.586 828.623 259.756 828.481C259.757 828.481 259.757 828.48 259.758 828.48C259.759 828.478 259.762 828.477 259.765 828.474C259.771 828.469 259.779 828.462 259.791 828.452C259.814 828.433 259.848 828.404 259.892 828.368C259.979 828.294 260.103 828.188 260.252 828.06C260.551 827.802 260.949 827.455 261.346 827.091C261.745 826.726 262.137 826.35 262.426 826.036C262.572 825.878 262.684 825.745 262.757 825.641C262.773 825.618 262.783 825.597 262.794 825.58C262.783 825.563 262.773 825.542 262.757 825.519C262.684 825.415 262.572 825.282 262.426 825.124C262.137 824.81 261.745 824.434 261.346 824.069C260.949 823.705 260.551 823.358 260.252 823.1C260.103 822.972 259.979 822.866 259.892 822.792C259.848 822.756 259.814 822.727 259.791 822.708C259.779 822.698 259.771 822.691 259.765 822.686C259.762 822.683 259.759 822.681 259.758 822.68L259.755 822.678C259.586 822.536 259.563 822.283 259.705 822.113Z'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px 16px !important;
+  cursor: pointer;
+}
+</style>
+<!-- CricHeroes Tool: Cricket Random Team Generator -->
+
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   CH Web Design System tokens (scoped to the tool and its
+   content so they never clash with the page's own :root tokens)
+   ========================================================= */
+#ch-tool-teamgen,
+#ch-teamgen-content {
+  /* Tier 1 · foundations */
+  --brand-black: #0B0B0B;
+  --brand-primary-70: #8C151C;
+  --brand-secondary-60: #157975;
+  --brand-secondary-80: #104240;
+  --reserved-yellow-80: #674A1E;
+  --rgb-primary: 226 28 40;
+  --rgb-secondary: 24 149 143;
+  --rgb-secondary-30: 116 191 188;
+  --rgb-grey: 142 142 147;
+  --rgb-black: 11 11 11;
+  --rgb-white: 254 255 255;
+  --rgb-yellow: 242 169 59;
+
+  /* Tier 2 · surfaces */
+  --bg-primary: #FEFFFF;
+  --bg-secondary: #F2F2F7;
+  --bg-primary-elevated: #FEFFFF;
+
+  /* Tier 2 · labels (text-safe steps only) */
+  --label-grey-high: rgb(var(--rgb-black) / 1);
+  --label-grey-medium: rgb(var(--rgb-black) / 0.60);
+  --label-primary-high: rgb(var(--rgb-primary) / 1);
+  --label-secondary-high: rgb(var(--rgb-secondary) / 1);
+  --label-static-white: rgb(var(--rgb-white) / 1);
+
+  /* Tier 2 · fills */
+  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+  --fill-primary-muted: rgb(var(--rgb-primary) / 0.08);
+  --fill-secondary-prominent: rgb(var(--rgb-secondary) / 1);
+  --fill-secondary-high: rgb(var(--rgb-secondary) / 0.20);
+  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08);
+  --fill-warning-muted: rgb(var(--rgb-yellow) / 0.16);
+
+  /* Tier 2 · feedback */
+  --feedback-error-label: var(--brand-primary-70);
+  --feedback-icon-error: rgb(var(--rgb-primary) / 1);
+  --feedback-overlay-error: rgb(var(--rgb-primary) / 0.18);
+
+  /* Tier 3 · buttons */
+  --btn-bg-primary-prominent: rgb(var(--rgb-secondary));
+  --btn-bg-primary-hover: var(--brand-secondary-60);
+  --btn-bg-primary-disable: rgb(var(--rgb-secondary) / 0.20);
+  --btn-label-primary-prominent: rgb(var(--rgb-white));
+  --btn-label-primary-text-prominent: rgb(var(--rgb-secondary));
+  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.12);
+  --btn-bg-grey-hover: rgb(var(--rgb-grey) / 0.20);
+  --btn-label-grey-prominent: rgb(var(--rgb-black));
+
+  /* Tier 3 · icons */
+  --icon-grey-prominent: rgb(var(--rgb-black));
+
+  /* Dark-theme ready: colours that used raw brand values now go through tokens */
+  --chart-cat-4: rgb(var(--rgb-grey));
+  --label-secondary-hover: var(--brand-secondary-60);
+  --store-badge-bg: var(--brand-black);
+  --store-badge-bg-hover: rgb(var(--rgb-black) / 0.85);
+  --bg-tooltip: var(--brand-black);
+  --loader-ball-2: rgb(var(--rgb-secondary-30));
+  --loader-ball-3: var(--brand-secondary-80);
+
+  /* Team dots (UI + share image) and the downloadable share image; static in both themes */
+  --team-dot-1: #18958f;
+  --team-dot-2: #103c3a;
+  --team-dot-3: #24bcb5;
+  --team-dot-4: #175552;
+  --team-dot-5: #0c2928;
+  --team-dot-6: #43dbd3;
+  --team-dot-7: #e21c28;
+  --team-dot-8: #a31c1f;
+  --team-dot-9: #f26472;
+  --team-dot-10: #5a1210;
+  --share-bg: #ffffff;
+  --share-border: #e8e8e8;
+  --share-fill-muted: #f2f2f2;
+  --share-label-high: #1a1a1a;
+  --share-label-medium: #4d4e4e;
+  --share-accent: #18958f;
+  --share-accent-dark: #103c3a;
+  --share-on-accent: #ffffff;
+  --share-on-accent-medium: rgba(255,255,255,0.9);
+  --share-header-glow: rgba(255,255,255,0.10);
+
+  /* Focus + floating elevation (tooltip, toast, control thumbs only) */
+  --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+  --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
+  --elevation-2: 0 1px 2px rgb(var(--rgb-black) / 0.04), 0 1px 3px rgb(var(--rgb-black) / 0.06);
+  --elevation-4: 0 8px 20px rgb(var(--rgb-black) / 0.08), 0 2px 4px rgb(var(--rgb-black) / 0.06);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-xs: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing (4pt grid) */
+  --sp-2: 2px;
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-40: 40px;
+  --sp-48: 48px;
+  --container-standard: 1040px;
+
+  /* Type */
+  --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ch-font-headline-lg: 40px;
+  --ch-font-headline-md: 32px;
+  --ch-font-headline-sm: 28px;
+  --ch-font-title-lg: 24px;
+  --ch-font-title-md: 20px;
+  --ch-font-title-sm: 18px;
+  --ch-font-body-lg: 18px;
+  --ch-font-body-md: 16px;
+  --ch-font-body-sm: 14px;
+  --ch-font-label-lg: 16px;
+  --ch-font-label-md: 14px;
+  --ch-font-label-sm: 12px;
+
+  color-scheme: light;
+}
+
+      /* Dark theme (ready, not active). Every colour on this page comes from the
+         tokens above, so a dark theme only has to redefine them, e.g.
+           html[data-theme="dark"] :is(#ch-tool-teamgen, #ch-teamgen-content) {
+             color-scheme: dark;
+             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
+             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
+             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
+           }
+         Values come from the CricHeroes design team (no dark palette exists yet).
+         Static tokens (--label-static-white, --btn-label-primary-prominent,
+         --store-badge-bg, --team-dot-*, --share-* for the downloadable image)
+         keep their light values on purpose. */
+/* =========================================================
+   Styling
+   ========================================================= */
+#ch-tool-teamgen,
+#ch-tool-teamgen *,
+#ch-teamgen-content,
+#ch-teamgen-content * {
+  box-sizing: border-box;
+}
+
+/* Root · plain white page column: hero card, then the tool's bordered cards */
+#ch-tool-teamgen {
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-md);
+  line-height: 1.5;
+  background: transparent;
+  color: var(--label-grey-high);
+  margin: var(--sp-24) auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+  -webkit-font-smoothing: antialiased;
+  /* kill stray horizontal scroll on mobile */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* Blog-theme defence: neutralise bare-tag theme styles inside the tool */
+#ch-tool-teamgen button {
+  font-family: var(--font-primary);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  margin: 0;
+  min-width: 0;
+  box-shadow: none;
+  text-shadow: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#ch-tool-teamgen button:focus { outline: none; }
+#ch-tool-teamgen button:focus-visible,
+#ch-tool-teamgen a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- Hero · white card with the parabola at the mid tier (35%) ---------- */
+#ch-tool-teamgen .ch-teamgen-hero {
+  --parabola-img: url("data:image/webp;base64,UklGRrYPAABXRUJQVlA4IKoPAACQNwGdASoABdACPpVKpE0lp6OloTbIKPASiWlu4Vef08VxLzodQLnj1Ybs3TBJw3e5njTsiMfvOigDiBAgQIECBAgQIECAT/hvuk0GkFixYsWLFjBQOjbZgMeQwHqSWkgRBAl3euOie9JAgQIECBAgQIECBGbg6eCur8Ip/CixqvIGhJcURhPcI/o3W6bU4vnxLlIxOenGqkwFqQWLFixYsWLGYqtUnFCmtmxQA6PYgHwwxGUtmtSEUnvfBJeXIn/2MV2zlixYsWLBnX98IxPzt5jGDNR1ORhhN7At45jd9yW04IQNFD4xOhJEcA4zYgHwi/kDuHeRAx+RN813QJNTQnzp06dOhk03iBaGmbYXF9zv6iHCnYetQXnRpJJIFdDtd/nlgmd72ffjpd6eQYzfSvz61OFKeHonvSQIECA+GIzYDit6B4YNQa0oXI0rqONGjYDsoLLBm0oWL3+6wgLJ1u4bi0jTqBHa9EcDgEmNixYsWDihx0PUm3VABbPXkz7/lSkwpvfzp9D5UevDMElnEssRc/ExdRlO60dEm1uKF9gCx7cCjie9JAgJikoJDFG8iVkw83TCZ0tnzZQCfbDipQVEVOVOdZ8ZhVyWNtVHBl3pGQfZbGddTy5cuVnojvrfjxH2rxt0fAVvkiR8KOso4oAsQUcWLAwiECSYWaGk5VG2cCmJ14g7+UYCvke57pBYsHD5f8+RFe4YKEk8Gc+X9G0yM+M4qhEKi3XXdJgjcNvZ0wPOC90PVYZal2r0kCBAgJjzXZnFmT/rQ2KlC0icKS4WLx06IypAwtS1BZw7fXInm8P8Kmk+gTkOg2eMvC57PSQID6jmQs8CkQUwSr4oyUL3FDgGi90i60UX1TxuoPskSmRQnm3350+D2HoqVwmSvzp06dOnRvAYsAjrcoNsoWMSI90+bIRWoYOSdYQ6gIgQ72T9PAg2H04gD1Q7ebfu0scneuOie/Q+INCDkaLiJOAdNhxB2Vn0c0UjEeAp4hPsBhWZ5rMTMx9w3LqE1gkbi0kCBAUYNwfAT/hyXUHnyYmLPgG9XLepJS0f/XrjEpLAQmDMM23tuohxkveJjFNGXJsy8V+dOnb+Y+WLAyVtNchjRhZITZzgB2rwzBSpvyZeFz4k/Qdia0MZcD50jehjAUxzavSQIEDo1pgDHemgRd3l6pwT8zzpAvoEqHXHf4lu/vJxUpoL4nhH1R8rYQSrW7PCvzp06dO332rFpXMlwm5cuEvk8BBFsgt7SZ5DmGDBq6pppkdkt6z6z7be4pVM6BCOJ70kCBDMUKtn2s/LaeviII8X5J0WmrbHIt116YuZO9LLQmoLMGQIIMp6k5bYo+bGgQID5c1kDYzJCh8elpi7yIIZfZA4rH+VOW58ydpNsjX3vk48XkN0kP8nhEuexYsWLFiwhz+qkfLl+tkwFHjYmGtmkH8teYHr8HroHFd76TnJWPgwWNhJDRS1g+ypUiBAgQIEGuPXsp8ENmGMWAug+Mm9UkpBdeT8RihSjWUKjpVypeJaypYtwErbwnsiXpbRaKCblOXK1WEP9vM7L1UJFxP9hBTNAk+6qrsHlvh5rBB8e2YW9l6vTuw+cE46KN02P03I6w1x0T6oqOW3qBIIcmWMWAuhKlljolFvtdiXXxjC95OGR7e2YN5b5GKfiPV8bvgmtl7ZNqUCWtr26QZewBqkJ4LjIq52YiM1z9Ic+70jkDUvI+1LO0zMKb8CO1BUdN1y2bs6nH4aoNz40Zv14yqmFsWrvkvYNeca4+K2DFiAe5IVxoEUmOVqjfSXvhml3+0i2jhmCtYk8BJHSr84cUvqU7gntw25kF4TKm9bdqIXO3ieaxfXBeae9xJUqhEoqaNNUnRipcT9mjNAB10mbywdCbGaMTF+Q4FVd2yQYoxk6xynRGudp2tvAhD4YbyzO2umaJosNI8twKeEf75w6zl7SokfM6hkWFroCuQYKUmJbAY5CtHILua1jRiFql0yxOhIMQZbFADXIh983m32j8zCdI6/oAF6nhYFq3xkv1dAtSSIuBAUFF9GVIhuLRG9JGUeYVvUwsThncb8PZM72SqiINdDPfq9XpzwTMRsZw51c5d8+F5wXLFumuFR+drvo46D72vGDx6MiDAEuBVoy/NqcYTgmLk1Wf9TXKV/32+fXY2Bx3BA8JoNUotmfjlF6SLCmaDpwSVHWISPXHyjtjPC37bZO3qeacQpQWOiPhTFC1n8epEc3Hs4ZvLOih/OGR/8W3Iia/nKo822MXlq/XwYhcmQ5IhSygsScUqP3+r2wfAvr5ZUzHn0ql/JxNY7MzPfnuMd6uXnguomBT2QEVjcWlXNGVQwzHiMl50kipz+24cb5dgj5CTqs4h8C148FOpooXMWbvkyzdeNWUadTcgcKrYH+DR/oHGQd4l/b6sgBBTwagCBnY3qjUdZ9U6PmTCRzml5GFCLks56eDsEt6OdDMGKDCC0OjSnV6vPcYHsQVmWvqBntxk+ntWKNmD+OpEvtjhLhnOGHe+DFgkrgxVGCEPjuG5WqPYPz8NGsXylTDN8FnyN4ygw0/PGACkYnCq/Gv6QDOhuAkNHeA/okZ3lg6E2IuxQ7Ior4Hjvq/eJb3MXuXdnwK2LBOZelIiBBFiLQXVNoGuXQMtDgFBWQlNGDoMogeLu0jr8Muh+vupzt7guDwYy0QFoSTPxzaWvEHSHvFTCUzdX9OVj5+LUvv1eqrer1ee//BsIoJlhXMuYYfTNNQWow5EPwHJXqix/mdW/63g/3rkwc1wo+MmdidYiNpEvM3ow4nvSs66RyDRXSRkPt8VsEn36L4QADCOhQFJB6Ba2JTzSxvS7dYULDvEGjirWEEjbHFFSqjjH6nJkUembon16FSYwWla/xFotBocFCAy4OvcSMolFFe/ZMKTc4Ai9AgjBugMBGYqjoGkObmYLopwFtlpIajCsO54W1EA3LFjPfp1bXMXUhZtuen1AxDRElnCwYsJXROt6SricFrvIS51H4FH6WiIhxkdO+5LtRcyjtRbk2P2+OVkw8S9/nTqJc/9mg6BwS9+eMN2Lxjptm/WyQYAFQLRrjonutioj4YngYyB9GWpHf2tg5/GEEjbF8cpwvU8CCBPG9QdwdJHu7QIEDpXxXs9mh9ns9NLMNK4gRmr6tk0aj/YDC7EwFqQWLFtbzFK9NBtEkDewsK7FcQb0x224uCxYsWeFkiQQGLqDT5dG0US72ZYmMpBYsWLFixYpxJfZJAU3MFtvxLGSFAYpE//7JSYZ29JAgKEcW7UkPKRer1Z3SmSJsCBAgQIECBAgQIylk52k/qa7OS2TOt6LKEzvYUd6SBAfAAD+8mxnzenN6c3pzenN6c3pzenN6c3pzenN6c3pzqrR9lHCbaXeoviUIl4YA7zOUc0BlyC/cJs/yq3KB5CXK7R8a2z5zg43PSQBkteG1F6UE56kdIiJlwAgCUShy4t411KJvIwZpwIXDZQ9/xABsgxYIAmFhIcTiLEC6hFGGbu5FE4K74LEYvrm4MFhr6cLDZsYNpFkz6C6WnM1wjPkgXVtNEWwkrRKnGcN08E1LMalpL6vUfKB+0gRuayOQCH9kQ3wfPbZbSZ4HeUN4TecmLVWKj20YkRS95GUYKry7wLAKuAKwSk8oZV1WOkCVfJY7Fu+KbqrGPwtmxa3/h/kGjR9DLWgORIR9O0cMbn/c9agiwglxtx2QJDOFcEzIW0FCOUL5a9nxpRVWA/Wdo1lGUshJUFSYu7VaoLBUHSLBATIdbwKBVqudBA0F/HL1CenBw9mGTdD4US24DtUOAGqg+m6KoPZYBGPp+4IF9ZCwsro8MX65A1sIAD9zBm4dewARXBObRzDxFkPQ15QR1tgpsNMaVStWxSzdXJ9ygQJQetdflAyeeffkF74ySJbfzULU4zatmstAz+6OXvpSzhKK1QsD+3EvlWJ4Qw0PwjUq74bl9ELDpwbycJ8J7FQr9GxKyeCKk/8Q6F8ZiocQsh4s4Q8gfOFhlSEQ8X6ievrM+0hCggJ4U7RhYziqpwYMbRRgQbcmKDT1yFUBFl3wKpmFUkO4fIm1lxLW7DcT/DdxlN1zTgqwTOgFFAfRaFMTGM/NtrRzAu1EnUE0g+fWekkfc1F9e59Ag6Sl3y2KMjeabrpE0X4Wz48WRSJ848LmzB80Hmu9sB8BCMYAhISGsj7OdTmlrER7eieqcoXQXf0x2PhyLiYO3VgwO4dMo89Ni1oQGF6cEyy7Sl/QrUh/PvZ2wvb8D8amo2UP7VLMEql8UOxjWByppGwe6Ey64LzYbkIW1ckCrgHk/l4U01NOZwf6WQE9dB/QFvGvsW/fNhVionBNTpXp7FFlka6nV5X41XdQj8F+iiSknnJAW+8fuyZoKCN9OygNLJBpknQH4w7TezMoGjsjOpZv5nCHdDkvBhawJGrDOsTJqrBoAesbMp3TuO7rTUnUDsezYKDX9k0kA28hpX+UYLNL0lrKGJoahNhlGhI+B7nKyQWglWigcftB4NbOTOs1aulFReS75EToQ0t6VlsiPAo7zOucTg5tDhaDlCnLiP8QldznCL6w/YwfuaRbBYTM4HPgIlH7dqIluOCpxknG9EfrRWd4L0SBiqvYWPaEodBAYbbSDKQnMbuS+aRNkP8QgxzYI8lHzifu+9FmghCz9Uze614RLCQblGDuGJhfzyoUt8br+vsqJIWDXGBp9pFIplRVdRFxIgypFl79MBnESGQUTPrRS0FWkz2Wu2lwZ1Do/evpeNY4FOCOokrO4GTdIPfBZxLpwLMh4hdKupf23YkmC10MkXY3FHSvoiGys/K7wCMYfSexLsR3ZQ0nMMi8DSaQvZOSDGSxJjVt3f1rs7t8UMhFoDgePjbtqelkX1q4QwftvDMGaP3Bv/U43T66e4o+dl1X8DxFWIqQ3xeW2CBsINKl9/ba2c6fofN02MqVTke/59K1QvpODqrZRFi8TkhUTNzDy8YRLkuaNV9IkyVp+E4fGPdoUQwP0/pa772dLIR3B7DesrBGEBqSe+uTtMJsMIXt3lUqQxjL7egFMHe/43o1vEopswQKyalf25scYHN+sLoCH7XKwzey9p/9KvjhxuBi0FXlpFCtDXqWVSI7wfFjF/n5oCFQeKkqJmHFYC3GTDg0h5GvqWNMhDLikZ/Ky9YBZiCL02UmhudXS1qbY84KdiIGOZlAwmJ4IOCspTfCZ+9IDqkSOYM1ciMKzwu/D+3dBrm90b90DpYYX5rjh72lLgNoh1BAALzwIxg23Yl2S/xYlkOKzkalZEB6sHlJ7bc9RMqAMasHiHlryeggXYl4s4En6Zl98r/527zgAA2wAGV6HekiuOCSAAAAA==");
+  --parabola-opacity: var(--hero-parabola-opacity, 0.35);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  padding: var(--sp-40) var(--sp-32);
+  border: 1px solid var(--hero-border, var(--fill-grey-low));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-24);
+  font-family: var(--font-primary);
+  color: var(--label-grey-high);
+  text-align: left;
+  background-color: var(--hero-bg, var(--bg-primary));
+}
+
+#ch-tool-teamgen .ch-teamgen-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--parabola-img);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--parabola-opacity);
+  pointer-events: none;
+}
+
+/* old decorative circles stay in the markup, hidden */
+#ch-tool-teamgen .ch-teamgen-para,
+#ch-tool-teamgen .ch-teamgen-circle,
+#ch-tool-teamgen .ch-teamgen-c1,
+#ch-tool-teamgen .ch-teamgen-c2 { display: none; }
+
+#ch-tool-teamgen .ch-teamgen-ds-hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+/* the tool's own title heading (page title) */
+#ch-tool-teamgen .ch-teamgen-hero h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-headline-md);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--label-grey-high);
+}
+#ch-tool-teamgen .ch-teamgen-hero h2 .ch-teamgen-accent { color: inherit; }
+
+#ch-tool-teamgen .ch-teamgen-hero p {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-lg);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--label-grey-medium);
+}
+
+/* Hero illustration · players dealt into two even teams */
+#ch-tool-teamgen .ch-teamgen-ds-hero-art {
+  flex-shrink: 0;
+  width: 240px;
+  height: auto;
+  display: block;
+  font-family: var(--font-primary);
+}
+#ch-tool-teamgen .ch-teamgen-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+#ch-tool-teamgen .ch-teamgen-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+#ch-tool-teamgen .ch-teamgen-ds-art-panel { fill: var(--bg-primary); stroke: var(--fill-grey-high); }
+#ch-tool-teamgen .ch-teamgen-ds-art-row-a { fill: var(--fill-secondary-high); }
+#ch-tool-teamgen .ch-teamgen-ds-art-row-b { fill: var(--fill-grey-high); }
+#ch-tool-teamgen .ch-teamgen-ds-art-cap { fill: var(--fill-secondary-prominent); }
+#ch-tool-teamgen .ch-teamgen-ds-art-dot-a { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+#ch-tool-teamgen .ch-teamgen-ds-art-dot-b { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+#ch-tool-teamgen .ch-teamgen-ds-art-chip { fill: var(--fill-secondary-muted); }
+#ch-tool-teamgen .ch-teamgen-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+#ch-tool-teamgen .ch-teamgen-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+#ch-tool-teamgen .ch-teamgen-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+
+/* ---------- Layout ---------- */
+#ch-tool-teamgen .ch-teamgen-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--sp-16);
+  max-width: 100%;
+  margin: 0 0 var(--sp-16) 0;
+}
+
+#ch-tool-teamgen .ch-teamgen-actions {
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Cards · bordered, never shadowed */
+#ch-tool-teamgen .ch-teamgen-card {
+  background: var(--bg-primary-elevated);
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  padding: var(--sp-24);
+  min-width: 0;
+}
+
+#ch-tool-teamgen .ch-teamgen-stephead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-16);
+}
+
+#ch-tool-teamgen .ch-teamgen-stepnum {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: var(--radius-full);
+  background: var(--fill-grey-muted);
+  color: var(--label-grey-high);
+  font-size: var(--ch-font-label-md);
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ch-tool-teamgen .ch-teamgen-steptitle {
+  font-size: var(--ch-font-title-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--label-grey-high);
+  flex: 0 0 auto;
+}
+
+#ch-tool-teamgen .ch-teamgen-headspace { flex: 1 1 auto; }
+
+#ch-tool-teamgen .ch-teamgen-counter {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  font-size: var(--ch-font-label-sm);
+  font-weight: 500;
+  color: var(--label-secondary-high);
+  background: var(--fill-secondary-muted);
+  border-radius: var(--radius-full);
+  padding: 0 var(--sp-12);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Info button */
+#ch-tool-teamgen .ch-teamgen-eyebtn {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  color: var(--label-secondary-high);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-eyebtn:hover { background: var(--fill-secondary-muted); }
+#ch-tool-teamgen .ch-teamgen-eyebtn:focus-visible {
+  background: var(--fill-secondary-muted);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+#ch-tool-teamgen .ch-teamgen-eyebtn svg { width: 20px; height: 20px; display: block; }
+
+/* Tooltip (floating) */
+#ch-tool-teamgen .ch-teamgen-infowrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+#ch-tool-teamgen .ch-teamgen-infobox {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(320px, calc(100vw - 48px));
+  background: var(--bg-tooltip);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-12);
+  font-size: var(--ch-font-body-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--label-static-white);
+  line-height: 1.5;
+  box-shadow: var(--elevation-4);
+  z-index: 20;
+  text-align: left;
+  white-space: normal;
+}
+#ch-tool-teamgen .ch-teamgen-infobox::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - var(--arrow-x, 0px));
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: var(--bg-tooltip);
+}
+#ch-tool-teamgen .ch-teamgen-infobox strong { font-weight: 600; color: var(--label-static-white); }
+
+/* ---------- Inputs ---------- */
+#ch-tool-teamgen textarea,
+#ch-tool-teamgen input[type="text"],
+#ch-tool-teamgen input[type="number"],
+#ch-tool-teamgen select {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: var(--ch-font-body-md);
+  line-height: 1.5;
+  height: 48px;
+  min-height: 0;
+  margin: 0;
+  border: 1px solid var(--fill-grey-high);
+  border-radius: var(--radius-sm);
+  color: var(--label-grey-high);
+  background-color: var(--bg-primary);
+  box-shadow: none;
+  outline: none;
+  padding: 0 var(--sp-16);
+  width: 100%;
+  max-width: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#ch-tool-teamgen textarea::placeholder,
+#ch-tool-teamgen input::placeholder {
+  color: var(--label-grey-medium);
+  opacity: 1;
+}
+
+#ch-tool-teamgen textarea:focus,
+#ch-tool-teamgen input:focus,
+#ch-tool-teamgen select:focus {
+  border-color: var(--fill-secondary-prominent);
+  outline: none;
+  box-shadow: var(--focus-ring-input);
+}
+
+#ch-tool-teamgen textarea {
+  height: auto;
+  min-height: 240px;
+  padding: var(--sp-12) var(--sp-16);
+  resize: vertical;
+  line-height: 1.75;
+}
+
+/* Field labels · 14px/500, sentence case */
+#ch-tool-teamgen label {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--label-grey-high);
+  margin: 0 0 var(--sp-8) 0;
+}
+
+/* Segmented control */
+#ch-tool-teamgen .ch-teamgen-segment {
+  display: flex;
+  background: var(--fill-grey-muted);
+  border-radius: var(--radius-full);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-16);
+}
+
+#ch-tool-teamgen .ch-teamgen-segment button {
+  flex: 1;
+  min-height: 40px;
+  background: transparent;
+  color: var(--label-grey-medium);
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  padding: var(--sp-8);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-segment button:hover { color: var(--label-grey-high); }
+
+#ch-tool-teamgen .ch-teamgen-segment button.ch-teamgen-segon {
+  background: var(--bg-primary);
+  color: var(--label-grey-high);
+  font-weight: 600;
+  box-shadow: var(--elevation-2);
+}
+#ch-tool-teamgen .ch-teamgen-segment button:focus-visible { box-shadow: var(--focus-ring); }
+
+/* Player detail rows · inset panel */
+#ch-tool-teamgen .ch-teamgen-detail {
+  display: none;
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--fill-grey-muted);
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: var(--sp-8);
+}
+
+#ch-tool-teamgen .ch-teamgen-prow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-8);
+  border-radius: var(--radius-sm);
+}
+
+#ch-tool-teamgen .ch-teamgen-prow input[type="text"] {
+  flex: 1 1 130px;
+  min-width: 110px;
+}
+
+#ch-tool-teamgen .ch-teamgen-prow select {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0 var(--sp-8);
+  font-size: var(--ch-font-body-sm);
+}
+
+#ch-tool-teamgen .ch-teamgen-removebtn {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--label-grey-medium);
+  font-size: var(--ch-font-label-md);
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-removebtn:hover { color: var(--feedback-error-label); background: var(--fill-primary-muted); }
+
+/* "+ Add player" · grey tonal */
+#ch-tool-teamgen .ch-teamgen-addrow {
+  display: none;
+  width: 100%;
+  height: 48px;
+  margin-top: var(--sp-12);
+  background: var(--btn-bg-grey-prominent);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--btn-label-grey-prominent);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  text-align: center;
+  padding: 0 var(--sp-16);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-addrow:hover { background: var(--btn-bg-grey-hover); }
+
+/* Helper text */
+#ch-tool-teamgen .ch-teamgen-tip {
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-sm);
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--label-grey-medium);
+  margin: var(--sp-12) 0 0 0;
+  padding: 0;
+}
+/* empty-state line inside the player-details panel (JS sets an inline margin) */
+#ch-tool-teamgen .ch-teamgen-detail .ch-teamgen-tip {
+  font-size: var(--ch-font-label-md);
+  line-height: 20px;
+  margin: var(--sp-16) 0 !important;
+}
+
+/* Nudge to player details · tonal teal suggestion */
+#ch-tool-teamgen .ch-teamgen-nudge {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-8) var(--sp-12);
+  background: var(--fill-secondary-muted);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-12) var(--sp-16);
+  margin-top: var(--sp-12);
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--label-grey-high);
+}
+
+#ch-tool-teamgen .ch-teamgen-nudgelink {
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-xs);
+  color: var(--label-secondary-high);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+#ch-tool-teamgen .ch-teamgen-nudgelink:hover { color: var(--label-secondary-hover); text-decoration: none; }
+
+/* Stepper */
+#ch-tool-teamgen .ch-teamgen-stepper {
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-8);
+}
+
+#ch-tool-teamgen .ch-teamgen-stepper button {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-title-md);
+  font-weight: 500;
+  background: var(--btn-bg-grey-prominent);
+  color: var(--btn-label-grey-prominent);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0;
+  cursor: pointer;
+  line-height: 1;
+  transition: background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-stepper button:hover { background: var(--btn-bg-grey-hover); }
+
+#ch-tool-teamgen .ch-teamgen-stepper input {
+  text-align: center;
+  font-size: var(--ch-font-title-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Split hint · inset neutral panel */
+#ch-tool-teamgen .ch-teamgen-hint {
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--label-grey-medium);
+  background: var(--fill-grey-muted);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-12) var(--sp-16);
+  margin-top: var(--sp-12);
+  text-align: left;
+  display: none;
+}
+
+/* Smart split suggestions */
+#ch-tool-teamgen .ch-teamgen-suggest {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-top: var(--sp-12);
+}
+
+#ch-tool-teamgen .ch-teamgen-suggestlabel {
+  flex: 1 1 100%;
+  text-align: left;
+  font-size: var(--ch-font-label-md);
+  line-height: 20px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--label-grey-medium);
+}
+
+#ch-tool-teamgen .ch-teamgen-chip {
+  height: 32px;
+  background: var(--fill-grey-muted);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--label-grey-medium);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-sm);
+  font-weight: 500;
+  padding: 0 var(--sp-12);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-chip:hover { background: var(--fill-grey-high); color: var(--label-grey-high); }
+#ch-tool-teamgen .ch-teamgen-chip.ch-teamgen-chipon {
+  background: var(--fill-secondary-muted);
+  color: var(--label-secondary-high);
+}
+
+/* Advanced toggle · text button */
+#ch-tool-teamgen .ch-teamgen-advtoggle {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--label-secondary-high);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  padding: var(--sp-4) 0;
+  margin: var(--sp-16) 0 0 0;
+}
+#ch-tool-teamgen .ch-teamgen-advtoggle:hover { color: var(--label-secondary-hover); text-decoration: none; }
+
+/* Advanced options · inset panel */
+#ch-tool-teamgen .ch-teamgen-advanced {
+  display: none;
+  background: var(--fill-grey-muted);
+  border: 0;
+  border-radius: var(--radius-md);
+  margin-top: var(--sp-12);
+  padding: var(--sp-16);
+}
+
+#ch-tool-teamgen .ch-teamgen-field { margin-bottom: var(--sp-16); }
+#ch-tool-teamgen .ch-teamgen-field:last-child { margin-bottom: 0; }
+#ch-tool-teamgen .ch-teamgen-field .ch-teamgen-tip { margin-top: var(--sp-8); }
+
+/* Switch rows */
+#ch-tool-teamgen .ch-teamgen-switchrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  margin-bottom: var(--sp-16);
+}
+#ch-tool-teamgen .ch-teamgen-switchrow label { margin: 0; }
+
+#ch-tool-teamgen .ch-teamgen-labelgroup {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  flex: 1;
+}
+#ch-tool-teamgen .ch-teamgen-labelgroup .ch-teamgen-eyebtn {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+#ch-tool-teamgen .ch-teamgen-labelgroup .ch-teamgen-eyebtn svg { width: 16px; height: 16px; }
+
+#ch-tool-teamgen .ch-teamgen-switchsub {
+  font-weight: 400;
+  font-size: var(--ch-font-label-sm);
+  line-height: 16px;
+  color: var(--label-grey-medium);
+}
+
+#ch-tool-teamgen .ch-teamgen-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex: 0 0 44px;
+}
+
+#ch-tool-teamgen .ch-teamgen-switch input {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  margin: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+#ch-tool-teamgen .ch-teamgen-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--fill-grey-high);
+  border-radius: var(--radius-full);
+  transition: background 0.15s ease;
+}
+
+#ch-tool-teamgen .ch-teamgen-slider::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 2px;
+  top: 2px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-full);
+  box-shadow: var(--elevation-2);
+  transition: transform 0.15s ease;
+}
+
+#ch-tool-teamgen .ch-teamgen-switch input:checked + .ch-teamgen-slider { background: var(--fill-secondary-prominent); }
+#ch-tool-teamgen .ch-teamgen-switch input:checked + .ch-teamgen-slider::before { transform: translateX(20px); }
+#ch-tool-teamgen .ch-teamgen-switch input:focus-visible + .ch-teamgen-slider { box-shadow: var(--focus-ring); }
+
+/* ---------- Buttons ---------- */
+#ch-tool-teamgen .ch-teamgen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  height: 48px;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: var(--ch-font-label-md);
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-sm);
+  padding: 0 var(--sp-16);
+  cursor: pointer;
+  width: 100%;
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+
+#ch-tool-teamgen .ch-teamgen-btn .ic { display: inline-flex; flex: none; width: 20px; height: 20px; color: inherit; }
+#ch-tool-teamgen .ch-teamgen-btn .ic svg { display: block; width: 100%; height: 100%; }
+
+/* Primary action */
+#ch-tool-teamgen .ch-teamgen-btn-go,
+#ch-tool-teamgen .ch-teamgen-btn-primary {
+  background-color: var(--btn-bg-primary-prominent);
+  color: var(--btn-label-primary-prominent);
+  border: none;
+}
+#ch-tool-teamgen .ch-teamgen-btn-go:hover:not(:disabled),
+#ch-tool-teamgen .ch-teamgen-btn-primary:hover:not(:disabled) { background-color: var(--btn-bg-primary-hover); }
+#ch-tool-teamgen .ch-teamgen-btn-go:disabled,
+#ch-tool-teamgen .ch-teamgen-btn-primary:disabled {
+  background-color: var(--btn-bg-primary-disable);
+  color: var(--btn-label-primary-text-prominent);
+  cursor: progress;
+}
+
+/* Secondary · grey tonal */
+#ch-tool-teamgen .ch-teamgen-btn-secondary {
+  background-color: var(--btn-bg-grey-prominent);
+  color: var(--btn-label-grey-prominent);
+  border: none;
+}
+#ch-tool-teamgen .ch-teamgen-btn-secondary:hover { background-color: var(--btn-bg-grey-hover); }
+
+/* Footer row inside step 1: tip left, actions right */
+#ch-tool-teamgen .ch-teamgen-inputfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  margin-top: var(--sp-12);
+  flex-wrap: wrap;
+}
+#ch-tool-teamgen .ch-teamgen-inputfoot .ch-teamgen-tip { margin: 0; flex: 1 1 140px; }
+
+#ch-tool-teamgen .ch-teamgen-footactions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+
+/* Clear all · destructive, tonal red (dense 32px chrome) */
+#ch-tool-teamgen .ch-teamgen-clearlink {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  height: 32px;
+  background: var(--fill-primary-muted);
+  border: none;
+  color: var(--feedback-error-label);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0 var(--sp-12);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-clearlink svg { width: 16px; height: 16px; flex: 0 0 16px; display: block; }
+#ch-tool-teamgen .ch-teamgen-clearlink:hover { background: var(--feedback-overlay-error); }
+
+/* Save squad · grey tonal (dense 32px chrome) */
+#ch-tool-teamgen .ch-teamgen-savequick {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--sp-8);
+  height: 32px;
+  background: var(--btn-bg-grey-prominent);
+  border: none;
+  color: var(--btn-label-grey-prominent);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-sm);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 var(--sp-12);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-savequick svg { width: 16px; height: 16px; flex: 0 0 16px; display: block; }
+#ch-tool-teamgen .ch-teamgen-savequick:hover { background: var(--btn-bg-grey-hover); }
+
+/* Error */
+#ch-tool-teamgen .ch-teamgen-alert {
+  border-radius: var(--radius-sm);
+  padding: var(--sp-12) var(--sp-16);
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  font-weight: 500;
+  margin-top: var(--sp-12);
+  display: none;
+  text-align: left;
+}
+#ch-tool-teamgen .ch-teamgen-alert-error {
+  background-color: var(--feedback-overlay-error);
+  color: var(--feedback-error-label);
+}
+
+/* Toast (floating) */
+#ch-tool-teamgen .ch-teamgen-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 104px;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--bg-tooltip);
+  color: var(--label-static-white);
+  font-size: var(--ch-font-body-sm);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  padding: var(--sp-12) var(--sp-16);
+  box-shadow: var(--elevation-4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 9999;
+  max-width: 90vw;
+  text-align: center;
+}
+#ch-tool-teamgen .ch-teamgen-toast.ch-teamgen-toaston {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- Assigning animation ---------- */
+#ch-tool-teamgen .ch-teamgen-assigning {
+  display: none;
+  text-align: center;
+  padding: var(--sp-48) var(--sp-16);
+  background: var(--bg-primary-elevated);
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+}
+
+#ch-tool-teamgen .ch-teamgen-assigntext {
+  font-size: var(--ch-font-body-md);
+  font-weight: 600;
+  color: var(--label-grey-medium);
+  margin-bottom: var(--sp-16);
+}
+
+#ch-tool-teamgen .ch-teamgen-balls {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-8);
+}
+
+#ch-tool-teamgen .ch-teamgen-ball {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: var(--fill-secondary-prominent);
+  animation: chTeamgenBounce 0.9s ease-in-out infinite;
+}
+#ch-tool-teamgen .ch-teamgen-ball:nth-child(2) { background: var(--loader-ball-2); animation-delay: 0.15s; }
+#ch-tool-teamgen .ch-teamgen-ball:nth-child(3) { background: var(--loader-ball-3); animation-delay: 0.3s; }
+
+@keyframes chTeamgenBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-12px); opacity: 1; }
+}
+
+@keyframes chTeamgenFadeUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Results ---------- */
+#ch-tool-teamgen .ch-teamgen-results { display: none; }
+
+#ch-tool-teamgen .ch-teamgen-resultsbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-12);
+  margin-bottom: var(--sp-16);
+}
+
+/* Back · grey tonal, dense */
+#ch-tool-teamgen .ch-teamgen-backbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  height: 32px;
+  background: var(--btn-bg-grey-prominent);
+  border: none;
+  color: var(--btn-label-grey-prominent);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0 var(--sp-12);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-backbtn:hover { background: var(--btn-bg-grey-hover); }
+
+#ch-tool-teamgen .ch-teamgen-resultstitle {
+  font-size: var(--ch-font-title-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--label-grey-high);
+  flex: 1;
+  text-align: center;
+}
+
+/* balances the back button so the title stays centred */
+#ch-tool-teamgen .ch-teamgen-resultsbar .ch-teamgen-barspace {
+  width: 96px;
+  flex: 0 1 auto;
+}
+
+#ch-tool-teamgen .ch-teamgen-splitsum {
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--label-grey-medium);
+  text-align: center;
+  margin: -8px 0 var(--sp-16) 0;
+}
+
+/* Balance result · tonal teal panel */
+#ch-tool-teamgen .ch-teamgen-fairline {
+  font-size: var(--ch-font-body-md);
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--label-grey-high);
+  background: var(--fill-secondary-muted);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--sp-20) var(--sp-16);
+  margin-bottom: var(--sp-16);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+}
+#ch-tool-teamgen .ch-teamgen-fairicon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  display: block;
+  color: var(--label-secondary-high);
+}
+
+/* Stale results · warning */
+#ch-tool-teamgen .ch-teamgen-stale {
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--reserved-yellow-80);
+  background: var(--fill-warning-muted);
+  border-radius: var(--radius-sm);
+  padding: var(--sp-12) var(--sp-16);
+  margin-bottom: var(--sp-16);
+  text-align: left;
+  display: none;
+}
+
+#ch-tool-teamgen .ch-teamgen-teamsgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-16);
+  margin-bottom: var(--sp-16);
+}
+
+#ch-tool-teamgen .ch-teamgen-teamcard {
+  background: var(--bg-primary-elevated);
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  overflow: hidden;
+  animation: chTeamgenFadeUp 0.24s ease-out both;
+}
+
+#ch-tool-teamgen .ch-teamgen-teamhead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  padding: var(--sp-12) var(--sp-16);
+  background: var(--fill-grey-muted);
+  border-bottom: 1px solid var(--fill-grey-low);
+}
+
+#ch-tool-teamgen .ch-teamgen-teamdot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  flex: 0 0 12px;
+}
+
+#ch-tool-teamgen .ch-teamgen-teamnamewrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+#ch-tool-teamgen .ch-teamgen-teamname {
+  font-size: var(--ch-font-label-lg);
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--label-grey-high);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#ch-tool-teamgen .ch-teamgen-editbtn {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--label-grey-medium);
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-editbtn:hover { color: var(--label-secondary-high); background: var(--fill-grey-low); }
+#ch-tool-teamgen .ch-teamgen-editbtn svg { width: 16px; height: 16px; display: block; }
+
+#ch-tool-teamgen .ch-teamgen-nameedit {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+/* dense inline rename: 32px so the card header does not jump when editing */
+#ch-tool-teamgen .ch-teamgen-nameedit input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  font-size: var(--ch-font-body-md);
+  font-weight: 500;
+  padding: 0 var(--sp-8);
+}
+
+#ch-tool-teamgen .ch-teamgen-savename {
+  flex: 0 0 auto;
+  width: auto;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--btn-bg-primary-prominent);
+  color: var(--btn-label-primary-prominent);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-sm);
+  font-weight: 500;
+  padding: 0 var(--sp-12);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-savename:hover { background: var(--btn-bg-primary-hover); }
+
+#ch-tool-teamgen .ch-teamgen-teamcount {
+  font-size: var(--ch-font-label-sm);
+  font-weight: 500;
+  color: var(--label-grey-medium);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#ch-tool-teamgen .ch-teamgen-teamcard ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: var(--sp-4) 0 !important;
+}
+
+#ch-tool-teamgen .ch-teamgen-teamcard li {
+  list-style: none !important;
+  margin: 0 !important;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-md);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--label-grey-high);
+  padding: var(--sp-8) var(--sp-16) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-8);
+  border-bottom: 1px solid var(--fill-grey-low);
+  animation: chTeamgenFadeUp 0.24s ease-out both;
+}
+#ch-tool-teamgen .ch-teamgen-teamcard li::before,
+#ch-tool-teamgen .ch-teamgen-teamcard li::marker { content: none; }
+#ch-tool-teamgen .ch-teamgen-teamcard li:last-child { border-bottom: none; }
+
+#ch-tool-teamgen .ch-teamgen-pname {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#ch-tool-teamgen .ch-teamgen-pbadges {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+  flex: 0 0 auto;
+}
+
+/* Badges · all tonal */
+#ch-tool-teamgen .ch-teamgen-capbadge {
+  font-size: var(--ch-font-label-sm);
+  font-weight: 700;
+  line-height: 16px;
+  color: var(--label-secondary-high);
+  background: var(--fill-secondary-high);
+  border-radius: var(--radius-xs);
+  padding: var(--sp-2) var(--sp-8);
+  white-space: nowrap;
+}
+
+#ch-tool-teamgen .ch-teamgen-vcbadge {
+  font-size: var(--ch-font-label-sm);
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--label-secondary-high);
+  background: var(--fill-secondary-muted);
+  border-radius: var(--radius-xs);
+  padding: var(--sp-2) var(--sp-8);
+  white-space: nowrap;
+}
+
+#ch-tool-teamgen .ch-teamgen-rolebadge,
+#ch-tool-teamgen .ch-teamgen-skillbadge {
+  font-size: var(--ch-font-label-sm);
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--label-grey-medium);
+  background: var(--fill-grey-muted);
+  border-radius: var(--radius-xs);
+  padding: var(--sp-2) var(--sp-8);
+  white-space: nowrap;
+}
+
+/* any inline captain asterisk marker uses standard body font size */
+#ch-tool-teamgen .ch-teamgen-star,
+#ch-tool-teamgen .ch-teamgen-capstar {
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+/* Substitutes · inset panel */
+#ch-tool-teamgen .ch-teamgen-subscard {
+  background: var(--fill-grey-muted);
+  border-radius: var(--radius-md);
+  padding: var(--sp-16);
+  margin-bottom: var(--sp-16);
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--label-grey-medium);
+  text-align: left;
+  display: none;
+}
+
+#ch-tool-teamgen .ch-teamgen-sharelabel {
+  display: block;
+  font-size: var(--ch-font-label-md);
+  line-height: 20px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--label-grey-high);
+  margin-bottom: var(--sp-8);
+  text-align: left;
+}
+
+#ch-tool-teamgen .ch-teamgen-sharerow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-12);
+  margin-bottom: var(--sp-16);
+}
+
+#ch-tool-teamgen .ch-teamgen-sharerow .ch-teamgen-btn {
+  padding: 0 var(--sp-8);
+  white-space: nowrap;
+}
+
+#ch-tool-teamgen .ch-teamgen-sharerow .ch-teamgen-btn svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: block;
+  color: var(--icon-grey-prominent);
+}
+
+#ch-tool-teamgen .ch-teamgen-lblfull { display: none; }
+#ch-tool-teamgen .ch-teamgen-lblshort { display: inline; }
+
+/* ---------- Saved squads ---------- */
+#ch-tool-teamgen .ch-teamgen-squadswrap {
+  border-top: 1px solid var(--fill-grey-low);
+  margin-top: var(--sp-16);
+  padding-top: var(--sp-8);
+}
+
+#ch-tool-teamgen .ch-teamgen-squadstoggle {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-8);
+  width: 100%;
+  min-height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  color: var(--label-grey-high);
+  cursor: pointer;
+  padding: var(--sp-8) 0;
+  transition: color 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-squadstoggle:hover { color: var(--label-secondary-high); }
+#ch-tool-teamgen .ch-teamgen-squadstoggle svg { width: 16px; height: 16px; flex: 0 0 16px; display: block; }
+#ch-tool-teamgen .ch-teamgen-squadschev { margin-left: auto; font-size: var(--ch-font-label-sm); }
+
+/* inset panel */
+#ch-tool-teamgen .ch-teamgen-squads {
+  display: none;
+  margin-top: var(--sp-4);
+  padding: var(--sp-16);
+  background: var(--fill-grey-muted);
+  border-radius: var(--radius-md);
+}
+
+#ch-tool-teamgen .ch-teamgen-squadrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+  align-items: center;
+}
+
+#ch-tool-teamgen .ch-teamgen-squadrow select {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+/* Load / Cancel · grey tonal */
+#ch-tool-teamgen .ch-teamgen-squadbtn {
+  flex: 0 0 auto;
+  width: auto;
+  height: 48px;
+  background: var(--btn-bg-grey-prominent);
+  color: var(--btn-label-grey-prominent);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  padding: 0 var(--sp-16);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-squadbtn:hover { background: var(--btn-bg-grey-hover); }
+
+/* Delete · destructive, tonal red */
+#ch-tool-teamgen .ch-teamgen-squaddel {
+  color: var(--feedback-error-label);
+  background: var(--fill-primary-muted);
+}
+#ch-tool-teamgen .ch-teamgen-squaddel:hover { background: var(--feedback-overlay-error); }
+
+#ch-tool-teamgen .ch-teamgen-squadbtn:disabled,
+#ch-tool-teamgen .ch-teamgen-squadbtn.ch-teamgen-squaddel:disabled {
+  background: var(--fill-grey-muted);
+  color: var(--label-grey-medium);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Inline save-name row (shown on demand by the Save squad button) */
+#ch-tool-teamgen .ch-teamgen-savename-row {
+  display: none;
+  gap: var(--sp-8);
+  margin-top: var(--sp-12);
+  flex-wrap: wrap;
+}
+#ch-tool-teamgen .ch-teamgen-savename-row input {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+#ch-tool-teamgen .ch-teamgen-savename-row .ch-teamgen-squadbtn { flex: 0 0 auto; }
+#ch-tool-teamgen .ch-teamgen-savename-row .ch-teamgen-savename-confirm,
+#ch-tool-teamgen .ch-teamgen-savename-confirm {
+  background: var(--btn-bg-primary-prominent);
+  color: var(--btn-label-primary-prominent);
+}
+#ch-tool-teamgen .ch-teamgen-savename-row .ch-teamgen-savename-confirm:hover,
+#ch-tool-teamgen .ch-teamgen-savename-confirm:hover { background: var(--btn-bg-primary-hover); }
+
+/* ---------- Schedule handoff (compact secondary nudge) ---------- */
+#ch-tool-teamgen .ch-teamgen-schedulewrap {
+  border-top: 1px solid var(--fill-grey-low);
+  margin-top: var(--sp-16);
+  padding-top: var(--sp-16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-12);
+  text-align: left;
+}
+#ch-tool-teamgen .ch-teamgen-scheduletext {
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--label-grey-medium);
+}
+#ch-tool-teamgen .ch-teamgen-schedulecta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-8);
+  height: 48px;
+  text-decoration: none;
+  background: var(--btn-bg-grey-prominent);
+  color: var(--btn-label-grey-prominent);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 0 var(--sp-16);
+  transition: background 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-schedulecta:hover {
+  background: var(--btn-bg-grey-hover);
+  color: var(--btn-label-grey-prominent);
+  text-decoration: none;
+}
+#ch-tool-teamgen .ch-teamgen-schedulecta svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: block;
+}
+
+/* ---------- Other tools · tonal teal chips under a divider ---------- */
+#ch-tool-teamgen .ch-teamgen-tools {
+  border-top: 1px solid var(--fill-grey-low);
+  margin: var(--sp-8) 0 0;
+  padding-top: var(--sp-16);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+
+#ch-tool-teamgen .ch-teamgen-toolstitle {
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-sm);
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--label-grey-medium);
+  margin: 0;
+  padding: 0;
+}
+
+#ch-tool-teamgen .ch-teamgen-toollinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+#ch-tool-teamgen .ch-teamgen-toollinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--sp-12);
+  border-radius: var(--radius-sm);
+  background-color: var(--fill-secondary-muted);
+  color: var(--label-secondary-high);
+  font-size: var(--ch-font-label-md);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+#ch-tool-teamgen .ch-teamgen-toollinks a:hover {
+  background-color: var(--fill-secondary-low);
+  color: var(--label-secondary-high);
+  text-decoration: none;
+}
+
+/* separators stay in the markup, hidden */
+#ch-tool-teamgen .ch-teamgen-toolsep { display: none; }
+
+/* Links: teal, no underline */
+#ch-tool-teamgen a {
+  color: var(--label-secondary-high);
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: none;
+}
+#ch-tool-teamgen a:hover { color: var(--label-secondary-hover); text-decoration: none; }
+
+/* On mobile every tooltip drops BELOW its trigger; horizontal clamping is handled in JS. */
+@media (max-width: 599px) {
+  #ch-tool-teamgen .ch-teamgen-infobox {
+    top: calc(100% + 12px);
+    bottom: auto;
+    max-width: calc(100vw - 32px);
+  }
+  #ch-tool-teamgen .ch-teamgen-infobox::after {
+    top: auto;
+    bottom: 100%;
+    border-top-color: transparent;
+    border-bottom-color: var(--bg-tooltip);
+  }
+}
+
+/* 480px = the original breakpoint for the full / short share labels (keeps the visible button text as on live) */
+@media (min-width: 480px) {
+  #ch-tool-teamgen .ch-teamgen-sharerow .ch-teamgen-btn { padding: 0 var(--sp-12); }
+  #ch-tool-teamgen .ch-teamgen-lblfull { display: inline; }
+  #ch-tool-teamgen .ch-teamgen-lblshort { display: none; }
+}
+
+@media (min-width: 840px) {
+  /* two-column workspace: players | split settings */
+  #ch-tool-teamgen .ch-teamgen-stack { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  #ch-tool-teamgen .ch-teamgen-teamsgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #ch-tool-teamgen .ch-teamgen-toast { bottom: 32px; }
+  #ch-tool-teamgen .ch-teamgen-sharerow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ch-tool-teamgen .ch-teamgen-teamcard,
+  #ch-tool-teamgen .ch-teamgen-teamcard li { animation: none; }
+  #ch-tool-teamgen .ch-teamgen-ball { animation-duration: 1.8s; }
+  #ch-tool-teamgen *,
+  #ch-tool-teamgen *::before,
+  #ch-tool-teamgen *::after { transition: none !important; }
+}
+
+/* =========================================================
+   Content below the tool
+   ========================================================= */
+#ch-teamgen-content {
+  font-family: var(--font-primary);
+  color: var(--label-grey-high);
+  max-width: var(--container-standard);
+  margin: var(--sp-32) auto var(--sp-48);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-32);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Article */
+#ch-teamgen-content .ch-teamgen-prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-20);
+  font-size: var(--ch-font-body-lg);
+  line-height: 1.7;
+  color: var(--label-grey-high);
+}
+
+#ch-teamgen-content .ch-teamgen-prose h2 {
+  margin: var(--sp-12) 0 0;
+  font-size: var(--ch-font-title-lg);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--label-grey-high);
+  scroll-margin-top: var(--sp-24);
+}
+
+#ch-teamgen-content .ch-teamgen-prose h2:first-child {
+  margin-top: 0;
+}
+
+#ch-teamgen-content .ch-teamgen-prose p {
+  margin: 0;
+}
+
+#ch-teamgen-content .ch-teamgen-prose ul {
+  margin: 0;
+  padding-left: var(--sp-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+#ch-teamgen-content .ch-teamgen-prose li {
+  margin: 0;
+}
+
+#ch-teamgen-content .ch-teamgen-prose strong {
+  font-weight: 600;
+}
+
+#ch-teamgen-content .ch-teamgen-prose a:not(#chnCta):not(#chQuizCTA) {
+  color: var(--label-secondary-high);
+  font-weight: 500;
+}
+/* App store buttons */
+#ch-teamgen-content .ch-teamgen-stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-12);
+}
+
+#ch-teamgen-content a.ch-teamgen-store {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-12);
+  height: 48px;
+  padding: 0 var(--sp-16);
+  border-radius: var(--radius-sm);
+  background-color: var(--store-badge-bg);
+  color: var(--label-static-white);
+  text-decoration: none;
+}
+
+/* Keep the badge content white in every state, whatever the
+   theme or the article link styles say */
+#ch-teamgen-content a.ch-teamgen-store,
+#ch-teamgen-content a.ch-teamgen-store:link,
+#ch-teamgen-content a.ch-teamgen-store:visited,
+#ch-teamgen-content a.ch-teamgen-store:hover,
+#ch-teamgen-content a.ch-teamgen-store:focus,
+#ch-teamgen-content a.ch-teamgen-store:focus-visible,
+#ch-teamgen-content a.ch-teamgen-store:active,
+#ch-teamgen-content a.ch-teamgen-store *,
+#ch-teamgen-content a.ch-teamgen-store:hover *,
+#ch-teamgen-content a.ch-teamgen-store:visited * {
+  color: var(--label-static-white) !important;
+  -webkit-text-fill-color: var(--label-static-white) !important;
+  text-decoration: none !important;
+  border-bottom: 0 !important;
+}
+
+#ch-teamgen-content a.ch-teamgen-store svg,
+#ch-teamgen-content a.ch-teamgen-store svg path {
+  fill: var(--label-static-white) !important;
+}
+
+#ch-teamgen-content a.ch-teamgen-store:hover {
+  background-color: var(--store-badge-bg-hover);
+}
+
+#ch-teamgen-content .ch-teamgen-store svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: currentColor;
+}
+
+#ch-teamgen-content .ch-teamgen-store span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+#ch-teamgen-content .ch-teamgen-store small {
+  font-size: var(--ch-font-label-sm);
+  font-weight: 400;
+}
+
+#ch-teamgen-content .ch-teamgen-store b {
+  font-size: var(--ch-font-label-lg);
+  font-weight: 600;
+}
+
+/* FAQs */
+#ch-teamgen-content .ch-teamgen-faq-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+}
+
+#ch-teamgen-content .ch-teamgen-faq-section h2 {
+  margin: 0;
+  font-size: var(--ch-font-title-lg);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--label-grey-high);
+}
+
+#ch-teamgen-content .ch-teamgen-faq {
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  overflow: hidden;
+}
+
+#ch-teamgen-content .ch-teamgen-faq details + details {
+  border-top: 1px solid var(--fill-grey-low);
+}
+
+#ch-teamgen-content .ch-teamgen-faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+  padding: var(--sp-20) var(--sp-24);
+  font-size: var(--ch-font-body-md);
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--label-grey-high);
+  cursor: pointer;
+}
+
+#ch-teamgen-content .ch-teamgen-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+#ch-teamgen-content .ch-teamgen-faq summary:hover {
+  background-color: var(--fill-grey-muted);
+}
+
+#ch-teamgen-content .ch-teamgen-faq summary svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--label-secondary-high);
+  transition: transform 0.2s ease;
+}
+
+#ch-teamgen-content .ch-teamgen-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+#ch-teamgen-content .ch-teamgen-faq-a {
+  margin: 0;
+  padding: 0 var(--sp-24) var(--sp-20);
+  font-size: var(--ch-font-body-sm);
+  line-height: 1.7;
+  color: var(--label-grey-medium);
+}
+
+/* Focus · content links and controls */
+#ch-teamgen-content a:focus-visible,
+#ch-teamgen-content summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ch-teamgen-content * {
+    transition: none !important;
+  }
+}
+
+/* Content additions for this page: sub-headings, numbered lists, tables */
+#ch-teamgen-content .ch-teamgen-prose h3 {
+  margin: var(--sp-4) 0 0;
+  font-size: var(--ch-font-title-md);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--label-grey-high);
+}
+
+#ch-teamgen-content .ch-teamgen-prose ol {
+  margin: 0;
+  padding-left: var(--sp-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+#ch-teamgen-content .ch-teamgen-prose a:not(#chnCta):not(#chQuizCTA):hover { text-decoration: underline; }
+
+#ch-teamgen-content .ch-teamgen-table {
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  overflow-x: auto;
+}
+
+#ch-teamgen-content .ch-teamgen-table table {
+  width: 100%;
+  min-width: 520px;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-md);
+  line-height: 1.5;
+  color: var(--label-grey-high);
+}
+
+#ch-teamgen-content .ch-teamgen-table th,
+#ch-teamgen-content .ch-teamgen-table td {
+  padding: var(--sp-12) var(--sp-16);
+  border: 0;
+  border-bottom: 1px solid var(--fill-grey-low);
+  text-align: left;
+  vertical-align: top;
+  background: transparent;
+}
+
+#ch-teamgen-content .ch-teamgen-table th {
+  background-color: var(--fill-grey-muted);
+  font-size: var(--ch-font-label-md);
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--label-grey-high);
+  white-space: nowrap;
+}
+
+#ch-teamgen-content .ch-teamgen-table tbody tr:last-child td { border-bottom: 0; }
+
+/* Hero · smaller screens */
+@media (max-width: 599px) {
+  #ch-tool-teamgen { margin-top: var(--sp-16); }
+  #ch-tool-teamgen .ch-teamgen-hero {
+    padding: var(--sp-32) var(--sp-20);
+    gap: var(--sp-16);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #ch-tool-teamgen .ch-teamgen-ds-hero-art {
+    width: 100%;
+    max-width: 320px;
+  }
+  #ch-tool-teamgen .ch-teamgen-hero h2 { font-size: var(--ch-font-headline-sm); }
+  #ch-tool-teamgen .ch-teamgen-hero p { font-size: var(--ch-font-body-md); }
+}
+
+/* Page gutters · at least 32px on the left and right */
+#ch-tool-teamgen,
+#ch-teamgen-content {
+  width: calc(100% - (2 * var(--sp-32)));
+  max-width: var(--container-standard);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 599px) {
+  #ch-tool-teamgen,
+  #ch-teamgen-content {
+    width: calc(100% - (2 * var(--sp-16)));
+  }
+}
+
+@media (max-width: 480px) {
+  #ch-tool-teamgen .ch-teamgen-card { padding: var(--sp-16); }
+  #ch-tool-teamgen .ch-teamgen-resultstitle { font-size: var(--ch-font-title-md); }
+  #ch-teamgen-content {
+    margin: var(--sp-24) auto var(--sp-32);
+    gap: var(--sp-24);
+  }
+  #ch-teamgen-content .ch-teamgen-prose { font-size: var(--ch-font-body-md); }
+  #ch-teamgen-content .ch-teamgen-prose h2,
+  #ch-teamgen-content .ch-teamgen-faq-section h2 { font-size: var(--ch-font-title-md); }
+  #ch-teamgen-content .ch-teamgen-prose h3 { font-size: var(--ch-font-title-sm); }
+  #ch-teamgen-content .ch-teamgen-faq summary { padding: var(--sp-16); }
+  #ch-teamgen-content .ch-teamgen-faq-a { padding: 0 var(--sp-16) var(--sp-16); }
+}
+</style>
+
+<!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-teams-for-my-tournament-Stroke-20" viewBox="2146.70 2393.27 16.05 16.05"><g> <path d="M2156.24 2397.29C2156.24 2396.46 2155.56 2395.79 2154.73 2395.79C2153.9 2395.79 2153.23 2396.46 2153.23 2397.29C2153.23 2398.12 2153.9 2398.8 2154.73 2398.8C2155.56 2398.8 2156.24 2398.12 2156.24 2397.29ZM2157.24 2397.29C2157.24 2398.68 2156.12 2399.8 2154.73 2399.8C2153.35 2399.8 2152.23 2398.68 2152.23 2397.29C2152.23 2395.91 2153.35 2394.78 2154.73 2394.78C2156.12 2394.78 2157.24 2395.91 2157.24 2397.29Z" fill="currentColor" /> <path d="M2160.25 2398.63C2160.25 2398.17 2159.88 2397.79 2159.41 2397.79C2158.95 2397.79 2158.58 2398.17 2158.58 2398.63C2158.58 2399.09 2158.95 2399.46 2159.41 2399.46C2159.88 2399.46 2160.25 2399.09 2160.25 2398.63ZM2161.25 2398.63C2161.25 2399.64 2160.43 2400.47 2159.41 2400.47C2158.4 2400.47 2157.58 2399.64 2157.58 2398.63C2157.58 2397.61 2158.4 2396.79 2159.41 2396.79C2160.43 2396.79 2161.25 2397.61 2161.25 2398.63Z" fill="currentColor" /> <path d="M2149.22 2398.63C2149.22 2398.17 2149.59 2397.79 2150.05 2397.79C2150.51 2397.79 2150.89 2398.17 2150.89 2398.63C2150.89 2399.09 2150.51 2399.46 2150.05 2399.46C2149.59 2399.46 2149.22 2399.09 2149.22 2398.63ZM2148.21 2398.63C2148.21 2399.64 2149.04 2400.47 2150.05 2400.47C2151.07 2400.47 2151.89 2399.64 2151.89 2398.63C2151.89 2397.61 2151.07 2396.79 2150.05 2396.79C2149.04 2396.79 2148.21 2397.61 2148.21 2398.63Z" fill="currentColor" /> <path d="M2156.91 2401.97C2156.91 2401.51 2156.53 2401.14 2156.07 2401.14H2153.4C2152.93 2401.14 2152.56 2401.51 2152.56 2401.97V2406.82H2156.91V2401.97ZM2157.91 2407.32C2157.91 2407.6 2157.69 2407.82 2157.41 2407.82H2152.06C2151.78 2407.82 2151.56 2407.6 2151.56 2407.32V2401.97C2151.56 2400.96 2152.38 2400.13 2153.4 2400.13H2156.07C2157.09 2400.13 2157.91 2400.96 2157.91 2401.97V2407.32Z" fill="currentColor" /> <path d="M2160.92 2403.31C2160.92 2402.85 2160.55 2402.47 2160.08 2402.47H2157.91V2406.82H2160.92V2403.31ZM2161.92 2407.32C2161.92 2407.6 2161.7 2407.82 2161.42 2407.82H2157.41C2157.13 2407.82 2156.91 2407.6 2156.91 2407.32V2401.97C2156.91 2401.7 2157.13 2401.47 2157.41 2401.47H2160.08C2161.1 2401.47 2161.92 2402.3 2161.92 2403.31V2407.32Z" fill="currentColor" /> <path d="M2148.55 2403.31C2148.55 2402.85 2148.92 2402.47 2149.38 2402.47H2151.56V2406.82H2148.55V2403.31ZM2147.54 2407.32C2147.54 2407.6 2147.77 2407.82 2148.05 2407.82H2152.06C2152.34 2407.82 2152.56 2407.6 2152.56 2407.32V2401.97C2152.56 2401.7 2152.34 2401.47 2152.06 2401.47H2149.38C2148.37 2401.47 2147.54 2402.3 2147.54 2403.31V2407.32Z" fill="currentColor" /> </g></symbol>
+</svg>
+<script>
+/* CricHeroes icon loader (ch-master): <i class="ic" data-ic="slug" data-s="20" data-t="Stroke"></i> -> sprite symbol */
+window.CHIcons = { hydrate: function (root) {
+  (root || document).querySelectorAll('i.ic[data-ic]:not([data-done])').forEach(function (el) {
+    var s = el.dataset.s || '20', t = el.dataset.t || 'Stroke', id = 'ic-' + el.dataset.ic + '-' + t + '-' + s;
+    if (!document.getElementById(id)) { console.warn('CHIcons: not embedded', id); return; }
+    el.dataset.done = '1';
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.style.width) { el.style.width = s + 'px'; el.style.height = s + 'px'; }
+    el.innerHTML = '<svg width="100%" height="100%" focusable="false"><use href="#' + id + '"/></svg>';
+  });
+} };
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
+</script><!-- ch-icons:end -->
+<div id="ch-tool-teamgen">
+
+  <div class="ch-teamgen-hero">
+    <span class="ch-teamgen-para" aria-hidden="true">
+      <span class="ch-teamgen-circle ch-teamgen-c1"></span>
+      <span class="ch-teamgen-circle ch-teamgen-c2"></span>
+    </span>
+    <div class="ch-teamgen-ds-hero-text">
+      <h2>Cricket <span class="ch-teamgen-accent">team</span> generator</h2>
+      <p>Free online cricket team generator — split players into random, balanced teams in seconds.</p>
+    </div>
+    <svg class="ch-teamgen-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a list of ten players dealt into two even teams of five, each with a captain">
+      <rect class="ch-teamgen-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
+      <path class="ch-teamgen-ds-art-grid" d="M120 54V134"/>
+      <rect class="ch-teamgen-ds-art-chip" x="16" y="14" width="104" height="28" rx="14"/>
+      <text class="ch-teamgen-ds-art-chip-label" x="30" y="32">Teams</text>
+      <text class="ch-teamgen-ds-art-chip-value" x="72" y="32">2 &#215; 5</text>
+      <rect class="ch-teamgen-ds-art-panel" x="16.5" y="52.5" width="95" height="84" rx="8"/>
+      <rect class="ch-teamgen-ds-art-cap" x="26" y="62" width="52" height="8" rx="4"/>
+      <rect class="ch-teamgen-ds-art-row-a" x="26" y="78" width="72" height="8" rx="4"/>
+      <rect class="ch-teamgen-ds-art-row-a" x="26" y="92" width="60" height="8" rx="4"/>
+      <rect class="ch-teamgen-ds-art-row-a" x="26" y="106" width="68" height="8" rx="4"/>
+      <rect class="ch-teamgen-ds-art-row-a" x="26" y="120" width="56" height="8" rx="4"/>
+      <rect class="ch-teamgen-ds-art-panel" x="128.5" y="52.5" width="95" height="84" rx="8"/>
+      <rect class="ch-teamgen-ds-art-cap" x="138" y="62" width="48" height="8" rx="4"/>
+      <rect class="ch-teamgen-ds-art-row-b" x="138" y="78" width="64" height="8" rx="4"/>
+      <rect class="ch-teamgen-ds-art-row-b" x="138" y="92" width="72" height="8" rx="4"/>
+      <rect class="ch-teamgen-ds-art-row-b" x="138" y="106" width="56" height="8" rx="4"/>
+      <rect class="ch-teamgen-ds-art-row-b" x="138" y="120" width="68" height="8" rx="4"/>
+      <circle class="ch-teamgen-ds-art-dot-a" cx="30" cy="152" r="4"/>
+      <text class="ch-teamgen-ds-art-legend" x="40" y="156">Team A</text>
+      <circle class="ch-teamgen-ds-art-dot-b" cx="104" cy="152" r="4"/>
+      <text class="ch-teamgen-ds-art-legend" x="114" y="156">Team B</text>
+    </svg>
+  </div>
+  <!-- ===== Screen 1: inputs ===== -->
+  <div id="ch-teamgen-inputscreen">
+
+    <div class="ch-teamgen-stack">
+
+      <!-- Step 1 -->
+      <div class="ch-teamgen-card">
+        <div class="ch-teamgen-stephead">
+          <span class="ch-teamgen-stepnum">1</span>
+          <span class="ch-teamgen-steptitle">Add players</span>
+          <span class="ch-teamgen-infowrap">
+            <button type="button" class="ch-teamgen-eyebtn ch-btn-teamgen-infoplayers" id="ch-teamgen-infoplayers-btn" title="About adding players" aria-label="About adding players">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.2"/><circle cx="12" cy="7.6" r="0.4" fill="currentColor"/></svg>
+            </button>
+            <span class="ch-teamgen-infobox" id="ch-teamgen-infoplayers">
+              <strong>Quick list:</strong> type one name per line (commas work too).<br>
+              <strong>Shortcuts:</strong> *Rohit makes Rohit a captain · Deepak|8 gives Deepak skill 8 out of 10.<br>
+              <strong>Player details:</strong> switch tabs to set each player's role and skill with dropdowns — no typing codes needed.
+            </span>
+          </span>
+          <span class="ch-teamgen-headspace"></span>
+          <span class="ch-teamgen-counter" id="ch-teamgen-count">0 players</span>
+        </div>
+
+        <div class="ch-teamgen-segment">
+          <button type="button" id="ch-teamgen-tabquick" class="ch-teamgen-segon ch-btn-teamgen-tabquick">Quick list</button>
+          <button type="button" id="ch-teamgen-tabdetail" class="ch-btn-teamgen-tabdetail">Player details</button>
+        </div>
+
+        <textarea id="ch-teamgen-names" placeholder="One name per line:&#10;&#10;Rahul&#10;Amit&#10;Sanju&#10;Rohit&#10;Deepak"></textarea>
+
+        <div class="ch-teamgen-detail" id="ch-teamgen-detail"></div>
+        <button type="button" class="ch-teamgen-addrow ch-btn-teamgen-addplayer" id="ch-teamgen-addplayer">+ Add player</button>
+
+        <div class="ch-teamgen-nudge" id="ch-teamgen-nudge">
+          <span>Set a role and skill for each player</span>
+          <button type="button" class="ch-teamgen-nudgelink ch-btn-teamgen-nudge" id="ch-teamgen-nudgelink">Open player details →</button>
+        </div>
+
+        <div class="ch-teamgen-inputfoot">
+          <p class="ch-teamgen-tip" id="ch-teamgen-quicktip">Optional: *Name = captain · Name|8 = skill (1–10)</p>
+          <div class="ch-teamgen-footactions">
+            <!-- CHANGE 5: compact save-squad action, only shown when players exist -->
+            <button type="button" class="ch-teamgen-savequick ch-btn-teamgen-savequick" id="ch-teamgen-savequick">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              <span>Save squad</span>
+            </button>
+            <!-- CHANGE 4: Clear All restyled to dashed design family -->
+            <button type="button" class="ch-teamgen-clearlink ch-btn-teamgen-clear" id="ch-teamgen-clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+              <span>Clear all</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- inline save-name row (revealed by the Save squad button) -->
+        <div class="ch-teamgen-savename-row" id="ch-teamgen-squadnamerow">
+          <input type="text" id="ch-teamgen-squadname" maxlength="40" placeholder="Squad name, e.g. Sunday XI">
+          <button type="button" class="ch-teamgen-squadbtn ch-teamgen-savename-confirm ch-btn-teamgen-squadconfirm" id="ch-teamgen-squadconfirm">Save</button>
+          <button type="button" class="ch-teamgen-squadbtn ch-btn-teamgen-squadcancel" id="ch-teamgen-squadcancel">Cancel</button>
+        </div>
+
+        <div class="ch-teamgen-squadswrap">
+          <button type="button" class="ch-teamgen-squadstoggle ch-btn-teamgen-squadstoggle" id="ch-teamgen-squadstoggle" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>Saved squads</span>
+            <span class="ch-teamgen-squadschev" id="ch-teamgen-squadschev" aria-hidden="true">▾</span>
+          </button>
+          <div class="ch-teamgen-squads" id="ch-teamgen-squads">
+            <div class="ch-teamgen-squadrow">
+              <select id="ch-teamgen-squadselect" aria-label="Choose a saved squad">
+                <option value="">No saved squads yet</option>
+              </select>
+              <button type="button" class="ch-teamgen-squadbtn ch-btn-teamgen-squadload" id="ch-teamgen-squadload">Load</button>
+              <button type="button" class="ch-teamgen-squadbtn ch-teamgen-squaddel ch-btn-teamgen-squaddelete" id="ch-teamgen-squaddelete">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="ch-teamgen-card">
+        <div class="ch-teamgen-stephead">
+          <span class="ch-teamgen-stepnum">2</span>
+          <span class="ch-teamgen-steptitle">Split into</span>
+        </div>
+
+        <div class="ch-teamgen-segment">
+          <button type="button" id="ch-teamgen-segteams" class="ch-teamgen-segon ch-btn-teamgen-splitteams">Number of teams</button>
+          <button type="button" id="ch-teamgen-segsize" class="ch-btn-teamgen-splitsize">Players per team</button>
+        </div>
+
+        <div class="ch-teamgen-stepper">
+          <button type="button" id="ch-teamgen-minus" class="ch-btn-teamgen-minus" aria-label="Decrease">−</button>
+          <input type="number" id="ch-teamgen-splitvalue" min="2" max="20" value="2" inputmode="numeric">
+          <button type="button" id="ch-teamgen-plus" class="ch-btn-teamgen-plus" aria-label="Increase">+</button>
+        </div>
+        <div class="ch-teamgen-hint" id="ch-teamgen-hint"></div>
+        <div class="ch-teamgen-suggest" id="ch-teamgen-suggest"></div>
+
+        <button type="button" class="ch-teamgen-advtoggle ch-btn-teamgen-advanced" id="ch-teamgen-advtoggle">Advanced options ▾</button>
+
+        <div class="ch-teamgen-advanced" id="ch-teamgen-advanced">
+
+          <div class="ch-teamgen-switchrow">
+            <!-- CHANGE 7: info icon now sits directly beside the heading -->
+            <span class="ch-teamgen-labelgroup">
+              <label for="ch-teamgen-balance">Balance teams by skill</label>
+              <span class="ch-teamgen-infowrap">
+                <button type="button" class="ch-teamgen-eyebtn ch-btn-teamgen-infobalance" id="ch-teamgen-infobalance-btn" title="About skill balancing" aria-label="About skill balancing">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16.2"/><circle cx="12" cy="7.6" r="0.4" fill="currentColor"/></svg>
+                </button>
+                <span class="ch-teamgen-infobox" id="ch-teamgen-infobalance">
+                  Uses each player's skill (1–10) to make team strengths as equal as possible, and spreads wicketkeepers across teams. Set skills in the player details tab or with Name|8. This switch turns on automatically when skills are detected.
+                </span>
+              </span>
+            </span>
+            <span class="ch-teamgen-switch">
+              <input type="checkbox" id="ch-teamgen-balance">
+              <span class="ch-teamgen-slider"></span>
+            </span>
+          </div>
+
+          <div class="ch-teamgen-switchrow">
+            <label for="ch-teamgen-subs">Keep extra players as substitutes<br><span class="ch-teamgen-switchsub">Off = extras join teams (uneven sizes)</span></label>
+            <span class="ch-teamgen-switch">
+              <input type="checkbox" id="ch-teamgen-subs">
+              <span class="ch-teamgen-slider"></span>
+            </span>
+          </div>
+
+          <div class="ch-teamgen-field">
+            <label for="ch-teamgen-captains">Captains</label>
+            <select id="ch-teamgen-captains">
+              <option value="star" selected>Players marked with *</option>
+              <option value="random">One random captain per team</option>
+              <option value="none">No captains</option>
+            </select>
+          </div>
+
+          <div class="ch-teamgen-switchrow">
+            <label for="ch-teamgen-vicecaptain">Also pick a vice-captain<br><span class="ch-teamgen-switchsub">Adds a second leader per team</span></label>
+            <span class="ch-teamgen-switch">
+              <input type="checkbox" id="ch-teamgen-vicecaptain">
+              <span class="ch-teamgen-slider"></span>
+            </span>
+          </div>
+
+          <div class="ch-teamgen-field">
+            <label for="ch-teamgen-teamnames">Team names (optional)</label>
+            <!-- CHANGE 9: placeholder updated to match design -->
+            <input type="text" id="ch-teamgen-teamnames" placeholder="e.g. Team A, Team B, Team C">
+            <p class="ch-teamgen-tip">You can also rename any team after generating.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-teamgen-actions">
+      <button type="button" class="ch-teamgen-btn ch-teamgen-btn-go ch-btn-teamgen-generate" id="ch-teamgen-generate"><i class="ic" data-ic="teams-for-my-tournament" data-s="20" aria-hidden="true"></i>Generate teams</button>
+      <div class="ch-teamgen-alert ch-teamgen-alert-error" id="ch-teamgen-error" role="alert"></div>
+    </div>
+
+  </div>
+
+  <!-- ===== Assigning animation ===== -->
+  <div class="ch-teamgen-assigning" id="ch-teamgen-assigning">
+    <div class="ch-teamgen-assigntext" id="ch-teamgen-assignstatus">Assigning players to teams…</div>
+    <div class="ch-teamgen-balls">
+      <span class="ch-teamgen-ball"></span>
+      <span class="ch-teamgen-ball"></span>
+      <span class="ch-teamgen-ball"></span>
+    </div>
+  </div>
+
+  <!-- ===== Screen 2: results ===== -->
+  <div class="ch-teamgen-results" id="ch-teamgen-results">
+
+    <div class="ch-teamgen-resultsbar">
+      <button type="button" class="ch-teamgen-backbtn ch-btn-teamgen-back" id="ch-teamgen-back">← Edit players</button>
+      <span class="ch-teamgen-resultstitle">Your teams</span>
+      <span class="ch-teamgen-barspace"></span>
+    </div>
+
+    <div class="ch-teamgen-splitsum" id="ch-teamgen-splitsum"></div>
+    <div class="ch-teamgen-fairline" id="ch-teamgen-fairline" aria-live="polite">
+      <span id="ch-teamgen-fairtext"></span>
+    </div>
+    <div class="ch-teamgen-stale" id="ch-teamgen-stale">Player list changed — generate new teams to include everyone.</div>
+    <div class="ch-teamgen-teamsgrid" id="ch-teamgen-teams"></div>
+    <div class="ch-teamgen-subscard" id="ch-teamgen-subscard"></div>
+
+    <span class="ch-teamgen-sharelabel">Export &amp; share</span>
+    <div class="ch-teamgen-sharerow">
+      <button type="button" class="ch-teamgen-btn ch-teamgen-btn-secondary ch-btn-teamgen-copy" id="ch-teamgen-copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copy</span>
+      </button>
+      <button type="button" class="ch-teamgen-btn ch-teamgen-btn-secondary ch-btn-teamgen-image" id="ch-teamgen-image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span class="ch-teamgen-lblfull">Save image</span><span class="ch-teamgen-lblshort">Image</span>
+      </button>
+      <button type="button" class="ch-teamgen-btn ch-teamgen-btn-secondary ch-btn-teamgen-csv" id="ch-teamgen-csv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        <span class="ch-teamgen-lblfull">Download CSV</span><span class="ch-teamgen-lblshort">CSV</span>
+      </button>
+      <button type="button" class="ch-teamgen-btn ch-teamgen-btn-secondary ch-btn-teamgen-whatsapp" id="ch-teamgen-whatsapp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>
+        <span class="ch-teamgen-lblfull">Share on WhatsApp</span><span class="ch-teamgen-lblshort">WhatsApp</span>
+      </button>
+    </div>
+
+    <button type="button" class="ch-teamgen-btn ch-teamgen-btn-go ch-btn-teamgen-shuffle" id="ch-teamgen-newteams">Generate new teams</button>
+
+    <div class="ch-teamgen-schedulewrap">
+      <span class="ch-teamgen-scheduletext">Playing more than one match?</span>
+      <a class="ch-teamgen-schedulecta ch-btn-teamgen-schedule" href="https://blog.cricheroes.com/cricket-schedule-maker?utm_source=team-generator&amp;utm_medium=tool" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Make a match schedule</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ===== Other tools ===== -->
+  <div class="ch-teamgen-tools">
+    <p class="ch-teamgen-toolstitle">Try our other tools for cricketers!</p>
+    <div class="ch-teamgen-toollinks">
+      <a href="https://blog.cricheroes.com/cricket-calculators/">Cricket Calculators</a>
+      <span class="ch-teamgen-toolsep">|</span>
+      <a href="https://blog.cricheroes.com/cricket-schedule-maker">Schedule Maker</a>
+      <span class="ch-teamgen-toolsep">|</span>
+      <a href="https://blog.cricheroes.com/flip-a-coin-online">Flip a Coin</a>
+      <span class="ch-teamgen-toolsep">|</span>
+      <a href="https://blog.cricheroes.com/picker-wheel/">Picker Wheel</a>
+      <span class="ch-teamgen-toolsep">|</span>
+      <a href="https://blog.cricheroes.com/cricket-tools/">Cricket Tools</a>
+    </div>
+  </div>
+
+  <div class="ch-teamgen-toast" id="ch-teamgen-toast"></div>
+
+</div>
+
+<script>
+(function() {
+
+  // ---------- state ----------
+  var playersData = [];   // { name, skill, hasSkill, star, role }
+  var lastResult = null;
+  var rosterChanged = false;
+  var memStore = {};
+  var SAVE_KEY = 'ch_teamgen_save_v2';
+  var SQUADS_KEY = 'ch_teamgen_squads_v1';
+  var splitMode = 'teams';
+  var splitTouched = false;
+  var balanceTouched = false;
+  var inputView = 'quick';
+  var toastTimer = null;
+  var errorTimer = null;
+
+  var AUTO_NAMES = ['Strikers', 'Warriors', 'Titans', 'Challengers', 'Royals', 'Blasters', 'Riders', 'Panthers', 'Falcons', 'Tigers', 'Lions', 'Eagles', 'Spartans', 'Gladiators', 'Hurricanes', 'Thunder', 'Stars', 'Comets', 'Rangers', 'Chargers'];
+  var DOT_COLORS = [getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-1').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-2').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-3').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-4').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-5').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-6').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-7').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-8').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-9').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--team-dot-10').trim()];
+  var ROLE_LABELS = { ar: 'All-rounder', bat: 'Batter', bowl: 'Bowler', wk: 'Wicketkeeper' };
+  var ROLE_SHORT = { bat: 'Bat', bowl: 'Bowl', wk: 'WK' };
+
+  function el(id) { return document.getElementById(id); }
+
+  function showError(msg) {
+    var node = el('ch-teamgen-error');
+    node.textContent = msg;
+    node.style.display = 'block';
+    if (errorTimer) {
+      window.clearTimeout(errorTimer);
+    }
+    errorTimer = window.setTimeout(function() { node.style.display = 'none'; }, 4000);
+  }
+
+  function showToast(msg) {
+    var t = el('ch-teamgen-toast');
+    t.textContent = msg;
+    t.className = 'ch-teamgen-toast ch-teamgen-toaston';
+    if (toastTimer) {
+      window.clearTimeout(toastTimer);
+    }
+    toastTimer = window.setTimeout(function() {
+      t.className = 'ch-teamgen-toast';
+    }, 2600);
+  }
+
+  function shuffleArray(arr) {
+    var i, j, tmp;
+    for (i = arr.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  // ---------- screens ----------
+  function showScreen(name) {
+    var input = el('ch-teamgen-inputscreen');
+    var results = el('ch-teamgen-results');
+    var assigning = el('ch-teamgen-assigning');
+    input.style.display = 'none';
+    results.style.display = 'none';
+    assigning.style.display = 'none';
+    if (name === 'input') {
+      input.style.display = 'block';
+    } else if (name === 'assigning') {
+      assigning.style.display = 'block';
+    } else {
+      results.style.display = 'block';
+    }
+  }
+
+  // ---------- persistence ----------
+  function persist() {
+    var roles = {};
+    var i;
+    for (i = 0; i < playersData.length; i++) {
+      if (playersData[i].role !== 'ar') {
+        roles[playersData[i].name.toLowerCase()] = playersData[i].role;
+      }
+    }
+    var payload = JSON.stringify({ text: el('ch-teamgen-names').value, roles: roles });
+    try {
+      window.localStorage.setItem(SAVE_KEY, payload);
+    } catch (e) {
+      memStore[SAVE_KEY] = payload;
+    }
+  }
+
+  function restore() {
+    var raw = null;
+    try {
+      raw = window.localStorage.getItem(SAVE_KEY);
+    } catch (e) {
+      if (memStore.hasOwnProperty(SAVE_KEY)) {
+        raw = memStore[SAVE_KEY];
+      }
+    }
+    if (!raw) {
+      return;
+    }
+    try {
+      var data = JSON.parse(raw);
+      if (data) {
+        if (data.text) {
+          el('ch-teamgen-names').value = data.text;
+        }
+        parseFromText();
+        if (data.roles) {
+          var i;
+          for (i = 0; i < playersData.length; i++) {
+            var key = playersData[i].name.toLowerCase();
+            if (data.roles.hasOwnProperty(key)) {
+              playersData[i].role = data.roles[key];
+            }
+          }
+        }
+      }
+    } catch (e2) {
+      // ignore corrupt saves
+    }
+  }
+
+  // ---------- parse & serialize ----------
+  function parseFromText() {
+    var oldRoles = {};
+    var i;
+    for (i = 0; i < playersData.length; i++) {
+      oldRoles[playersData[i].name.toLowerCase()] = playersData[i].role;
+    }
+
+    var raw = el('ch-teamgen-names').value;
+    var parts = raw.split(/[\n,;]+/);
+    var next = [];
+    var seen = {};
+    for (i = 0; i < parts.length; i++) {
+      var token = parts[i].trim();
+      if (token === '') {
+        continue;
+      }
+      var star = false;
+      if (token.charAt(0) === '*') {
+        star = true;
+        token = token.substring(1).trim();
+      }
+      var skill = 5;
+      var hasSkill = false;
+      var pipe = token.lastIndexOf('|');
+      if (pipe > 0) {
+        var num = parseInt(token.substring(pipe + 1).trim(), 10);
+        if (!isNaN(num) && num >= 1 && num <= 10) {
+          skill = num;
+          hasSkill = true;
+          token = token.substring(0, pipe).trim();
+        }
+      }
+      if (token === '') {
+        continue;
+      }
+      var key = token.toLowerCase();
+      if (seen.hasOwnProperty(key)) {
+        var n = 2;
+        while (seen.hasOwnProperty((key + ' (' + n + ')'))) {
+          n++;
+        }
+        token = token + ' (' + n + ')';
+        key = key + ' (' + n + ')';
+      }
+      seen[key] = true;
+      var role = 'ar';
+      if (oldRoles.hasOwnProperty(key)) {
+        role = oldRoles[key];
+      }
+      next.push({ name: token, skill: skill, hasSkill: hasSkill, star: star, role: role });
+    }
+    playersData = next;
+    remapResult();
+  }
+
+  function syncToText() {
+    var lines = [];
+    var i;
+    for (i = 0; i < playersData.length; i++) {
+      var p = playersData[i];
+      var line = '';
+      if (p.star) {
+        line = '*';
+      }
+      line = line + p.name;
+      if (p.hasSkill) {
+        line = line + '|' + p.skill;
+      }
+      lines.push(line);
+    }
+    el('ch-teamgen-names').value = lines.join('\n');
+  }
+
+  // ---------- keep generated teams in sync with the roster ----------
+  function remapResult() {
+    if (!lastResult) {
+      return;
+    }
+    var byName = {};
+    var i, j;
+    for (i = 0; i < playersData.length; i++) {
+      byName[playersData[i].name.toLowerCase()] = playersData[i];
+    }
+
+    var assigned = 0;
+    for (i = 0; i < lastResult.teams.length; i++) {
+      var team = lastResult.teams[i];
+      var keep = [];
+      var strength = 0;
+      for (j = 0; j < team.players.length; j++) {
+        var np = byName[team.players[j].name.toLowerCase()];
+        if (np) {
+          keep.push(np);
+          strength += np.skill;
+          assigned++;
+          delete byName[team.players[j].name.toLowerCase()];
+        }
+      }
+      team.players = keep;
+      team.strength = strength;
+      if (team.captain !== null) {
+        var capStill = false;
+        for (j = 0; j < keep.length; j++) {
+          if (keep[j].name === team.captain) {
+            capStill = true;
+            break;
+          }
+        }
+        if (!capStill) {
+          team.captain = null;
+        }
+      }
+      if (team.viceCaptain) {
+        var vcStill = false;
+        for (j = 0; j < keep.length; j++) {
+          if (keep[j].name === team.viceCaptain) {
+            vcStill = true;
+            break;
+          }
+        }
+        if (!vcStill) {
+          team.viceCaptain = null;
+        }
+      }
+    }
+
+    var keepSubs = [];
+    for (i = 0; i < lastResult.subs.length; i++) {
+      var ns = byName[lastResult.subs[i].name.toLowerCase()];
+      if (ns) {
+        keepSubs.push(ns);
+        assigned++;
+        delete byName[lastResult.subs[i].name.toLowerCase()];
+      }
+    }
+    lastResult.subs = keepSubs;
+
+    rosterChanged = (assigned < playersData.length);
+    renderResult(false);
+  }
+
+  // ---------- split logic ----------
+  function readSplitValue() {
+    var v = parseInt(el('ch-teamgen-splitvalue').value, 10);
+    if (isNaN(v) || v < 2) { v = 2; }
+    if (v > 20) { v = 20; }
+    return v;
+  }
+
+  function computeSplit(n) {
+    var v = readSplitValue();
+    var subsOn = el('ch-teamgen-subs').checked;
+    var numTeams;
+    var fixedSize = null;
+    if (splitMode === 'teams') {
+      numTeams = v;
+    } else {
+      numTeams = Math.floor(n / v);
+      if (numTeams < 2) {
+        numTeams = 2;
+      }
+      if (v * numTeams <= n) {
+        fixedSize = v;
+      }
+    }
+    return { numTeams: numTeams, fixedSize: fixedSize, subsOn: subsOn, value: v };
+  }
+
+  // ---------- smart split suggestions ----------
+  function buildSuggestions(n) {
+    var list = [];
+    var i;
+    if (n >= 22) {
+      var elevens = Math.floor(n / 11);
+      var label11 = elevens + ' teams of 11 · standard';
+      if (n % 11 !== 0) {
+        label11 = elevens + ' teams of 11 + extras';
+      }
+      list.push({ mode: 'size', value: 11, label: label11 });
+    }
+    var sides = [8, 7, 6, 5];
+    for (i = 0; i < sides.length; i++) {
+      var a = sides[i];
+      if (n % a === 0 && (n / a) >= 2) {
+        list.push({ mode: 'size', value: a, label: (n / a) + ' teams of ' + a + ' a side' });
+        break;
+      }
+    }
+    if (n >= 4) {
+      var half = Math.floor(n / 2);
+      var labelHalf = '2 teams of ' + half;
+      if (n % 2 !== 0) {
+        labelHalf = '2 teams of ' + half + ' (+1 extra)';
+      }
+      list.push({ mode: 'teams', value: 2, label: labelHalf });
+    }
+    var out = [];
+    var seen = {};
+    for (i = 0; i < list.length; i++) {
+      var key = list[i].mode + ':' + list[i].value;
+      if (!seen.hasOwnProperty(key)) {
+        seen[key] = true;
+        out.push(list[i]);
+      }
+      if (out.length === 3) {
+        break;
+      }
+    }
+    return out;
+  }
+
+  function renderSuggestions() {
+    var wrap = el('ch-teamgen-suggest');
+    var n = playersData.length;
+    if (n < 4) {
+      wrap.style.display = 'none';
+      wrap.innerHTML = '';
+      return;
+    }
+    var sugs = buildSuggestions(n);
+    if (sugs.length === 0) {
+      wrap.style.display = 'none';
+      wrap.innerHTML = '';
+      return;
+    }
+
+    if (!splitTouched) {
+      splitMode = sugs[0].mode;
+      el('ch-teamgen-splitvalue').value = sugs[0].value;
+      applySplitModeUI();
+    }
+
+    wrap.innerHTML = '';
+    var label = document.createElement('span');
+    label.className = 'ch-teamgen-suggestlabel';
+    label.textContent = 'Suggested splits';
+    wrap.appendChild(label);
+
+    var current = parseInt(el('ch-teamgen-splitvalue').value, 10);
+    var i;
+    for (i = 0; i < sugs.length; i++) {
+      (function(sug) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'ch-teamgen-chip ch-btn-teamgen-suggest';
+        if (sug.mode === splitMode && sug.value === current) {
+          chip.className = 'ch-teamgen-chip ch-teamgen-chipon ch-btn-teamgen-suggest';
+        }
+        chip.textContent = sug.label;
+        chip.onclick = function() {
+          splitTouched = true;
+          splitMode = sug.mode;
+          el('ch-teamgen-splitvalue').value = sug.value;
+          applySplitModeUI();
+          updateLive();
+        };
+        wrap.appendChild(chip);
+      })(sugs[i]);
+    }
+    wrap.style.display = 'flex';
+  }
+
+  // ---------- live counter + hint + nudge ----------
+  function updateLive() {
+    var n = playersData.length;
+    var label;
+    if (n === 1) {
+      label = '1 player';
+    } else {
+      label = n + ' players';
+    }
+    el('ch-teamgen-count').textContent = label;
+
+    var tabLabel = 'Player details';
+    if (n > 0) {
+      tabLabel = 'Player details (' + n + ')';
+    }
+    var detailTab = el('ch-teamgen-tabdetail');
+    if (inputView === 'detail') {
+      detailTab.className = 'ch-teamgen-segon ch-btn-teamgen-tabdetail';
+    }
+    detailTab.textContent = tabLabel;
+
+    var nudge = el('ch-teamgen-nudge');
+    if (inputView === 'quick' && n >= 2) {
+      nudge.style.display = 'flex';
+    } else {
+      nudge.style.display = 'none';
+    }
+
+    // CHANGE 5: only expose the compact Save-squad button once players exist
+    refreshSaveQuickVisibility();
+
+    if (!balanceTouched) {
+      var anySkill = false;
+      var i;
+      for (i = 0; i < playersData.length; i++) {
+        if (playersData[i].hasSkill) {
+          anySkill = true;
+          break;
+        }
+      }
+      el('ch-teamgen-balance').checked = anySkill;
+    }
+
+    var hint = el('ch-teamgen-hint');
+    if (n < 2) {
+      hint.style.display = 'none';
+      renderSuggestions();
+      return;
+    }
+
+    var split = computeSplit(n);
+    var per, rem;
+    if (split.fixedSize !== null && split.subsOn) {
+      per = split.fixedSize;
+      rem = n - per * split.numTeams;
+    } else {
+      per = Math.floor(n / split.numTeams);
+      rem = n % split.numTeams;
+    }
+    var text = n + ' players → ' + split.numTeams + ' teams of ' + per;
+    if (rem > 0) {
+      if (split.subsOn) {
+        text = text + ' (+' + rem + ' sub' + (rem > 1 ? 's' : '') + ')';
+      } else {
+        text = text + ' (+' + rem + ' extra)';
+      }
+    }
+    hint.textContent = text;
+    hint.style.display = 'block';
+    renderSuggestions();
+  }
+
+  // CHANGE 5: show the compact Save-squad control only when there is
+  // something to save (at least one player). Hidden entirely otherwise.
+  function refreshSaveQuickVisibility() {
+    var btn = el('ch-teamgen-savequick');
+    if (playersData.length > 0) {
+      btn.style.display = 'inline-flex';
+    } else {
+      btn.style.display = 'none';
+      el('ch-teamgen-squadnamerow').style.display = 'none';
+    }
+  }
+
+  // ---------- player details view ----------
+  function buildRoleSelect(player) {
+    var sel = document.createElement('select');
+    var keys = ['ar', 'bat', 'bowl', 'wk'];
+    var i;
+    for (i = 0; i < keys.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = keys[i];
+      opt.textContent = ROLE_LABELS[keys[i]];
+      sel.appendChild(opt);
+    }
+    sel.value = player.role;
+    sel.onchange = function() {
+      player.role = this.value;
+      persist();
+      renderResult(false);
+    };
+    return sel;
+  }
+
+  function buildSkillSelect(player) {
+    var sel = document.createElement('select');
+    var opt0 = document.createElement('option');
+    opt0.value = '';
+    opt0.textContent = 'Skill –';
+    sel.appendChild(opt0);
+    var i;
+    for (i = 1; i <= 10; i++) {
+      var opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = 'Skill ' + i;
+      sel.appendChild(opt);
+    }
+    if (player.hasSkill) {
+      sel.value = String(player.skill);
+    } else {
+      sel.value = '';
+    }
+    sel.onchange = function() {
+      if (this.value === '') {
+        player.skill = 5;
+        player.hasSkill = false;
+      } else {
+        player.skill = parseInt(this.value, 10);
+        player.hasSkill = true;
+      }
+      syncToText();
+      updateLive();
+      persist();
+      refreshResultStrengths();
+    };
+    return sel;
+  }
+
+  function refreshResultStrengths() {
+    if (!lastResult) {
+      return;
+    }
+    var i, j;
+    for (i = 0; i < lastResult.teams.length; i++) {
+      var s = 0;
+      for (j = 0; j < lastResult.teams[i].players.length; j++) {
+        s += lastResult.teams[i].players[j].skill;
+      }
+      lastResult.teams[i].strength = s;
+    }
+    renderResult(false);
+  }
+
+  function renderDetails() {
+    var wrap = el('ch-teamgen-detail');
+    wrap.innerHTML = '';
+    var i;
+    for (i = 0; i < playersData.length; i++) {
+      (function(player, index) {
+        var row = document.createElement('div');
+        row.className = 'ch-teamgen-prow';
+
+        var nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.value = player.name;
+        nameInput.maxLength = 40;
+        nameInput.onchange = function() {
+          var v = this.value.replace(/[*|,;]/g, '').trim();
+          if (v === '') {
+            this.value = player.name;
+            return;
+          }
+          var lower = v.toLowerCase();
+          var k;
+          for (k = 0; k < playersData.length; k++) {
+            if (playersData[k] !== player && playersData[k].name.toLowerCase() === lower) {
+              showError('"' + v + '" is already in the list — player names must be unique.');
+              this.value = player.name;
+              return;
+            }
+          }
+          var oldName = player.name;
+          player.name = v;
+          this.value = v;
+          if (lastResult) {
+            for (k = 0; k < lastResult.teams.length; k++) {
+              if (lastResult.teams[k].captain === oldName) {
+                lastResult.teams[k].captain = v;
+              }
+              if (lastResult.teams[k].viceCaptain === oldName) {
+                lastResult.teams[k].viceCaptain = v;
+              }
+            }
+          }
+          syncToText();
+          updateLive();
+          persist();
+          renderResult(false);
+        };
+        row.appendChild(nameInput);
+
+        row.appendChild(buildRoleSelect(player));
+        row.appendChild(buildSkillSelect(player));
+
+        var rm = document.createElement('button');
+        rm.type = 'button';
+        rm.className = 'ch-teamgen-removebtn ch-btn-teamgen-remove';
+        rm.textContent = '✕';
+        rm.title = 'Remove player';
+        rm.onclick = function() {
+          playersData.splice(index, 1);
+          syncToText();
+          remapResult();
+          renderDetails();
+          updateLive();
+          persist();
+        };
+        row.appendChild(rm);
+
+        wrap.appendChild(row);
+      })(playersData[i], i);
+    }
+
+    if (playersData.length === 0) {
+      var empty = document.createElement('p');
+      empty.className = 'ch-teamgen-tip';
+      empty.style.textAlign = 'center';
+      empty.style.margin = '14px 0';
+      empty.textContent = 'No players yet — add one below or use the quick list.';
+      wrap.appendChild(empty);
+    }
+  }
+
+  function setInputView(view) {
+    inputView = view;
+    if (view === 'quick') {
+      el('ch-teamgen-tabquick').className = 'ch-teamgen-segon ch-btn-teamgen-tabquick';
+      el('ch-teamgen-tabdetail').className = 'ch-btn-teamgen-tabdetail';
+      el('ch-teamgen-names').style.display = 'block';
+      el('ch-teamgen-detail').style.display = 'none';
+      el('ch-teamgen-addplayer').style.display = 'none';
+      el('ch-teamgen-quicktip').style.display = 'block';
+    } else {
+      el('ch-teamgen-tabquick').className = 'ch-btn-teamgen-tabquick';
+      el('ch-teamgen-tabdetail').className = 'ch-teamgen-segon ch-btn-teamgen-tabdetail';
+      el('ch-teamgen-names').style.display = 'none';
+      el('ch-teamgen-detail').style.display = 'block';
+      el('ch-teamgen-addplayer').style.display = 'block';
+      el('ch-teamgen-quicktip').style.display = 'none';
+      renderDetails();
+    }
+    updateLive();
+  }
+
+  // ---------- team names ----------
+  function getTeamNames(count) {
+    var names = [];
+    var i;
+    var rawParts = el('ch-teamgen-teamnames').value.split(',');
+    for (i = 0; i < rawParts.length; i++) {
+      var nm = rawParts[i].trim();
+      if (nm !== '') {
+        names.push(nm);
+      }
+    }
+    if (names.length === 0) {
+      names = AUTO_NAMES.slice(0);
+    }
+    var result = [];
+    for (i = 0; i < count; i++) {
+      if (i < names.length) {
+        result.push(names[i]);
+      } else {
+        result.push('Team ' + (i + 1));
+      }
+    }
+    return result;
+  }
+
+  // ---------- generation ----------
+  function generate() {
+    if (playersData.length < 2) {
+      showError('Add at least 2 player names first — one per line.');
+      showScreen('input');
+      return;
+    }
+
+    el('ch-teamgen-splitvalue').value = readSplitValue();
+
+    var split = computeSplit(playersData.length);
+
+    if (playersData.length < split.numTeams) {
+      showError('You have ' + playersData.length + ' players but asked for ' + split.numTeams + ' teams. Add more players or reduce the teams.');
+      showScreen('input');
+      return;
+    }
+
+    showScreen('assigning');
+    var phases = ['Shuffling players…', 'Spreading captains…', 'Assigning to teams…'];
+    if (el('ch-teamgen-balance').checked) {
+      phases[1] = 'Balancing skills…';
+    }
+    var statusNode = el('ch-teamgen-assignstatus');
+    statusNode.textContent = phases[0];
+    window.setTimeout(function() { statusNode.textContent = phases[1]; }, 450);
+    window.setTimeout(function() { statusNode.textContent = phases[2]; }, 900);
+
+    window.setTimeout(function() {
+      buildTeams(split.numTeams, split.fixedSize);
+      rosterChanged = false;
+      showScreen('results');
+      renderResult(true);
+      var resultsNode = el('ch-teamgen-results');
+      if (resultsNode.scrollIntoView) {
+        resultsNode.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 1350);
+  }
+
+  function buildTeams(numTeams, fixedSize) {
+    var balance = el('ch-teamgen-balance').checked;
+    var subsOn = el('ch-teamgen-subs').checked;
+    var capMode = el('ch-teamgen-captains').value;
+
+    var anySkill = false;
+    var i;
+    for (i = 0; i < playersData.length; i++) {
+      if (playersData[i].hasSkill) {
+        anySkill = true;
+        break;
+      }
+    }
+
+    var capacities = [];
+    if (fixedSize !== null && subsOn && fixedSize * numTeams <= playersData.length) {
+      for (i = 0; i < numTeams; i++) {
+        capacities.push(fixedSize);
+      }
+    } else {
+      var base = Math.floor(playersData.length / numTeams);
+      var rem = playersData.length % numTeams;
+      for (i = 0; i < numTeams; i++) {
+        var cap = base;
+        if (!subsOn && i < rem) {
+          cap = base + 1;
+        }
+        capacities.push(cap);
+      }
+    }
+
+    var teams = [];
+    for (i = 0; i < numTeams; i++) {
+      teams.push({ players: [], strength: 0, hasCaptain: false, wkCount: 0 });
+    }
+
+    function hasSpace(idx) {
+      return teams[idx].players.length < capacities[idx];
+    }
+
+    function place(player, idx) {
+      teams[idx].players.push(player);
+      teams[idx].strength += player.skill;
+      if (player.role === 'wk') {
+        teams[idx].wkCount++;
+      }
+    }
+
+    var subs = [];
+
+    var starred = [];
+    var rest = [];
+    for (i = 0; i < playersData.length; i++) {
+      if (playersData[i].star) {
+        starred.push(playersData[i]);
+      } else {
+        rest.push(playersData[i]);
+      }
+    }
+    shuffleArray(starred);
+    var t = 0;
+    for (i = 0; i < starred.length; i++) {
+      var placedStar = false;
+      var tries = 0;
+      while (tries < numTeams) {
+        if (hasSpace(t) && !teams[t].hasCaptain) {
+          place(starred[i], t);
+          teams[t].hasCaptain = true;
+          placedStar = true;
+          t = (t + 1) % numTeams;
+          break;
+        }
+        t = (t + 1) % numTeams;
+        tries++;
+      }
+      if (!placedStar) {
+        rest.push(starred[i]);
+      }
+    }
+
+    if (balance) {
+      shuffleArray(rest);
+      rest.sort(function(a, b) {
+        var aw = 0;
+        var bw = 0;
+        if (a.role === 'wk') { aw = 1; }
+        if (b.role === 'wk') { bw = 1; }
+        if (bw !== aw) {
+          return bw - aw;
+        }
+        return b.skill - a.skill;
+      });
+      for (i = 0; i < rest.length; i++) {
+        var best = -1;
+        var bestScore = Infinity;
+        var k;
+        for (k = 0; k < numTeams; k++) {
+          if (!hasSpace(k)) {
+            continue;
+          }
+          var score = teams[k].strength * 1000 + teams[k].players.length;
+          if (rest[i].role === 'wk') {
+            score += teams[k].wkCount * 1000000;
+          }
+          if (score < bestScore) {
+            bestScore = score;
+            best = k;
+          }
+        }
+        if (best === -1) {
+          subs.push(rest[i]);
+        } else {
+          place(rest[i], best);
+        }
+      }
+    } else {
+      shuffleArray(rest);
+      var t2 = 0;
+      for (i = 0; i < rest.length; i++) {
+        var assigned = false;
+        var tr = 0;
+        while (tr < numTeams) {
+          if (hasSpace(t2)) {
+            place(rest[i], t2);
+            assigned = true;
+            t2 = (t2 + 1) % numTeams;
+            break;
+          }
+          t2 = (t2 + 1) % numTeams;
+          tr++;
+        }
+        if (!assigned) {
+          subs.push(rest[i]);
+        }
+      }
+    }
+
+    var names = getTeamNames(numTeams);
+    var anyRole = false;
+    for (i = 0; i < playersData.length; i++) {
+      if (playersData[i].role !== 'ar') {
+        anyRole = true;
+        break;
+      }
+    }
+
+    var result = { teams: [], subs: subs, usedSkills: (balance || anySkill), usedRoles: anyRole, usedVC: false };
+
+    var wantVC = el('ch-teamgen-vicecaptain').checked;
+
+    for (i = 0; i < numTeams; i++) {
+      var captain = null;
+      var list = teams[i].players;
+      if (capMode === 'star') {
+        var j;
+        for (j = 0; j < list.length; j++) {
+          if (list[j].star) {
+            captain = list[j].name;
+            break;
+          }
+        }
+      } else if (capMode === 'random') {
+        if (list.length > 0) {
+          captain = list[Math.floor(Math.random() * list.length)].name;
+        }
+      }
+
+      var viceCaptain = null;
+      if (wantVC && captain !== null && list.length > 1) {
+        var pool = [];
+        var m;
+        for (m = 0; m < list.length; m++) {
+          if (list[m].name !== captain) {
+            pool.push(list[m]);
+          }
+        }
+        if (pool.length > 0) {
+          if (result.usedSkills) {
+            var bestVC = pool[0];
+            var q;
+            for (q = 1; q < pool.length; q++) {
+              if (pool[q].skill > bestVC.skill) {
+                bestVC = pool[q];
+              }
+            }
+            viceCaptain = bestVC.name;
+          } else {
+            viceCaptain = pool[Math.floor(Math.random() * pool.length)].name;
+          }
+        }
+      }
+      if (viceCaptain !== null) {
+        result.usedVC = true;
+      }
+
+      result.teams.push({ name: names[i], players: list, captain: captain, viceCaptain: viceCaptain, strength: teams[i].strength });
+    }
+
+    lastResult = result;
+  }
+
+  // ---------- render results ----------
+  function renderResult(animate) {
+    if (!lastResult) {
+      return;
+    }
+    var i, j;
+    var grid = el('ch-teamgen-teams');
+    grid.innerHTML = '';
+
+    var maxS = 0;
+    var minS = Infinity;
+    for (i = 0; i < lastResult.teams.length; i++) {
+      var s = lastResult.teams[i].strength;
+      if (s > maxS) { maxS = s; }
+      if (s < minS) { minS = s; }
+    }
+    if (minS === Infinity) { minS = 0; }
+
+    for (i = 0; i < lastResult.teams.length; i++) {
+      (function(team, index) {
+        var color = DOT_COLORS[index % DOT_COLORS.length];
+
+        var card = document.createElement('div');
+        card.className = 'ch-teamgen-teamcard';
+        if (!animate) {
+          card.style.animation = 'none';
+        }
+
+        var head = document.createElement('div');
+        head.className = 'ch-teamgen-teamhead';
+
+        var dot = document.createElement('span');
+        dot.className = 'ch-teamgen-teamdot';
+        dot.style.background = color;
+        head.appendChild(dot);
+
+        var viewWrap = document.createElement('span');
+        viewWrap.className = 'ch-teamgen-teamnamewrap';
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'ch-teamgen-teamname';
+        nameSpan.textContent = team.name;
+        viewWrap.appendChild(nameSpan);
+
+        var editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'ch-teamgen-editbtn ch-btn-teamgen-editname';
+        editBtn.title = 'Rename team';
+        editBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+        viewWrap.appendChild(editBtn);
+        head.appendChild(viewWrap);
+
+        var editWrap = document.createElement('span');
+        editWrap.className = 'ch-teamgen-nameedit';
+
+        var nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.maxLength = 30;
+        editWrap.appendChild(nameInput);
+
+        var saveBtn = document.createElement('button');
+        saveBtn.type = 'button';
+        saveBtn.className = 'ch-teamgen-savename ch-btn-teamgen-savename';
+        saveBtn.textContent = 'Save';
+        editWrap.appendChild(saveBtn);
+        head.appendChild(editWrap);
+
+        var editing = false;
+
+        function openEdit() {
+          editing = true;
+          nameInput.value = team.name;
+          viewWrap.style.display = 'none';
+          editWrap.style.display = 'flex';
+          nameInput.focus();
+          nameInput.select();
+        }
+
+        function closeEdit() {
+          if (!editing) {
+            return;
+          }
+          editing = false;
+          var v = nameInput.value.trim();
+          if (v !== '') {
+            team.name = v;
+          }
+          nameSpan.textContent = team.name;
+          editWrap.style.display = 'none';
+          viewWrap.style.display = 'flex';
+        }
+
+        editBtn.onclick = openEdit;
+        saveBtn.onclick = closeEdit;
+        nameInput.onkeydown = function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            closeEdit();
+          }
+        };
+
+        var tc = document.createElement('span');
+        tc.className = 'ch-teamgen-teamcount';
+        var countText = team.players.length + ' players';
+        if (lastResult.usedSkills) {
+          countText = team.players.length + ' players · ' + team.strength + ' pts';
+        }
+        tc.textContent = countText;
+        head.appendChild(tc);
+        card.appendChild(head);
+
+        var ul = document.createElement('ul');
+        var sorted = team.players.slice(0);
+        sorted.sort(function(a, b) {
+          var ac = 0;
+          var bc = 0;
+          if (a.name === team.captain) {
+            ac = 2;
+          } else if (a.name === team.viceCaptain) {
+            ac = 1;
+          }
+          if (b.name === team.captain) {
+            bc = 2;
+          } else if (b.name === team.viceCaptain) {
+            bc = 1;
+          }
+          if (bc !== ac) {
+            return bc - ac;
+          }
+          return b.skill - a.skill;
+        });
+        for (j = 0; j < sorted.length; j++) {
+          var p = sorted[j];
+          var li = document.createElement('li');
+          if (!animate) {
+            li.style.animation = 'none';
+          }
+          var left = document.createElement('span');
+          left.className = 'ch-teamgen-pname';
+          left.textContent = p.name;
+          left.title = p.name;
+          li.appendChild(left);
+          var right = document.createElement('span');
+          right.className = 'ch-teamgen-pbadges';
+          if (p.name === team.captain) {
+            var cb = document.createElement('span');
+            cb.className = 'ch-teamgen-capbadge';
+            cb.textContent = 'Captain';
+            right.appendChild(cb);
+          } else if (p.name === team.viceCaptain) {
+            var vb = document.createElement('span');
+            vb.className = 'ch-teamgen-vcbadge';
+            vb.textContent = 'Vice-captain';
+            right.appendChild(vb);
+          }
+          if (lastResult.usedRoles && p.role !== 'ar') {
+            var rb = document.createElement('span');
+            rb.className = 'ch-teamgen-rolebadge';
+            rb.textContent = ROLE_SHORT[p.role];
+            right.appendChild(rb);
+          }
+          if (lastResult.usedSkills && p.hasSkill) {
+            var sb = document.createElement('span');
+            sb.className = 'ch-teamgen-skillbadge';
+            sb.textContent = String(p.skill);
+            right.appendChild(sb);
+          }
+          li.appendChild(right);
+          ul.appendChild(li);
+        }
+        card.appendChild(ul);
+        grid.appendChild(card);
+      })(lastResult.teams[i], i);
+    }
+
+    var subsCard = el('ch-teamgen-subscard');
+    if (lastResult.subs.length > 0) {
+      var subNames = [];
+      for (i = 0; i < lastResult.subs.length; i++) {
+        subNames.push(lastResult.subs[i].name);
+      }
+      subsCard.textContent = 'Substitutes: ' + subNames.join(', ');
+      subsCard.style.display = 'block';
+    } else {
+      subsCard.style.display = 'none';
+    }
+
+    var sizes = [];
+    for (i = 0; i < lastResult.teams.length; i++) {
+      sizes.push(lastResult.teams[i].players.length);
+    }
+    var allEqual = true;
+    for (i = 1; i < sizes.length; i++) {
+      if (sizes[i] !== sizes[0]) {
+        allEqual = false;
+        break;
+      }
+    }
+    var sumParts = [lastResult.teams.length + ' teams'];
+    if (allEqual) {
+      sumParts.push(sizes[0] + ' a side');
+    } else {
+      sumParts.push(sizes.join(' + ') + ' players');
+    }
+    if (lastResult.usedSkills) {
+      sumParts.push('balanced by skill');
+    } else {
+      sumParts.push('random split');
+    }
+    el('ch-teamgen-splitsum').textContent = sumParts.join(' · ');
+
+    var fairLine = el('ch-teamgen-fairline');
+    if (lastResult.usedSkills) {
+      var spread = maxS - minS;
+      var msg;
+      if (spread === 0) {
+        msg = 'Perfectly balanced — every team has ' + maxS + ' skill points.';
+      } else {
+        msg = 'Balanced split — strongest and weakest teams differ by only ' + spread + ' skill points.';
+      }
+      el('ch-teamgen-fairtext').textContent = msg;
+      fairLine.style.display = 'flex';
+    } else {
+      fairLine.style.display = 'none';
+    }
+
+    if (rosterChanged) {
+      el('ch-teamgen-stale').style.display = 'block';
+    } else {
+      el('ch-teamgen-stale').style.display = 'none';
+    }
+  }
+
+  // ---------- sharing ----------
+  var TOOL_URL = 'https://blog.cricheroes.com/cricket-team-generator/';
+
+  function toolUrl(medium) {
+    return TOOL_URL + '?utm_source=team-generator&utm_medium=' + medium + '&utm_campaign=share';
+  }
+
+  function buildShareText(medium) {
+    if (!lastResult) {
+      return '';
+    }
+    var med = medium || 'share';
+    var lines = [];
+    lines.push('🏏 Today\'s cricket teams');
+    lines.push('');
+    var i, j;
+    for (i = 0; i < lastResult.teams.length; i++) {
+      var team = lastResult.teams[i];
+      lines.push('Team ' + team.name);
+      for (j = 0; j < team.players.length; j++) {
+        lines.push('• ' + team.players[j].name);
+      }
+      if (team.captain !== null) {
+        lines.push('Captain: ' + team.captain);
+      }
+      if (team.viceCaptain) {
+        lines.push('Vice-captain: ' + team.viceCaptain);
+      }
+      lines.push('');
+    }
+    if (lastResult.subs.length > 0) {
+      var subNames = [];
+      for (i = 0; i < lastResult.subs.length; i++) {
+        subNames.push(lastResult.subs[i].name);
+      }
+      lines.push('Substitutes: ' + subNames.join(', '));
+      lines.push('');
+    }
+    lines.push('🏆 Good luck and play fair!');
+    lines.push('Make your own teams: ' + toolUrl(med));
+    return lines.join('\n');
+  }
+
+  function csvField(value) {
+    var s = String(value);
+    if (s.indexOf('"') !== -1) {
+      s = s.replace(/"/g, '""');
+    }
+    var needsQuotes = false;
+    if (s.indexOf(',') !== -1) { needsQuotes = true; }
+    if (s.indexOf('"') !== -1) { needsQuotes = true; }
+    if (s.indexOf('\n') !== -1) { needsQuotes = true; }
+    if (needsQuotes) {
+      s = '"' + s + '"';
+    }
+    return s;
+  }
+
+  function downloadCsv() {
+    if (!lastResult) {
+      return;
+    }
+    var rows = [];
+    var i, j;
+    for (i = 0; i < lastResult.teams.length; i++) {
+      var team = lastResult.teams[i];
+      rows.push(csvField(team.name));
+      rows.push('Name,Role,Skill Level');
+      for (j = 0; j < team.players.length; j++) {
+        var p = team.players[j];
+        var roleOut = 'Member';
+        if (p.name === team.captain) {
+          roleOut = 'Captain';
+        } else if (p.name === team.viceCaptain) {
+          roleOut = 'Vice-captain';
+        }
+        rows.push(csvField(p.name) + ',' + roleOut + ',' + String(p.skill));
+      }
+      rows.push('');
+    }
+    if (lastResult.subs.length > 0) {
+      rows.push('Substitutes');
+      rows.push('Name,Role,Skill Level');
+      for (i = 0; i < lastResult.subs.length; i++) {
+        var sp = lastResult.subs[i];
+        rows.push(csvField(sp.name) + ',Member,' + String(sp.skill));
+      }
+      rows.push('');
+    }
+    try {
+      var blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'cricket-teams.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+      showToast('CSV downloaded — open it in Excel or Sheets.');
+    } catch (e) {
+      showToast('Download is not supported here — use copy instead.');
+    }
+  }
+
+  // ---------- image export ----------
+  function fitText(ctx, text, maxW) {
+    var t = String(text);
+    if (ctx.measureText(t).width <= maxW) {
+      return t;
+    }
+    var ell = '…';
+    while (t.length > 1) {
+      t = t.substring(0, t.length - 1);
+      if (ctx.measureText(t + ell).width <= maxW) {
+        return t + ell;
+      }
+    }
+    return ell;
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    var rr = r;
+    if (w < 2 * rr) { rr = w / 2; }
+    if (h < 2 * rr) { rr = h / 2; }
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function drawPill(ctx, rightX, centerY, text, bg, fg, fontFam) {
+    ctx.font = '600 12px ' + fontFam;
+    var tw = ctx.measureText(text).width;
+    var padX = 7;
+    var pillW = tw + padX * 2;
+    var pillH = 18;
+    var x = rightX - pillW;
+    roundRectPath(ctx, x, centerY - pillH / 2, pillW, pillH, 5);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'center';
+    ctx.fillText(text, x + pillW / 2, centerY);
+    return x - 6;
+  }
+
+  function drawTeamBlock(ctx, pl, fontFam, blockHeaderH, rowH, blockPadTop) {
+    var team = pl.team;
+    var x = pl.x;
+    var y = pl.y;
+    var w = pl.w;
+    var h = pl.h;
+    var color = DOT_COLORS[pl.idx % DOT_COLORS.length];
+
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-bg').trim();
+    roundRectPath(ctx, x, y, w, h, 12);
+    ctx.fill();
+    ctx.strokeStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-border').trim();
+    ctx.lineWidth = 1;
+    roundRectPath(ctx, x, y, w, h, 12);
+    ctx.stroke();
+
+    ctx.strokeStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-border').trim();
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, y + blockHeaderH);
+    ctx.lineTo(x + w, y + blockHeaderH);
+    ctx.stroke();
+
+    var dotR = 5;
+    var dotX = x + 12 + dotR;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(dotX, y + blockHeaderH / 2, dotR, 0, Math.PI * 2);
+    ctx.fill();
+
+    var countText = team.players.length + ' players';
+    if (lastResult.usedSkills) {
+      countText = team.players.length + ' · ' + team.strength + ' pts';
+    }
+    ctx.font = '500 12px ' + fontFam;
+    var cw = ctx.measureText(countText).width;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-label-medium').trim();
+    ctx.fillText(countText, x + w - 12, y + blockHeaderH / 2);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-label-high').trim();
+    ctx.font = '600 16px ' + fontFam;
+    var nameLeft = dotX + dotR + 8;
+    var nameMax = (x + w - 12 - cw - 10) - nameLeft;
+    ctx.fillText(fitText(ctx, team.name, nameMax), nameLeft, y + blockHeaderH / 2);
+
+    var sorted = team.players.slice(0);
+    sorted.sort(function(a, b) {
+      var ac = 0;
+      var bc = 0;
+      if (a.name === team.captain) {
+        ac = 2;
+      } else if (a.name === team.viceCaptain) {
+        ac = 1;
+      }
+      if (b.name === team.captain) {
+        bc = 2;
+      } else if (b.name === team.viceCaptain) {
+        bc = 1;
+      }
+      if (bc !== ac) {
+        return bc - ac;
+      }
+      return b.skill - a.skill;
+    });
+
+    var rowY = y + blockHeaderH + blockPadTop + rowH / 2;
+    var j;
+    for (j = 0; j < sorted.length; j++) {
+      var pr = sorted[j];
+      var rightX = x + w - 12;
+      if (lastResult.usedSkills && pr.hasSkill) {
+        rightX = drawPill(ctx, rightX, rowY, String(pr.skill), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-fill-muted').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-label-medium').trim(), fontFam);
+      }
+      if (lastResult.usedRoles && pr.role !== 'ar') {
+        rightX = drawPill(ctx, rightX, rowY, ROLE_SHORT[pr.role], getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-fill-muted').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-label-medium').trim(), fontFam);
+      }
+      if (pr.name === team.captain) {
+        rightX = drawPill(ctx, rightX, rowY, 'C', getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-accent-dark').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-on-accent').trim(), fontFam);
+      } else if (pr.name === team.viceCaptain) {
+        rightX = drawPill(ctx, rightX, rowY, 'VC', getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-accent').trim(), getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-on-accent').trim(), fontFam);
+      }
+      ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-label-high').trim();
+      ctx.font = '500 14px ' + fontFam;
+      ctx.textAlign = 'left';
+      var nameMaxW = rightX - (x + 12) - 8;
+      ctx.fillText(fitText(ctx, pr.name, nameMaxW), x + 12, rowY);
+      if (j < sorted.length - 1) {
+        ctx.strokeStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-fill-muted').trim();
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x + 12, rowY + rowH / 2);
+        ctx.lineTo(x + w - 12, rowY + rowH / 2);
+        ctx.stroke();
+      }
+      rowY = rowY + rowH;
+    }
+  }
+
+  function buildTeamSheetCanvas() {
+    var scale = 2;
+    var W = 560;
+    var pad = 28;
+    var colGap = 18;
+    var teams = lastResult.teams;
+    var single = (teams.length <= 1);
+    var colW;
+    if (single) {
+      colW = W - pad * 2;
+    } else {
+      colW = (W - pad * 2 - colGap) / 2;
+    }
+
+    var fontFam = '"Ubuntu Sans", Arial, sans-serif';
+    var headerH = 108;
+    var blockHeaderH = 46;
+    var rowH = 30;
+    var blockPadTop = 8;
+    var blockPadBottom = 14;
+
+    function measureBlock(team) {
+      return blockHeaderH + blockPadTop + team.players.length * rowH + blockPadBottom;
+    }
+
+    var startY = headerH + 24;
+    var colX = [pad, pad + colW + colGap];
+    var colY = [startY, startY];
+    var placements = [];
+    var i;
+    for (i = 0; i < teams.length; i++) {
+      var bh = measureBlock(teams[i]);
+      var c = 0;
+      if (!single) {
+        if (colY[0] <= colY[1]) {
+          c = 0;
+        } else {
+          c = 1;
+        }
+      }
+      placements.push({ team: teams[i], x: colX[c], y: colY[c], h: bh, w: colW, idx: i });
+      colY[c] = colY[c] + bh + colGap;
+    }
+    var bottom = colY[0];
+    if (!single && colY[1] > bottom) {
+      bottom = colY[1];
+    }
+
+    var subsH = 0;
+    if (lastResult.subs.length > 0) {
+      subsH = 56;
+    }
+    var footerH = 62;
+    var totalH = bottom + subsH + footerH;
+
+    var canvas = document.createElement('canvas');
+    canvas.width = W * scale;
+    canvas.height = totalH * scale;
+    var ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.textBaseline = 'middle';
+
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-bg').trim();
+    ctx.fillRect(0, 0, W, totalH);
+
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-accent-dark').trim();
+    ctx.fillRect(0, 0, W, headerH);
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-header-glow').trim();
+    ctx.beginPath();
+    ctx.arc(W - 40, 18, 90, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(24, headerH - 4, 58, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-on-accent').trim();
+    ctx.font = '600 30px ' + fontFam;
+    ctx.textAlign = 'left';
+    ctx.fillText('Cricket teams', pad, 44);
+    var sub = el('ch-teamgen-splitsum').textContent;
+    ctx.font = '500 14px ' + fontFam;
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-on-accent-medium').trim();
+    ctx.fillText(fitText(ctx, sub, W - pad * 2), pad, 74);
+
+    var p;
+    for (p = 0; p < placements.length; p++) {
+      drawTeamBlock(ctx, placements[p], fontFam, blockHeaderH, rowH, blockPadTop);
+    }
+
+    var y = bottom;
+    if (subsH > 0) {
+      ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-fill-muted').trim();
+      roundRectPath(ctx, pad, y, W - pad * 2, 40, 10);
+      ctx.fill();
+      var subNames = [];
+      var s;
+      for (s = 0; s < lastResult.subs.length; s++) {
+        subNames.push(lastResult.subs[s].name);
+      }
+      ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-label-medium').trim();
+      ctx.font = '500 14px ' + fontFam;
+      ctx.textAlign = 'left';
+      ctx.fillText(fitText(ctx, 'Substitutes: ' + subNames.join(', '), W - pad * 2 - 24), pad + 12, y + 20);
+    }
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-label-high').trim();
+    ctx.font = '600 14px ' + fontFam;
+    ctx.fillText('CricHeroes team generator', W / 2, totalH - 36);
+    ctx.fillStyle = getComputedStyle(el('ch-tool-teamgen')).getPropertyValue('--share-label-medium').trim();
+    ctx.font = '500 12px ' + fontFam;
+    ctx.fillText('cricheroes.com', W / 2, totalH - 18);
+
+    return canvas;
+  }
+
+  function withCanvas(cb) {
+    if (!lastResult) {
+      return;
+    }
+    showToast('Building image…');
+    var run = function() {
+      var canvas;
+      try {
+        canvas = buildTeamSheetCanvas();
+      } catch (e) {
+        showToast('Could not create the image here.');
+        return;
+      }
+      cb(canvas);
+    };
+    var fontsHandled = false;
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function() { run(); }, function() { run(); });
+      fontsHandled = true;
+    }
+    if (!fontsHandled) {
+      window.setTimeout(run, 80);
+    }
+  }
+
+  function forceDownloadBlob(blob) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'cricket-teams.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+      showToast('Image downloaded.');
+    } catch (e) {
+      showToast('Could not download the image here.');
+    }
+  }
+
+  function downloadImage() {
+    withCanvas(function(canvas) {
+      if (canvas.toBlob) {
+        canvas.toBlob(function(blob) {
+          if (!blob) {
+            showToast('Could not create the image here.');
+            return;
+          }
+          forceDownloadBlob(blob);
+        }, 'image/png');
+      } else {
+        try {
+          var url = canvas.toDataURL('image/png');
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'cricket-teams.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Image downloaded.');
+        } catch (e) {
+          showToast('Could not download the image here.');
+        }
+      }
+    });
+  }
+
+  function shareImageWithMessage() {
+    var text = buildShareText('whatsapp');
+    if (text === '') {
+      return;
+    }
+    var waFallback = function() {
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    };
+    withCanvas(function(canvas) {
+      var attempted = false;
+      if (canvas.toBlob) {
+        canvas.toBlob(function(blob) {
+          var shared = false;
+          if (blob && navigator.canShare) {
+            try {
+              var file = new File([blob], 'cricket-teams.png', { type: 'image/png' });
+              if (navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file], text: text, title: 'Cricket teams' }).then(function() {}, function() {});
+                shared = true;
+              }
+            } catch (e) {
+              shared = false;
+            }
+          }
+          if (!shared) {
+            waFallback();
+          }
+        }, 'image/png');
+        attempted = true;
+      }
+      if (!attempted) {
+        waFallback();
+      }
+    });
+  }
+
+  // ---------- saved squads ----------
+  function loadSquads() {
+    var raw = null;
+    try {
+      raw = window.localStorage.getItem(SQUADS_KEY);
+    } catch (e) {
+      if (memStore.hasOwnProperty(SQUADS_KEY)) {
+        raw = memStore[SQUADS_KEY];
+      }
+    }
+    if (!raw) {
+      return [];
+    }
+    try {
+      var arr = JSON.parse(raw);
+      if (arr && arr.length !== undefined) {
+        return arr;
+      }
+      return [];
+    } catch (e2) {
+      return [];
+    }
+  }
+
+  function saveSquads(arr) {
+    var payload = JSON.stringify(arr);
+    try {
+      window.localStorage.setItem(SQUADS_KEY, payload);
+    } catch (e) {
+      memStore[SQUADS_KEY] = payload;
+    }
+  }
+
+  function currentRolesMap() {
+    var roles = {};
+    var i;
+    for (i = 0; i < playersData.length; i++) {
+      if (playersData[i].role !== 'ar') {
+        roles[playersData[i].name.toLowerCase()] = playersData[i].role;
+      }
+    }
+    return roles;
+  }
+
+  function refreshSquadSelect() {
+    var sel = el('ch-teamgen-squadselect');
+    var squads = loadSquads();
+    sel.innerHTML = '';
+    var opt0 = document.createElement('option');
+    opt0.value = '';
+    if (squads.length === 0) {
+      opt0.textContent = 'No saved squads yet';
+    } else {
+      opt0.textContent = 'Choose a squad…';
+    }
+    sel.appendChild(opt0);
+    var i;
+    for (i = 0; i < squads.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = squads[i].name;
+      var pc = 0;
+      if (squads[i].count !== undefined) {
+        pc = squads[i].count;
+      }
+      opt.textContent = squads[i].name + ' (' + pc + ')';
+      sel.appendChild(opt);
+    }
+    var loadBtn = el('ch-teamgen-squadload');
+    var delBtn = el('ch-teamgen-squaddelete');
+    loadBtn.disabled = (squads.length === 0);
+    delBtn.disabled = (squads.length === 0);
+  }
+
+  function saveCurrentSquad(name) {
+    var clean = name.trim();
+    if (clean === '') {
+      showError('Give the squad a name first.');
+      return false;
+    }
+    if (playersData.length === 0) {
+      showError('Add some players before saving a squad.');
+      return false;
+    }
+    var squads = loadSquads();
+    var entry = { name: clean, text: el('ch-teamgen-names').value, roles: currentRolesMap(), count: playersData.length };
+    var found = false;
+    var i;
+    for (i = 0; i < squads.length; i++) {
+      if (squads[i].name.toLowerCase() === clean.toLowerCase()) {
+        squads[i] = entry;
+        found = true;
+        break;
+      }
+    }
+    if (!found) {
+      squads.push(entry);
+    }
+    saveSquads(squads);
+    refreshSquadSelect();
+    el('ch-teamgen-squadselect').value = clean;
+    showToast('Squad "' + clean + '" saved.');
+    return true;
+  }
+
+  function loadSquadByName(name) {
+    if (name === '') {
+      return;
+    }
+    var squads = loadSquads();
+    var i;
+    for (i = 0; i < squads.length; i++) {
+      if (squads[i].name === name) {
+        el('ch-teamgen-names').value = squads[i].text;
+        parseFromText();
+        if (squads[i].roles) {
+          var k;
+          for (k = 0; k < playersData.length; k++) {
+            var key = playersData[k].name.toLowerCase();
+            if (squads[i].roles.hasOwnProperty(key)) {
+              playersData[k].role = squads[i].roles[key];
+            }
+          }
+        }
+        lastResult = null;
+        rosterChanged = false;
+        splitTouched = false;
+        balanceTouched = false;
+        showScreen('input');
+        if (inputView === 'detail') {
+          renderDetails();
+        }
+        persist();
+        updateLive();
+        showToast('Loaded "' + name + '".');
+        return;
+      }
+    }
+  }
+
+  function deleteSquadByName(name) {
+    if (name === '') {
+      return;
+    }
+    var squads = loadSquads();
+    var out = [];
+    var i;
+    for (i = 0; i < squads.length; i++) {
+      if (squads[i].name !== name) {
+        out.push(squads[i]);
+      }
+    }
+    saveSquads(out);
+    refreshSquadSelect();
+    showToast('Squad "' + name + '" deleted.');
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('Team list copied — paste it anywhere.');
+    } catch (e) {
+      showToast('Copy is not supported here — select the text manually.');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function copyText(text) {
+    var done = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast('Team list copied — paste it anywhere.');
+      }, function() {
+        fallbackCopy(text);
+      });
+      done = true;
+    }
+    if (!done) {
+      fallbackCopy(text);
+    }
+  }
+
+  // ---------- events ----------
+  // CHANGE: tooltip positioning is clamped in JS so no tooltip is ever cut
+  // off, whatever its icon's position or the screen width. The arrow is
+  // shifted to keep pointing at the icon after clamping.
+  function positionInfoBox(box) {
+    // reset to centred-on-icon, then measure
+    box.style.left = '50%';
+    box.style.right = 'auto';
+    box.style.transform = 'translateX(-50%)';
+    box.style.setProperty('--arrow-x', '0px');
+
+    var cont = el('ch-tool-teamgen');
+    if (!cont) { return; }
+    var pad = 12;
+    var cr = cont.getBoundingClientRect();
+    var br = box.getBoundingClientRect();
+    var shift = 0;
+    if (br.right > cr.right - pad) {
+      shift = shift - (br.right - (cr.right - pad));
+    }
+    if (br.left + shift < cr.left + pad) {
+      shift = shift + ((cr.left + pad) - (br.left + shift));
+    }
+    if (shift !== 0) {
+      box.style.transform = 'translateX(calc(-50% + ' + shift + 'px))';
+      // arrow moves opposite to the box shift to stay over the icon
+      box.style.setProperty('--arrow-x', shift + 'px');
+    }
+  }
+
+  function wireInfo(btnId, boxId) {
+    var btn = el(btnId);
+    var box = el(boxId);
+    box.dataset.pinned = '0';
+    function openBox() {
+      box.style.display = 'block';
+      positionInfoBox(box);
+    }
+    function closeBox() {
+      box.style.display = 'none';
+    }
+    btn.onclick = function() {
+      if (box.dataset.pinned === '1') {
+        box.dataset.pinned = '0';
+        closeBox();
+      } else {
+        box.dataset.pinned = '1';
+        openBox();
+      }
+    };
+    btn.onmouseenter = function() {
+      openBox();
+    };
+    btn.onmouseleave = function() {
+      if (box.dataset.pinned !== '1') {
+        closeBox();
+      }
+    };
+  }
+
+  wireInfo('ch-teamgen-infoplayers-btn', 'ch-teamgen-infoplayers');
+  wireInfo('ch-teamgen-infobalance-btn', 'ch-teamgen-infobalance');
+
+  el('ch-teamgen-tabquick').onclick = function() { setInputView('quick'); };
+  el('ch-teamgen-tabdetail').onclick = function() { setInputView('detail'); };
+  el('ch-teamgen-nudgelink').onclick = function() { setInputView('detail'); };
+
+  el('ch-teamgen-squadstoggle').onclick = function() {
+    var box = el('ch-teamgen-squads');
+    var chev = el('ch-teamgen-squadschev');
+    var toggle = el('ch-teamgen-squadstoggle');
+    if (box.style.display === 'block') {
+      box.style.display = 'none';
+      chev.textContent = '▾';
+      toggle.setAttribute('aria-expanded', 'false');
+    } else {
+      box.style.display = 'block';
+      chev.textContent = '▴';
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  };
+
+  function applySplitModeUI() {
+    if (splitMode === 'teams') {
+      el('ch-teamgen-segteams').className = 'ch-teamgen-segon ch-btn-teamgen-splitteams';
+      el('ch-teamgen-segsize').className = 'ch-btn-teamgen-splitsize';
+    } else {
+      el('ch-teamgen-segteams').className = 'ch-btn-teamgen-splitteams';
+      el('ch-teamgen-segsize').className = 'ch-teamgen-segon ch-btn-teamgen-splitsize';
+    }
+  }
+
+  function setSplitMode(mode) {
+    splitMode = mode;
+    splitTouched = true;
+    applySplitModeUI();
+    updateLive();
+  }
+
+  el('ch-teamgen-segteams').onclick = function() { setSplitMode('teams'); };
+  el('ch-teamgen-segsize').onclick = function() { setSplitMode('size'); };
+
+  el('ch-teamgen-minus').onclick = function() {
+    splitTouched = true;
+    var v = readSplitValue() - 1;
+    if (v < 2) { v = 2; }
+    el('ch-teamgen-splitvalue').value = v;
+    updateLive();
+  };
+
+  el('ch-teamgen-plus').onclick = function() {
+    splitTouched = true;
+    var v = readSplitValue() + 1;
+    if (v > 20) { v = 20; }
+    el('ch-teamgen-splitvalue').value = v;
+    updateLive();
+  };
+
+  el('ch-teamgen-splitvalue').oninput = function() {
+    splitTouched = true;
+    updateLive();
+  };
+
+  el('ch-teamgen-splitvalue').onchange = function() {
+    this.value = readSplitValue();
+    updateLive();
+  };
+
+  el('ch-teamgen-names').oninput = function() {
+    parseFromText();
+    updateLive();
+    persist();
+  };
+
+  el('ch-teamgen-addplayer').onclick = function() {
+    var n = playersData.length + 1;
+    var name = 'Player ' + n;
+    while (true) {
+      var clash = false;
+      var i;
+      for (i = 0; i < playersData.length; i++) {
+        if (playersData[i].name.toLowerCase() === name.toLowerCase()) {
+          clash = true;
+          break;
+        }
+      }
+      if (!clash) {
+        break;
+      }
+      n++;
+      name = 'Player ' + n;
+    }
+    playersData.push({ name: name, skill: 5, hasSkill: false, star: false, role: 'ar' });
+    if (lastResult) {
+      rosterChanged = true;
+      renderResult(false);
+    }
+    syncToText();
+    renderDetails();
+    updateLive();
+    persist();
+    var rows = el('ch-teamgen-detail').querySelectorAll('input[type="text"]');
+    if (rows.length > 0) {
+      var last = rows[rows.length - 1];
+      last.focus();
+      last.select();
+    }
+  };
+
+  el('ch-teamgen-balance').onchange = function() {
+    balanceTouched = true;
+  };
+
+  el('ch-teamgen-advtoggle').onclick = function() {
+    var panel = el('ch-teamgen-advanced');
+    if (panel.style.display === 'block') {
+      panel.style.display = 'none';
+      this.textContent = 'Advanced options ▾';
+    } else {
+      panel.style.display = 'block';
+      this.textContent = 'Hide advanced options ▴';
+    }
+  };
+
+  el('ch-teamgen-subs').onchange = function() {
+    updateLive();
+  };
+
+  el('ch-teamgen-generate').onclick = generate;
+
+  el('ch-teamgen-newteams').onclick = function() {
+    lastResult = null;
+    rosterChanged = false;
+    showScreen('input');
+    var inputNode = el('ch-teamgen-inputscreen');
+    if (inputNode.scrollIntoView) {
+      inputNode.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  el('ch-teamgen-back').onclick = function() {
+    showScreen('input');
+    var inputNode = el('ch-teamgen-inputscreen');
+    if (inputNode.scrollIntoView) {
+      inputNode.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  el('ch-teamgen-clear').onclick = function() {
+    el('ch-teamgen-names').value = '';
+    playersData = [];
+    lastResult = null;
+    rosterChanged = false;
+    showScreen('input');
+    if (inputView === 'detail') {
+      renderDetails();
+    }
+    persist();
+    updateLive();
+  };
+
+  el('ch-teamgen-copy').onclick = function() {
+    var text = buildShareText('copy');
+    if (text === '') {
+      return;
+    }
+    copyText(text);
+  };
+
+  el('ch-teamgen-csv').onclick = downloadCsv;
+  el('ch-teamgen-whatsapp').onclick = shareImageWithMessage;
+  el('ch-teamgen-image').onclick = downloadImage;
+
+  // ----- saved squads wiring -----
+  el('ch-teamgen-squadload').onclick = function() {
+    var sel = el('ch-teamgen-squadselect');
+    var name = sel.value;
+    // if nothing chosen but only one squad exists, load that one
+    if (name === '') {
+      var squads = loadSquads();
+      if (squads.length === 1) {
+        name = squads[0].name;
+      } else if (squads.length === 0) {
+        showError('No saved squads yet — save one first.');
+        return;
+      } else {
+        showError('Pick a squad from the list first.');
+        return;
+      }
+    }
+    loadSquadByName(name);
+    // collapse the saved-squads panel so the loaded roster is in view
+    var box = el('ch-teamgen-squads');
+    var chev = el('ch-teamgen-squadschev');
+    var toggle = el('ch-teamgen-squadstoggle');
+    box.style.display = 'none';
+    chev.textContent = '▾';
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+
+  el('ch-teamgen-squaddelete').onclick = function() {
+    var name = el('ch-teamgen-squadselect').value;
+    if (name === '') {
+      showError('Pick a squad from the list first.');
+      return;
+    }
+    deleteSquadByName(name);
+  };
+
+  // CHANGE 5: compact save button reveals the inline name row
+  el('ch-teamgen-savequick').onclick = function() {
+    if (playersData.length === 0) {
+      showError('Add some players before saving a squad.');
+      return;
+    }
+    var row = el('ch-teamgen-squadnamerow');
+    if (row.style.display === 'flex') {
+      row.style.display = 'none';
+      return;
+    }
+    row.style.display = 'flex';
+    var input = el('ch-teamgen-squadname');
+    input.value = '';
+    input.focus();
+  };
+
+  el('ch-teamgen-squadcancel').onclick = function() {
+    el('ch-teamgen-squadnamerow').style.display = 'none';
+  };
+
+  el('ch-teamgen-squadconfirm').onclick = function() {
+    var ok = saveCurrentSquad(el('ch-teamgen-squadname').value);
+    if (ok) {
+      el('ch-teamgen-squadnamerow').style.display = 'none';
+    }
+  };
+
+  el('ch-teamgen-squadname').onkeydown = function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      var ok = saveCurrentSquad(this.value);
+      if (ok) {
+        el('ch-teamgen-squadnamerow').style.display = 'none';
+      }
+    }
+  };
+
+  // ---------- init ----------
+  restore();
+  refreshSquadSelect();
+  showScreen('input');
+  updateLive();
+
+})();
+</script>
+
+<!-- ===== Article content (from the live blog page) ===== -->
+<div id="ch-teamgen-content">
+<article class="ch-teamgen-prose">
+<h2 id="tg-cricket-team-generator-split-players-into-fair-teams">Cricket team generator: split players into fair teams</h2>
+
+<p>Picking teams from memory ends the same way every weekend. Two captains grab their friends, the sides look lopsided, and someone always sits out. A cricket team generator fixes that in seconds. Drop in your player names, choose how many teams you want, and get fair sides you can download, copy, or send straight to your group. This page shows you how the tool works, how to build balanced sides, and every way to use it before your next match.</p>
+
+<h2 id="tg-what-is-a-cricket-team-generator">What is a cricket team generator?</h2>
+
+<p>A cricket team generator is a free online tool that splits a list of players into random or balanced teams in seconds. You enter the names, choose how many sides you want, and the tool divides everyone evenly. It saves you from arguing over picks and stops the same players from stacking one team every week.</p>
+
+
+<p>Think of it as a fair coin toss for your whole squad. Instead of two captains taking turns and leaving the weaker players for last, every name goes into one pool. The tool shuffles that pool and deals out even sides, the same way you would deal a deck of cards. This is why so many grassroots groups now use a random team generator for gully games, practice, and weekend tournaments.</p>
+
+<h2 id="tg-how-to-use-the-cricket-team-generator">How to use the cricket team generator</h2>
+
+<p>To use the tool, type or paste your player names, set how many teams you need, then press generate. As you add names, the tool suggests a split in advance, so you can see the sides forming before you commit. You can generate again for a fresh shuffle, rename each team, and then save, download, or share the result. There is no sign-up and no cost.</p>
+
+
+<ol>
+<li>Add your players. Type names one per line, or paste a full list straight from your group chat.</li>
+
+<li>Save the squad if it is a regular group. Store the list once, then load it next week in one tap.</li>
+
+<li>Set your split. Choose the number of teams, or set players per side and let the tool balance the count.</li>
+
+<li>Turn on the options you want. Balance by skill, mark captains, add a vice captain, or hold back substitutes.</li>
+
+<li>Generate. Press the button to create your teams, then rename any side if you like.</li>
+
+<li>Save and share. Download an image or CSV, copy the teams, or send them on WhatsApp.</li>
+</ol>
+
+<p>Most sides are ready before the toss. If a split looks uneven, generate again until both teams feel fair.</p>
+
+<h2 id="tg-how-the-random-team-generator-splits-players-fairly">How the random team generator splits players fairly</h2>
+
+<p>A good random team generator does more than throw names into buckets. It uses a proper shuffle so every player has an equal chance of landing on any side. No name is favoured, no order is fixed, and no team ends up short. That fairness is the whole point of the tool.</p>
+
+<p>Here is what happens under the hood, in plain terms:</p>
+
+<ul>
+<li>Every name enters one shared pool, with no ranking or seeding by default.</li>
+
+<li>The tool shuffles the pool using a random order, so past results never affect the next split.</li>
+
+<li>Players are dealt out evenly, so team sizes stay equal or differ by one when numbers are odd.</li>
+
+<li>Nobody is placed twice, and nobody is left out of the count.</li>
+</ul>
+
+<p>The result is a split you can trust. When a group sees that the same tool decides every side, the usual arguing about favouritism stops. That trust is why a team randomiser works better than letting two mates pick their friends.</p>
+
+<h2 id="tg-random-or-balanced-which-split-should-you-pick">Random or balanced: which split should you pick?</h2>
+
+<p>Choose random when you want pure luck and a quick split. Choose &#8216;balanced&#8217; when skill gaps matter and you want a fair contest. A balanced cricket team generator spreads your stronger and newer players across both sides, so one team does not carry all the big hitters.</p>
+
+<h3>When to use a random split</h3>
+
+<p>A random split suits casual games where everyone is roughly the same standard. Gully cricket, tape ball nights, and net sessions rarely need seeding. You just want two even sides, fast, so the game can start. Random is also the fairest choice when nobody wants to feel judged on skill.</p>
+
+<h3>When to use balanced teams</h3>
+
+<p>Balanced teams suit league practice, club trials, and serious matches. If your group mixes strong club players with weekend beginners, a random split can accidentally stack one side. Balanced mode spreads that talent so both teams have a real chance. The closer the contest, the better the cricket.</p>
+
+<div class="ch-teamgen-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Split type</th>
+<th scope="col">Best for</th>
+<th scope="col">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random split</td>
+<td>Casual gully cricket, tape ball, net sessions</td>
+<td>Shuffles all names and divides them evenly</td>
+</tr>
+<tr>
+<td>Balanced teams</td>
+<td>League practice, club trials, serious matches</td>
+<td>Spreads batters, bowlers, and beginners across sides</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>Both options keep team sizes equal, whether you run two sides or split a large squad into four.</p>
+
+<h2 id="tg-how-to-make-balanced-cricket-teams">How to make balanced cricket teams</h2>
+
+<p>To make balanced cricket teams, turn on &#8216;Balance teams by skill&#8217; before you generate. The tool then spreads your stronger and newer players across both sides, so one team does not carry all the talent. A fair match needs batting and bowling on both teams, not everything stacked on one.</p>
+
+<p>Follow these steps for an even contest:</p>
+
+<ul>
+<li>Turn on Balanced teams by skill, so the split accounts for strength, not just numbers.</li>
+
+<li>Mark your stronger players, letting the tool share them fairly across sides.</li>
+
+<li>Set the number of teams, then generate and check the mix on each side.</li>
+
+<li>Regenerate if one team still looks heavy, then commit to the result.</li>
+</ul>
+
+<p>Balance by skill does the sorting for you, but a quick human check still helps. Look at each side and ask one question. Could this team bat, bowl, and field a full game on its own? If yes, you have a fair match.</p>
+
+<h2 id="tg-team-sizes-and-formats-it-supports">Team sizes and formats it supports</h2>
+
+<p>The tool handles any format, from a five-a-side gully game to a full 11 vs 11 fixture. You are not locked into eleven players. Set the exact team size your ground and numbers allow, and the tool builds sides to match.</p>
+
+<div class="ch-teamgen-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Format</th>
+<th scope="col">Players per side</th>
+<th scope="col">Common use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gully or street cricket</td>
+<td>4 to 8</td>
+<td>Quick evening games with whoever turns up</td>
+</tr>
+<tr>
+<td>Box or turf cricket</td>
+<td>6 to 8</td>
+<td>Indoor and small ground formats</td>
+</tr>
+<tr>
+<td>Tape ball cricket</td>
+<td>7 to 11</td>
+<td>Fast-paced local matches</td>
+</tr>
+<tr>
+<td>Full match</td>
+<td>11 vs 11</td>
+<td>League, club, and tournament games</td>
+</tr>
+<tr>
+<td>Large squad split</td>
+<td>20 to 40 into 3 or 4 teams</td>
+<td>Practice camps and academy sessions</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>Because you control the numbers, the same tool works as a two-team generator for a friendly or a squad builder for a whole tournament. Odd numbers are handled cleanly, so a group of 15 splits into sides of 8 and 7 without any fuss.</p>
+
+<h3>Handle extra players and substitutes</h3>
+
+<p>When your numbers do not divide evenly, you decide what happens to the spare players. Keep extra players as substitutes, and the tool holds them back so both teams stay the same size. Turn that setting off, and the extras join the sides instead, which makes the teams uneven by a player or two.</p>
+
+<ul>
+<li>Substitutions on: teams stay equal, and spares wait to rotate in.</li>
+
+<li>Substitutes off: everyone plays, but one side may have an extra body.</li>
+</ul>
+
+<p>For a competitive game, subs keep both teams equal and the contest fair. For a casual match where everyone wants to bat, letting the extras join works fine.</p>
+
+<h2 id="tg-name-your-teams-and-pick-a-captain">Name your teams and pick a captain</h2>
+
+<p>After the split, you can rename each side, pick a captain, and set who bats first. These touches turn a random shuffle into a proper fixture. Rename Team 1 into your local side, or borrow a cricket team name generator idea for a fun weekend match.</p>
+
+<h3>Cricket team name ideas</h3>
+
+<p>Good team names add energy before a ball is bowled. If you are stuck, here are ideas that work well for grassroots sides:</p>
+
+<ul>
+<li>Gully Gladiators, Pitch Pirates, and Boundary Boys for street games.</li>
+
+<li>Sixer Squad, Yorker Kings, and Powerplay Panthers for tape ball nights.</li>
+
+<li>Cover Drive Club, Spin Doctors, and The Duck Hunters for a bit of banter.</li>
+</ul>
+
+<p>Pick a name that fits your ground and your group. A shared name, even a silly one, makes a casual side feel like a team.</p>
+<p>Check out: <strong><a href="https://blog.cricheroes.com/cricket-team-names/">cricket team names for 2026</a></strong> </p>
+
+<h3>Pick a captain and vice captain</h3>
+
+<p>The tool works as a cricket captain generator with three choices. Pick one random captain per team, choose your own by marking players in the list, or run the game with no captains at all. Whichever you pick, leaders are set as the sides are split, which settles the toss before the first ball.</p>
+
+<p>You can also add a vice captain, giving each team a second leader. That backup sets the field when the skipper is batting and steps up if the captain has to leave early.</p>
+
+<h3>Set a batting order</h3>
+
+<p>You can shuffle the batting order so nobody always opens and nobody always bats last. A random order keeps things fair for mixed groups, where the same player often ends up at number eleven. Rotating the order gives everyone a proper turn with the bat.</p>
+
+<h2 id="tg-save-download-and-share-your-teams">Save, download, and share your teams</h2>
+
+<p>Once your sides are set, you do not have to write anything down. The tool saves your teams in the formats grassroots groups actually use, so the sides reach the ground before you do.</p>
+
+<div class="ch-teamgen-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Option</th>
+<th scope="col">What you get</th>
+<th scope="col">Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Image</td>
+<td>A clean picture of both teams</td>
+<td>Sharing in a group chat</td>
+</tr>
+<tr>
+<td>CSV file</td>
+<td>A spreadsheet of names and sides</td>
+<td>Tournament records and planning</td>
+</tr>
+<tr>
+<td>Copy as text</td>
+<td>Plain text you can paste anywhere</td>
+<td>Quick messages and notes</td>
+</tr>
+<tr>
+<td>WhatsApp share</td>
+<td>Teams sent to your group in one tap</td>
+<td>Match day coordination</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>Sharing on WhatsApp is the most used option, since most cricket groups already plan matches there. One message, and every player knows their side, their captain, and where to be.</p>
+
+<h2 id="tg-save-and-load-your-squad">Save and load your squad</h2>
+
+<p>If you play with the same group every week, you do not need to type names again. Save your squad once, and the tool stores the full list for next time. When you return, load the saved squad in one tap and go straight to generating sides.</p>
+
+<ul>
+<li>Save a squad after adding your players, then name it so it is easy to find later.</li>
+
+<li>Load a saved squad next week without retyping a single name.</li>
+
+<li>Keep separate squads for different groups, like your Sunday side and your office team.</li>
+</ul>
+
+<p>This is what turns a one off team randomiser into a proper squad builder for a regular group. Your core players stay ready, and you only edit the list when someone joins or drops out.</p>
+
+<h2 id="tg-where-a-team-generator-helps-beyond-cricket">Where a team generator helps beyond cricket</h2>
+
+<p>A team generator is not only for cricket. The same tool works as a squad builder, team randomiser, or group generator for any sport, classroom, or event. If you need to split people into fair groups, it does the job.</p>
+
+<ul>
+<li>Sports days and five a side football, where captains need even sides fast.</li>
+
+<li>Classrooms and workshops, where a teacher splits students into project groups.</li>
+
+<li>Office events and team building, where nobody wants to pick sides by hand.</li>
+
+<li>Board game and quiz nights, where random teams keep things friendly.</li>
+</ul>
+
+<p>The cricket features stay useful outside cricket too. Custom team names, random captains, and shareable results work for any group. Enter your names, set your groups, and split them the same way you would for a match.</p>
+
+<h2 id="tg-cricket-team-generator-vs-picking-sides-by-hand">Cricket team generator vs picking sides by hand</h2>
+
+<p>Picking sides by hand feels normal, but it rarely ends well. The last few players always feel unwanted, and the stronger captain usually builds the stronger team. A cricket team generator removes both problems in one step.</p>
+
+<div class="ch-teamgen-table">
+<table>
+<thead>
+<tr>
+<th scope="col">Method</th>
+<th scope="col">Fairness</th>
+<th scope="col">Speed</th>
+<th scope="col">Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Picking by hand</td>
+<td>Depends on the captains</td>
+<td>Slow, turn by turn</td>
+<td>Common</td>
+</tr>
+<tr>
+<td>Cricket team generator</td>
+<td>Equal chance for all</td>
+<td>Seconds</td>
+<td>Rare</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p>The tool is not about replacing captains. It is about starting the match on fair terms, so the game is decided on the pitch and not during selection.</p>
+
+<h2 id="tg-tips-for-fair-teams-every-time">Tips for fair teams every time</h2>
+
+<p>A few habits make every split feel fair, whether you use random or balanced mode:</p>
+
+<ul>
+<li>Add everyone before you generate, so nobody is squeezed in after sides are set.</li>
+
+<li>Use balanced mode when skill gaps are wide, and random mode when they are not.</li>
+
+<li>Regenerate once or twice if a side looks stacked, then commit to the result.</li>
+
+<li>Share the teams in your group chat so the split is public and agreed by all.</li>
+</ul>
+
+<p>The goal is simple. Fewer arguments, faster starts, and more overs bowled. When the tool decides the sides, everyone accepts the teams and gets on with the game.</p>
+
+<h2 id="tg-built-for-grassroots-cricketers">Built for grassroots cricketers</h2>
+
+<p><a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=cricket-team-generator"><strong>CricHeroes</strong></a> has scored more than 10 million matches for over 49 million cricketers around the world. This cricket team generator comes from the same place grassroots players already trust for live scoring, stats, and tournaments. It is built for the gully, the club, and the local league, not the boardroom.</p>
+
+<p>When your teams are set, you can take the next step and record the match <strong><a href="https://cricheroes.com/live-matches?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=cricket-team-generator">ball by ball</a>.</strong> Track every player, keep a real stat line, and build a cricket profile that lasts beyond a single Sunday. Fair teams start the game. Good records make it matter.</p>
+
+<h2 id="tg-fair-teams-in-a-minute">Fair teams in a minute</h2>
+
+<p>Fair teams take one minute, not ten arguments. Random mode gives you a quick shuffle, balanced mode keeps the contest even, and every result can be saved or shared before you reach the ground. Whether it is a gully game or a full tournament, even sides make for better cricket.</p>
+
+<p>Your next tournament deserves more than a WhatsApp scorecard. Set it up on CricHeroes, build your teams, and give every player a stat line they can be proud of. Your cricket matters.</p>
+</article>
+
+<section class="ch-teamgen-faq-section" aria-labelledby="ch-teamgen-faq-title">
+<h2 id="ch-teamgen-faq-title">Frequently asked questions</h2>
+<div class="ch-teamgen-faq">
+<details>
+<summary>What is a cricket team generator?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">A cricket team generator is a free online tool that splits a list of players into random or balanced teams. You enter names, choose the number of sides, and it divides everyone evenly in seconds. It saves you from picking teams by hand before every match.</p>
+</details>
+<details>
+<summary>How do I split players into two teams?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">Enter every player name, set the number of teams to two, then press generate. The tool shuffles the full list and divides it into two even sides. If a side looks stacked, generate again or switch to balanced mode for a fairer contest.</p>
+</details>
+<details>
+<summary>Is the team generator free to use?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">Yes, the team generator is completely free with no sign up and no limit on how many times you generate. You can create teams, rename them, and download or share the result at no cost. It works on both mobile and desktop browsers.</p>
+</details>
+<details>
+<summary>Can I make balanced teams instead of fully random ones?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">Yes. Balanced mode spreads stronger and newer players across both sides, so no team carries all the talent. A random split is faster and better for casual games, while balanced teams suit league practice and serious matches where a fair contest matters.</p>
+</details>
+<details>
+<summary>How many players or teams can I add?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">You can add as many players as you like and split them into two or more teams. Whether you have 8 friends for gully cricket or a squad of 30 for a tournament, the tool divides them into even groups you can name and save.</p>
+</details>
+<details>
+<summary>Can I download or share the teams?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">Yes. You can save your teams as an image or CSV file, copy them as plain text, or share them on WhatsApp. This makes it easy to send the sides to your group chat, so everyone knows their team before reaching the ground.</p>
+</details>
+<details>
+<summary>Does it work for gully and tape ball cricket?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">Yes, this is one of the most common uses. For gully cricket, tape ball, and box cricket, you often have uneven crowds and no fixed sides. The tool splits everyone into fair teams in seconds, so games start faster and nobody feels left out.</p>
+</details>
+<details>
+<summary>Can I pick a captain for each team?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">Yes. The tool can act as a cricket captain generator, choosing a captain and even a vice captain for each side at random. This settles the toss and leadership before the first ball, which helps when nobody wants to volunteer.</p>
+</details>
+<details>
+<summary>Can I generate cricket team names too?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">Yes. You can rename each side to anything you like or use cricket team name generator-style ideas for fun weekend matches. Names like Gully Gladiators or Sixer Squad give a casual game the feel of a real fixture.</p>
+</details>
+<details>
+<summary>How does the random team generator keep it fair?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">The random team generator uses a proper shuffle, so every player has an equal chance of landing on any side. Past results never affect the next split, and team sizes stay even. This is why the tool is trusted to settle sides without favouritism.</p>
+</details>
+<details>
+<summary>Can I use it for a full tournament?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">Yes. You can build several balanced squads at once, name each one, and download the full list as a CSV file. This works well for weekend tournaments and academy camps. For fixtures, points tables, and live scores, you can then run the event on CricHeroes.</p>
+</details>
+<details>
+<summary>Can I save my squad and reuse it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">Yes. You can save your squad once and load it next time in a single tap, so you never retype the same names. This helps regular groups who play weekly. Keep separate saved squads for different teams, such as your Sunday side and your office group.</p>
+</details>
+<details>
+<summary>What happens to extra players when teams are uneven?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<p class="ch-teamgen-faq-a">You choose. Keep extra players as substitutes, and the tool holds them back so both teams stay equal. Turn that setting off, and the spares join the sides, which makes the teams uneven by a player or two. Subs are the fairer option for competitive games.</p>
+</details>
+</div>
+</section>
+</div>

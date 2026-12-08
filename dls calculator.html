@@ -1,0 +1,1954 @@
+<style>
+  /* ===== WordPress post fit (applies only inside the blog's .entry-content) =====
+     The theme's article card already pads the page, so the tool blocks use its
+     full width, and the theme's ".entry-content h2" style (red bar, padding,
+     Ubuntu font, margins) is kept off the tool's own headings.
+     The CricHeroes banner WordPress adds (#chnNudge) keeps its own styling.
+     (":is(..., #ch-wp-fit-x)" only raises specificity; that id is never used.) */
+  .entry-content > :is([id]:not(script):not(style):not(link), #ch-wp-fit-x) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  /* Tool posts: the article padding is the page margin, DS 2.0 grid 40 / 24 / 16 (as on the approved
+     Net run rate page), so every tool's hero sits the same distance from the header and the edges. */
+  .inside-article:has(> .entry-content > [id]) { padding: 40px !important; }
+  @media (max-width: 1199px) { .inside-article:has(> .entry-content > [id]) { padding: 24px !important; } }
+  @media (max-width: 599px) { .inside-article:has(> .entry-content > [id]) { padding: 16px !important; } }
+  /* Less space under the blog header: the post card starts one DS page margin below it (the theme
+     leaves 60px). The theme clears the header with 105px on #primary; this adjusts the rest on .site-main.
+     From 1025px the card lines up with the sidebar's top edge. */
+  html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 0 !important; }
+  @media (max-width: 1024px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 53px !important; } }
+  @media (max-width: 768px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -16px !important; } }
+  @media (max-width: 599px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -24px !important; } }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(h1, h2, h3, h4, h5, h6):not(:where(#chnNudge *)) {
+    border-left: 0;
+    padding-left: 0;
+    margin: revert;
+    font-family: inherit;
+    font-size: revert;
+    font-weight: revert;
+    line-height: revert;
+    color: revert;
+  }
+  /* The theme forces 1.5em under every list and 1em above a paragraph after a
+     list (both !important), on top of the tool's own 20px gap. Every tool sets
+     its own list bottom margin to 0, so cancel the theme's extra space. */
+  .entry-content > [id] :is(ul, ol):not(:where(#chnNudge *)) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(ul, ol) + p:not(:where(#chnNudge *, #ch-yoyo *)) { margin-top: 0 !important; }
+  .entry-content > [id] .wp-block-image figure { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .entry-content > [id] .wp-block-image :is(a, img) { max-width: 100%; height: auto; }
+  .entry-content > #ch-tool-challenge > .container > :first-child { margin-top: 0 !important; }
+  /* Same outer box on every page: these tools wrap their content one level
+     deeper with their own side margins / top gap, so they started narrower or
+     lower than the rest. */
+  .entry-content > #ch-tool-calculators > main.wrap,
+  .entry-content > #ch-tool-winprob-wrap > #ch-tool-winprob { margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .entry-content > #cricket-toss-pro > .content-layer > .header-section:first-child { margin-top: 0 !important; }
+  /* Schedule Maker loads Tailwind, whose .container rule also hits the theme's
+     ".site.container" wrapper and widens the whole blog layout. Keep the theme's width. */
+  .site.grid-container.container { max-width: 1200px; }
+</style>
+<link rel="amphtml" href="/index.amp.html">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+    <!-- Theme -->
+    <style>
+      /* =========================================================
+         CH Web Design System tokens (scoped to the tool and its
+         content so they never clash with the page's own :root tokens)
+         ========================================================= */
+      #dls-hero,
+      .dlsCalc,
+      #dls-content {
+        /* Tier 1 · foundations */
+        --brand-black: #0B0B0B;
+        --brand-primary-70: #8C151C;
+        --brand-secondary-60: #157975;
+        --rgb-primary: 226 28 40;
+        --rgb-secondary: 24 149 143;
+        --rgb-grey: 142 142 147;
+        --rgb-black: 11 11 11;
+        --rgb-white: 254 255 255;
+
+        /* Tier 2 · surfaces */
+        --bg-primary: #FEFFFF;
+        --bg-secondary: #F2F2F7;
+        --bg-primary-elevated: #FEFFFF;
+
+        /* Tier 2 · labels (text-safe steps only) */
+        --label-grey-high: rgb(var(--rgb-black) / 1);
+        --label-grey-medium: rgb(var(--rgb-black) / 0.60);
+        --label-primary-high: rgb(var(--rgb-primary) / 1);
+        --label-secondary-high: rgb(var(--rgb-secondary) / 1);
+        --label-static-white: rgb(var(--rgb-white) / 1);
+
+        /* Tier 2 · fills */
+        --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+        --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+        --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+        --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+        --fill-secondary-prominent: rgb(var(--rgb-secondary) / 1);
+        --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+        --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08);
+
+        /* Tier 2 · feedback */
+        --feedback-error-label: var(--brand-primary-70);
+        --feedback-icon-error: rgb(var(--rgb-primary) / 1);
+        --feedback-overlay-error: rgb(var(--rgb-primary) / 0.18);
+
+        /* Tier 3 · buttons */
+        --btn-bg-primary-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-primary-hover: var(--brand-secondary-60);
+        --btn-bg-primary-disable: rgb(var(--rgb-secondary) / 0.20);
+        --btn-label-primary-prominent: rgb(var(--rgb-white));
+        --btn-label-primary-text-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.12);
+        --btn-bg-grey-hover: rgb(var(--rgb-grey) / 0.20);
+        --btn-label-grey-prominent: rgb(var(--rgb-black));
+
+        /* Tier 3 · icons */
+        --icon-grey-prominent: rgb(var(--rgb-black));
+
+        /* Dark-theme ready: colours that used raw brand values now go through tokens */
+        --chart-cat-4: rgb(var(--rgb-grey));
+        --store-badge-bg: var(--brand-black);
+        --store-badge-bg-hover: rgb(var(--rgb-black) / 0.85);
+
+        /* Focus */
+        --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+        --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
+
+        /* Radius */
+        --radius-sm: 8px;
+        --radius-xs: 4px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-full: 9999px;
+
+        /* Spacing (4pt grid) */
+        --sp-2: 2px;
+        --sp-4: 4px;
+        --sp-8: 8px;
+        --sp-12: 12px;
+        --sp-16: 16px;
+        --sp-20: 20px;
+        --sp-24: 24px;
+        --sp-32: 32px;
+        --sp-40: 40px;
+        --sp-48: 48px;
+        --container-standard: 1040px;
+
+        /* Type */
+        --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+        --ch-font-headline-lg: 40px;
+        --ch-font-headline-md: 32px;
+        --ch-font-headline-sm: 28px;
+        --ch-font-title-lg: 24px;
+        --ch-font-title-md: 20px;
+        --ch-font-title-sm: 18px;
+        --ch-font-body-lg: 18px;
+        --ch-font-body-md: 16px;
+        --ch-font-body-sm: 14px;
+        --ch-font-label-lg: 16px;
+        --ch-font-label-md: 14px;
+        --ch-font-label-sm: 12px;
+
+        color-scheme: light;
+      }
+
+      /* Dark theme (ready, not active). Every colour on this page comes from the
+         tokens above, so a dark theme only has to redefine them, e.g.
+           html[data-theme="dark"] :is(#dls-hero, .dlsCalc, #dls-content) {
+             color-scheme: dark;
+             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
+             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
+             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
+           }
+         Values come from the CricHeroes design team (no dark palette exists yet).
+         Static tokens (--label-static-white, --btn-label-primary-prominent,
+         --store-badge-bg) keep their light values on purpose. */
+      #dls-hero,
+      #dls-hero *,
+      .dlsCalc,
+      .dlsCalc *,
+      #dls-content,
+      #dls-content * {
+        box-sizing: border-box;
+      }
+
+      /* =========================================================
+         Hero · white card with the white parabola at the mid tier (35%)
+         ========================================================= */
+      #dls-hero {
+        --parabola-img: url("data:image/webp;base64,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");
+        --parabola-opacity: var(--hero-parabola-opacity, 0.35);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        max-width: var(--container-standard);
+        margin: var(--sp-24) auto 0;
+        padding: var(--sp-40) var(--sp-32);
+        border: 1px solid var(--hero-border, var(--fill-grey-low));
+        border-radius: var(--radius-lg);
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-24);
+        font-family: var(--font-primary);
+        color: var(--label-grey-high);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+        background: var(--hero-bg, var(--bg-primary));
+        box-shadow: none;
+      }
+
+      #dls-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--parabola-img);
+        background-size: cover;
+        background-position: center;
+        opacity: var(--parabola-opacity);
+        pointer-events: none;
+      }
+
+      #dls-hero .dls-hero-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      #dls-hero h1 {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-headline-md);
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        text-align: left;
+        color: var(--label-grey-high);
+        border: 0;
+        background: none;
+      }
+
+      #dls-hero .dls-hero-lead {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-lg);
+        line-height: 1.6;
+        font-weight: 400;
+        text-align: left;
+        color: var(--label-grey-medium);
+      }
+
+      /* Hero illustration */
+      .dls-ds-hero-art {
+        flex-shrink: 0;
+        width: 240px;
+        height: auto;
+        display: block;
+        font-family: var(--font-primary);
+      }
+
+      .dls-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+      .dls-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+      .dls-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+      .dls-ds-art-line-a,
+      .dls-ds-art-line-b,
+      .dls-ds-art-mark {
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .dls-ds-art-line-a { stroke: var(--fill-secondary-prominent); }
+      .dls-ds-art-line-b { stroke: var(--chart-cat-4); }
+      .dls-ds-art-mark { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+      .dls-ds-art-fill-a { fill: var(--fill-secondary-prominent); }
+      .dls-ds-art-fill-b { fill: var(--chart-cat-4); }
+      .dls-ds-art-fill-soft { fill: var(--fill-secondary-low); }
+      .dls-ds-art-fill-muted { fill: var(--fill-grey-high); }
+      .dls-ds-art-dot-a { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+      .dls-ds-art-dot-b { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+      .dls-ds-art-ring-a { fill: var(--bg-primary); stroke: var(--fill-secondary-prominent); stroke-width: 2.5; }
+      .dls-ds-art-ring-b { fill: var(--bg-primary); stroke: var(--chart-cat-4); stroke-width: 2.5; }
+      .dls-ds-art-chip { fill: var(--fill-secondary-muted); }
+      .dls-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+      .dls-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+      .dls-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+      .dls-ds-art-glyph-a { font-size: 20px; font-weight: 700; fill: var(--label-secondary-high); }
+      .dls-ds-art-glyph-b { font-size: 20px; font-weight: 700; fill: var(--label-grey-medium); }
+
+      /* Hero · smaller screens */
+      @media (max-width: 599px) {
+        #dls-hero {
+          margin-top: var(--sp-16);
+          padding: var(--sp-32) var(--sp-20);
+          gap: var(--sp-16);
+          flex-direction: column;
+          align-items: stretch;
+        }
+        #dls-hero .dls-ds-hero-art {
+          width: 100%;
+          max-width: 320px;
+        }
+        #dls-hero h1 {
+          font-size: var(--ch-font-headline-sm);
+        }
+        #dls-hero .dls-hero-lead {
+          font-size: var(--ch-font-body-md);
+        }
+      }
+
+      /* Page gutters · at least 32px on the left and right */
+      #dls-hero,
+        .dlsCalc,
+        #dls-content {
+        width: calc(100% - (2 * var(--sp-32)));
+        max-width: var(--container-standard);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (max-width: 599px) {
+        #dls-hero,
+        .dlsCalc,
+        #dls-content {
+          width: calc(100% - (2 * var(--sp-16)));
+        }
+      }
+
+      /* In the blog post the tool card is as wide as the banner, like every other tool post
+         (the post card already pads the page; the shared fit rule only reaches blocks with an id) */
+      .entry-content > section.dlsCalc {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+
+      /* =========================================================
+         Tool card
+         ========================================================= */
+      .dlsCalc {
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-md);
+        line-height: 1.5;
+        background-color: var(--bg-primary-elevated);
+        color: var(--label-grey-high);
+        margin: var(--sp-24) auto;
+        max-width: var(--container-standard);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        box-shadow: none;
+        padding: var(--sp-24);
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .dlsCalc * {
+        font-family: var(--font-primary);
+      }
+
+      .dlsCalc img {
+        max-width: 100%;
+      }
+
+      /* Input groups · first innings / second innings */
+      .dlsCalc .dls-ds-grid {
+        order: 1;
+        display: grid;
+        /* First innings above second innings at every width */
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--sp-16);
+      }
+
+      .dlsCalc .dlsBox {
+        min-width: 0;
+        margin: 0;
+        padding: var(--sp-16);
+        background-color: var(--fill-grey-muted);
+        border: 0;
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+      }
+
+      .dlsCalc .dlsBox > h2 {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-size: var(--ch-font-label-lg);
+        line-height: 24px;
+        font-weight: 700;
+        text-transform: none;
+        text-align: left;
+        color: var(--label-grey-high);
+      }
+
+      .dlsCalc .dls-ds-group-sub {
+        display: block;
+        margin: 0;
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        font-weight: 400;
+        color: var(--label-grey-medium);
+      }
+
+      .dlsCalc .startMat {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+      }
+
+      .dlsCalc .matchBox {
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      .dlsCalc .matchBox label {
+        display: block;
+        margin: 0;
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        text-transform: none;
+        color: var(--label-grey-high);
+      }
+
+      .dlsCalc input {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-size: var(--ch-font-body-md);
+        color: var(--label-grey-high);
+        background-color: var(--bg-primary);
+        border: 1px solid var(--fill-grey-high);
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .dlsCalc input::placeholder {
+        color: var(--label-grey-medium);
+        opacity: 1;
+      }
+
+      .dlsCalc input:focus {
+        border-color: var(--fill-secondary-prominent);
+        box-shadow: var(--focus-ring-input);
+      }
+
+      .dlsCalc input::-webkit-outer-spin-button,
+      .dlsCalc input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      .dlsCalc input[type="number"] {
+        -moz-appearance: textfield;
+      }
+
+      /* Interruptions · header row and input rows share one grid */
+      .dlsCalc .dlsBox > h3 {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        text-transform: none;
+        text-align: left;
+        color: var(--label-grey-high);
+      }
+
+      .dlsCalc .dlsBox ul {
+        display: grid;
+        grid-template-columns: 24px repeat(4, minmax(0, 1fr));
+        gap: var(--sp-4);
+        align-items: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .dlsCalc .dlsBox ul li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        text-align: center;
+      }
+
+      /* The blog theme forces a left indent and 1.5em under every list in a post (!important).
+         Clear both so the "No." column lines up with the "Innings interruption" heading
+         and the rows keep the tool's own gaps. */
+      .entry-content .dlsCalc .dlsBox ul {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      /* "No." column starts on the heading's left edge */
+      .dlsCalc .dlsBox ul li:first-child,
+      .dlsCalc .dlsBox ul li:first-child label,
+      .dlsCalc .dlsBox ul li:first-child .rowNo {
+        justify-content: flex-start;
+        text-align: left;
+      }
+
+      .dlsCalc .dlsBox ul li::before,
+      .dlsCalc .dlsBox ul li::after {
+        content: none;
+      }
+
+      .dlsCalc .dlsBox ul li label {
+        display: block;
+        width: 100%;
+        margin: 0;
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        font-weight: 500;
+        text-align: center;
+        overflow-wrap: anywhere;
+        color: var(--label-grey-medium);
+      }
+
+      .dlsCalc .clcBox {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      .dlsCalc .clcBox ul li input {
+        padding: 0 var(--sp-4);
+        text-align: center;
+      }
+
+      .dlsCalc .rowNo {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        font-weight: 500;
+        text-align: center;
+        color: var(--label-grey-medium);
+      }
+
+      /* Add row · small grey tonal */
+      .dlsCalc button.rowBtn {
+        align-self: flex-end;
+        width: auto;
+        height: 32px;
+        margin: var(--sp-4) 0 0;
+        padding: 0 var(--sp-12);
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        text-transform: none;
+        background-color: var(--btn-bg-grey-prominent);
+        color: var(--btn-label-grey-prominent);
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .dlsCalc button.rowBtn:hover {
+        background-color: var(--btn-bg-grey-hover);
+      }
+
+      /* Primary action */
+      #dls-calculate-btn {
+        order: 2;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 48px;
+        margin: var(--sp-8) 0 0;
+        padding: 0 var(--sp-16);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        text-transform: none;
+        background-color: var(--btn-bg-primary-prominent);
+        color: var(--btn-label-primary-prominent);
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      #dls-calculate-btn:hover:not(:disabled) {
+        background-color: var(--btn-bg-primary-hover);
+      }
+
+      #dls-calculate-btn:disabled {
+        background-color: var(--btn-bg-primary-disable);
+        color: var(--btn-label-primary-text-prominent);
+        cursor: progress;
+      }
+
+      /* DS icon library glyphs (embedded sprite, fill = currentColor) */
+      .dlsCalc .ic {
+        display: inline-flex;
+        flex: none;
+        color: inherit;
+      }
+
+      .dlsCalc .ic svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Calculate DLS: calculator icon when ready, spinner while calculating.
+         dls.js sets display:block on this button on Reset, so the icon, spinner
+         and label sit inline (vertically centred) instead of relying on flex. */
+      #dls-calculate-btn .ic,
+      #dls-calculate-btn .dls-ds-spinner {
+        width: 20px;
+        height: 20px;
+        margin-right: var(--sp-8);
+        vertical-align: middle;
+      }
+
+      #dls-calculate-btn .dls-btn-label {
+        vertical-align: middle;
+      }
+
+      /* DS 2.0 §14.9 loading: circular spinner, small (20 px, 2 px ring) */
+      #dls-calculate-btn .dls-ds-spinner {
+        display: inline-block;
+        border-radius: var(--radius-full);
+        border: 2px solid var(--fill-grey-muted);
+        border-top-color: var(--fill-secondary-prominent);
+        animation: dls-ds-spin 0.8s linear infinite;
+      }
+
+      @keyframes dls-ds-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* State swap: calculator icon when ready, spinner while calculating */
+      #dls-calculate-btn .dls-ic-busy,
+      #dls-calculate-btn:disabled .dls-ic-idle {
+        display: none;
+      }
+
+      #dls-calculate-btn:disabled .dls-ic-busy {
+        display: inline-block;
+      }
+
+      /* Progress bar while the result is being prepared (script counts 5 → 0 = 6s) */
+      #dls-calculate-btn:disabled::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: var(--sp-4);
+        background-color: var(--fill-secondary-prominent);
+        transform-origin: left center;
+        animation: dls-ds-progress 6s linear forwards;
+      }
+
+      /* Error */
+      #dls-error-message {
+        order: 3;
+        margin: 0;
+        padding: var(--sp-12) var(--sp-16);
+        border-radius: var(--radius-sm);
+        background-color: var(--feedback-overlay-error);
+        color: var(--feedback-error-label);
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        font-weight: 500;
+        text-align: left;
+        display: none;
+      }
+
+      #dls-error-message .dls-ds-icon {
+        width: 16px;
+        height: 16px;
+        margin-right: var(--sp-8);
+        vertical-align: -3px;
+        color: var(--feedback-icon-error);
+      }
+
+      /* Result */
+      #dls-result {
+        order: 4;
+        margin: 0;
+        padding: var(--sp-20) var(--sp-16);
+        font-size: var(--ch-font-title-lg);
+        line-height: 32px;
+        color: var(--label-grey-high);
+        background-color: var(--fill-secondary-muted);
+        border: none;
+        font-weight: 700;
+        border-radius: var(--radius-md);
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        display: none;
+        animation: dls-ds-reveal 0.24s ease-out;
+      }
+
+      /* Share + reset */
+      #dls-btn-container {
+        order: 6;
+        margin: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: var(--sp-12);
+        display: none;
+      }
+
+      .dlsCalc .dls-btn-share,
+      .dlsCalc .dls-btn-reset {
+        flex: 1;
+        width: auto;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-size: var(--ch-font-label-md) !important;
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        text-transform: none;
+        border: none;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-8);
+        cursor: pointer;
+        background-color: var(--btn-bg-grey-prominent) !important;
+        color: var(--btn-label-grey-prominent);
+        box-shadow: none;
+        transition: background-color 0.15s ease;
+      }
+
+      .dlsCalc .dls-btn-share:hover,
+      .dlsCalc .dls-btn-reset:hover {
+        background-color: var(--btn-bg-grey-hover) !important;
+        color: var(--btn-label-grey-prominent);
+        transform: none;
+        box-shadow: none;
+      }
+
+      .dlsCalc .dls-btn-share .dls-ds-btn-icon,
+      .dlsCalc .dls-btn-reset .dls-ds-btn-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: var(--icon-grey-prominent);
+      }
+
+      /* Download CTA · shown and hidden by the calculator script */
+      #dls-download-section {
+        order: 5;
+        margin: 0;
+        padding: var(--sp-16);
+        border-radius: var(--radius-md);
+        background-color: var(--fill-grey-muted);
+        text-align: center;
+        display: none;
+      }
+
+      #dls-download-section .dls-cta-text {
+        margin: 0 0 var(--sp-12);
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+      }
+
+      #dls-download-section .dls-cta-text .ic {
+        width: 20px;
+        height: 20px;
+        margin-right: var(--sp-8);
+        vertical-align: middle;
+        color: var(--icon-grey-prominent);
+      }
+
+      #dls-download-section .dls-btn-download {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-8);
+        width: 100%;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        background-color: var(--btn-bg-primary-prominent);
+        color: var(--btn-label-primary-prominent);
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      #dls-download-section .dls-btn-download .ic {
+        width: 20px;
+        height: 20px;
+      }
+
+      #dls-download-section .dls-btn-download:hover {
+        background-color: var(--btn-bg-primary-hover);
+      }
+
+      /* Focus · every interactive element */
+      .dlsCalc button:focus-visible,
+      .dlsCalc .dlsBtn a:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      /* Other tools */
+      .dlsCalc .dlsBtn {
+        order: 7;
+        margin: var(--sp-8) 0 0;
+        padding-top: var(--sp-16);
+        border-top: 1px solid var(--fill-grey-low);
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        text-align: left;
+        font-weight: 500;
+        color: var(--label-grey-medium);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: var(--sp-8);
+      }
+
+      .dlsCalc .dlsBtn > span {
+        flex-basis: 100%;
+      }
+
+      .dlsCalc .dlsBtn a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0 var(--sp-12);
+        border-radius: var(--radius-sm);
+        background-color: var(--fill-secondary-muted);
+        color: var(--label-secondary-high);
+        font-size: var(--ch-font-label-md);
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+
+      .dlsCalc .dlsBtn a:hover {
+        background-color: var(--fill-secondary-low);
+        color: var(--label-secondary-high);
+      }
+
+      @keyframes dls-ds-progress {
+        from { transform: scaleX(0); }
+        to   { transform: scaleX(1); }
+      }
+
+      @keyframes dls-ds-reveal {
+        from { opacity: 0; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (min-width: 600px) {
+        .dlsCalc .dlsBox ul {
+          grid-template-columns: 32px repeat(4, minmax(0, 1fr));
+          gap: var(--sp-8);
+        }
+        .dlsCalc .clcBox ul li input {
+          padding: 0 var(--sp-8);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .dlsCalc {
+          margin: var(--sp-16) auto;
+          padding: var(--sp-16);
+        }
+        .dlsCalc .dlsBox {
+          padding: var(--sp-12);
+        }
+        #dls-result {
+          font-size: var(--ch-font-title-md);
+          line-height: 28px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .dlsCalc *,
+        .dlsCalc *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        #dls-calculate-btn:disabled::after {
+          display: none;
+        }
+      }
+
+      /* =========================================================
+         Content below the tool
+         ========================================================= */
+      #dls-content {
+        font-family: var(--font-primary);
+        color: var(--label-grey-high);
+        max-width: var(--container-standard);
+        margin: var(--sp-32) auto var(--sp-48);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-32);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Article */
+      #dls-content .dls-prose {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-20);
+        font-size: var(--ch-font-body-lg);
+        line-height: 1.7;
+        color: var(--label-grey-high);
+      }
+
+      #dls-content .dls-prose > h2,
+      #dls-content .dls-prose > h3 {
+        padding: 0;
+        border: 0;
+        background: none;
+        font-family: var(--font-primary);
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: none;
+        text-align: left;
+        color: var(--label-grey-high);
+      }
+
+      #dls-content .dls-prose > h2 {
+        margin: var(--sp-12) 0 0;
+        font-size: var(--ch-font-title-lg);
+        line-height: 1.3;
+        scroll-margin-top: var(--sp-24);
+      }
+
+      #dls-content .dls-prose > h2:first-child {
+        margin-top: 0;
+      }
+
+      #dls-content .dls-prose > h3 {
+        margin: var(--sp-4) 0 0;
+        font-size: var(--ch-font-title-md);
+        line-height: 1.3;
+      }
+
+      #dls-content .dls-prose > p {
+        margin: 0;
+        padding: 0;
+        font-size: inherit;
+        line-height: inherit;
+        color: var(--label-grey-high);
+      }
+
+      #dls-content .dls-prose > ul,
+      #dls-content .dls-prose > ol {
+        margin: 0;
+        padding-left: var(--sp-24);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-12);
+      }
+
+      #dls-content .dls-prose > ul { list-style: disc outside; }
+      #dls-content .dls-prose > ol { list-style: decimal outside; }
+
+      #dls-content .dls-prose > :is(ul, ol) > li {
+        margin: 0;
+        padding: 0;
+        font-size: inherit;
+        line-height: inherit;
+        color: var(--label-grey-high);
+      }
+
+      #dls-content .dls-prose > :is(p, ul, ol) strong {
+        font-weight: 600;
+      }
+
+      #dls-content .dls-prose > :is(p, ul, ol) a {
+        color: var(--label-secondary-high);
+        font-weight: 500;
+      }
+
+      /* Live app-download image link · markup as on the live page */
+      #dls-content .dls-prose > .wp-block-image,
+      #dls-content .dls-prose > .wp-block-image figure {
+        margin: 0;
+        text-align: center;
+      }
+
+      #dls-content .dls-prose > .wp-block-image img {
+        max-width: 100%;
+        height: auto;
+        opacity: 1;
+        border-radius: var(--radius-sm);
+      }
+
+      /* Tables · one bordered card */
+      #dls-content .dls-table {
+        overflow-x: auto;
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-primary);
+      }
+
+      #dls-content .dls-table table {
+        width: 100%;
+        min-width: 480px;
+        margin: 0;
+        border: 0;
+        border-collapse: collapse;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-md);
+        line-height: 1.5;
+        color: var(--label-grey-high);
+        background: none;
+      }
+
+      #dls-content .dls-table th,
+      #dls-content .dls-table td {
+        padding: var(--sp-12) var(--sp-16);
+        border: 0;
+        border-bottom: 1px solid var(--fill-grey-low);
+        text-align: left;
+        vertical-align: top;
+        font-size: var(--ch-font-body-md);
+        font-weight: 400;
+        color: var(--label-grey-high);
+        background: none;
+      }
+
+      #dls-content .dls-table th {
+        background-color: var(--fill-grey-muted);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 600;
+        text-transform: none;
+      }
+
+      #dls-content .dls-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      /* App store buttons */
+      #dls-content .dls-stores {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--sp-12);
+      }
+
+      #dls-content a.dls-store {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sp-12);
+        height: 48px;
+        padding: 0 var(--sp-16);
+        border-radius: var(--radius-sm);
+        background-color: var(--store-badge-bg);
+        color: var(--label-static-white);
+        text-decoration: none;
+      }
+
+      /* Keep the badge content white in every state, whatever the
+         theme or the article link styles say */
+      #dls-content a.dls-store,
+      #dls-content a.dls-store:link,
+      #dls-content a.dls-store:visited,
+      #dls-content a.dls-store:hover,
+      #dls-content a.dls-store:focus,
+      #dls-content a.dls-store:focus-visible,
+      #dls-content a.dls-store:active,
+      #dls-content a.dls-store *,
+      #dls-content a.dls-store:hover *,
+      #dls-content a.dls-store:visited * {
+        color: var(--label-static-white) !important;
+        -webkit-text-fill-color: var(--label-static-white) !important;
+        text-decoration: none !important;
+        border-bottom: 0 !important;
+      }
+
+      #dls-content a.dls-store svg,
+      #dls-content a.dls-store svg path {
+        fill: var(--label-static-white) !important;
+      }
+
+      #dls-content a.dls-store:hover {
+        background-color: var(--store-badge-bg-hover);
+      }
+
+      #dls-content .dls-store svg {
+        width: 24px;
+        height: 24px;
+        flex: none;
+        fill: currentColor;
+      }
+
+      #dls-content .dls-store span {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      #dls-content .dls-store small {
+        font-size: var(--ch-font-label-sm);
+        font-weight: 400;
+      }
+
+      #dls-content .dls-store b {
+        font-size: var(--ch-font-label-lg);
+        font-weight: 600;
+      }
+
+      /* FAQs */
+      #dls-content .dls-faq-section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+      }
+
+      #dls-content .dls-faq-section h2 {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-title-lg);
+        line-height: 1.3;
+        font-weight: 700;
+        text-transform: none;
+        color: var(--label-grey-high);
+      }
+
+      #dls-content .dls-faq {
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-primary);
+        overflow: hidden;
+      }
+
+      #dls-content .dls-faq details + details {
+        border-top: 1px solid var(--fill-grey-low);
+      }
+
+      #dls-content .dls-faq summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-16);
+        padding: var(--sp-20) var(--sp-24);
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+        cursor: pointer;
+      }
+
+      #dls-content .dls-faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      #dls-content .dls-faq summary:hover {
+        background-color: var(--fill-grey-muted);
+      }
+
+      /* Library right-arrow (chevron): points down when closed, up when open */
+      #dls-content .dls-faq summary .ic {
+        display: inline-flex;
+        width: 20px;
+        height: 20px;
+        flex: none;
+        color: var(--label-secondary-high);
+        transform: rotate(90deg);
+        transition: transform 0.2s ease;
+      }
+
+      #dls-content .dls-faq summary .ic svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      #dls-content .dls-faq details[open] summary .ic {
+        transform: rotate(-90deg);
+      }
+
+      #dls-content .dls-faq-a {
+        margin: 0;
+        padding: 0 var(--sp-24) var(--sp-20);
+        font-size: var(--ch-font-body-sm);
+        line-height: 1.7;
+        color: var(--label-grey-medium);
+      }
+
+      #dls-content .dls-faq-a strong {
+        font-weight: 600;
+        color: var(--label-grey-high);
+      }
+
+      /* Focus · content links and controls */
+      #dls-content .dls-prose > :is(p, ul, ol) a:focus-visible,
+      #dls-content summary:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+        border-radius: var(--radius-sm);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #dls-content :is(.dls-faq, .dls-table) * {
+          transition: none !important;
+        }
+      }
+
+      @media (max-width: 480px) {
+        #dls-content {
+          margin: var(--sp-24) auto var(--sp-32);
+          gap: var(--sp-24);
+        }
+        #dls-content .dls-prose {
+          font-size: var(--ch-font-body-md);
+        }
+        #dls-content .dls-prose > h2,
+        #dls-content .dls-faq-section h2 {
+          font-size: var(--ch-font-title-md);
+        }
+        #dls-content .dls-prose > h3 {
+          font-size: var(--ch-font-title-sm);
+        }
+        #dls-content .dls-faq summary {
+          padding: var(--sp-16);
+        }
+        #dls-content .dls-faq-a {
+          padding: 0 var(--sp-16) var(--sp-16);
+        }
+      }
+      /* Scoring CTA · one row, the same as the approved Net run rate page: icon tile and message on the
+         left, teal text action on the right. A text action, so Calculate stays the only filled teal
+         button in view (DS 2.0: one teal primary per view). */
+      #dls-download-section {
+        padding: var(--sp-16);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-primary);
+        text-align: left;
+      }
+      #dls-download-section .ch-score-row {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-16);
+        margin: 0;
+      }
+      #dls-download-section .ch-score-icon {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-sm);
+        background-color: var(--fill-secondary-low);
+        color: var(--label-secondary-high);
+      }
+      #dls-download-section .ch-score-icon .ic {
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        vertical-align: baseline;
+        color: inherit;
+      }
+      #dls-download-section .ch-score-row .ch-score-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+      }
+      #dls-download-section .ch-score-row button {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-8);
+        width: auto;
+        height: auto;
+        min-height: 44px;
+        margin: 0;
+        padding: 0 var(--sp-12);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        background: none !important;
+        color: var(--brand-secondary-60) !important;
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+      }
+      #dls-download-section .ch-score-row button .ic {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        color: inherit;
+      }
+      #dls-download-section .ch-score-row button:hover {
+        background: var(--fill-secondary-muted) !important;
+      }
+      #dls-download-section .ch-score-row button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      /* Phones: the action wraps under the message, lined up with its text */
+      @media (max-width: 599px) {
+        #dls-download-section .ch-score-row { flex-wrap: wrap; row-gap: var(--sp-4); }
+        #dls-download-section .ch-score-row .ch-score-text { flex-basis: calc(100% - 56px); }
+        /* 40 px icon tile + 16 px gap - 12 px button padding = 44 px */
+        #dls-download-section .ch-score-row button { margin-left: calc(var(--sp-40) + var(--sp-4)); }
+      }
+    </style>
+  
+
+  
+    <header id="dls-hero">
+<meta name="robots" content="noindex, nofollow">
+      <div class="dls-hero-text">
+        <h1>DLS calculator</h1>
+        <p class="dls-hero-lead">Calculate DLS instantly with CricHeroes</p>
+      </div>
+      <svg class="dls-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: rain cuts a 20-over chase to 16 overs, so the target of 180 is revised to 152 with the DLS method">
+        <rect class="dls-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
+        <rect class="dls-ds-art-chip" x="16" y="14" width="140" height="28" rx="14"/>
+        <text class="dls-ds-art-chip-label" x="30" y="32">Revised target</text>
+        <text class="dls-ds-art-chip-value" x="142" y="32" text-anchor="end">152</text>
+        <path class="dls-ds-art-fill-muted" d="M190 36a8 8 0 0 1 0-16a11 11 0 0 1 21-2a8 8 0 0 1 3 18z"/>
+        <path class="dls-ds-art-line-a" d="M194 43l-2 5M203 43l-2 5M212 43l-2 5"/>
+        <text class="dls-ds-art-legend" x="24" y="70">Before rain &#183; 20 overs</text>
+        <text class="dls-ds-art-legend" x="216" y="70" text-anchor="end">180</text>
+        <rect class="dls-ds-art-fill-b" x="24" y="78" width="192" height="12" rx="6"/>
+        <text class="dls-ds-art-legend" x="24" y="110">After rain &#183; 16 overs</text>
+        <text class="dls-ds-art-chip-value" x="216" y="110" text-anchor="end">152</text>
+        <rect class="dls-ds-art-fill-soft" x="24" y="118" width="192" height="12" rx="6"/>
+        <rect class="dls-ds-art-fill-a" x="24" y="118" width="162" height="12" rx="6"/>
+        <circle class="dls-ds-art-dot-b" cx="30" cy="152" r="4"/>
+        <text class="dls-ds-art-legend" x="40" y="156">Original target</text>
+        <circle class="dls-ds-art-dot-a" cx="140" cy="152" r="4"/>
+        <text class="dls-ds-art-legend" x="150" y="156">DLS target</text>
+      </svg>
+    </header>
+
+    <section class="dlsCalc">
+      <!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-bat-Stroke-24" viewBox="16.36 1300.76 19.26 19.26"><g> <path d="M23.6293 1317.21C22.7675 1318.07 21.3704 1318.07 20.5086 1317.21L19.1951 1315.9C18.3184 1315.02 18.3358 1313.59 19.2335 1312.74L25.1614 1307.09C25.5718 1306.7 26.1167 1306.48 26.6834 1306.48L27.1818 1306.48C27.7671 1306.48 28.3291 1306.72 28.7429 1307.13L29.2469 1307.63C29.6606 1308.05 29.8933 1308.61 29.8934 1309.19L29.8934 1310.03C29.8933 1310.62 29.6607 1311.18 29.2469 1311.59L23.6293 1317.21ZM28.6897 1309.19C28.6896 1308.93 28.5838 1308.67 28.3958 1308.48L27.8918 1307.98C27.7037 1307.79 27.4479 1307.69 27.1818 1307.69L26.6834 1307.69C26.4258 1307.69 26.1779 1307.79 25.9914 1307.96L20.0635 1313.61C19.6555 1314 19.6478 1314.65 20.0462 1315.04L21.3597 1316.36C21.7514 1316.75 22.3865 1316.75 22.7782 1316.36L28.3958 1310.74C28.5838 1310.55 28.6896 1310.3 28.6897 1310.03L28.6897 1309.19Z" fill="currentColor" /> <path d="M28.0635 1307.46C28.2985 1307.23 28.6795 1307.23 28.9146 1307.46C29.1496 1307.7 29.1496 1308.08 28.9146 1308.31L26.1058 1311.12C25.8708 1311.36 25.4898 1311.36 25.2547 1311.12C25.0197 1310.89 25.0197 1310.51 25.2547 1310.27L28.0635 1307.46Z" fill="currentColor" /> <path d="M28.9201 1308.1L32.1669 1304.86C32.3456 1304.68 32.3456 1304.39 32.1669 1304.21C31.9882 1304.03 31.6984 1304.03 31.5196 1304.21L28.2727 1307.46L27.4216 1306.61L30.6685 1303.36C31.3174 1302.71 32.3692 1302.71 33.018 1303.36C33.6668 1304.01 33.6669 1305.06 33.018 1305.71L29.7712 1308.95L28.9201 1308.1Z" fill="currentColor" /> <path d="M29.2271 1305.34L30.0782 1304.49L31.8839 1306.3L31.0328 1307.15L29.2271 1305.34Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-info-Stroke-16" viewBox="1200.55 3906.40 12.84 12.84"><g> <path d="M1211.39 3912.83C1211.39 3910.39 1209.41 3908.41 1206.97 3908.41C1204.53 3908.41 1202.56 3910.39 1202.56 3912.83C1202.56 3915.27 1204.53 3917.24 1206.97 3917.24C1209.41 3917.24 1211.39 3915.27 1211.39 3912.83ZM1212.19 3912.83C1212.19 3915.71 1209.85 3918.04 1206.97 3918.04C1204.09 3918.04 1201.76 3915.71 1201.76 3912.83C1201.76 3909.95 1204.09 3907.61 1206.97 3907.61C1209.85 3907.61 1212.19 3909.95 1212.19 3912.83Z" fill="currentColor" /> <path d="M1206.57 3914.75V3912.59C1206.57 3912.36 1206.75 3912.19 1206.97 3912.19C1207.19 3912.19 1207.37 3912.36 1207.37 3912.59V3914.75C1207.37 3914.98 1207.19 3915.15 1206.97 3915.15C1206.75 3915.15 1206.57 3914.98 1206.57 3914.75Z" fill="currentColor" /> <path d="M1206.57 3910.91V3910.9C1206.57 3910.68 1206.75 3910.5 1206.97 3910.5C1207.19 3910.5 1207.37 3910.68 1207.37 3910.9V3910.91C1207.37 3911.13 1207.19 3911.31 1206.97 3911.31C1206.75 3911.31 1206.57 3911.13 1206.57 3910.91Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-refresh-Stroke-20" viewBox="252.79 2136.26 16.05 16.05"><g> <path d="M257.062 2138.69C257.189 2138.7 257.315 2138.71 257.425 2138.73C257.479 2138.73 257.542 2138.75 257.603 2138.77C257.641 2138.78 257.705 2138.8 257.773 2138.85L257.841 2138.9L257.908 2138.96C257.966 2139.03 257.998 2139.1 258.016 2139.15C258.043 2139.22 258.06 2139.29 258.071 2139.34C258.092 2139.46 258.101 2139.59 258.104 2139.72C258.111 2139.98 258.096 2140.29 258.075 2140.58C258.054 2140.87 258.025 2141.15 258.002 2141.36C257.991 2141.47 257.981 2141.56 257.973 2141.62C257.97 2141.65 257.967 2141.67 257.965 2141.69C257.964 2141.7 257.963 2141.71 257.962 2141.71C257.962 2141.71 257.962 2141.71 257.962 2141.72L257.961 2141.72V2141.72C257.925 2141.99 257.674 2142.19 257.4 2142.15C257.125 2142.12 256.931 2141.86 256.966 2141.59V2141.59C256.966 2141.59 256.967 2141.59 256.967 2141.58C256.968 2141.58 256.968 2141.57 256.969 2141.57C256.971 2141.55 256.974 2141.53 256.977 2141.5C256.984 2141.44 256.994 2141.36 257.005 2141.26C257.028 2141.05 257.055 2140.78 257.075 2140.5C257.082 2140.41 257.086 2140.32 257.09 2140.23C257.066 2140.27 257.04 2140.3 257.006 2140.33C255.307 2141.77 254.883 2144.26 255.698 2146.35C256.499 2148.4 258.494 2150.04 261.643 2149.79C261.919 2149.77 262.161 2149.98 262.183 2150.25C262.204 2150.53 261.998 2150.77 261.722 2150.79C258.115 2151.08 255.719 2149.16 254.763 2146.71C253.847 2144.36 254.252 2141.49 256.194 2139.71C255.929 2139.72 255.673 2139.74 255.479 2139.75C255.376 2139.76 255.29 2139.76 255.231 2139.77C255.202 2139.77 255.178 2139.77 255.162 2139.77C255.155 2139.77 255.149 2139.77 255.145 2139.77C255.143 2139.77 255.141 2139.78 255.14 2139.78H255.14C254.864 2139.8 254.62 2139.59 254.596 2139.32C254.573 2139.04 254.777 2138.8 255.053 2138.78H255.056C255.057 2138.78 255.058 2138.78 255.06 2138.78C255.065 2138.77 255.072 2138.77 255.08 2138.77C255.097 2138.77 255.121 2138.77 255.152 2138.77C255.214 2138.76 255.302 2138.76 255.408 2138.75C255.621 2138.73 255.907 2138.72 256.202 2138.7C256.495 2138.69 256.806 2138.68 257.062 2138.69ZM259.897 2137.82C263.524 2137.49 265.922 2139.41 266.874 2141.87C267.778 2144.21 267.379 2147.07 265.479 2148.86C265.713 2148.84 265.938 2148.83 266.113 2148.82C266.218 2148.81 266.305 2148.8 266.366 2148.8C266.396 2148.8 266.42 2148.8 266.437 2148.79C266.444 2148.79 266.45 2148.79 266.455 2148.79C266.457 2148.79 266.458 2148.79 266.459 2148.79H266.461C266.737 2148.77 266.979 2148.98 267.002 2149.25C267.021 2149.49 266.867 2149.71 266.643 2149.77L266.542 2149.79H266.541C266.54 2149.79 266.537 2149.79 266.535 2149.79C266.531 2149.79 266.525 2149.79 266.516 2149.79C266.5 2149.8 266.475 2149.8 266.444 2149.8C266.381 2149.81 266.291 2149.81 266.183 2149.82C265.968 2149.83 265.679 2149.85 265.384 2149.87C265.091 2149.88 264.785 2149.89 264.539 2149.89C264.418 2149.89 264.298 2149.88 264.198 2149.87C264.149 2149.87 264.091 2149.86 264.033 2149.84C264 2149.83 263.867 2149.8 263.756 2149.69C263.685 2149.62 263.651 2149.54 263.637 2149.51C263.62 2149.46 263.61 2149.43 263.604 2149.4C263.592 2149.35 263.585 2149.29 263.581 2149.24C263.572 2149.15 263.569 2149.03 263.568 2148.91C263.567 2148.67 263.577 2148.37 263.591 2148.08C263.605 2147.78 263.622 2147.49 263.636 2147.28C263.643 2147.17 263.649 2147.08 263.654 2147.02C263.656 2146.99 263.658 2146.96 263.659 2146.95C263.66 2146.94 263.66 2146.93 263.661 2146.93V2146.92C263.681 2146.64 263.922 2146.44 264.198 2146.46C264.44 2146.47 264.628 2146.66 264.658 2146.89L264.661 2146.99V2147C264.661 2147 264.661 2147 264.661 2147C264.66 2147 264.66 2147.01 264.66 2147.02C264.659 2147.03 264.657 2147.06 264.654 2147.09C264.65 2147.15 264.644 2147.24 264.637 2147.34C264.623 2147.56 264.607 2147.84 264.593 2148.12C264.59 2148.19 264.588 2148.25 264.585 2148.32C264.596 2148.3 264.606 2148.29 264.618 2148.28C266.318 2146.84 266.751 2144.33 265.939 2142.23C265.142 2140.17 263.149 2138.53 259.987 2138.82C259.712 2138.84 259.468 2138.64 259.443 2138.36C259.418 2138.09 259.622 2137.84 259.897 2137.82Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-right-arrow-Stroke-16" viewBox="255.17 819.16 12.84 12.84"><path d="M259.705 822.113C259.846 821.943 260.099 821.92 260.27 822.062H260.27C260.271 822.062 260.271 822.063 260.272 822.063C260.274 822.065 260.276 822.067 260.279 822.07C260.285 822.075 260.295 822.082 260.306 822.092C260.33 822.112 260.365 822.142 260.409 822.179C260.498 822.254 260.624 822.362 260.776 822.492C261.079 822.753 261.483 823.107 261.889 823.478C262.293 823.848 262.703 824.241 263.016 824.58C263.171 824.748 263.31 824.911 263.412 825.056C263.463 825.129 263.512 825.206 263.549 825.282C263.582 825.351 263.624 825.458 263.624 825.58C263.624 825.702 263.582 825.809 263.549 825.878C263.512 825.954 263.463 826.031 263.412 826.103C263.31 826.249 263.171 826.412 263.016 826.58C262.703 826.918 262.293 827.312 261.889 827.682C261.483 828.053 261.079 828.407 260.776 828.668C260.624 828.798 260.498 828.906 260.409 828.98C260.365 829.018 260.33 829.047 260.306 829.067C260.295 829.077 260.285 829.085 260.279 829.09C260.276 829.093 260.274 829.095 260.272 829.096C260.271 829.097 260.271 829.098 260.27 829.098H260.27C260.099 829.24 259.846 829.217 259.705 829.047C259.563 828.877 259.586 828.623 259.756 828.481C259.757 828.481 259.757 828.48 259.758 828.48C259.759 828.478 259.762 828.477 259.765 828.474C259.771 828.469 259.779 828.462 259.791 828.452C259.814 828.433 259.848 828.404 259.892 828.368C259.979 828.294 260.103 828.188 260.252 828.06C260.551 827.802 260.949 827.455 261.346 827.091C261.745 826.726 262.137 826.35 262.426 826.036C262.572 825.878 262.684 825.745 262.757 825.641C262.773 825.618 262.783 825.597 262.794 825.58C262.783 825.563 262.773 825.542 262.757 825.519C262.684 825.415 262.572 825.282 262.426 825.124C262.137 824.81 261.745 824.434 261.346 824.069C260.949 823.705 260.551 823.358 260.252 823.1C260.103 822.972 259.979 822.866 259.892 822.792C259.848 822.756 259.814 822.727 259.791 822.708C259.779 822.698 259.771 822.691 259.765 822.686C259.762 822.683 259.759 822.681 259.758 822.68L259.755 822.678C259.586 822.536 259.563 822.283 259.705 822.113Z" fill="currentColor" /></symbol>
+<symbol id="ic-right-arrow-Stroke-20" viewBox="253.56 848.05 16.05 16.05"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></symbol>
+<symbol id="ic-share-Stroke-20" viewBox="2387.48 857.68 16.05 16.05"><path d="M2396.57 860.561C2396.76 860.483 2396.97 860.526 2397.12 860.669L2401.8 865.351C2401.99 865.547 2401.99 865.864 2401.8 866.06L2397.12 870.741C2396.97 870.884 2396.76 870.928 2396.57 870.85C2396.38 870.772 2396.26 870.59 2396.26 870.387V867.909H2394.27C2392.92 867.909 2391.85 868.569 2391.1 869.265C2390.72 869.612 2390.44 869.959 2390.24 870.22C2390.15 870.35 2390.08 870.457 2390.03 870.53C2390.01 870.567 2389.99 870.595 2389.98 870.613C2389.97 870.622 2389.97 870.628 2389.97 870.632C2389.96 870.633 2389.96 870.635 2389.96 870.635C2389.85 870.833 2389.62 870.929 2389.4 870.871C2389.18 870.813 2389.03 870.614 2389.03 870.387V868.259C2389.03 865.632 2391.16 863.501 2393.78 863.501H2396.26V861.024C2396.26 860.821 2396.38 860.638 2396.57 860.561ZM2390.03 868.918C2390.15 868.791 2390.28 868.659 2390.42 868.529C2391.28 867.736 2392.58 866.906 2394.27 866.906H2396.76C2397.04 866.906 2397.26 867.131 2397.26 867.407V869.175L2400.73 865.705L2397.26 862.236V864.003C2397.26 864.28 2397.04 864.504 2396.76 864.504H2393.78C2391.71 864.505 2390.03 866.186 2390.03 868.259V868.918Z" fill="currentColor" /></symbol>
+</svg>
+<script>
+/* CricHeroes icon loader (ch-master): <i class="ic" data-ic="slug" data-s="20" data-t="Stroke"></i> -> sprite symbol */
+window.CHIcons = { hydrate: function (root) {
+  (root || document).querySelectorAll('i.ic[data-ic]:not([data-done])').forEach(function (el) {
+    var s = el.dataset.s || '20', t = el.dataset.t || 'Stroke', id = 'ic-' + el.dataset.ic + '-' + t + '-' + s;
+    if (!document.getElementById(id)) { console.warn('CHIcons: not embedded', id); return; }
+    el.dataset.done = '1';
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.style.width) { el.style.width = s + 'px'; el.style.height = s + 'px'; }
+    el.innerHTML = '<svg width="100%" height="100%" focusable="false"><use href="#' + id + '"/></svg>';
+  });
+} };
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
+</script><!-- ch-icons:end -->
+      <div class="dls-ds-grid">
+      <div class="dlsBox" role="group" aria-labelledby="dls-ds-first-title">
+        <h2 id="dls-ds-first-title">First innings<span class="dls-ds-group-sub">The side that batted first</span></h2>
+        <div class="startMat">
+          <div class="matchBox">
+            <label for="overInnings1">Overs per innings at start of match</label>
+            <input type="number" min="0" placeholder="e.g. 20" fdprocessedid="nxobmw" id="overInnings1">
+          </div>
+          <div class="matchBox">
+            <label for="finalScore1">Team 1's final score</label>
+            <input type="number" min="0" placeholder="e.g. 180" fdprocessedid="wa74k" id="finalScore1">
+          </div>
+        </div>
+        <h3>Innings 1 interruption</h3>
+        <ul>
+          <li>
+            <label>No.</label>
+          </li>
+          <li>
+            <label>Overs bowled</label>
+          </li>
+          <li>
+            <label>Runs scored</label>
+          </li>
+          <li>
+            <label>Wickets</label>
+          </li>
+          <li>
+            <label>Overs lost</label>
+          </li>
+        </ul>
+        <div class="clcBox" id="team1Div">
+          <ul>
+            <li>
+             <p class="rowNo">1</p>
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="ggjg2r" class="over_played">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="gksswylj" class="runs_scored">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="gkwylj" class="wicket">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="dper08" class="over_lost">
+            </li>
+          </ul>
+          <ul>
+            <li>
+              <p class="rowNo">2</p>
+             </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="tx0obl" class="over_played">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="gksswylj" class="runs_scored">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="mxvr5o" class="wicket">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="2bhvm" class="over_lost">
+            </li>
+          </ul>
+          <button class="rowBtn" type="button" fdprocessedid="vrq2i4">Add row</button>
+        </div>
+      </div>
+
+      <div class="dlsBox secondInn" role="group" aria-labelledby="dls-ds-second-title">
+  <h2 id="dls-ds-second-title">Second innings<span class="dls-ds-group-sub">The chasing side</span></h2> 
+        <div class="startMat">
+          <div class="matchBox" style="width: 100%">
+            <label for="overInnings2">Overs at start of innings</label>
+            <input type="number" min="0" placeholder="e.g. 20" fdprocessedid="s6sh9" id="overInnings2">
+          </div>
+          <div class="matchBox" style="display: none">
+            <label for="finalScore2">Target (to win)</label>
+            <input type="number" min="0" placeholder="e.g. 180" fdprocessedid="6gdtc8" id="finalScore2" disabled="">
+          </div>
+        </div>
+        <h3>Innings 2 interruption</h3>
+        <ul>
+          <li>
+            <label>No.</label>
+          </li>
+          <li>
+            <label>Overs bowled</label>
+          </li>
+          <li>
+            <label>Runs scored</label>
+          </li>
+          <li>
+            <label>Wickets</label>
+          </li>
+          <li>
+            <label>Overs lost</label>
+          </li>
+        </ul>
+        <div class="clcBox" id="team2Div">
+          <ul>
+            <li>
+              <p class="rowNo">1</p>
+             </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="ggjg2r" class="over_played">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="gksswylj" class="runs_scored">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="gkwylj" class="wicket">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="dper08" class="over_lost">
+            </li>
+          </ul>
+          <ul>
+            <li>
+              <p class="rowNo">2</p>
+             </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="tx0obl" class="over_played">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="gksswylj" class="runs_scored">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="mxvr5o" class="wicket">
+            </li>
+            <li>
+              <input type="number" min="0" fdprocessedid="2bhvm" class="over_lost">
+            </li>
+          </ul>
+          <button class="rowBtn" type="button" fdprocessedid="vrq2i4">Add row</button>
+        </div>
+      </div>
+
+      </div>
+
+      <div id="dls-error-message" role="alert"><i class="ic dls-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span class="dls-error-text">Please enter valid values.</span></div>
+
+      <button fdprocessedid="sk5crd" id="dls-calculate-btn">
+        <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
+        <i class="ic dls-ic-idle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i><span class="dls-ds-spinner dls-ic-busy" aria-hidden="true"></span><span class="dls-btn-label">Calculate DLS</span>
+      </button>
+
+      <div id="dls-result" aria-live="polite"></div>
+
+      <div id="dls-download-section">
+        <div class="ch-score-row">
+          <span class="ch-score-icon"><i class="ic" data-ic="bat" data-s="24" aria-hidden="true"></i></span>
+          <div class="ch-score-text dls-cta-text">Score all your matches for FREE!</div>
+          <button class="dls-btn-download" onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">Start Scoring Now – It's FREE!<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <div id="dls-btn-container">
+        <button class="dls-btn-share" id="dls-btn-share" onclick="nrrShare()">
+          <i class="ic dls-ds-btn-icon" data-ic="share" data-s="20" aria-hidden="true"></i>
+          Share Result
+        </button>
+        <button class="dls-btn-reset" id="dls-btn-reset" onclick="nrrReset()">
+          <i class="ic dls-ds-btn-icon" data-ic="refresh" data-s="20" aria-hidden="true"></i>
+          Reset
+        </button>
+      </div>
+ <div class="dlsBtn">
+      <span>More tools for cricketers</span>
+      <a href="https://blog.cricheroes.com/batting-strike-rate-calculator/" target="_blank" rel="noopener noreferrer">Batting Strike Rate Calculator</a>
+      <a href="https://blog.cricheroes.com/follow-on-calculator/" target="_blank" rel="noopener noreferrer">Follow-On Calculator</a>
+    </div>
+
+     
+    </section>
+    <!-- <script type="text/javascript" src="assets/js/jquery-min.js"></script> -->
+    <script type="text/javascript" src="https://blog.cricheroes.com/wp-content/ch_js/dls.js?version=4"></script> 
+    <script>
+      /* DS icons: dls.js (served from wp-content) writes the Calculate button and error text
+         with textContent / innerHTML and adds emoji. This keeps the calculator icon, spinner and
+         info icon in place and drops the emoji. It reads and moves nodes only: dls.js logic is untouched.
+         Better long term: change dls.js to set .dls-btn-label / .dls-error-text and drop the emoji. */
+      (function () {
+        var dlsStripEmoji = function (s) {
+          return s.replace(/[\u2300-\u23FF\u2600-\u27BF\uFE0F]|[\uD83C-\uD83E][\uDC00-\uDFFF]/g, "").replace(/\s{2,}/g, " ").trim();
+        };
+        var btn = document.getElementById("dls-calculate-btn");
+        var label = btn && btn.querySelector(".dls-btn-label");
+        if (btn && label) {
+          var btnParts = Array.prototype.slice.call(btn.childNodes);
+          new MutationObserver(function () {
+            if (label.parentNode === btn) return;
+            label.textContent = dlsStripEmoji(btn.textContent);
+            btn.textContent = "";
+            btnParts.forEach(function (n) { btn.appendChild(n); });
+          }).observe(btn, { childList: true });
+        }
+        var err = document.getElementById("dls-error-message");
+        var errIcon = err && err.querySelector(".ic");
+        var errText = err && err.querySelector(".dls-error-text");
+        if (err && errIcon && errText) {
+          new MutationObserver(function () {
+            if (errText.parentNode === err || !err.firstChild) return;
+            errText.textContent = "";
+            while (err.firstChild) {
+              var n = err.firstChild;
+              if (n.nodeType === 3) n.nodeValue = dlsStripEmoji(n.nodeValue);
+              errText.appendChild(n);
+            }
+            err.appendChild(errIcon);
+            err.appendChild(errText);
+          }).observe(err, { childList: true });
+        }
+      })();
+    </script>
+    <!-- <script type="text/javascript" src="./dls.js"></script>  -->
+
+    <div id="dls-content">
+      <article class="dls-prose">
+        <p>Cricket is unpredictable, and rain interruptions can change the course of a match. The Duckworth Lewis Calculator helps adjust targets in rain-affected games using the DLS (Duckworth-Lewis-Stern) Method. Whether you&#8217;re a player, umpire, or tournament organizer, Our <strong>DLS Calculator</strong> is in accordance with the <strong>ICC DLS Calculator 5.0</strong>, ensuring accurate and fair target adjustments for rain-affected matches.</p>
+
+<p>DLS stands for Duckworth-Lewis-Stern, the official ICC method used to calculate revised targets and par scores in rain-affected cricket matches. Our DLS Calculator instantly computes the DLS (Duckworth-Lewis-Stern) revised target or par score for T20, ODI, and IPL matches, following ICC DLS Calculator 5.0 standards. No complex formulas, no manual math, just enter your match details and get an accurate result in seconds.</p>
+
+        <h2 id="dls-what-is-the-dls-method-in">What is the DLS method in cricket?</h2>
+        <p>The <a href="https://blog.cricheroes.com/what-is-dls-aka-duckworth-lewis-method-in-cricket-how-is-it-calculated/">DLS method in cricket</a> adjusts the chasing team’s target when rain or another interruption reduces the available overs. It considers both overs remaining and wickets in hand, rather than reducing the target in direct proportion to overs lost.</p>
+        <p>Unlike the old Average Run Rate method, the DLS method adjusts targets using <strong>two resources</strong>: overs remaining and wickets in hand. This is why a team 40 for 0 after 10 overs is treated very differently from a team 40 for 6 after 10 overs, even though both have scored the same runs.</p>
+        <p>Our DLS calculator is built on the latest ICC DLS 5.0 resource tables, so the output matches what an official scorer would enter on a match day.</p>
+
+        <h2 id="dls-dls-full-form-what-does-dls">DLS full form: what does DLS stand for in cricket?</h2>
+        <p>The full form of DLS is <strong>Duckworth-Lewis-Stern</strong>.</p>
+        <p>The three letters are the surnames of the three statisticians who built and maintained the system: Frank Duckworth, Tony Lewis and Steven Stern.</p>
+        <div class="dls-table"><table><thead><tr><th>Letter</th><th>Person</th><th>Role</th></tr></thead><tbody><tr><td>D</td><td>Frank Duckworth</td><td>Co-created the original method in 1997</td></tr><tr><td>L</td><td>Tony Lewis</td><td>Co-created the original method in 1997</td></tr><tr><td>S</td><td>Steven Stern</td><td>Updated the model and became its custodian in 2014</td></tr></tbody></table></div>
+        <p>People still call it the Duckworth Lewis method, or DL method, because that was the name for the first 17 years. The ICC added the S and renamed it the Duckworth Lewis Stern method in November 2014, after Professor Steven Stern reworked the model for modern scoring rates. DLS meaning in cricket has not changed since: it is a resource based fair target system, not a run rate shortcut.</p>
+        <p>Both original creators have since passed away. Tony Lewis died on 15 March 2020 aged 78, and Frank Duckworth died on 21 June 2024 aged 84. Steven Stern remains the custodian of the method.</p>
+        <h3>Is it DLS or DSL?</h3>
+        <p>It is DLS, short for Duckworth Lewis Stern. DSL is a common typing slip because the letters sit close together. There is no DSL method in cricket. If you searched DSL full form in cricket, you were looking for DLS.</p>
+
+        <h2 id="dls-who-created-the-dls-method">Who created the DLS method?</h2>
+        <p>The method was first introduced in 1997 by statisticians <strong>Frank Duckworth and Tony Lewis</strong>. It was created to replace older target-adjustment systems that often produced unfair results.</p>
+        <p>In 2014, Steven Stern updated the system to better handle scoring patterns, especially in shorter formats. After this update, the ICC began using the revised version, known as the Duckworth Lewis Stern (DLS) Method.</p>
+
+        <h2 id="dls-why-the-dls-method-was-needed">Why the DLS method was needed</h2>
+        <p>Earlier, cricket used the <strong>Average Run Rate (ARR)</strong> method.</p>
+        <p>ARR caused issues because:</p>
+        <ul>
+          <li>It ignored how many wickets a team still had</li>
+          <li>Teams with more batters left were treated the same as teams close to being all out</li>
+          <li>Targets often felt unfair in rain-affected matches</li>
+        </ul>
+        <p>The DLS method solved this by including wickets as part of the calculation.</p>
+
+        <h2 id="dls-the-core-idea-behind-the-dls">The core idea behind the DLS method</h2>
+        <p>The DLS method is built on one simple idea:</p>
+        <p><strong>Every team starts an innings with 100 percent of its scoring resources.</strong></p>
+        <p>These resources depend on:</p>
+        <ul>
+          <li>Overs remaining</li>
+          <li>Wickets in hand</li>
+        </ul>
+        <p>The system uses official ICC resource tables to assign a resource percentage to each match situation. When overs are lost, the method reduces the available resources and adjusts the target score.</p>
+
+        <h2 id="dls-what-happens-when-rain-interrupts-a">What happens when rain interrupts a match?</h2>
+        <p>When play is stopped due to rain or bad light:</p>
+        <ol>
+          <li>The match officials note how many overs and wickets were available before the interruption.</li>
+          <li>The remaining resources are recalculated using the ICC table.</li>
+          <li>The chasing team’s target is revised to match the new resource level.</li>
+        </ol>
+        <p>If the interruption happens during the second innings and play cannot resume, the match result is decided using a <strong>par score</strong>.</p>
+
+        <h2 id="dls-what-is-dls-par-score">What is DLS par score?</h2>
+        <p>The DLS par score shows the minimum score the batting team must reach at any stage for the result to go in their favour if rain ends the match.</p>
+        <p>In simple terms, it is the <strong>live benchmark score</strong> used during an interrupted chase.</p>
+        <h3>How is par score different from revised target?</h3>
+        <p>Many people confuse these two terms.</p>
+        <ul>
+          <li><strong>Revised target</strong> is the final score the chasing team must reach to win after overs are reduced.</li>
+          <li><strong>Par score</strong> is the score the chasing team must be on at a specific moment if the match stops and cannot continue.</li>
+        </ul>
+        <p>The par score keeps changing ball by ball based on:</p>
+        <ul>
+          <li>Overs remaining</li>
+          <li>Wickets lost</li>
+          <li>Resource percentage under the DLS method</li>
+        </ul>
+
+        <h2 id="dls-how-to-use-the-dls-method">How to use the DLS method calculator</h2>
+        <ol>
+          <li><strong>Enter first innings score</strong> – Input the total runs scored and overs played by Team A.</li>
+          <li><strong>Provide overs information</strong> – Add the original match overs and the number of overs lost due to rain.</li>
+          <li><strong>Input wickets lost</strong> – If applicable, enter the number of wickets lost at the time of interruption.</li>
+          <li><strong>Calculate revised target</strong> – The <strong>DLS Method Calculator</strong> will instantly display the updated target for Team B.</li>
+        </ol>
+        <p>This process ensures a fair and balanced match outcome even after interruptions!</p>
+        <h3>DLS calculator for T20 matches</h3>
+        <p>Enter <strong>20</strong> as the starting overs for a full-length T20 match. If the match began with fewer overs, enter that agreed allocation.</p>
+        <h3>DLS method calculator for 50 overs</h3>
+        <p>For a full-length ODI, enter <strong>50</strong> as the starting allocation. Record interruptions in either innings because both can affect the revised target.</p>
+        <h3>Using the DLS calculator for the second innings</h3>
+        <p>Enter the overs available <strong>at the start of the chase</strong>, then record overs lost during each interruption separately. For example, a chase that starts with 20 overs and later loses five overs should retain <strong>20</strong> in the starting-overs field.</p>
+
+        <h2 id="dls-when-is-the-duckworth-lewis-calculator">When is the Duckworth Lewis calculator used?</h2>
+        <p>The <strong>DLS Calculator</strong> is required in:</p>
+        <ul>
+          <li><strong>Rain-affected matches</strong> – When overs are reduced due to bad weather</li>
+          <li><strong>Bad light or other delays</strong> – Situations affecting match continuation</li>
+          <li><strong>Limited-overs cricket</strong> – Used in <strong>ODIs, T20s, and domestic tournaments</strong></li>
+          <li><strong>Any revised target scenario</strong> – Helps umpires and teams maintain fairness</li>
+        </ul>
+
+        <h2 id="dls-dls-method-in-ipl-rules-par">DLS method in IPL: rules, par score, and reserve days</h2>
+        <p>The <strong>DLS method in IPL</strong> works exactly the same way as in T20 internationals. When rain affects an IPL match, officials use the Duckworth Lewis Stern method to calculate a revised target or par score for the chasing team, based on overs remaining and wickets in hand.</p>
+        <p>The rules that make IPL specific are around match validity and playoffs, not the calculation itself.</p>
+        <h3>Minimum overs rule in IPL</h3>
+        <p>For a result to be declared in an IPL match:</p>
+        <ul>
+          <li>Each team must face a <strong>minimum of 5 overs</strong></li>
+          <li>If rain reduces the match after 5 overs have been completed, the DLS method is applied</li>
+          <li>If fewer than 5 overs are possible for the chasing team, the match is abandoned</li>
+        </ul>
+        <p>This rule ensures that very short games do not decide results unfairly.</p>
+        <h3>DLS par score in IPL</h3>
+        <p>The DLS par score in IPL shows the score the batting team needs to be at, right now, for the match to be awarded to them if rain ends play. Par score changes ball-by-ball. If the batting team is above par, they are winning on DLS. If below par, they are losing. Commentators usually flash the par score on screen the moment rain becomes a possibility.</p>
+        <h3>Playoffs, qualifiers, and reserve days</h3>
+        <p>IPL playoffs, eliminators, and finals use reserve days. If the match cannot finish on the scheduled day, play moves to the reserve day. If it still cannot finish, DLS is applied if the minimum overs threshold is met. Otherwise, playing conditions decide the result.</p>
+
+        <h2 id="dls-how-to-calculate-dls-a-worked">How to calculate DLS: a worked example</h2>
+        <p>Here is how the <strong>DLS method calculator</strong> works on a real-world rain-affected match, step by step.</p>
+        <p><strong>Scenario:</strong> Team A batted first and scored 180 in 20 overs. Team B is chasing. After 10 overs, Team B is 80 for 2. Rain stops play. The match is reduced to 15 overs per side.</p>
+        <p><strong>Step 1 — Identify resources used by Team A:</strong> Team A used 100% of its resources (full 20 overs, all 10 wickets available). Team A's total is 180.</p>
+        <p><strong>Step 2 — Identify resources available to Team B before the break:</strong> At 10 overs with 8 wickets in hand, Team B had roughly 65.7% of its resources remaining. They had already used ~34.3%.</p>
+        <p><strong>Step 3 — Identify resources available after the break:</strong> At 5 more overs (15 total) with 8 wickets in hand, Team B has roughly 33.5% of its resources remaining.</p>
+        <p><strong>Step 4 — Calculate total resources Team B will use:</strong> 34.3% (used) + 33.5% (remaining after rain) = 67.8%.</p>
+        <p><strong>Step 5 — Apply the formula:</strong> Revised target = (Team A score) × (Team B resources ÷ Team A resources) + 1. = 180 × (67.8 ÷ 100) + 1 = <strong>123 runs off 15 overs</strong> to win.</p>
+        <p><strong>Step 6 — Par score at resumption:</strong> If rain had ended the match at the 10-over point instead of resuming, the par score would be Team A score × 34.3% = <strong>62</strong>. Team B was on 80, so Team B would have won by DLS.</p>
+
+        <h2 id="dls-minimum-overs-for-dls-in-t20">Minimum overs for DLS in T20, ODI and IPL</h2>
+        <p>The DLS method only applies once the chasing side has batted a minimum number of overs. Below that threshold there are not enough resources to model, so the match is abandoned with no result.</p>
+        <div class="dls-table"><table><thead><tr><th>Match type</th><th>Minimum overs for the chasing side</th><th>If the threshold is not met</th></tr></thead><tbody><tr><td>T20 international</td><td>5 overs</td><td>Match abandoned, no result</td></tr><tr><td>IPL league match</td><td>5 overs</td><td>Points shared</td></tr><tr><td>T20 World Cup semi final and final</td><td>10 overs</td><td>Reserve day, then playing conditions decide</td></tr><tr><td>ODI and 50 over domestic</td><td>20 overs</td><td>Match abandoned, no result</td></tr><tr><td>Test cricket</td><td>Not applicable</td><td>DLS is never used in Tests</td></tr></tbody></table></div>
+        <p>Two exceptions override the table. If the chasing side is bowled out, or reaches the target early, the result stands whatever the over count.</p>
+
+        <h2 id="dls-is-the-dls-method-used-in">Is the DLS method used in Test cricket?</h2>
+        <p>No. The DLS method is used in limited overs cricket only. Test matches have no fixed overs to lose and no revised target, so a rain hit Test is simply drawn or shortened. Tests use DRS for umpire reviews, which is a different system entirely.</p>
+
+        <h2 id="dls-how-to-check-the-dls-par">How to check the DLS par score in today's match</h2>
+        <p>Par score moves ball by ball, so a live number needs live inputs. Enter the first innings total, the overs the chasing side has faced and the wickets they have lost into the DLS calculator above, and it returns the current par score. If the batting side is above par when rain ends play, they win. Below par, they lose. Level with par is a tie.</p>
+
+        <h2 id="dls-how-dls-works-during-ipl-playoffs">How DLS works during IPL playoffs</h2>
+        <p>The DLS method applies in:</p>
+        <ul>
+          <li>League matches</li>
+          <li>Qualifiers</li>
+          <li>Eliminators</li>
+          <li>Finals</li>
+        </ul>
+        <p>IPL playoff matches usually include <strong>reserve days</strong>. If rain prevents completion on the scheduled day, officials move play to the reserve day.</p>
+        <p>If a match still cannot be finished even after the reserve day:</p>
+        <ul>
+          <li>The result may be decided based on playing conditions</li>
+          <li>In some cases, the match may be declared tied or abandoned</li>
+        </ul>
+        <p>The DLS calculation itself remains the same in both league and playoff matches.</p>
+
+        <h2 id="dls-is-the-dls-method-in-ipl">Is the DLS method in IPL different each season?</h2>
+        <p>No. The <strong>DLS rules in IPL remain consistent</strong> each season. Interest in “DLS method in IPL today” increases during the tournament, but the calculation is always based on ICC guidelines, not specific match results.</p>
+
+        <h2 id="dls-minimum-overs-for-dls-in-odi">Minimum overs for DLS in ODI and T20 matches</h2>
+        <p>Match officials can apply the DLS Method only after teams complete a minimum number of overs. These limits ensure the match has enough play to produce a fair result.</p>
+        <h3>Minimum overs in T20 matches</h3>
+        <p>In T20 cricket:</p>
+        <ul>
+          <li>Each team must face <strong>at least 5 overs</strong></li>
+          <li>Once 5 overs are completed, the DLS method can be applied if rain interrupts the match</li>
+          <li>If the chasing team does not receive 5 overs, the match is abandoned</li>
+        </ul>
+        <p>This rule applies to T20 internationals, IPL matches, and domestic T20 tournaments.</p>
+        <h3>Minimum overs in ODI matches</h3>
+        <p>In One Day Internationals:</p>
+        <ul>
+          <li>A minimum of <strong>20 overs per innings</strong> is required</li>
+          <li>This applies to full 50-over matches</li>
+          <li>If rain reduces play but teams complete 20 overs, officials apply the DLS Method to revise the target.</li>
+        </ul>
+
+        <h2 id="dls-why-choose-our-duckworth-lewis-calculator">Why choose our Duckworth Lewis calculator?</h2>
+        <ul>
+          <li><strong>In accordance with ICC DLS calculator 5.0</strong> – Ensures precise and reliable target adjustments.</li>
+          <li><strong>Instant &amp; hassle-free</strong> – No manual calculations; get results in seconds.</li>
+          <li><strong>Fair play for all matches</strong> – Used by players, umpires, and tournament organizers.</li>
+          <li><strong>User-friendly interface</strong> – Simply input match details and get the revised target instantly!</li>
+        </ul>
+
+        <h2 id="dls-don-t-want-to-calculate-dls">Don’t want to calculate DLS manually?</h2>
+        <p>Why go through complicated formulas when our <strong>DLS Calculator</strong> can do it for you in seconds? Just enter the match details, and our tool provides an accurate revised target instantly.</p>
+        <p><strong>But that's not all!</strong> We offer more tools to make cricket scoring and tournament management easier.</p>
+
+        <h2 id="dls-looking-for-more-cricket-tools-try">Looking for more cricket tools? Try CricHeroes!</h2>
+        <p>If you're managing tournaments or tracking match stats, the <strong><a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=dls-calculator">CricHeroes app</a></strong> is your go-to cricket companion.</p>
+        <h3>With CricHeroes, you get:</h3>
+        <ul>
+          <li><strong>Live scoring &amp; updates</strong> – Keep players, officials, and fans informed in real time.</li>
+          <li><strong>Automatic NRR calculation</strong> – Get Net Run Rate updates without manual work.</li>
+          <li><strong>Match &amp; player insights</strong> – Analyze performance, key stats, and rankings.</li>
+          <li><strong>Tournament &amp; team management</strong> – Easily organize fixtures, leaderboards, and results.</li>
+          <li><strong>Cricket community access</strong> – Join a global network of <a href="https://cricheroes.com/community?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=dls-calculator">cricket community</a> players and fans.</li>
+        </ul>
+
+        <h2 id="dls-dls-vs-drs-what-s-the">DLS vs DRS: what's the difference?</h2>
+        <p>These two sound alike but do completely different jobs.</p>
+        <div class="dls-table"><table><thead><tr><th>Term</th><th>Full form</th><th>Purpose</th><th>When used</th></tr></thead><tbody><tr><td><strong>DLS</strong></td><td>Duckworth Lewis Stern</td><td>Revises targets in rain-affected matches</td><td>Limited-overs cricket only (T20, ODI, IPL)</td></tr><tr><td><strong>DRS</strong></td><td>Decision Review System</td><td>Allows players to challenge umpire decisions</td><td>All formats including Tests</td></tr></tbody></table></div>
+        <p>DLS is a <strong>calculation</strong>. <a href="https://blog.cricheroes.com/drs-in-cricket-rules-and-how-it-works/" type="post" id="4804">DRS</a> is a <strong>review</strong>. They share three letters and nothing else.</p>
+
+        <h2 id="dls-how-umpires-and-scorers-apply-the">How umpires and scorers apply the DLS method on match day</h2>
+        <p>On the field the DLS method is a checklist, not a debate. When rain stops play, officials work through four steps in order.</p>
+        <ol>
+          <li><strong>Log the exact state of play.</strong> Overs completed, wickets down and runs scored at the moment the umpires call time. Any error here carries through every later number.</li>
+          <li><strong>Wait out the cut off time.</strong> Playing conditions set the last possible start time that still allows the minimum overs. Officials calculate backwards from it.</li>
+          <li><strong>Set the new over allocation.</strong> Once a restart time is fixed, the reduced overs per side follow from the time remaining.</li>
+          <li><strong>Read the revised target or par score off the DLS table.</strong> The scorer enters the resource percentages and the official DLS software returns the number, which the fourth umpire relays to both dugouts.</li>
+        </ol>
+        <p>The scorer, not the umpire, owns the arithmetic. The umpire owns the timing decisions. That split is why a DLS target can appear on the big screen within a minute of a restart being confirmed.</p>
+
+        <h2 id="dls-try-our-other-cricket-calculators">Try our other cricket calculators!</h2>
+        <p>Take your cricket analysis further with our other essential tools:</p>
+        <p><strong><a href="https://blog.cricheroes.com/net-run-rate-calculator/">Net Run Rate Calculator</a></strong> – Calculate NRR for your team or tournament.<br><strong><a href="https://blog.cricheroes.com/batting-strike-rate-calculator/">Batting Strike Rate Calculator</a></strong> – Measure a batsman’s efficiency with ease.<br><strong><a href="https://blog.cricheroes.com/quotient-calculator-cricket/">Quotient Calculator</a></strong> – Compute quotient for rankings and tournament standings.</p>
+      </article>
+
+      <section class="dls-faq-section" aria-labelledby="dls-faq-title">
+        <h2 id="dls-faq-title">FAQs</h2>
+        <div class="dls-faq">
+          <details>
+            <summary>What is the Duckworth Lewis Stern (DLS) method?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">Match officials use the DLS Method in limited-overs cricket to revise target scores when rain or delays interrupt a match. The method adjusts targets based on overs remaining and wickets in hand.</p>
+          </details>
+          <details>
+            <summary>What is the full form of DLS in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">DLS full form is Duckworth Lewis Stern, named after statisticians Frank Duckworth, Tony Lewis and Steven Stern. It was called the Duckworth Lewis method until November 2014, when the ICC added Stern's name after he updated the model. You may also see it written as the DL method or the D/L method.</p>
+          </details>
+          <details>
+            <summary>Who created the DLS method?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">Frank Duckworth and Tony Lewis created the method in 1997, and Steven Stern later updated it.</p>
+          </details>
+          <details>
+            <summary>Why is the DLS method used in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">It provides a fair way to revise targets in rain-affected matches by accounting for both overs and wickets, unlike older methods.</p>
+          </details>
+          <details>
+            <summary>How does the DLS method calculate revised targets?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">The calculation is based on overs remaining, wickets lost, and ICC DLS resource tables that assign a resource percentage to each match situation.</p>
+          </details>
+          <details>
+            <summary>What is the DLS calculator?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">The DLS Calculator is an online tool that calculates revised targets and par scores for interrupted matches using the DLS Method.</p>
+          </details>
+          <details>
+            <summary>Is this DLS calculator based on ICC rules?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">Yes. The calculator follows official ICC DLS guidelines to ensure accurate results.</p>
+          </details>
+          <details>
+            <summary>What is DLS par score?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">The DLS par score shows the score the chasing team must reach at that moment to win if officials abandon the match.</p>
+          </details>
+          <details>
+            <summary>What does DLS par score mean in a live match?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">It shows whether the batting team is ahead or behind at that moment if play stops due to rain.</p>
+          </details>
+          <details>
+            <summary>What is DLS par score in IPL?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">In IPL matches, the DLS par score shows whether the chasing team is winning or losing if play stops and cannot resume.</p>
+          </details>
+          <details>
+            <summary>What is the difference between revised target and par score?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">The revised target is the final score a team must reach to win after overs are reduced. The par score serves as a live reference if play stops during the innings.</p>
+          </details>
+          <details>
+            <summary>How many overs are required for DLS in T20 matches?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">In T20 matches, each team must face at least <strong>5 overs</strong> for the DLS Method to apply.</p>
+          </details>
+          <details>
+            <summary>How many overs are required for DLS in ODI matches?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">In ODI matches, teams must complete at least 20 overs per innings before officials apply the DLS Method.</p>
+          </details>
+          <details>
+            <summary>Does the DLS method apply to Test cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">No. Cricket uses the DLS Method only in limited-overs formats such as T20 and ODI matches.</p>
+          </details>
+          <details>
+            <summary>What is the difference between DLS and DRS?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">Teams use DLS to revise targets in rain-affected matches, while players use DRS to review umpiring decisions. These systems serve different purposes.</p>
+          </details>
+          <details>
+            <summary>What is DLS score in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">DLS score means the number the DLS method produces for a rain affected match. It is either a revised target, the total a chasing side must reach after overs are cut, or a par score, the total they need to be on right now for the result to go their way if play ends.</p>
+          </details>
+          <details>
+            <summary>How is DLS par score calculated in T20?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">The system calculates it using overs remaining, wickets lost, and ICC DLS resource tables.</p>
+          </details>
+          <details>
+            <summary>What is DLS method in IPL?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">In the IPL, officials apply the DLS Method to revise targets when rain interrupts play, using the same ICC rules as other T20 matches.</p>
+          </details>
+          <details>
+            <summary>What is DLS method in cricket in Hindi?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">DLS Method ka full form Duckworth Lewis Stern hai. Yeh limited-overs cricket mein rain delay ke baad target revise karne ke liye use hota hai.</p>
+          </details>
+          <details>
+            <summary>How many overs are needed for DLS in an ODI?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">Each side must face at least <strong>20 overs</strong> in an ODI before the DLS method can decide a result. Below 20 overs the match is abandoned with no result, unless the chasing side is bowled out or reaches the target.</p>
+          </details>
+          <details>
+            <summary>Is the DLS method used in Test cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">No. DLS applies to limited overs cricket only. Tests have no over limit to reduce, so rain simply shortens the match or forces a draw.</p>
+          </details>
+          <details>
+            <summary>What is the DLS formula?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a"><strong>Revised target = Team 1 score × (Team 2 resources / Team 1 resources) + 1.</strong> Resources come from the official ICC table and depend on overs remaining and wickets in hand.</p>
+          </details>
+          <details>
+            <summary>What is a DLS resource percentage?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">A resource percentage is how much scoring capacity a side has left, based on overs remaining and wickets in hand. A full innings with no wickets down is <strong>100%</strong>. The DLS method compares both sides' percentages to set a fair target.</p>
+          </details>
+          <details>
+            <summary>Why is the DLS method sometimes seen as unfair?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">The common complaint is that DLS assumes an average scoring pattern, so a side that had a specific plan for the closing overs can feel short changed. The counter is that it accounts for wickets in hand, which the old Average Run Rate method ignored completely, and it has been the fairest available option since 1997.</p>
+          </details>
+          <details>
+            <summary>Is the DLS method the same as the DL method?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">Yes. DL method is the old name, used from <strong>1997 to 2014</strong>. DLS is the current name after Steven Stern's update. Some scoreboards and league regulations still print <strong>DL</strong> or <strong>D/L</strong>.</p>
+          </details>
+          <details>
+            <summary>Can I use the DLS calculator for local and club matches?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="dls-faq-a">Yes. Enter your match overs, first innings score, overs lost and wickets down, and the DLS calculator returns the revised target for any format from a <strong>50 over league game</strong> to an <strong>8 over gully match</strong>. Tournament organisers running fixtures on CricHeroes can log the revised target straight onto the scorecard.</p>
+          </details>
+        </div>
+      </section>
+    </div>
