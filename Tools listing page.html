@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- DESIGN PREVIEW, built 2026-12-08 from the live page https://blog.cricheroes.com/cricket-tools/.
+<!-- DESIGN PREVIEW, built 2026-12-09 from the live page https://blog.cricheroes.com/cricket-tools/.
      Header, sidebar and footer are the live WordPress output, unchanged. Only the Elementor widget that holds #ch-tool-toolslist
      holds the new design. WordPress scripts are removed; theme CSS and images load from the live site. -->
 
@@ -686,11 +686,14 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
      blog's fixed header (65px tall; up to 134px between 769 and 1024px). Elementor's own spacing above
      the tool is cleared. Padding, not margin, so it can't collapse onto <body> and push the fixed
      header down. Not in the app (html.ch-app): no blog header there. */
+  /* Tools listing (9 Dec 2026): its banner is full width and sits flush under the header, so its top
+     padding is the header height only, and the page never scrolls sideways because of the 100vw banner. */
+  html:has(#ch-tool-toolslist), html:has(#ch-tool-toolslist) body { overflow-x: clip; }
   html:not(.ch-app) .elementor-section:has(#ch-tool-toolslist) { margin-top: 0 !important; padding-top: 0 !important; }
-  html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { margin-top: 0 !important; padding-top: calc(65px + 40px) !important; }
-  @media (max-width: 1024px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { padding-top: calc(134px + 24px) !important; } }
-  @media (max-width: 768px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { padding-top: calc(65px + 24px) !important; } }
-  @media (max-width: 599px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { padding-top: calc(65px + 16px) !important; } }
+  html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { margin-top: 0 !important; padding-top: 65px !important; }
+  @media (max-width: 1024px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { padding-top: 134px !important; } }
+  @media (max-width: 768px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { padding-top: 65px !important; } }
+  @media (max-width: 599px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { padding-top: 65px !important; } }
   .elementor-widget-wrap:has(> .elementor-element > .elementor-widget-container > #ch-tool-toolslist) { padding: 0 !important; }
 </style>
 <!-- CricHeroes Tool: Tools listing page · Archetype: 06 Listing / Discovery (DS 2.0 §1) -->
@@ -845,10 +848,6 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   --hero-border: var(--fill-grey-high);
   --hero-parabola-opacity: 0.12;
 }
-/* Dark hero parabola: approved override (7 Dec 2026), as on the net run rate page */
-:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-header {
-  --parabola-img: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB2aWV3Qm94PSIwIDAgMTkyMCAxMDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTAwMThfMTY3NzEpIj4KPGcgb3BhY2l0eT0iMC41Ij4KPG1hc2sgaWQ9Im1hc2swXzEwMDE4XzE2NzcxIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTMiIHk9Ii0yIiB3aWR0aD0iMTkyNiIgaGVpZ2h0PSIxMDg0Ij4KPHBhdGggZD0iTS0yLjYyODg5IC0xLjQ1MDY4TC0yLjYyODkxIDEwODEuNDVMMTkyMi42MyAxMDgxLjQ1TDE5MjIuNjMgLTEuNDUwNjZMLTIuNjI4ODkgLTEuNDUwNjhaIiBmaWxsPSJ3aGl0ZSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfMTAwMThfMTY3NzEpIj4KPHBhdGggZD0iTTE3ODguNDIgLTE5MS41MUMxOTg4LjU3IC0xMTIuMjcgMjAyMS4xNSAyNzkuNDcgMTg2MS4yIDY4My40NkMxNzAxLjI2IDEwODcuNDQgMTQwOS4zNCAxMzUwLjcgMTIwOS4yIDEyNzEuNDZDMTAwOS4wNSAxMTkyLjIyIDk3Ni40NyA4MDAuNDggMTEzNi40MiAzOTYuNDlDMTI5Ni4zNyAtNy41IDE1ODguMjggLTI3MC43NiAxNzg4LjQzIC0xOTEuNTEiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTk3OS4xNiAtMzY4LjA5MUMxMTY2LjYyIC0zNjMuNTYxIDEzMTEuMTYgLTUzLjE1MDYgMTMwMi4wMiAzMjUuMjI5QzEyOTIuODcgNzAzLjYwOSAxMTMzLjQ5IDEwMDYuNjcgOTQ2LjA0IDEwMDIuMTRDNzU4LjU4IDk5Ny42MDkgNjE0LjA0IDY4Ny4xOTkgNjIzLjE4IDMwOC44MTlDNjMyLjMzIC02OS41NjA3IDc5MS43MSAtMzcyLjYyMSA5NzkuMTYgLTM2OC4wODEiIGZpbGw9InVybCgjcGFpbnQxX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTM1MC4xMzEgODAuMTgwN0M0NzguNzIxIDQ2LjI2MDcgNjM4LjQ3MSAyMjkuMTcxIDcwNi45NDEgNDg4LjcyMUM3NzUuNDExIDc0OC4yNzEgNzI2LjY3MSA5ODYuMTgxIDU5OC4wOTEgMTAyMC4xQzQ2OS40OTEgMTA1NC4wMiAzMDkuNzQxIDg3MS4xMjEgMjQxLjI3MSA2MTEuNTYxQzE3Mi44MDEgMzUyLjAxMSAyMjEuNTQxIDExNC4xMDEgMzUwLjEyMSA4MC4xODA3IiBmaWxsPSJ1cmwoI3BhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEpIi8+CjxwYXRoIGQ9Ik00Mi4yNzA5IDU4MC43MDFDMTE5LjA1MSA1MjcuMzYxIDI2Ny42NDEgNjAwLjk4MSAzNzQuMTUxIDc0NS4xMzFDNDgwLjY2MSA4ODkuMjkxIDUwNC43NzEgMTA0OS4zOSA0MjcuOTkxIDExMDIuNzJDMzUxLjIyMSAxMTU2LjA2IDIwMi42MzEgMTA4Mi40NCA5Ni4xMTA5IDkzOC4yOTFDLTEwLjM5OTEgNzk0LjE0MSAtMzQuNTA5MSA2MzQuMDQxIDQyLjI3MDkgNTgwLjcwMVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPC9nPgo8L2c+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjExNDQuOTMiIHkxPSI0MDcuMjYiIHgyPSIxODU0LjYiIHkyPSI2NzMuMzkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MV9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI2MjIuNTQiIHkxPSIzMTkuNjU5IiB4Mj0iMTQ0NS42NSIgeTI9IjMxMy4yNjkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI3MDAuNzgxIiB5MT0iNDc2LjM3MSIgeDI9IjI0OC43MTEiIHkyPSI2MjMuNTAxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM4RThFOTMiLz4KPHN0b3Agb2Zmc2V0PSIwLjg4IiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjM3Mi44NzEiIHkxPSI3MzkuNDUxIiB4Mj0iOTEuNDAwOSIgeTI9Ijk0OC40MzEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8c3RvcCBvZmZzZXQ9IjAuODgiIHN0b3AtY29sb3I9IiNGRUZGRkYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xMDAxOF8xNjc3MSI+CjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==");
-}
 #ch-tool-toolslist,
 #ch-tool-toolslist * {
   box-sizing: border-box;
@@ -880,50 +879,39 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   gap: var(--sp-24);
 }
 
-/* Hero · the tool's existing header restyled as the approved hero card (white parabola at 35%) */
+/* Hero · the cricheroes.com inner-page banner (Chirag's decision, 9 Dec 2026: "take this banner" from
+   cricheroes.com/cricheroes-pro). Full width, flush under the blog header, centred white text, as on the website.
+   This is what sets the listing apart from the tool banners (white card, text left, illustration right).
+   Approved override: a red surface outside the profile pages (DS 2.0 keeps red for accent and destructive).
+   The image is the website's own file; the red behind it shows while it loads. Same in light and dark theme. */
 #ch-tool-toolslist .ch-toolslist-header {
-  --parabola-img: url("data:image/webp;base64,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");
-  --parabola-opacity: var(--hero-parabola-opacity, 0.35);
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  width: 100%;
-  margin: 0;
-  padding: var(--sp-40) var(--sp-32);
-  border: 1px solid var(--hero-border, var(--fill-grey-low));
-  border-radius: var(--radius-lg);
+  width: 100vw;
+  max-width: none;
+  margin: 0 0 0 calc(50% - 50vw);
+  min-height: 250px;
+  padding: var(--sp-48) var(--sp-40);
+  border: 0;
+  border-radius: 0;
   box-shadow: none;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-24);
+  justify-content: center;
   font-family: var(--font-primary);
-  color: var(--label-grey-high);
-  text-align: left;
-  background: none;
-  background-color: var(--hero-bg, var(--bg-primary));
+  color: var(--label-static-white);
+  text-align: center;
+  background: rgb(var(--rgb-primary)) url("https://media.cricheroes.in/server_images/website_images/inner-page-bg.png") 50% / cover no-repeat;
 }
-#ch-tool-toolslist .ch-toolslist-header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background-color: transparent;
-  background-image: var(--parabola-img);
-  background-size: cover;
-  background-position: center;
-  opacity: var(--parabola-opacity);
-  pointer-events: none;
-}
+#ch-tool-toolslist .ch-toolslist-header::before,
 #ch-tool-toolslist .ch-toolslist-header::after { content: none; }
 #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text {
-  flex: 1 1 auto;
+  width: 100%;
+  max-width: 640px;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--sp-8);
 }
 #ch-tool-toolslist .ch-toolslist-header h1 {
@@ -931,55 +919,35 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   margin: 0;
   padding: 0;
   font-family: var(--font-primary);
-  font-size: var(--ch-font-headline-md) !important;
-  line-height: 1.25;
+  font-size: var(--ch-font-headline-lg) !important;
+  line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.01em;
   text-transform: none;
-  text-align: left;
-  color: var(--label-grey-high);
+  text-align: center;
+  color: var(--label-static-white);
 }
 #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p {
   position: static;
-  max-width: none;
+  max-width: 480px;
   margin: 0;
   padding: 0;
   font-family: var(--font-primary);
   font-size: var(--ch-font-body-lg);
   font-weight: 400;
   line-height: 1.6;
-  text-align: left;
-  color: var(--label-grey-medium);
+  text-align: center;
+  text-wrap: balance;
+  color: var(--label-static-white);
 }
-#ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p a { color: var(--label-secondary-high); font-weight: 500; text-decoration: none; }
-#ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p a:hover { color: var(--btn-bg-primary-hover); text-decoration: none; }
-#ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p a:focus-visible { outline: none; border-radius: var(--radius-xs); box-shadow: var(--focus-ring); }
 
-/* Hero illustration */
-.tl-ds-hero-art { flex-shrink: 0; width: 240px; height: auto; display: block; font-family: var(--font-primary); }
-.tl-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
-.tl-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
-.tl-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
-.tl-ds-art-panel { fill: var(--fill-grey-muted); }
-.tl-ds-art-tonal { fill: var(--fill-secondary-muted); }
-.tl-ds-art-teal { fill: var(--fill-secondary-prominent); }
-.tl-ds-art-grey { fill: var(--fill-grey-high); }
-.tl-ds-art-line { fill: none; stroke: var(--fill-secondary-prominent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.tl-ds-art-outline { fill: var(--fill-secondary-muted); stroke: var(--fill-secondary-prominent); stroke-width: 1.5; }
-.tl-ds-art-chip { fill: var(--fill-secondary-muted); }
-.tl-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
-.tl-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--brand-secondary-60); font-variant-numeric: tabular-nums; }
-.tl-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
-.tl-ds-art-num { font-size: 12px; font-weight: 700; fill: var(--label-secondary-high); text-anchor: middle; }
-
+/* Tablet and phone: the website's own banner heights (200 / 180). The mobile layout is still to be designed. */
+@media (max-width: 839px) {
+  #ch-tool-toolslist .ch-toolslist-header { min-height: 200px; padding: var(--sp-32) var(--sp-24); }
+  #ch-tool-toolslist .ch-toolslist-header h1 { font-size: var(--ch-font-headline-md) !important; }
+}
 @media (max-width: 599px) {
-  #ch-tool-toolslist .ch-toolslist-header {
-    padding: var(--sp-32) var(--sp-20);
-    gap: var(--sp-16);
-    flex-direction: column;
-    align-items: stretch;
-  }
-  #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-art { width: 100%; max-width: 320px; }
+  #ch-tool-toolslist .ch-toolslist-header { min-height: 180px; padding: var(--sp-32) var(--sp-16); }
   #ch-tool-toolslist .ch-toolslist-header h1 { font-size: var(--ch-font-headline-sm) !important; }
   #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p { font-size: var(--ch-font-body-md); }
 }
@@ -1020,14 +988,25 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   outline: none;
   box-shadow: var(--focus-ring), var(--elevation-3);
 }
+/* Dark theme (review, 9 Dec 2026): a shadow does not show on a black page, so the card had no visible edge.
+   In dark the card sits on the raised surface colour instead, and hover lightens it a step. The link text
+   uses the dark teal label, because #157975 is too dim on a dark card. */
+:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-card { background-color: var(--bg-secondary); }
+:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-card:hover {
+  background-color: var(--bg-secondary);
+  background-image: linear-gradient(var(--fill-grey-muted), var(--fill-grey-muted));
+}
+:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-card-cta { color: var(--label-secondary-high); }
 
+/* Icon and name side by side (review, 9 Dec 2026) */
 #ch-tool-toolslist .ch-toolslist-card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--sp-12);
-  margin: 0 0 var(--sp-16);
+  margin: 0 0 var(--sp-12);
 }
+#ch-tool-toolslist .ch-toolslist-card-top .ch-toolslist-card-title { margin: 0; min-width: 0; text-wrap: balance; }
 
 /* Icon tile · tonal teal */
 #ch-tool-toolslist .ch-toolslist-icon {
@@ -1053,22 +1032,6 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   background-color: var(--fill-secondary-low);
 }
 
-/* Category chip */
-#ch-tool-toolslist .ch-toolslist-badge {
-  display: inline-flex;
-  align-items: center;
-  height: 32px;
-  padding: 0 var(--sp-12);
-  border-radius: var(--radius-sm);
-  background-color: var(--fill-grey-muted);
-  color: var(--label-grey-medium);
-  font-size: var(--ch-font-label-sm);
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
 #ch-tool-toolslist .ch-toolslist-card-title {
   font-family: var(--font-primary);
   font-size: var(--ch-font-title-sm);
@@ -1082,6 +1045,9 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
 }
 
 #ch-tool-toolslist .ch-toolslist-card-desc {
+  /* Lines run the full width of the card (review, 9 Dec 2026). The card is a link, and links are set to
+     text-wrap: balance, which made every line short; pretty keeps the last line from being one word. */
+  text-wrap: pretty;
   font-family: var(--font-primary);
   font-size: var(--ch-font-body-sm);
   font-weight: 400;
@@ -1106,8 +1072,18 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
      so small teal text uses --brand-secondary-60 (#157975) as DS 2.0 allows. */
   color: var(--brand-secondary-60);
 }
+/* Card hover, same as the Cricket calculators cards (review, 9 Dec 2026): the name turns teal.
+   The link's arrow stays after the label and moves 4 px to the right on hover. */
+#ch-tool-toolslist .ch-toolslist-card-title { transition: color 0.15s ease; }
+#ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-card-title { color: var(--label-secondary-high); }
 #ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-card-cta { text-decoration: none; }
-#ch-tool-toolslist .ch-toolslist-card-cta .ic { width: 16px; height: 16px; }
+/* Icon tile reverses on card hover: solid teal tile, white glyph (review, 9 Dec 2026) */
+#ch-tool-toolslist .ch-toolslist-icon { transition: background-color 0.15s ease; }
+#ch-tool-toolslist .ch-toolslist-icon .ic { transition: color 0.15s ease; }
+#ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-icon { background-color: var(--fill-secondary-prominent); }
+#ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-icon .ic { color: var(--label-static-white); }
+#ch-tool-toolslist .ch-toolslist-card-cta .ic { width: 16px; height: 16px; transition: transform 0.15s ease; }
+#ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-card-cta .ic { transform: translateX(var(--sp-4)); }
 
 @media (max-width: 1199px) {
   #ch-tool-toolslist { width: calc(100% - (2 * var(--sp-24))); }
@@ -1156,30 +1132,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <h1>Cricket tools and calculators</h1>
     <p class="ch-toolslist-subtitle">Everything you need to plan, play, and run your cricket game — all in one&nbsp;place.</p>
     </div>
-    <svg class="tl-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a grid of cricket tool tiles with the first one highlighted">
-      <rect class="tl-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
-      <rect class="tl-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/>
-      <text class="tl-ds-art-chip-label" x="30" y="32">Free</text>
-      <text class="tl-ds-art-chip-value" x="60" y="32">tools</text>
-      <rect class="tl-ds-art-outline" x="16" y="54" width="60" height="44" rx="8"/>
-      <rect class="tl-ds-art-teal" x="26" y="64" width="16" height="16" rx="4"/>
-      <rect class="tl-ds-art-grey" x="26" y="86" width="40" height="4" rx="2"/>
-      <rect class="tl-ds-art-panel" x="90" y="54" width="60" height="44" rx="8"/>
-      <rect class="tl-ds-art-teal" x="100" y="64" width="16" height="16" rx="4"/>
-      <rect class="tl-ds-art-grey" x="100" y="86" width="40" height="4" rx="2"/>
-      <rect class="tl-ds-art-panel" x="164" y="54" width="60" height="44" rx="8"/>
-      <rect class="tl-ds-art-teal" x="174" y="64" width="16" height="16" rx="4"/>
-      <rect class="tl-ds-art-grey" x="174" y="86" width="40" height="4" rx="2"/>
-      <rect class="tl-ds-art-panel" x="16" y="108" width="60" height="44" rx="8"/>
-      <rect class="tl-ds-art-teal" x="26" y="118" width="16" height="16" rx="4"/>
-      <rect class="tl-ds-art-grey" x="26" y="140" width="40" height="4" rx="2"/>
-      <rect class="tl-ds-art-panel" x="90" y="108" width="60" height="44" rx="8"/>
-      <rect class="tl-ds-art-teal" x="100" y="118" width="16" height="16" rx="4"/>
-      <rect class="tl-ds-art-grey" x="100" y="140" width="40" height="4" rx="2"/>
-      <rect class="tl-ds-art-panel" x="164" y="108" width="60" height="44" rx="8"/>
-      <rect class="tl-ds-art-teal" x="174" y="118" width="16" height="16" rx="4"/>
-      <rect class="tl-ds-art-grey" x="174" y="140" width="40" height="4" rx="2"/>
-    </svg>
   </div>
 
   <div class="ch-toolslist-grid">
@@ -1191,9 +1143,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
           <i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
         </div>
-        <span class="ch-toolslist-badge">Calculator</span>
+        <h2 class="ch-toolslist-card-title">Cricket calculators</h2>
       </div>
-      <h2 class="ch-toolslist-card-title">Cricket calculators</h2>
       <p class="ch-toolslist-card-desc">Run rate, required rate, strike rate, and more — every cricket calculator you need in one&nbsp;hub.</p>
       <span class="ch-toolslist-card-cta">
         Explore calculators
@@ -1207,9 +1158,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="ch-toolslist-icon ch-toolslist-icon-teal">
           <i class="ic" data-ic="toss" data-s="24"></i>
         </div>
-        <span class="ch-toolslist-badge">Match day</span>
+        <h2 class="ch-toolslist-card-title">Online toss</h2>
       </div>
-      <h2 class="ch-toolslist-card-title">Online toss</h2>
       <p class="ch-toolslist-card-desc">Flip a virtual coin to decide bat or bowl — fair, fast, and ready when you don't have a coin&nbsp;handy.</p>
       <span class="ch-toolslist-card-cta">
         Toss now
@@ -1223,9 +1173,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="ch-toolslist-icon ch-toolslist-icon-teal">
           <i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i>
         </div>
-        <span class="ch-toolslist-badge">Teams</span>
+        <h2 class="ch-toolslist-card-title">Cricket team generator</h2>
       </div>
-      <h2 class="ch-toolslist-card-title">Cricket team generator</h2>
       <p class="ch-toolslist-card-desc">Split players into fair, random, or balanced teams in seconds — then copy, download, or share the&nbsp;sides.</p>
       <span class="ch-toolslist-card-cta">
         Generate teams
@@ -1239,9 +1188,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="ch-toolslist-icon ch-toolslist-icon-teal">
           <i class="ic" data-ic="faqs" data-s="24"></i>
         </div>
-        <span class="ch-toolslist-badge">Fun</span>
+        <h2 class="ch-toolslist-card-title">Cricket quiz</h2>
       </div>
-      <h2 class="ch-toolslist-card-title">Cricket quiz</h2>
       <p class="ch-toolslist-card-desc">Test your cricket knowledge — players, records, rules, and moments from across the cricketing&nbsp;world.</p>
       <span class="ch-toolslist-card-cta">
         Take the quiz
@@ -1255,9 +1203,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="ch-toolslist-icon ch-toolslist-icon-teal">
           <i class="ic" data-ic="invoice-bill" data-s="24"></i>
         </div>
-        <span class="ch-toolslist-badge">Planner</span>
+        <h2 class="ch-toolslist-card-title">Tournament budget planner</h2>
       </div>
-      <h2 class="ch-toolslist-card-title">Tournament budget planner</h2>
       <p class="ch-toolslist-card-desc">Plan ground hire, kit, balls, umpires, and prizes — get a clear cost estimate for your next&nbsp;tournament.</p>
       <span class="ch-toolslist-card-cta">
         Plan your budget
@@ -1273,9 +1220,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/picker-wheel.svg (not in the library yet) -->
       <i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="13.5" r="7.5"/><circle cx="12" cy="13.5" r="1.5"/><path d="M13.5 13.5h6M12.75 12.2l3-5.2M11.25 12.2l-3-5.2M10.5 13.5h-6M11.25 14.8l-3 5.2M12.75 14.8l3 5.2"/><path d="M10.25 2.75h3.5L12 5.25z"/></svg></i>
         </div>
-    <span class="ch-toolslist-badge">Random</span>
+    <h2 class="ch-toolslist-card-title">Picker wheel</h2>
   </div>
-  <h2 class="ch-toolslist-card-title">Picker wheel</h2>
   <p class="ch-toolslist-card-desc">Spin to pick teams, batting order, opener, or man of the match — quick, fair, and fully&nbsp;random.</p>
   <span class="ch-toolslist-card-cta">
     Spin the wheel
@@ -1289,9 +1235,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="ch-toolslist-icon ch-toolslist-icon-teal">
           <i class="ic" data-ic="calendar" data-s="24"></i>
         </div>
-        <span class="ch-toolslist-badge">Scheduler</span>
+        <h2 class="ch-toolslist-card-title">Cricket schedule maker</h2>
       </div>
-      <h2 class="ch-toolslist-card-title">Cricket schedule maker</h2>
       <p class="ch-toolslist-card-desc">Generate round-robin or knockout fixtures in seconds — add your teams and get a clean, ready-to-share match&nbsp;schedule.</p>
       <span class="ch-toolslist-card-cta">
         Create your schedule
@@ -1441,6 +1386,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   @media (max-width: 599px) { .ch-review-theme { width: 48px; padding: 0; justify-content: center; }
     .ch-review-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   @media (prefers-reduced-motion: reduce) { .ch-review-theme { transition: none; } }
+  /* Blog sidebar "Register now" button: the DS primary teal, the same as the tools' main buttons (review, 9 Dec 2026).
+     Preview only: on the live blog this button takes the theme's accent colour, a WordPress setting for the developers. */
+  .sidebar .gb-button, #right-sidebar .gb-button { background-color: #18958F !important; }
+  .sidebar .gb-button:hover, .sidebar .gb-button:focus, #right-sidebar .gb-button:hover, #right-sidebar .gb-button:focus { background-color: #157975 !important; }
 </style>
 <button type="button" class="ch-review-theme" aria-label="Switch to dark theme">
   <svg class="ch-review-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85z"/></svg>

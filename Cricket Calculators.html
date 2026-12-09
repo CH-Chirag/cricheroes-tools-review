@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- DESIGN PREVIEW, built 2026-12-08 from the live page https://blog.cricheroes.com/cricket-calculators/.
+<!-- DESIGN PREVIEW, built 2026-12-09 from the live page https://blog.cricheroes.com/cricket-calculators/.
      Header, sidebar and footer are the live WordPress output, unchanged. Only #content
      holds the new design. WordPress scripts are removed; theme CSS and images load from the live site. -->
 
@@ -664,6 +664,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   --brand-black: #0B0B0B;
   --brand-primary-70: #8C151C;
   --brand-secondary-60: #157975;
+  --brand-secondary-80: #104240;
   --rgb-primary: 226 28 40;
   --rgb-secondary: 24 149 143;
   --rgb-grey: 142 142 147;
@@ -710,6 +711,12 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
 
   /* Focus */
   --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+
+  /* Used by the card illustrations (same values as on the calculator pages) */
+  --chart-cat-1: rgb(var(--rgb-secondary));
+  --chart-cat-4: rgb(var(--rgb-grey));
+  --icon-grey-high: rgb(var(--rgb-black) / 0.60);
+  --nrr-teal-text: var(--brand-secondary-60);
   --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
 
   /* Elevation (copied from cricheroes-design-guidelines.html) */
@@ -785,6 +792,8 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   --label-grey-medium: rgb(var(--rgb-white) / 0.60);
   --label-primary-high: rgb(var(--rgb-primary));
   --label-secondary-high: rgb(var(--rgb-secondary-30));
+  --icon-grey-high: rgb(var(--rgb-white) / 0.60);
+  --nrr-teal-text: var(--label-secondary-high);
   --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
   --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
   --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
@@ -855,7 +864,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   overflow: hidden;
   width: 100%;
   margin: 0;
-  padding: var(--sp-40) var(--sp-32);
+  padding: var(--sp-32);
   border: 1px solid var(--hero-border, var(--fill-grey-low));
   border-radius: var(--radius-lg);
   box-shadow: none;
@@ -950,6 +959,54 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   #ch-tool-calculators .page-head .calc-ds-hero-text > p { font-size: var(--ch-font-body-md); }
 }
 
+/* Hero · teal banner, full width (Chirag, 9 Dec 2026: option D of the hero options, "make full width", then
+   "this way" as the Tools listing banner: an image, the curved shape, centred text).
+   Sets this landing page apart from the detail pages, which keep the card hero with an illustration.
+   Edge to edge and flush under the blog header, like the Tools listing banner.
+   The picture is the website's own inner-page banner (photo + curved shape), shown in teal: only its light and
+   dark are used (luminosity blend) over a DS teal 80 to teal 60 surface. Open: Chirag asked for a different
+   photo here; swap the url below when the photo file arrives (it needs the same curved shape, or add the shape).
+   Approved override (Chirag's decision): a dark teal surface (DS 2.0 has none). Same in light and dark theme. */
+html:has(#ch-tool-calculators), html:has(#ch-tool-calculators) body { overflow-x: clip; }
+#ch-tool-calculators { --ch-tool-top: 65px; }
+@media (max-width: 1024px) { #ch-tool-calculators { --ch-tool-top: 134px; } }
+@media (max-width: 768px) { #ch-tool-calculators { --ch-tool-top: 65px; } }
+html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
+#ch-tool-calculators .page-head,
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head {
+  isolation: isolate;
+  width: 100vw;
+  max-width: none;
+  margin: 0 0 0 calc(50% - 50vw);
+  min-height: 250px;
+  padding: var(--sp-48) var(--sp-40);
+  border: 0;
+  border-radius: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(100deg, var(--brand-secondary-80) 0%, var(--brand-secondary-60) 100%);
+}
+#ch-tool-calculators .page-head::before,
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head::before {
+  background-image: url("https://media.cricheroes.in/server_images/website_images/inner-page-bg.png");
+  background-size: cover;
+  background-position: 50%;
+  opacity: 1;
+  mix-blend-mode: luminosity;
+}
+#ch-tool-calculators .page-head .calc-ds-hero-text { flex: none; width: 100%; max-width: 720px; align-items: center; }
+#ch-tool-calculators .page-head h1 { font-size: var(--ch-font-headline-lg) !important; line-height: 1.2; text-align: center; color: var(--label-static-white); }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p { text-align: center; text-wrap: balance; color: var(--label-static-white); }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a,
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a:hover { color: var(--label-static-white); font-weight: 700; }
+@media (max-width: 599px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 200px; padding: var(--sp-32) var(--sp-16); }
+  #ch-tool-calculators .page-head h1 { font-size: var(--ch-font-headline-sm) !important; }
+}
+
   /* Search + filters */
   #ch-tool-calculators .toolbar {
     max-width: none;
@@ -958,6 +1015,13 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     display: flex;
     flex-direction: column;
     gap: var(--sp-16);
+  }
+  /* Compact (review, 9 Dec 2026): from 840 px up, the filters and the search share one row,
+     filters on the left, a 320 px search on the right. Below that they stack as before. */
+  @media (min-width: 840px) {
+    #ch-tool-calculators .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+    #ch-tool-calculators .toolbar .filters { order: 1; flex: 1 1 auto; min-width: 0; }
+    #ch-tool-calculators .toolbar .search { order: 2; flex: 0 0 320px; }
   }
 
   #ch-tool-calculators .search {
@@ -1097,6 +1161,204 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     outline: none;
     box-shadow: var(--focus-ring), var(--elevation-3);
   }
+  /* Dark theme (review, 9 Dec 2026): a shadow does not show on a black page, so the card had no visible edge.
+     In dark the card sits on the raised surface colour instead, and hover lightens it a step. */
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .card { background-color: var(--bg-secondary); }
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .card:hover {
+    background-color: var(--bg-secondary);
+    background-image: linear-gradient(var(--fill-grey-muted), var(--fill-grey-muted));
+  }
+
+  /* Card illustration (review, 9 Dec 2026: no icons for the calculators, use illustrations). Each card shows the
+     hero illustration of its own calculator page. Review, 9 Dec 2026: the teal panel on every box looked odd, and
+     an all-white card gave the drawing nothing to stand apart from. So the drawing sits on a neutral grey panel
+     that runs edge to edge across the top of the card, and its own white box is switched off (one box, not two).
+     The drawings and their styles below are copied from the calculator pages; keep them in step when a page's
+     illustration changes. */
+  #ch-tool-calculators .card-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: calc(-1 * var(--sp-20)) calc(-1 * var(--sp-20)) var(--sp-16);
+    padding: var(--sp-8) var(--sp-12);
+    background-color: var(--fill-grey-muted);
+    pointer-events: none;
+  }
+  #ch-tool-calculators .card-art svg { display: block; width: 100%; max-width: 360px; height: auto; font-family: var(--font-primary); }
+  #ch-tool-calculators .card-art svg [class$="-art-card"] { fill: none; stroke: none; }
+  /* Net Run Rate Calculator.html */
+  #ch-tool-calculators .card-art .nrr-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .nrr-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .nrr-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .nrr-ds-art-area { fill: url(#nrr-ds-gap); }
+  #ch-tool-calculators .card-art .nrr-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .nrr-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .nrr-ds-art-line-you, #ch-tool-calculators .card-art .nrr-ds-art-line-them, #ch-tool-calculators .card-art .nrr-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .nrr-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .nrr-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .nrr-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .nrr-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .nrr-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .nrr-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .nrr-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .nrr-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--nrr-teal-text); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .nrr-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  /* dls calculator.html */
+  #ch-tool-calculators .card-art .dls-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .dls-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .dls-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .dls-ds-art-line-a, #ch-tool-calculators .card-art .dls-ds-art-line-b, #ch-tool-calculators .card-art .dls-ds-art-mark { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .dls-ds-art-line-a { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .dls-ds-art-line-b { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .dls-ds-art-mark { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .dls-ds-art-fill-a { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .dls-ds-art-fill-b { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .dls-ds-art-fill-soft { fill: var(--fill-secondary-low); }
+  #ch-tool-calculators .card-art .dls-ds-art-fill-muted { fill: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .dls-ds-art-dot-a { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .dls-ds-art-dot-b { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .dls-ds-art-ring-a { fill: var(--bg-primary); stroke: var(--fill-secondary-prominent); stroke-width: 2.5; }
+  #ch-tool-calculators .card-art .dls-ds-art-ring-b { fill: var(--bg-primary); stroke: var(--chart-cat-4); stroke-width: 2.5; }
+  #ch-tool-calculators .card-art .dls-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .dls-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .dls-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .dls-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .dls-ds-art-glyph-a { font-size: 20px; font-weight: 700; fill: var(--label-secondary-high); }
+  #ch-tool-calculators .card-art .dls-ds-art-glyph-b { font-size: 20px; font-weight: 700; fill: var(--label-grey-medium); }
+  /* Batting strike rate calculator.html */
+  #ch-tool-calculators .card-art .sr-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .sr-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .sr-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .sr-ds-art-area { fill: url(#sr-ds-gap); }
+  #ch-tool-calculators .card-art .sr-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .sr-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .sr-ds-art-line-you, #ch-tool-calculators .card-art .sr-ds-art-line-them, #ch-tool-calculators .card-art .sr-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .sr-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .sr-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .sr-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .sr-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .sr-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .sr-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .sr-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .sr-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .sr-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .sr-ds-art-bar { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .sr-ds-art-bar-muted { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .sr-ds-art-target { fill: none; stroke: var(--chart-cat-4); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 5; }
+  /* Required Run Rate Calculator.html */
+  #ch-tool-calculators .card-art .rrr-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .rrr-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .rrr-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .rrr-ds-art-area { fill: url(#rrr-ds-gap); }
+  #ch-tool-calculators .card-art .rrr-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .rrr-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .rrr-ds-art-line-you, #ch-tool-calculators .card-art .rrr-ds-art-line-them, #ch-tool-calculators .card-art .rrr-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .rrr-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .rrr-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .rrr-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .rrr-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .rrr-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .rrr-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .rrr-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .rrr-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .rrr-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .rrr-ds-art-bar { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .rrr-ds-art-bar-muted { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .rrr-ds-art-target { fill: none; stroke: var(--chart-cat-4); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 5; }
+  /* Cricket Economy Rate Calculator.html */
+  #ch-tool-calculators .card-art .er-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .er-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .er-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .er-ds-art-area { fill: url(#er-ds-gap); }
+  #ch-tool-calculators .card-art .er-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .er-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .er-ds-art-line-you, #ch-tool-calculators .card-art .er-ds-art-line-them, #ch-tool-calculators .card-art .er-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .er-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .er-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .er-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .er-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .er-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .er-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .er-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .er-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .er-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .er-ds-art-bar { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .er-ds-art-bar-muted { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .er-ds-art-target { fill: none; stroke: var(--chart-cat-4); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 5; }
+  /* Cricket Quotient Calculator.html */
+  #ch-tool-calculators .card-art .quotient-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .quotient-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .quotient-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .quotient-ds-art-area { fill: url(#quotient-ds-gap); }
+  #ch-tool-calculators .card-art .quotient-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .quotient-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .quotient-ds-art-line-you, #ch-tool-calculators .card-art .quotient-ds-art-line-them, #ch-tool-calculators .card-art .quotient-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .quotient-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .quotient-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .quotient-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .quotient-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .quotient-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .quotient-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .quotient-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .quotient-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .quotient-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .quotient-ds-art-bar { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .quotient-ds-art-bar-muted { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .quotient-ds-art-target { fill: none; stroke: var(--chart-cat-4); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 5; }
+  /* Cricket follow-on calculator.html */
+  #ch-tool-calculators .card-art .followon-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .followon-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .followon-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .followon-ds-art-line-a, #ch-tool-calculators .card-art .followon-ds-art-line-b, #ch-tool-calculators .card-art .followon-ds-art-mark { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .followon-ds-art-line-a { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .followon-ds-art-line-b { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .followon-ds-art-mark { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .followon-ds-art-fill-a { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .followon-ds-art-fill-b { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .followon-ds-art-fill-soft { fill: var(--fill-secondary-low); }
+  #ch-tool-calculators .card-art .followon-ds-art-fill-muted { fill: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .followon-ds-art-dot-a { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .followon-ds-art-dot-b { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .followon-ds-art-ring-a { fill: var(--bg-primary); stroke: var(--fill-secondary-prominent); stroke-width: 2.5; }
+  #ch-tool-calculators .card-art .followon-ds-art-ring-b { fill: var(--bg-primary); stroke: var(--chart-cat-4); stroke-width: 2.5; }
+  #ch-tool-calculators .card-art .followon-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .followon-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .followon-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .followon-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .followon-ds-art-glyph-a { font-size: 20px; font-weight: 700; fill: var(--label-secondary-high); }
+  #ch-tool-calculators .card-art .followon-ds-art-glyph-b { font-size: 20px; font-weight: 700; fill: var(--label-grey-medium); }
+  /* Cricket Win Probability Calculator.html */
+  #ch-tool-calculators .card-art .winprob-ds-art-card { fill:var(--bg-primary);stroke:var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .winprob-ds-art-grid { fill:none;stroke:var(--fill-grey-low);stroke-dasharray:4 4; }
+  #ch-tool-calculators .card-art .winprob-ds-art-axis { fill:none;stroke:var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .winprob-ds-art-area { fill:url(#winprob-ds-trend); }
+  #ch-tool-calculators .card-art .winprob-ds-art-stop-top { stop-color:var(--fill-secondary-prominent);stop-opacity:0.24; }
+  #ch-tool-calculators .card-art .winprob-ds-art-stop-bottom { stop-color:var(--fill-secondary-prominent);stop-opacity:0.04; }
+  #ch-tool-calculators .card-art .winprob-ds-art-line-you, #ch-tool-calculators .card-art .winprob-ds-art-line-even { fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round; }
+  #ch-tool-calculators .card-art .winprob-ds-art-line-you { stroke:var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .winprob-ds-art-line-even { stroke:var(--chart-cat-4);stroke-width:1.5;stroke-dasharray:2 4; }
+  #ch-tool-calculators .card-art .winprob-ds-art-dot-you { fill:var(--fill-secondary-prominent);stroke:var(--bg-primary);stroke-width:2; }
+  #ch-tool-calculators .card-art .winprob-ds-art-dot-them { fill:var(--chart-cat-4);stroke:var(--bg-primary);stroke-width:2; }
+  #ch-tool-calculators .card-art .winprob-ds-art-chip { fill:var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .winprob-ds-art-chip-label { font-size:12px;font-weight:500;fill:var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .winprob-ds-art-chip-value { font-size:14px;font-weight:700;fill:var(--label-secondary-high);font-variant-numeric:tabular-nums; }
+  #ch-tool-calculators .card-art .winprob-ds-art-legend { font-size:12px;font-weight:400;fill:var(--label-grey-medium); }
+  /* yo-yo test.html */
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-card { fill:var(--bg-primary);stroke:var(--fill-grey-low) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-grid { fill:none;stroke:var(--fill-grey-low);stroke-dasharray:4 4 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-axis { fill:none;stroke:var(--fill-grey-high) }
+  #ch-yoyo :is(#ch-tool-calculators .card-art .ch-yoyo-ds-art-line-out, #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-back, #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-rest) { fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-out { stroke:var(--fill-secondary-prominent) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-back { stroke:var(--fill-secondary-prominent);stroke-width:1.5;stroke-dasharray:2 4 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-rest { stroke:var(--icon-grey-high);stroke-width:1.5;stroke-dasharray:2 4 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-cone { fill:var(--fill-secondary-prominent) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-cone-rest { fill:var(--icon-grey-high) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-dot { fill:var(--fill-secondary-prominent);stroke:var(--bg-primary);stroke-width:2 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-dot-rest { fill:var(--icon-grey-high);stroke:var(--bg-primary);stroke-width:2 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-chip { fill:var(--fill-secondary-muted) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-chip-label { font-size:12px;font-weight:500;fill:var(--label-grey-medium) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-chip-value { font-size:14px;font-weight:700;fill:var(--label-secondary-high);font-variant-numeric:tabular-nums }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-legend { font-size:12px;font-weight:400;fill:var(--label-grey-medium) }
 
   /* Icon tile · tonal teal, library icon 24 px (DS §15) */
   #ch-tool-calculators .icon {
@@ -1115,7 +1377,6 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     pointer-events: none;
   }
   #ch-tool-calculators .icon .ic { width: 24px; height: 24px; }
-  #ch-tool-calculators .go .ic { width: 16px; height: 16px; }
 
   /* DS icon library glyphs (embedded sprite, fill = currentColor) */
   #ch-tool-calculators .ic { display: inline-flex; flex: none; color: inherit; }
@@ -1150,26 +1411,6 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     overflow-wrap: break-word;
   }
 
-  /* Category chip · top-right, level with the icon tile */
-  #ch-tool-calculators .pill {
-    position: absolute;
-    top: var(--sp-20);
-    right: var(--sp-20);
-    display: inline-flex;
-    align-items: center;
-    height: 32px;
-    margin: var(--sp-8) 0 0;
-    padding: 0 var(--sp-12);
-    border-radius: var(--radius-sm);
-    background-color: var(--fill-secondary-muted);
-    color: var(--label-secondary-high);
-    font-size: var(--ch-font-label-sm);
-    font-weight: 500;
-    line-height: 16px;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
-
   #ch-tool-calculators .desc {
     margin: 0 0 var(--sp-16);
     padding: 0;
@@ -1180,68 +1421,20 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     color: var(--label-grey-medium);
   }
 
-  #ch-tool-calculators .tags {
-    display: flex;
-    gap: var(--sp-8);
-    margin: 0 0 var(--sp-16);
-    /* Chips wrap onto a second line instead of being cut off at the card edge */
-    flex-wrap: wrap;
-  }
-
-  #ch-tool-calculators .tag {
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
-    height: 32px;
-    padding: 0 var(--sp-12);
-    border: 0;
-    border-radius: var(--radius-sm);
-    background-color: var(--fill-grey-muted);
-    color: var(--label-grey-medium);
-    font-size: var(--ch-font-label-sm);
-    font-weight: 500;
-    line-height: 16px;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
-
-  /* Calculate · text action, teal label */
-  #ch-tool-calculators .go {
-    position: static;
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-8);
-    height: 32px;
-    margin: auto 0 0;
-    padding: 0;
-    background: transparent;
-    border: 0;
+  /* The calculator's name is the link (review, 9 Dec 2026: a "Calculate" link repeated on every card added nothing,
+     since the whole card already opens the calculator). It reads as the heading; keyboard users reach it by Tab. */
+  #ch-tool-calculators .card-link {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none;
     border-radius: var(--radius-xs);
-    box-shadow: none;
-    color: var(--label-secondary-high);
-    font-family: var(--font-primary);
-    font-size: var(--ch-font-label-md);
-    font-weight: 500;
-    line-height: 20px;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    white-space: nowrap;
-    transform: none;
-    transition: color 0.15s ease;
   }
-  #ch-tool-calculators .go:hover,
-  #ch-tool-calculators .card:hover .go {
-    background: transparent;
-    color: var(--btn-bg-primary-hover);
-    text-decoration: none;
-    transform: none;
-    box-shadow: none;
-  }
-  #ch-tool-calculators .go:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-  }
+  #ch-tool-calculators .card-link:hover,
+  #ch-tool-calculators .card:hover .card-link { color: var(--label-secondary-high); text-decoration: none; }
+  #ch-tool-calculators .card-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  /* The keyword chips under the description are gone (review, 9 Dec 2026); their words stay in data-keywords for the search */
+  #ch-tool-calculators .info > .desc:last-child { margin-bottom: 0; }
 
   #ch-tool-calculators .empty {
     grid-column: 1 / -1;
@@ -1310,37 +1503,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="calc-ds-hero-text">
     <h1>Cricket calculators</h1>
     <p class="desc-intro">
-      Cricket calculators by <a href="https://cricheroes.com/" target="_blank" rel="noopener">CricHeroes</a>
-      is your one-stop hub for cricket math made simple. From NRR and DLS to strike rate, required run rate, economy rate,
-      quotient, follow-on, Yo-Yo test, and more, explore a wide range of cricket calculators built for every&nbsp;cricketer.
+      Work out NRR, DLS, strike rate, required run rate and more. Free cricket calculators by
+      <a href="https://cricheroes.com/" target="_blank" rel="noopener">CricHeroes</a>, all in one&nbsp;place.
     </p>
     </div>
-    <svg class="calc-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a calculator keypad showing a net run rate result of +0.69">
-      <rect class="calc-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
-      <rect class="calc-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/>
-      <text class="calc-ds-art-chip-label" x="30" y="32">NRR</text>
-      <text class="calc-ds-art-chip-value" x="60" y="32">+0.69</text>
-      <rect class="calc-ds-art-panel" x="16" y="56" width="44" height="26" rx="6"/>
-      <rect class="calc-ds-art-panel" x="70" y="56" width="44" height="26" rx="6"/>
-      <rect class="calc-ds-art-panel" x="124" y="56" width="44" height="26" rx="6"/>
-      <rect class="calc-ds-art-tonal" x="178" y="56" width="46" height="26" rx="6"/>
-      <rect class="calc-ds-art-panel" x="16" y="90" width="44" height="26" rx="6"/>
-      <rect class="calc-ds-art-panel" x="70" y="90" width="44" height="26" rx="6"/>
-      <rect class="calc-ds-art-panel" x="124" y="90" width="44" height="26" rx="6"/>
-      <rect class="calc-ds-art-tonal" x="178" y="90" width="46" height="26" rx="6"/>
-      <rect class="calc-ds-art-panel" x="16" y="124" width="44" height="26" rx="6"/>
-      <rect class="calc-ds-art-panel" x="70" y="124" width="44" height="26" rx="6"/>
-      <rect class="calc-ds-art-panel" x="124" y="124" width="44" height="26" rx="6"/>
-      <rect class="calc-ds-art-teal" x="178" y="124" width="46" height="26" rx="6"/>
-      <path class="calc-ds-art-line" d="M193 69h16M201 61v16M193 103h16"/>
-    </svg>
   </header>
 
   <!-- Search + filters -->
   <div class="toolbar">
     <label class="search" role="search">
       <i class="ic" data-ic="search" data-s="20" aria-hidden="true"></i>
-      <input id="ch-calc-search" type="search" autocomplete="off" placeholder="Search calculators… (e.g., NRR, DLS, strike, RRR, Yo-Yo)" aria-label="Search calculators">
+      <input id="ch-calc-search" type="search" autocomplete="off" placeholder="Search calculators" aria-label="Search calculators">
     </label>
 
     <div class="filters" role="group" aria-label="Filter by category">
@@ -1356,124 +1529,102 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <section class="grid" id="ch-calc-cards" aria-label="Calculator list">
 
     <!-- Net Run Rate -->
-    <article class="card" data-category="league" data-url="Net%20Run%20Rate%20Calculator.html" data-keywords="nrr net run rate points table">
-      <span class="icon" aria-hidden="true"><i class="ic" data-ic="points-table" data-s="24" aria-hidden="true"></i></span>
+    <article class="card" data-category="league" data-url="Net%20Run%20Rate%20Calculator.html" data-keywords="nrr net run rate points table team metric runs/over points table">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><defs><linearGradient id="nrr-ds-gap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="nrr-ds-art-stop-top"/><stop offset="1" class="nrr-ds-art-stop-bottom"/></linearGradient></defs><rect class="nrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="nrr-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><path class="nrr-ds-art-axis" d="M24 136H216"/><path class="nrr-ds-art-area" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50 L216 92 L176 98 L138 104 L100 110 L62 116 L24 122 Z"/><path class="nrr-ds-art-line-them" d="M24 122 L62 116 L100 110 L138 104 L176 98 L216 92"/><path class="nrr-ds-art-line-you" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50"/><path class="nrr-ds-art-gap" d="M216 56V86"/><circle class="nrr-ds-art-dot-them" cx="216" cy="92" r="4"/><circle class="nrr-ds-art-dot-you" cx="216" cy="50" r="4"/><rect class="nrr-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="nrr-ds-art-chip-label" x="30" y="32">NRR</text><text class="nrr-ds-art-chip-value" x="60" y="32">+0.69</text><circle class="nrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="nrr-ds-art-legend" x="40" y="156">Scored</text><circle class="nrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="nrr-ds-art-legend" x="114" y="156">Conceded</text></svg></span>
       <div class="info">
         <div class="title-row">
-          <h2>Net run rate calculator</h2>
-          <span class="pill">NRR</span>
+          <h2><a class="card-link" href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noopener">Net run rate calculator</a></h2>
         </div>
         <p class="desc">Calculate team Net Run Rate using runs and overs for/against. Crucial for league tables and&nbsp;qualification.</p>
-        <div class="tags"><span class="tag">Team metric</span><span class="tag">Runs/Over</span><span class="tag">Points table</span></div>
       </div>
-      <a class="go" href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
     <!-- DLS -->
-    <article class="card" data-category="match" data-url="dls%20calculator.html" data-keywords="dls duckworth lewis stern rain target">
-      <span class="icon" aria-hidden="true"><i class="ic" data-ic="revise-target" data-s="24" aria-hidden="true"></i></span>
+    <article class="card" data-category="match" data-url="dls%20calculator.html" data-keywords="dls duckworth lewis stern rain target rain-affected resources% par score">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="dls-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><rect class="dls-ds-art-chip" x="16" y="14" width="140" height="28" rx="14"/><text class="dls-ds-art-chip-label" x="30" y="32">Revised target</text><text class="dls-ds-art-chip-value" x="142" y="32" text-anchor="end">152</text><path class="dls-ds-art-fill-muted" d="M190 36a8 8 0 0 1 0-16a11 11 0 0 1 21-2a8 8 0 0 1 3 18z"/><path class="dls-ds-art-line-a" d="M194 43l-2 5M203 43l-2 5M212 43l-2 5"/><text class="dls-ds-art-legend" x="24" y="70">Before rain &#183; 20 overs</text><text class="dls-ds-art-legend" x="216" y="70" text-anchor="end">180</text><rect class="dls-ds-art-fill-b" x="24" y="78" width="192" height="12" rx="6"/><text class="dls-ds-art-legend" x="24" y="110">After rain &#183; 16 overs</text><text class="dls-ds-art-chip-value" x="216" y="110" text-anchor="end">152</text><rect class="dls-ds-art-fill-soft" x="24" y="118" width="192" height="12" rx="6"/><rect class="dls-ds-art-fill-a" x="24" y="118" width="162" height="12" rx="6"/><circle class="dls-ds-art-dot-b" cx="30" cy="152" r="4"/><text class="dls-ds-art-legend" x="40" y="156">Original target</text><circle class="dls-ds-art-dot-a" cx="140" cy="152" r="4"/><text class="dls-ds-art-legend" x="150" y="156">DLS target</text></svg></span>
       <div class="info">
         <div class="title-row">
-          <h2>DLS calculator</h2>
+          <h2><a class="card-link" href="dls%20calculator.html" target="_blank" rel="noopener">DLS calculator</a></h2>
         </div>
         <p class="desc">Compute a revised target for rain-affected matches using official DLS resource&nbsp;percentages.</p>
-        <div class="tags"><span class="tag">Rain-affected</span><span class="tag">Resources%</span><span class="tag">Par score</span></div>
       </div>
-      <a class="go" href="dls%20calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
     <!-- Batting Strike Rate -->
-    <article class="card" data-category="player" data-url="Batting%20strike%20rate%20calculator.html" data-keywords="sr strike rate batting">
-      <span class="icon" aria-hidden="true"><i class="ic" data-ic="bat" data-s="24" aria-hidden="true"></i></span>
+    <article class="card" data-category="player" data-url="Batting%20strike%20rate%20calculator.html" data-keywords="sr strike rate batting runs/balls batting stats per 100 balls">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="sr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="sr-ds-art-grid" d="M24 90H216M24 120H216"/><rect class="sr-ds-art-bar" x="60" y="66" width="48" height="70" rx="4"/><rect class="sr-ds-art-bar-muted" x="132" y="89" width="48" height="47" rx="4"/><text class="sr-ds-art-chip-value" x="84" y="60" text-anchor="middle">75</text><text class="sr-ds-art-legend" x="156" y="83" text-anchor="middle">50</text><path class="sr-ds-art-axis" d="M24 136H216"/><rect class="sr-ds-art-chip" x="16" y="14" width="124" height="28" rx="14"/><text class="sr-ds-art-chip-label" x="30" y="32">Strike rate</text><text class="sr-ds-art-chip-value" x="126" y="32" text-anchor="end">150</text><circle class="sr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="sr-ds-art-legend" x="40" y="156">Runs</text><circle class="sr-ds-art-dot-them" cx="90" cy="152" r="4"/><text class="sr-ds-art-legend" x="100" y="156">Balls faced</text></svg></span>
       <div class="info">
         <div class="title-row">
-          <h2>Batting strike rate calculator</h2>
+          <h2><a class="card-link" href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noopener">Batting strike rate calculator</a></h2>
         </div>
         <p class="desc">Find strike rate instantly from runs and balls faced. Perfect for quick batting&nbsp;analysis.</p>
-        <div class="tags"><span class="tag">Runs/Balls</span><span class="tag">Batting stats</span><span class="tag">Per 100 balls</span></div>
       </div>
-      <a class="go" href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
     <!-- Required Run Rate -->
-    <article class="card" data-category="match" data-url="Required%20Run%20Rate%20Calculator.html" data-keywords="rrr required run rate chase target">
-      <span class="icon" aria-hidden="true"><i class="ic" data-ic="challenges" data-s="24" aria-hidden="true"></i></span>
+    <article class="card" data-category="match" data-url="Required%20Run%20Rate%20Calculator.html" data-keywords="rrr required run rate chase target chase target run rate match strategy">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="rrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="rrr-ds-art-grid" d="M24 90H216M24 120H216"/><path class="rrr-ds-art-axis" d="M24 136H216"/><path class="rrr-ds-art-target" d="M24 60H216"/><path class="rrr-ds-art-line-you" d="M24 128 L56 120 L88 114 L120 102 L150 94"/><path class="rrr-ds-art-gap" d="M150 94 L216 60"/><circle class="rrr-ds-art-dot-you" cx="150" cy="94" r="4"/><circle class="rrr-ds-art-dot-them" cx="216" cy="60" r="4"/><rect class="rrr-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="rrr-ds-art-chip-label" x="30" y="32">RRR</text><text class="rrr-ds-art-chip-value" x="62" y="32">8.40</text><circle class="rrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="rrr-ds-art-legend" x="40" y="156">Current</text><circle class="rrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="rrr-ds-art-legend" x="114" y="156">Target</text></svg></span>
       <div class="info">
         <div class="title-row">
-          <h2>Required run rate calculator</h2>
-          <span class="pill">RRR</span>
+          <h2><a class="card-link" href="Required%20Run%20Rate%20Calculator.html" target="_blank" rel="noopener">Required run rate calculator</a></h2>
         </div>
         <p class="desc">Calculate the run rate needed to chase a target within remaining overs. Essential for match&nbsp;strategy.</p>
-        <div class="tags"><span class="tag">Chase target</span><span class="tag">Run rate</span><span class="tag">Match strategy</span></div>
       </div>
-      <a class="go" href="Required%20Run%20Rate%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
     <!-- Economy Rate -->
-    <article class="card" data-category="player" data-url="Cricket%20Economy%20Rate%20Calculator.html" data-keywords="economy rate bowling econ">
-      <span class="icon" aria-hidden="true"><i class="ic" data-ic="ball" data-s="24" aria-hidden="true"></i></span>
+    <article class="card" data-category="player" data-url="Cricket%20Economy%20Rate%20Calculator.html" data-keywords="economy rate bowling econ bowling stats runs per over performance">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="er-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="er-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><rect class="er-ds-art-bar" x="32" y="96" width="16" height="40" rx="4"/><rect class="er-ds-art-bar" x="64" y="112" width="16" height="24" rx="4"/><rect class="er-ds-art-bar" x="96" y="80" width="16" height="56" rx="4"/><rect class="er-ds-art-bar" x="128" y="104" width="16" height="32" rx="4"/><rect class="er-ds-art-bar" x="160" y="88" width="16" height="48" rx="4"/><rect class="er-ds-art-bar" x="192" y="100" width="16" height="36" rx="4"/><path class="er-ds-art-target" d="M24 97H216"/><path class="er-ds-art-axis" d="M24 136H216"/><rect class="er-ds-art-chip" x="16" y="14" width="124" height="28" rx="14"/><text class="er-ds-art-chip-label" x="30" y="32">Economy</text><text class="er-ds-art-chip-value" x="88" y="32">6.50</text><circle class="er-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="er-ds-art-legend" x="40" y="156">Runs conceded per over</text></svg></span>
       <div class="info">
         <div class="title-row">
-          <h2>Economy rate calculator</h2>
+          <h2><a class="card-link" href="Cricket%20Economy%20Rate%20Calculator.html" target="_blank" rel="noopener">Economy rate calculator</a></h2>
         </div>
         <p class="desc">Calculate bowling economy rate from runs conceded and overs bowled. Essential for bowling&nbsp;analysis.</p>
-        <div class="tags"><span class="tag">Bowling stats</span><span class="tag">Runs per over</span><span class="tag">Performance</span></div>
       </div>
-      <a class="go" href="Cricket%20Economy%20Rate%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
     <!-- Quotient -->
-    <article class="card" data-category="league" data-url="Cricket%20Quotient%20Calculator.html" data-keywords="quotient tie breaker tiebreaker runs per wicket">
-      <span class="icon" aria-hidden="true"><i class="ic" data-ic="compare" data-s="24" aria-hidden="true"></i></span>
+    <article class="card" data-category="league" data-url="Cricket%20Quotient%20Calculator.html" data-keywords="quotient tie breaker tiebreaker runs per wicket tie-breaker runs/wkts league tables">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="quotient-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="quotient-ds-art-grid" d="M24 90H216M24 120H216"/><text class="quotient-ds-art-legend" x="216" y="60" text-anchor="end">Runs per wicket</text><rect class="quotient-ds-art-bar" x="60" y="76" width="48" height="60" rx="4"/><rect class="quotient-ds-art-bar-muted" x="132" y="88" width="48" height="48" rx="4"/><text class="quotient-ds-art-chip-value" x="84" y="70" text-anchor="middle">30</text><text class="quotient-ds-art-legend" x="156" y="82" text-anchor="middle">24</text><path class="quotient-ds-art-axis" d="M24 136H216"/><rect class="quotient-ds-art-chip" x="16" y="14" width="132" height="28" rx="14"/><text class="quotient-ds-art-chip-label" x="30" y="32">Quotient</text><text class="quotient-ds-art-chip-value" x="88" y="32">1.250</text><circle class="quotient-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="quotient-ds-art-legend" x="40" y="156">Your team</text><circle class="quotient-ds-art-dot-them" cx="120" cy="152" r="4"/><text class="quotient-ds-art-legend" x="130" y="156">Opposition</text></svg></span>
       <div class="info">
         <div class="title-row">
-          <h2>Quotient calculator</h2>
+          <h2><a class="card-link" href="Cricket%20Quotient%20Calculator.html" target="_blank" rel="noopener">Quotient calculator</a></h2>
         </div>
         <p class="desc">Classic league tiebreaker: (Runs/Wickets For) ÷ (Runs/Wickets Against). Higher quotient ranks&nbsp;above.</p>
-        <div class="tags"><span class="tag">Tie-breaker</span><span class="tag">Runs/Wkts</span><span class="tag">League tables</span></div>
       </div>
-      <a class="go" href="Cricket%20Quotient%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
     <!-- Follow-On -->
-    <article class="card" data-category="match" data-url="Cricket%20follow-on%20calculator.html" data-keywords="follow on followon test first class lead">
-      <span class="icon" aria-hidden="true"><i class="ic" data-ic="replace-batter" data-s="24" aria-hidden="true"></i></span>
+    <article class="card" data-category="match" data-url="Cricket%20follow-on%20calculator.html" data-keywords="follow on followon test first class lead red-ball lead rule test/fc">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="followon-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="followon-ds-art-grid" d="M24 60H216M24 120H216"/><rect class="followon-ds-art-fill-a" x="112" y="52" width="40" height="84" rx="4"/><rect class="followon-ds-art-fill-b" x="168" y="98" width="40" height="38" rx="4"/><path class="followon-ds-art-axis" d="M24 136H216"/><path class="followon-ds-art-mark" d="M24 94H216"/><text class="followon-ds-art-legend" x="24" y="88">Follow-on line</text><rect class="followon-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="followon-ds-art-chip-label" x="30" y="32">Lead</text><text class="followon-ds-art-chip-value" x="66" y="32">220</text><circle class="followon-ds-art-dot-a" cx="30" cy="152" r="4"/><text class="followon-ds-art-legend" x="40" y="156">Team A</text><circle class="followon-ds-art-dot-b" cx="104" cy="152" r="4"/><text class="followon-ds-art-legend" x="114" y="156">Team B</text></svg></span>
       <div class="info">
         <div class="title-row">
-          <h2>Follow-on calculator</h2>
+          <h2><a class="card-link" href="Cricket%20follow-on%20calculator.html" target="_blank" rel="noopener">Follow-on calculator</a></h2>
         </div>
         <p class="desc">Check whether Team 1 can enforce the follow-on based on match length and first-innings&nbsp;lead.</p>
-        <div class="tags"><span class="tag">Red-ball</span><span class="tag">Lead rule</span><span class="tag">Test/FC</span></div>
       </div>
-      <a class="go" href="Cricket%20follow-on%20calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
     <!-- Win Probability -->
-    <article class="card" data-category="match" data-url="Cricket%20Win%20Probability%20Calculator.html" data-keywords="win probability chance predictor odds percentage">
-      <span class="icon" aria-hidden="true"><i class="ic" data-ic="your-stats" data-s="24" aria-hidden="true"></i></span>
+    <article class="card" data-category="match" data-url="Cricket%20Win%20Probability%20Calculator.html" data-keywords="win probability chance predictor odds percentage live odds chase predictor match situation">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><defs><linearGradient id="winprob-ds-trend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="winprob-ds-art-stop-top"/><stop offset="1" class="winprob-ds-art-stop-bottom"/></linearGradient></defs><rect class="winprob-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="winprob-ds-art-grid" d="M24 60H216M24 120H216"/><path class="winprob-ds-art-axis" d="M24 136H216"/><path class="winprob-ds-art-area" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54 L216 136 L24 136 Z"/><path class="winprob-ds-art-line-even" d="M24 90H216"/><path class="winprob-ds-art-line-you" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54"/><circle class="winprob-ds-art-dot-you" cx="216" cy="54" r="4"/><rect class="winprob-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="winprob-ds-art-chip-label" x="30" y="32">Win</text><text class="winprob-ds-art-chip-value" x="60" y="32">62%</text><circle class="winprob-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="winprob-ds-art-legend" x="40" y="156">Chasing</text><circle class="winprob-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="winprob-ds-art-legend" x="114" y="156">50/50 mark</text></svg></span>
       <div class="info">
         <div class="title-row">
-          <h2>Win probability calculator</h2>
-          <span class="pill">Win %</span>
+          <h2><a class="card-link" href="Cricket%20Win%20Probability%20Calculator.html" target="_blank" rel="noopener">Win probability calculator</a></h2>
         </div>
         <p class="desc">Estimate each team's chance of winning from the live match situation: score, overs, wickets and&nbsp;target.</p>
-        <div class="tags"><span class="tag">Live odds</span><span class="tag">Chase predictor</span><span class="tag">Match situation</span></div>
       </div>
-      <a class="go" href="Cricket%20Win%20Probability%20Calculator.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
     <!-- Yo-Yo Test -->
-    <article class="card" data-category="fitness" data-url="yo-yo%20test.html" data-keywords="yoyo yo-yo test fitness beep shuttle vo2 max level">
-      <span class="icon" aria-hidden="true"><i class="ic" data-ic="distance" data-s="24" aria-hidden="true"></i></span>
+    <article class="card" data-category="fitness" data-url="yo-yo%20test.html" data-keywords="yoyo yo-yo test fitness beep shuttle vo2 max level fitness test level/shuttle vo2 max">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="ch-yoyo-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="ch-yoyo-ds-art-grid" d="M24 62H216"/><path class="ch-yoyo-ds-art-axis" d="M24 126H216"/><path class="ch-yoyo-ds-art-line-out" d="M92 92H186M178 86l8 6-8 6"/><path class="ch-yoyo-ds-art-line-back" d="M186 108H92"/><path class="ch-yoyo-ds-art-line-rest" d="M68 108H52"/><path class="ch-yoyo-ds-art-cone-rest" d="M34 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M74 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M194 126l6-16 6 16z"/><circle class="ch-yoyo-ds-art-dot" cx="140" cy="92" r="4"/><text class="ch-yoyo-ds-art-legend" x="140" y="80" text-anchor="middle">20 m</text><text class="ch-yoyo-ds-art-legend" x="60" y="98" text-anchor="middle">5 m</text><rect class="ch-yoyo-ds-art-chip" x="16" y="14" width="104" height="28" rx="14"/><text class="ch-yoyo-ds-art-chip-label" x="30" y="32">Level</text><text class="ch-yoyo-ds-art-chip-value" x="68" y="32">16.1</text><circle class="ch-yoyo-ds-art-dot" cx="30" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="40" y="152">Shuttle</text><circle class="ch-yoyo-ds-art-dot-rest" cx="104" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="114" y="152">Recovery jog</text></svg></span>
       <div class="info">
         <div class="title-row">
-          <h2>Yo-Yo test calculator</h2>
-          <span class="pill">Fitness</span>
+          <h2><a class="card-link" href="yo-yo%20test.html" target="_blank" rel="noopener">Yo-Yo test calculator</a></h2>
         </div>
         <p class="desc">Convert your Yo-Yo test level and shuttle into total distance covered and estimated VO2 max. Track your fitness&nbsp;score.</p>
-        <div class="tags"><span class="tag">Fitness test</span><span class="tag">Level/Shuttle</span><span class="tag">VO2 max</span></div>
       </div>
-      <a class="go" href="yo-yo%20test.html" target="_blank" rel="noopener">Calculate<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></a>
     </article>
 
     <p id="ch-calc-empty" class="empty" hidden="">No calculators match. Try another search or choose&nbsp;All.</p>
@@ -1553,7 +1704,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     }
 
     grid.addEventListener('click', function (e) {
-      if (e.target.closest('.go')) return;
+      if (e.target.closest('a')) return; // the name is a real link and opens itself
       open(e.target.closest('.card'));
     });
 
@@ -1701,6 +1852,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   @media (max-width: 599px) { .ch-review-theme { width: 48px; padding: 0; justify-content: center; }
     .ch-review-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   @media (prefers-reduced-motion: reduce) { .ch-review-theme { transition: none; } }
+  /* Blog sidebar "Register now" button: the DS primary teal, the same as the tools' main buttons (review, 9 Dec 2026).
+     Preview only: on the live blog this button takes the theme's accent colour, a WordPress setting for the developers. */
+  .sidebar .gb-button, #right-sidebar .gb-button { background-color: #18958F !important; }
+  .sidebar .gb-button:hover, .sidebar .gb-button:focus, #right-sidebar .gb-button:hover, #right-sidebar .gb-button:focus { background-color: #157975 !important; }
 </style>
 <button type="button" class="ch-review-theme" aria-label="Switch to dark theme">
   <svg class="ch-review-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85z"/></svg>

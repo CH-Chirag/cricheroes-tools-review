@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- DESIGN PREVIEW, built 2026-12-08 from the live page https://blog.cricheroes.com/follow-on-calculator/.
+<!-- DESIGN PREVIEW, built 2026-12-09 from the live page https://blog.cricheroes.com/follow-on-calculator/.
      Header, sidebar and footer are the live WordPress output, unchanged. Only .entry-content
      holds the new design. WordPress scripts are removed; theme CSS and images load from the live site. -->
 
@@ -626,9 +626,9 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     margin-right: 0 !important;
   }
   .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
-  /* Tool posts: the article padding is the page margin, DS 2.0 grid 40 / 24 / 16 (as on the approved
+  /* Tool posts: the article padding is the page margin, 32 / 24 / 16 (32 on desktop is Chirag's decision, 9 Dec 2026; the DS 2.0 grid says 40; as on the approved
      Net run rate page), so every tool's hero sits the same distance from the header and the edges. */
-  .inside-article:has(> .entry-content > [id]) { padding: 40px !important; }
+  .inside-article:has(> .entry-content > [id]) { padding: 32px !important; }
   @media (max-width: 1199px) { .inside-article:has(> .entry-content > [id]) { padding: 24px !important; } }
   @media (max-width: 599px) { .inside-article:has(> .entry-content > [id]) { padding: 16px !important; } }
   /* Space under the blog header. The theme clears the header with 105px on #primary; this sets the rest
@@ -793,6 +793,16 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
 :is(#followon-tool-wrapper, #followon-content) { text-wrap: pretty; }
 :is(#followon-tool-wrapper, #followon-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
 
+/* Article lists · the same on every tool page (review, 9 Dec 2026): bullets and numbers sit inside the text
+   column, 24px in from its edge, 12px between items. !important because the blog theme and Elementor force
+   their own list padding (27px on posts, 0 on Elementor pages, which pushed the bullets outside the column). */
+:is(#followon-tool-wrapper, #followon-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) { margin-left: 0 !important; padding: 0 0 0 var(--sp-24) !important; list-style-position: outside !important; display: flex !important; flex-direction: column !important; gap: var(--sp-12) !important; }
+:is(#followon-tool-wrapper, #followon-content) ul[class$="-faq-list"] { margin-left: 0 !important; padding-left: var(--sp-24) !important; list-style: disc outside !important; }
+:is(#followon-tool-wrapper, #followon-content) [class$="-prose"] ul:not(:where(#chnNudge *)) { list-style-type: disc !important; }
+:is(#followon-tool-wrapper, #followon-content) [class$="-prose"] ol:not(:where(#chnNudge *)) { list-style-type: decimal !important; }
+:is(#followon-tool-wrapper, #followon-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) > li { display: list-item !important; margin: 0 !important; padding-left: 0 !important; }
+:is(#followon-tool-wrapper, #followon-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) > li::marker { color: var(--label-grey-medium); }
+
 /* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
    net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
    the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
@@ -846,7 +856,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
         overflow: hidden;
         max-width: var(--container-standard);
         margin: var(--sp-24) auto 0;
-        padding: var(--sp-40) var(--sp-32);
+        padding: var(--sp-32);
         border: 1px solid var(--hero-border, var(--fill-grey-low));
         border-radius: var(--radius-lg);
         display: flex;
@@ -2596,6 +2606,10 @@ If you are a tournament <br>organiser, you can manage</br> your entire tournamen
   @media (max-width: 599px) { .ch-review-theme { width: 48px; padding: 0; justify-content: center; }
     .ch-review-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   @media (prefers-reduced-motion: reduce) { .ch-review-theme { transition: none; } }
+  /* Blog sidebar "Register now" button: the DS primary teal, the same as the tools' main buttons (review, 9 Dec 2026).
+     Preview only: on the live blog this button takes the theme's accent colour, a WordPress setting for the developers. */
+  .sidebar .gb-button, #right-sidebar .gb-button { background-color: #18958F !important; }
+  .sidebar .gb-button:hover, .sidebar .gb-button:focus, #right-sidebar .gb-button:hover, #right-sidebar .gb-button:focus { background-color: #157975 !important; }
 </style>
 <button type="button" class="ch-review-theme" aria-label="Switch to dark theme">
   <svg class="ch-review-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85z"/></svg>

@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- DESIGN PREVIEW, built 2026-12-08 from the live page https://blog.cricheroes.com/cricket-schedule-maker/.
+<!-- DESIGN PREVIEW, built 2026-12-09 from the live page https://blog.cricheroes.com/cricket-schedule-maker/.
      Header, sidebar and footer are the live WordPress output, unchanged. Only the Elementor widget that holds #root
      holds the new design. WordPress scripts are removed; theme CSS and images load from the live site. -->
 
@@ -854,7 +854,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   #root main{ max-width: none !important; margin: 0 !important; background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; }
 
   /* Hero: the tool's own header restyled as the bordered white card with the parabola */
-  #root header.text-white{ position: relative !important; isolation: isolate !important; overflow: hidden !important; background: var(--hero-bg, var(--bg-primary)) !important; border: 1px solid var(--hero-border, var(--fill-grey-low)) !important; border-radius: var(--radius-lg) !important; padding: var(--sp-40) var(--sp-32) !important; display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: var(--sp-24) !important; color: var(--label-grey-high) !important; text-align: left !important; }
+  #root header.text-white{ position: relative !important; isolation: isolate !important; overflow: hidden !important; background: var(--hero-bg, var(--bg-primary)) !important; border: 1px solid var(--hero-border, var(--fill-grey-low)) !important; border-radius: var(--radius-lg) !important; padding: var(--sp-32) !important; display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: var(--sp-24) !important; color: var(--label-grey-high) !important; text-align: left !important; }
   #root header.text-white .ch-sm-hero-text{ flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-8); }
   #root .ch-sm-hero-art{ flex-shrink: 0; width: 240px; height: auto; display: block; font-family: var(--font-primary); }
   #root .ch-sm-art-card{ fill: var(--bg-primary); stroke: var(--fill-grey-low); }
@@ -2567,6 +2567,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
   @media (max-width: 599px) { .ch-review-theme { width: 48px; padding: 0; justify-content: center; }
     .ch-review-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   @media (prefers-reduced-motion: reduce) { .ch-review-theme { transition: none; } }
+  /* Blog sidebar "Register now" button: the DS primary teal, the same as the tools' main buttons (review, 9 Dec 2026).
+     Preview only: on the live blog this button takes the theme's accent colour, a WordPress setting for the developers. */
+  .sidebar .gb-button, #right-sidebar .gb-button { background-color: #18958F !important; }
+  .sidebar .gb-button:hover, .sidebar .gb-button:focus, #right-sidebar .gb-button:hover, #right-sidebar .gb-button:focus { background-color: #157975 !important; }
 </style>
 <button type="button" class="ch-review-theme" aria-label="Switch to dark theme">
   <svg class="ch-review-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85z"/></svg>
