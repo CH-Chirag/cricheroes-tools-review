@@ -1085,6 +1085,49 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
 #ch-tool-toolslist .ch-toolslist-card-cta .ic { width: 16px; height: 16px; transition: transform 0.15s ease; }
 #ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-card-cta .ic { transform: translateX(var(--sp-4)); }
 
+/* Cricket calculators card (review, 9 Dec 2026 · option D): full width on top, the other six tools three by three below.
+   White card like the others; the drawing sits on a grey panel that runs to the card edge. On narrow screens the
+   panel sits across the top of the card instead of on the right. */
+#ch-tool-toolslist .ch-toolslist-card-feature { grid-column: 1 / -1; }
+#ch-tool-toolslist .ch-toolslist-feature-art {
+  order: -1;
+  display: flex; align-items: center; justify-content: center;
+  margin: calc(-1 * var(--sp-20)) calc(-1 * var(--sp-20)) var(--sp-16);
+  padding: var(--sp-12) var(--sp-16);
+  background-color: var(--fill-grey-muted);
+  pointer-events: none;
+}
+#ch-tool-toolslist .ch-toolslist-feature-art > svg { display: block; width: 100%; max-width: 328px; height: auto; overflow: visible; font-family: var(--font-primary); }
+#ch-tool-toolslist .ch-toolslist-feature-art .t { fill: var(--label-secondary-high); }
+#ch-tool-toolslist .ch-toolslist-feature-art .ts { stroke: var(--label-secondary-high); fill: none; }
+#ch-tool-toolslist .ch-toolslist-feature-art .tl { fill: var(--fill-secondary-low); }
+#ch-tool-toolslist .ch-toolslist-feature-art .gl { fill: var(--fill-grey-high); }
+#ch-tool-toolslist .ch-toolslist-feature-art .w { fill: var(--bg-primary); }
+#ch-tool-toolslist .ch-toolslist-feature-art .seam { fill: none; stroke: var(--label-static-white); stroke-width: 1.25; stroke-linecap: round; }
+#ch-tool-toolslist .ch-toolslist-feature-art .lift-lg { filter: drop-shadow(0 6px 12px rgb(var(--rgb-black) / 0.10)); }
+#ch-tool-toolslist .ch-toolslist-feature-art .lift-sm { filter: drop-shadow(0 2px 6px rgb(var(--rgb-black) / 0.08)); }
+#ch-tool-toolslist .ch-toolslist-feature-art text { font-weight: 500; }
+#ch-tool-toolslist .ch-toolslist-feature-art text.m { fill: var(--label-grey-medium); }
+#ch-tool-toolslist .ch-toolslist-feature-art text.tt { fill: var(--label-secondary-high); font-weight: 700; }
+#ch-tool-toolslist .ch-toolslist-feature-art text.eq { fill: var(--label-static-white); font-weight: 700; }
+#ch-tool-toolslist .ch-toolslist-feature-art .s9 { font-size: 9px; }
+#ch-tool-toolslist .ch-toolslist-feature-art .s95 { font-size: 9.5px; }
+#ch-tool-toolslist .ch-toolslist-feature-art .s14 { font-size: 14px; }
+#ch-tool-toolslist .ch-toolslist-feature-art .s17 { font-size: 17px; }
+@media (min-width: 768px) {
+  #ch-tool-toolslist .ch-toolslist-card-feature {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-32);
+    align-content: center; align-items: center; padding: var(--sp-24);
+  }
+  #ch-tool-toolslist .ch-toolslist-card-feature > * { grid-column: 1; }
+  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-card-title { font-size: var(--ch-font-title-lg); }
+  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-card-desc { font-size: var(--ch-font-body-lg); max-width: 560px; flex-grow: 0; }
+  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-feature-art {
+    order: 0; grid-column: 2; grid-row: 1 / span 3; align-self: stretch; width: 360px;
+    margin: calc(-1 * var(--sp-24)) calc(-1 * var(--sp-24)) calc(-1 * var(--sp-24)) 0;
+  }
+}
+
 @media (max-width: 1199px) {
   #ch-tool-toolslist { width: calc(100% - (2 * var(--sp-24))); }
 }
@@ -1137,7 +1180,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <div class="ch-toolslist-grid">
 
     <!-- Cricket calculators -->
-    <a href="Cricket%20Calculators.html" class="ch-toolslist-card ch-btn-toolslist-cricket-calculators">
+    <a href="Cricket%20Calculators.html" class="ch-toolslist-card ch-toolslist-card-feature ch-btn-toolslist-cricket-calculators">
       <div class="ch-toolslist-card-top">
         <div class="ch-toolslist-icon ch-toolslist-icon-teal">
           <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
@@ -1150,6 +1193,27 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         Explore calculators
         <i class="ic" data-ic="right-arrow" data-s="16"></i>
       </span>
+      <!-- Drawing (review, 9 Dec 2026, option D top card 1 · drawing a). Decorative: hidden from screen readers. -->
+      <div class="ch-toolslist-feature-art" aria-hidden="true">
+        <svg viewBox="0 -6 328 180" role="presentation" focusable="false">
+          <!-- bat (DS icon library: bat, Stroke) top left, ball top right, the ball's flight over the calculator -->
+          <path class="ts" d="M52 14 Q168 -12 284 16" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1 5"/>
+          <svg x="14" y="4" width="34" height="34" viewBox="16.36 1300.76 19.26 19.26"><path class="t" d="M23.6293 1317.21C22.7675 1318.07 21.3704 1318.07 20.5086 1317.21L19.1951 1315.9C18.3184 1315.02 18.3358 1313.59 19.2335 1312.74L25.1614 1307.09C25.5718 1306.7 26.1167 1306.48 26.6834 1306.48L27.1818 1306.48C27.7671 1306.48 28.3291 1306.72 28.7429 1307.13L29.2469 1307.63C29.6606 1308.05 29.8933 1308.61 29.8934 1309.19L29.8934 1310.03C29.8933 1310.62 29.6607 1311.18 29.2469 1311.59L23.6293 1317.21ZM28.6897 1309.19C28.6896 1308.93 28.5838 1308.67 28.3958 1308.48L27.8918 1307.98C27.7037 1307.79 27.4479 1307.69 27.1818 1307.69L26.6834 1307.69C26.4258 1307.69 26.1779 1307.79 25.9914 1307.96L20.0635 1313.61C19.6555 1314 19.6478 1314.65 20.0462 1315.04L21.3597 1316.36C21.7514 1316.75 22.3865 1316.75 22.7782 1316.36L28.3958 1310.74C28.5838 1310.55 28.6896 1310.3 28.6897 1310.03L28.6897 1309.19Z"/><path class="t" d="M28.0635 1307.46C28.2985 1307.23 28.6795 1307.23 28.9146 1307.46C29.1496 1307.7 29.1496 1308.08 28.9146 1308.31L26.1058 1311.12C25.8708 1311.36 25.4898 1311.36 25.2547 1311.12C25.0197 1310.89 25.0197 1310.51 25.2547 1310.27L28.0635 1307.46Z"/><path class="t" d="M28.9201 1308.1L32.1669 1304.86C32.3456 1304.68 32.3456 1304.39 32.1669 1304.21C31.9882 1304.03 31.6984 1304.03 31.5196 1304.21L28.2727 1307.46L27.4216 1306.61L30.6685 1303.36C31.3174 1302.71 32.3692 1302.71 33.018 1303.36C33.6668 1304.01 33.6669 1305.06 33.018 1305.71L29.7712 1308.95L28.9201 1308.1Z"/><path class="t" d="M29.2271 1305.34L30.0782 1304.49L31.8839 1306.3L31.0328 1307.15L29.2271 1305.34Z"/></svg>
+          <circle class="t" cx="298" cy="22" r="9"/><path class="seam" d="M293 15.5q4 6.5 0 13M303 15.5q-4 6.5 0 13"/>
+          <!-- calculator -->
+          <g class="lift-lg"><rect class="w" x="110" y="12" width="108" height="144" rx="14"/></g>
+          <rect class="tl" x="120" y="22" width="88" height="38" rx="8"/><text class="m s9" x="128" y="36">Net run rate</text><text class="tt s17" x="200" y="53" text-anchor="end">+0.69</text>
+          <rect class="gl" x="120" y="68" width="19" height="17" rx="5"/><text class="m s9" x="129.5" y="80" text-anchor="middle">7</text><rect class="gl" x="143" y="68" width="19" height="17" rx="5"/><text class="m s9" x="152.5" y="80" text-anchor="middle">8</text><rect class="gl" x="166" y="68" width="19" height="17" rx="5"/><text class="m s9" x="175.5" y="80" text-anchor="middle">9</text><rect class="tl" x="189" y="68" width="19" height="17" rx="5"/><text class="tt s9" x="198.5" y="80" text-anchor="middle">÷</text>
+          <rect class="gl" x="120" y="89" width="19" height="17" rx="5"/><text class="m s9" x="129.5" y="101" text-anchor="middle">4</text><rect class="gl" x="143" y="89" width="19" height="17" rx="5"/><text class="m s9" x="152.5" y="101" text-anchor="middle">5</text><rect class="gl" x="166" y="89" width="19" height="17" rx="5"/><text class="m s9" x="175.5" y="101" text-anchor="middle">6</text><rect class="tl" x="189" y="89" width="19" height="17" rx="5"/><text class="tt s9" x="198.5" y="101" text-anchor="middle">×</text>
+          <rect class="gl" x="120" y="110" width="19" height="17" rx="5"/><text class="m s9" x="129.5" y="122" text-anchor="middle">1</text><rect class="gl" x="143" y="110" width="19" height="17" rx="5"/><text class="m s9" x="152.5" y="122" text-anchor="middle">2</text><rect class="gl" x="166" y="110" width="19" height="17" rx="5"/><text class="m s9" x="175.5" y="122" text-anchor="middle">3</text><rect class="tl" x="189" y="110" width="19" height="17" rx="5"/><text class="tt s9" x="198.5" y="122" text-anchor="middle">−</text>
+          <rect class="gl" x="120" y="131" width="19" height="17" rx="5"/><text class="m s9" x="129.5" y="143" text-anchor="middle">0</text><rect class="gl" x="143" y="131" width="19" height="17" rx="5"/><text class="m s9" x="152.5" y="143" text-anchor="middle">.</text><rect class="tl" x="166" y="131" width="19" height="17" rx="5"/><text class="tt s9" x="175.5" y="143" text-anchor="middle">+</text><rect class="t" x="189" y="131" width="19" height="17" rx="5"/><text class="eq s9" x="198.5" y="143" text-anchor="middle">=</text>
+          <!-- results, two each side at the same heights -->
+          <g class="lift-sm"><rect class="w" x="12" y="46" width="86" height="42" rx="10"/></g><text class="m s95" x="24" y="63">Strike rate</text><text class="tt s14" x="24" y="79">150.0</text>
+          <g class="lift-sm"><rect class="w" x="12" y="100" width="86" height="42" rx="10"/></g><text class="m s95" x="24" y="117">Economy</text><text class="tt s14" x="24" y="133">6.50</text>
+          <g class="lift-sm"><rect class="w" x="230" y="46" width="86" height="42" rx="10"/></g><text class="m s95" x="242" y="63">Required rate</text><text class="tt s14" x="242" y="79">8.40</text>
+          <g class="lift-sm"><rect class="w" x="230" y="100" width="86" height="42" rx="10"/></g><text class="m s95" x="242" y="117">Win chance</text><text class="tt s14" x="242" y="133">62%</text>
+        </svg>
+      </div>
     </a>
 
     <!-- Online toss -->
