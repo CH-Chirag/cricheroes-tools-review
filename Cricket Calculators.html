@@ -649,7 +649,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
 <title>Cricket Calculators - CricHeroes</title>
 <meta name="description" content="Free cricket calculators by CricHeroes: NRR, DLS, strike rate, required run rate, economy rate, quotient, follow-on, win probability and Yo-Yo test.">
@@ -1404,8 +1404,8 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
     font-family: var(--font-primary);
     font-size: var(--ch-font-title-sm);
     font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
+    line-height: 1.5rem; /* DS title-small emphasized: 18 px on a 24 px line, no tracking (review, 9 Dec 2026) */
+    letter-spacing: 0;
     text-transform: none;
     color: var(--label-grey-high);
     overflow-wrap: break-word;
@@ -1417,7 +1417,8 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
     font-family: var(--font-primary);
     font-size: var(--ch-font-body-sm);
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.25rem; /* DS body-small: 14 px on a 20 px line (review, 9 Dec 2026) */
+    letter-spacing: 0;
     color: var(--label-grey-medium);
   }
 

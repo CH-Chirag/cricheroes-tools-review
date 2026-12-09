@@ -7663,6 +7663,28 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
 </script>
 
+<style>
+/* Written content, the same on every tool page (review, 9 Dec 2026: bullets, numbers, headings and descriptions must
+   match across pages). DS 2.0 body text: 16 px on a 24 px line, used for paragraphs and list items alike.
+   Lists: 24 px indent, 12 px between items, grey bullets and numbers at normal weight.
+   Spacing: 20 px between blocks and under a heading, 24 px above a sub-heading (h3), 32 px above a section heading (h2). */
+/* Yo-Yo guide keeps its A/B/C cards; only its text and numbered steps follow the shared rules. Card subtitles
+   (under each card name) and the worked-example note stay small on purpose. */
+#ch-yoyo .ch-yoyo-guide-intro,
+#ch-yoyo .ch-yoyo-guide p.ch-yoyo-note:not(.ch-yoyo-opt-head *) { font-size: var(--ch-font-body-md) !important; line-height: 24px !important; color: var(--label-grey-high) !important; }
+#ch-yoyo .ch-yoyo-guide .ch-yoyo-opt-steps { padding: 0 0 0 var(--sp-24) !important; list-style: decimal outside !important; display: flex !important; flex-direction: column !important; gap: var(--sp-12) !important; }
+#ch-yoyo .ch-yoyo-guide .ch-yoyo-opt-steps > li { display: list-item !important; margin: 0 !important; padding: 0 !important; font-size: var(--ch-font-body-md) !important; line-height: 24px !important; color: var(--label-grey-high) !important; }
+#ch-yoyo .ch-yoyo-guide .ch-yoyo-opt-steps > li::marker { color: var(--label-grey-medium); font-weight: 400; }
+#ch-yoyo .ch-yoyo-guide h3 { line-height: 26px !important; }
+</style>
+
+<style>
+/* FAQ answer lists line up with the answer text (review, 9 Dec 2026): numbers start where the answer text starts,
+   item text at the usual 24 px indent, numbers grey at normal weight, same line height as the answer. */
+#ch-yoyo details .ch-yoyo-faq-steps > li { padding-left: 0 !important; line-height: 1.65 !important; }
+#ch-yoyo details .ch-yoyo-faq-steps > li::marker { color: var(--label-grey-medium); font-weight: 400; }
+</style>
+
 <!-- ===== End of new design ===== -->
 </div>
 				</div>

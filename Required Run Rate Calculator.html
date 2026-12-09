@@ -673,7 +673,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Required Run Rate Calculator</title>
     <!-- <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet"> -->
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <style>
       /* =========================================================
          CH Web Design System tokens (scoped to the tool and its
@@ -2334,6 +2334,50 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             calculateBtn.disabled = false;
         }
     </script>
+
+<style>
+/* Written content, the same on every tool page (review, 9 Dec 2026: bullets, numbers, headings and descriptions must
+   match across pages). DS 2.0 body text: 16 px on a 24 px line, used for paragraphs and list items alike.
+   Lists: 24 px indent, 12 px between items, grey bullets and numbers at normal weight.
+   Spacing: 20 px between blocks; heading spacing below. */
+#rrr-content .rrr-prose { font-size: var(--ch-font-body-md) !important; line-height: 24px !important; }
+#rrr-content .rrr-prose > p,
+#rrr-content .rrr-prose > :is(ul, ol) > li { font-size: var(--ch-font-body-md) !important; line-height: 24px !important; color: var(--label-grey-high); }
+#rrr-content .rrr-prose > :is(ul, ol) { margin: 0 !important; padding: 0 0 0 var(--sp-24) !important; display: flex !important; flex-direction: column !important; gap: var(--sp-12) !important; }
+#rrr-content .rrr-prose > ul { list-style: disc outside !important; }
+#rrr-content .rrr-prose > ol { list-style: decimal outside !important; }
+#rrr-content .rrr-prose > :is(ul, ol) > li { display: list-item !important; margin: 0 !important; padding: 0 !important; }
+#rrr-content .rrr-prose > :is(ul, ol) > li::marker { color: var(--label-grey-medium); font-weight: 400; }
+/* Headings sit closer to their own text and further from the section above (review, 9 Dec 2026).
+   The blocks are 20 px apart, so these margins add to or take from that gap: 48 px above a section heading and
+   12 px below it; 32 px above a sub-heading and 8 px below it; 16 px between a section heading and a sub-heading. */
+#rrr-content .rrr-prose > h2 { margin-top: calc(var(--sp-48) - var(--sp-20)) !important; }
+/* DS heading line heights (review, 9 Dec 2026): title-large 24 px on 30 px, title-medium 20 px on 28 px */
+#rrr-content .rrr-prose > h2 { line-height: 1.875rem !important; } /* DS title-large line height */
+#rrr-content .rrr-prose > h3 { line-height: 1.75rem !important; }
+#rrr-content .rrr-prose > h2:first-child { margin-top: 0 !important; }
+#rrr-content .rrr-prose > h2 + * { margin-top: calc(var(--sp-12) - var(--sp-20)) !important; }
+#rrr-content .rrr-prose > h3 { margin-top: calc(var(--sp-32) - var(--sp-20)) !important; }
+#rrr-content .rrr-prose > h3 + * { margin-top: calc(var(--sp-8) - var(--sp-20)) !important; }
+#rrr-content .rrr-prose > h2 + h3 { margin-top: calc(var(--sp-16) - var(--sp-20)) !important; }
+/* The FAQ heading follows the same rule: 48 px above it (the FAQ block sits 32 px below the article) and
+   12 px between it and the questions (the FAQ block spaces its parts 16 px apart). */
+#rrr-content #rrr-faq-title { margin-top: calc(var(--sp-48) - var(--sp-32)) !important; }
+#rrr-content #rrr-faq-title { line-height: 1.875rem !important; } /* DS title-large: 24 px on 30 px */
+#rrr-content #rrr-faq-title + * { margin-top: calc(var(--sp-12) - var(--sp-16)) !important; }
+@media (max-width: 599px) { #rrr-content #rrr-faq-title { margin-top: calc(var(--sp-48) - var(--sp-24)) !important; } } /* the FAQ block sits 24 px below the article on phones */
+</style>
+
+<style>
+/* FAQ answer lists line up with the answer text (review, 9 Dec 2026): bullets start where the answer text starts,
+   with the usual 24 px indent for the item text, and items use the answer's own size, line height and colour. */
+#rrr-content .rrr-faq details > ul.rrr-faq-list { margin: 0 !important; padding: 0 var(--sp-24) var(--sp-20) calc(var(--sp-24) + var(--sp-24)) !important; display: flex !important; flex-direction: column !important; gap: var(--sp-8) !important; list-style: disc outside !important; }
+#rrr-content .rrr-faq details > ul.rrr-faq-list > li { display: list-item !important; margin: 0 !important; padding: 0 !important; font-size: var(--ch-font-body-sm) !important; line-height: 1.7 !important; color: var(--label-grey-medium) !important; }
+#rrr-content .rrr-faq details > ul.rrr-faq-list > li::marker { color: var(--label-grey-medium); }
+@media (max-width: 599px) {
+  #rrr-content .rrr-faq details > ul.rrr-faq-list { padding: 0 var(--sp-16) var(--sp-16) calc(var(--sp-16) + var(--sp-24)) !important; }
+}
+</style>
 
 <!-- ===== End of new design ===== -->
 </div>

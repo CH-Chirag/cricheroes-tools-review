@@ -1036,8 +1036,8 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   font-family: var(--font-primary);
   font-size: var(--ch-font-title-sm);
   font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
+  letter-spacing: 0;
+  line-height: 1.5rem; /* DS title-small emphasized: 18 px on a 24 px line (review, 9 Dec 2026) */
   text-transform: none;
   color: var(--label-grey-high);
   margin: 0 0 var(--sp-8);
@@ -1051,7 +1051,8 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   font-family: var(--font-primary);
   font-size: var(--ch-font-body-sm);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.25rem; /* DS body-small: 14 px on a 20 px line (review, 9 Dec 2026) */
+  letter-spacing: 0;
   color: var(--label-grey-medium);
   margin: 0 0 var(--sp-16);
   padding: 0;
@@ -1120,8 +1121,8 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     align-content: center; align-items: center; padding: var(--sp-24);
   }
   #ch-tool-toolslist .ch-toolslist-card-feature > * { grid-column: 1; }
-  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-card-title { font-size: var(--ch-font-title-lg); }
-  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-card-desc { font-size: var(--ch-font-body-lg); max-width: 560px; flex-grow: 0; }
+  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-card-title { font-size: var(--ch-font-title-lg); line-height: 1.875rem; } /* DS title-large: 24 px on a 30 px line */
+  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-card-desc { max-width: 560px; text-wrap: balance; flex-grow: 0; } /* same DS body-small as every other card description; balanced so the last line is not two words (review, 9 Dec 2026) */
   #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-feature-art {
     order: 0; grid-column: 2; grid-row: 1 / span 3; align-self: stretch; width: 360px;
     margin: calc(-1 * var(--sp-24)) calc(-1 * var(--sp-24)) calc(-1 * var(--sp-24)) 0;
@@ -1188,7 +1189,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         </div>
         <h2 class="ch-toolslist-card-title">Cricket calculators</h2>
       </div>
-      <p class="ch-toolslist-card-desc">Run rate, required rate, strike rate, and more — every cricket calculator you need in one&nbsp;hub.</p>
+      <p class="ch-toolslist-card-desc">Run rate, required rate, strike rate, and more&nbsp;— every cricket calculator you need in one&nbsp;hub.</p>
       <span class="ch-toolslist-card-cta">
         Explore calculators
         <i class="ic" data-ic="right-arrow" data-s="16"></i>

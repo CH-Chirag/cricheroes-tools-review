@@ -2145,6 +2145,33 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     }
 </script>
 
+<style>
+/* Written content, the same on every tool page (review, 9 Dec 2026: bullets, numbers, headings and descriptions must
+   match across pages). DS 2.0 body text: 16 px on a 24 px line, used for paragraphs and list items alike.
+   Lists: 24 px indent, 12 px between items, grey bullets and numbers at normal weight.
+   Spacing: 20 px between blocks; heading spacing below. */
+#quotient-content .quotient-prose { font-size: var(--ch-font-body-md) !important; line-height: 24px !important; }
+#quotient-content .quotient-prose > p,
+#quotient-content .quotient-prose > :is(ul, ol) > li { font-size: var(--ch-font-body-md) !important; line-height: 24px !important; color: var(--label-grey-high); }
+#quotient-content .quotient-prose > :is(ul, ol) { margin: 0 !important; padding: 0 0 0 var(--sp-24) !important; display: flex !important; flex-direction: column !important; gap: var(--sp-12) !important; }
+#quotient-content .quotient-prose > ul { list-style: disc outside !important; }
+#quotient-content .quotient-prose > ol { list-style: decimal outside !important; }
+#quotient-content .quotient-prose > :is(ul, ol) > li { display: list-item !important; margin: 0 !important; padding: 0 !important; }
+#quotient-content .quotient-prose > :is(ul, ol) > li::marker { color: var(--label-grey-medium); font-weight: 400; }
+/* Headings sit closer to their own text and further from the section above (review, 9 Dec 2026).
+   The blocks are 20 px apart, so these margins add to or take from that gap: 48 px above a section heading and
+   12 px below it; 32 px above a sub-heading and 8 px below it; 16 px between a section heading and a sub-heading. */
+#quotient-content .quotient-prose > h2 { margin-top: calc(var(--sp-48) - var(--sp-20)) !important; }
+/* DS heading line heights (review, 9 Dec 2026): title-large 24 px on 30 px, title-medium 20 px on 28 px */
+#quotient-content .quotient-prose > h2 { line-height: 1.875rem !important; } /* DS title-large line height */
+#quotient-content .quotient-prose > h3 { line-height: 1.75rem !important; }
+#quotient-content .quotient-prose > h2:first-child { margin-top: 0 !important; }
+#quotient-content .quotient-prose > h2 + * { margin-top: calc(var(--sp-12) - var(--sp-20)) !important; }
+#quotient-content .quotient-prose > h3 { margin-top: calc(var(--sp-32) - var(--sp-20)) !important; }
+#quotient-content .quotient-prose > h3 + * { margin-top: calc(var(--sp-8) - var(--sp-20)) !important; }
+#quotient-content .quotient-prose > h2 + h3 { margin-top: calc(var(--sp-16) - var(--sp-20)) !important; }
+</style>
+
 <!-- ===== End of new design ===== -->
 </div>
 
