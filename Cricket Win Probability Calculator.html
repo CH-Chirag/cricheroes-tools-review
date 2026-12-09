@@ -1756,7 +1756,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   <!-- Header -->
   <div class="ch-hdr">
     <div class="ch-hdr-inner">
-      <h1 class="ch-hdr-title">Win probability calculator</h1>
+      <h1 class="ch-hdr-title">Win probability&nbsp;calculator</h1>
       <div class="ch-hdr-rule"></div>
       <p class="ch-hdr-sub">Probability calculator for live matches. Get real-time win percentage for both&nbsp;teams.</p>
     </div>
@@ -2366,6 +2366,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #winprob-content #winprob-faq-title { line-height: 1.875rem !important; } /* DS title-large: 24 px on 30 px */
 #winprob-content #winprob-faq-title + * { margin-top: calc(var(--sp-12) - var(--sp-16)) !important; }
 @media (max-width: 599px) { #winprob-content #winprob-faq-title { margin-top: calc(var(--sp-48) - var(--sp-24)) !important; } } /* the FAQ block sits 24 px below the article on phones */
+@media (max-width: 374px) { #ch-tool-winprob .ch-hdr-title:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
 </style>
 
 <!-- ===== End of new design ===== -->

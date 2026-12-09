@@ -7683,6 +7683,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
    item text at the usual 24 px indent, numbers grey at normal weight, same line height as the answer. */
 #ch-yoyo details .ch-yoyo-faq-steps > li { padding-left: 0 !important; line-height: 1.65 !important; }
 #ch-yoyo details .ch-yoyo-faq-steps > li::marker { color: var(--label-grey-medium); font-weight: 400; }
+@media (max-width: 374px) { #ch-yoyo h1:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
 </style>
 
 <!-- ===== End of new design ===== -->

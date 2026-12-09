@@ -2397,6 +2397,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #followon-content .followon-prose > h3 { margin-top: calc(var(--sp-32) - var(--sp-20)) !important; }
 #followon-content .followon-prose > h3 + * { margin-top: calc(var(--sp-8) - var(--sp-20)) !important; }
 #followon-content .followon-prose > h2 + h3 { margin-top: calc(var(--sp-16) - var(--sp-20)) !important; }
+@media (max-width: 374px) { #followon-tool-wrapper h1:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
 </style>
 
 <!-- ===== End of new design ===== -->
