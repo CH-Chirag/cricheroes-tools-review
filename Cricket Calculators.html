@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- DESIGN PREVIEW, built 2026-12-09 from the live page https://blog.cricheroes.com/cricket-calculators/.
+<!-- DESIGN PREVIEW, built 2026-12-10 from the live page https://blog.cricheroes.com/cricket-calculators/.
      Header, sidebar and footer are the live WordPress output, unchanged. Only #content
      holds the new design. WordPress scripts are removed; theme CSS and images load from the live site. -->
 
@@ -1179,12 +1179,16 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: calc(-1 * var(--sp-20)) calc(-1 * var(--sp-20)) var(--sp-16);
+    /* Review, 10 Dec 2026: the drawing came first and overpowered the name. The name and description now lead,
+       and the drawing follows at the foot of the card, smaller, so the eye lands on the name first. */
+    order: 2;
+    margin: auto calc(-1 * var(--sp-20)) calc(-1 * var(--sp-20));
     padding: var(--sp-8) var(--sp-12);
     background-color: var(--fill-grey-muted);
     pointer-events: none;
   }
-  #ch-tool-calculators .card-art svg { display: block; width: 100%; max-width: 360px; height: auto; font-family: var(--font-primary); }
+  #ch-tool-calculators .card > .info { order: 1; margin-bottom: var(--sp-16); }
+  #ch-tool-calculators .card-art svg { display: block; width: 100%; max-width: 280px; height: auto; font-family: var(--font-primary); }
   #ch-tool-calculators .card-art svg [class$="-art-card"] { fill: none; stroke: none; }
   /* Net Run Rate Calculator.html */
   #ch-tool-calculators .card-art .nrr-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }

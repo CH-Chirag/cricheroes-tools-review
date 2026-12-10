@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- DESIGN PREVIEW, built 2026-12-09 from the live page https://blog.cricheroes.com/cricket-schedule-maker/.
+<!-- DESIGN PREVIEW, built 2026-12-10 from the live page https://blog.cricheroes.com/cricket-schedule-maker/.
      Header, sidebar and footer are the live WordPress output, unchanged. Only the Elementor widget that holds #root
      holds the new design. WordPress scripts are removed; theme CSS and images load from the live site. -->
 
@@ -796,6 +796,15 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
      palette exists yet). Static tokens (--label-static-white-*, --btn-label-primary-prominent,
      --toast-bg, --time-ampm-bg-selected, --hero-orb-bg, --focus-ring-on-fill) keep
      their light values on purpose. The PDF export (jsPDF RGB arrays) stays light. */
+
+/* Hero on tablets (review, 10 Dec 2026). The title sat beside the drawing even when its column was only 160 to 200 px wide
+   (600 px screens, and 770 to 1000 px once the blog sidebar shows), so titles ran to three or four lines and long
+   words broke in the middle. Now the text keeps at least 340 px; when there is no room for that beside the 240 px
+   drawing, the drawing drops below the text, as it does on phones. */
+@media (min-width: 600px) {
+  :is(header, div):has(> svg[viewBox="0 0 240 168"]) { flex-wrap: wrap !important; }
+  :is(header, div):has(> svg[viewBox="0 0 240 168"]) > :not(svg) { flex: 1 1 340px !important; }
+}
 
 /* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
    Paragraphs and list items also carry a non-breaking space between their last two words, for browsers

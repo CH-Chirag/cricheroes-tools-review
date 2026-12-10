@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- DESIGN PREVIEW, built 2026-12-09 from the live page https://blog.cricheroes.com/yo-yo-test-calculator/.
+<!-- DESIGN PREVIEW, built 2026-12-10 from the live page https://blog.cricheroes.com/yo-yo-test-calculator/.
      Header, sidebar and footer are the live WordPress output, unchanged. Only the Elementor widget that holds #ch-yoyo
      holds the new design. WordPress scripts are removed; theme CSS and images load from the live site. -->
 
@@ -703,6 +703,18 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
    Static tokens (--label-static-white-high, --btn-label-primary-prominent,
    --toast-bg, --card-field, --card-pitch, --card-award) keep their light values
    on purpose; the share-card canvas is a downloadable image and stays light. */
+
+/* Hero on tablets (review, 10 Dec 2026). The title sat beside the drawing even when its column was only 160 to 200 px wide
+   (600 px screens, and 770 to 1000 px once the blog sidebar shows), so titles ran to three or four lines and long
+   words broke in the middle. Now the text keeps at least 340 px; when there is no room for that beside the 240 px
+   drawing, the drawing drops below the text, as it does on phones. */
+@media (min-width: 600px) {
+  :is(header, div):has(> svg[viewBox="0 0 240 168"]) { flex-wrap: wrap !important; }
+  :is(header, div):has(> svg[viewBox="0 0 240 168"]) > :not(svg) { flex: 1 1 340px !important; }
+}
+
+/* "Yo-Yo" stays on one line in headings (it broke after the hyphen on phones) */
+.ch-yoyo-nb { white-space: nowrap; }
 
 /* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
    Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
@@ -1909,7 +1921,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
   <header class="ch-yoyo-head ch-yoyo-hero-v8">
   <div class="ch-yoyo-ds-hero-text">
-  <h1>Yo-Yo test calculator</h1>
+  <h1><span class="ch-yoyo-nb">Yo-Yo</span> test calculator</h1>
   <p>Run your test, understand your score and track your cricket&nbsp;fitness.</p>
   </div>
   <svg class="ch-yoyo-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a 20 metre shuttle between two cones, run out and back, with a 5 metre recovery zone behind the start line">
@@ -2353,7 +2365,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
   <!-- ============================ HOW TO USE ============================ -->
   <section class="ch-yoyo-guide" aria-labelledby="ch-yoyo-guide-heading">
-    <h2 id="ch-yoyo-guide-heading">How to use the Yo-Yo test calculator</h2>
+    <h2 id="ch-yoyo-guide-heading">How to use the <span class="ch-yoyo-nb">Yo-Yo</span> test calculator</h2>
     <p class="ch-yoyo-guide-intro">There are three ways in, depending on whether the test has already been run. Every route ends with the same thing: a level and shuttle score, the running distance behind it, and a fitness&nbsp;rating.</p>
 
     <div class="ch-yoyo-opts">
@@ -2424,7 +2436,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     </div>
 
-    <h3 class="ch-yoyo-table-h">Yo-Yo IR1 score to distance chart</h3>
+    <h3 class="ch-yoyo-table-h"><span class="ch-yoyo-nb">Yo-Yo</span> IR1 score to distance chart</h3>
     <p class="ch-yoyo-note">Common scores, with the men's rating band for each. The scheduled shuttle number × 40 m gives the score distance for any score not&nbsp;listed.</p>
     <div class="ch-yoyo-table-wrap" role="region" aria-label="Yo-Yo IR1 score to distance chart" tabindex="0">
       <table id="ch-yoyo-chart-table">
@@ -2449,7 +2461,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     </div>
     <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">Ratings are the men's IR1 normative bands; the women's bands are lower and the tool switches between them. 16.1 and 17.1 are widely reported reference scores in adult men's cricket, not pass marks, and boards revise&nbsp;them.</p>
 
-    <h3 class="ch-yoyo-table-h">What is a good Yo-Yo test score for cricket players?</h3>
+    <h3 class="ch-yoyo-table-h">What is a good <span class="ch-yoyo-nb">Yo-Yo</span> test score for cricket players?</h3>
     <p class="ch-yoyo-note">A good score depends on the player's role, age, training history and level of competition. Cricket asks for repeated sprints, quick recovery between efforts and endurance across a long day, so the demands differ by role. The figures below are a common academy starting point, not published standards — agree the actual target with your&nbsp;coach.</p>
     <div class="ch-yoyo-roles">
       <article class="ch-yoyo-role">
@@ -2484,7 +2496,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </div>
     </aside>
 
-    <h3 class="ch-yoyo-table-h">Is my Yo-Yo score good for cricket?</h3>
+    <h3 class="ch-yoyo-table-h">Is my <span class="ch-yoyo-nb">Yo-Yo</span> score good for cricket?</h3>
     <p class="ch-yoyo-note">There is no single answer, because standards vary by team, country, age group and which protocol was run. What follows is where a score sits against the figures boards have actually been reported as using — not a grading&nbsp;scale.</p>
     <div class="ch-yoyo-table-wrap" role="region" aria-label="Where a score sits against reported cricket marks" tabindex="0">
       <table>
@@ -2503,10 +2515,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     </div>
     <p class="ch-yoyo-note" style="margin-top:var(--sp-12)">These are selection reference points for senior men's international cricket, publicly reported and revised from time to time. They are not pass marks for club or academy cricket, they do not apply to juniors or to women's cricket, and they say nothing about whether a player is selectable. Confirm the current figure with your own board or association, and set a personal target with your&nbsp;coach.</p>
 
-    <h3 class="ch-yoyo-table-h">How long does the Yo-Yo test take?</h3>
+    <h3 class="ch-yoyo-table-h">How long does the <span class="ch-yoyo-nb">Yo-Yo</span> test take?</h3>
     <p class="ch-yoyo-note">Between about 10 and 20 minutes for most players, including the count-in but not the warm-up. It is self-limiting: a fitter player runs longer, because the test only ends when they can no longer keep pace. A player finishing around 17.1 will be running for roughly 14 minutes. Allow 30 to 40 minutes per player in total once warm-up, briefing and cool-down are&nbsp;included.</p>
 
-    <h3 class="ch-yoyo-table-h">Yo-Yo test rules for cricket</h3>
+    <h3 class="ch-yoyo-table-h"><span class="ch-yoyo-nb">Yo-Yo</span> test rules for cricket</h3>
     <dl class="ch-yoyo-rules">
       <div><dt>Score distance</dt><dd>20 m out and 20 m back, so 40 m per&nbsp;shuttle</dd></div>
       <div><dt>Recovery distance</dt><dd>5 m out and back, behind the start&nbsp;line</dd></div>
@@ -2516,7 +2528,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div><dt>Ending the test</dt><dd>Two missed lines: the first is a warning, the second ends&nbsp;it</dd></div>
     </dl>
 
-    <h3 class="ch-yoyo-table-h">Why cricket teams use the Yo-Yo test</h3>
+    <h3 class="ch-yoyo-table-h">Why cricket teams use the <span class="ch-yoyo-nb">Yo-Yo</span> test</h3>
     <div class="ch-yoyo-benefits">
       <article><h4>It measures match fitness</h4><p>It shows how well a player recovers between repeated high-intensity efforts, which is what a bowling spell or a long fielding session actually&nbsp;is.</p></article>
       <article><h4>It tracks improvement</h4><p>The same test under the same conditions gives a number you can compare, so a pre-season block can be judged rather than guessed&nbsp;at.</p></article>
@@ -2524,7 +2536,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <article><h4>It exposes gaps</h4><p>A score that drops off late, or plateaus across a season, points at endurance work that needs&nbsp;doing.</p></article>
     </div>
 
-    <h3 class="ch-yoyo-table-h">How to improve your Yo-Yo test score</h3>
+    <h3 class="ch-yoyo-table-h">How to improve your <span class="ch-yoyo-nb">Yo-Yo</span> test score</h3>
     <p class="ch-yoyo-note">General training directions, not a prescription. Build the actual programme with a qualified strength and conditioning coach, especially for juniors or anyone returning from&nbsp;injury.</p>
     <div class="ch-yoyo-train">
       <article><h4>Interval running</h4><p>Repeated hard efforts with short recovery, which is the exact demand the test measures. A common starting structure is 30 seconds hard, 30 seconds easy, repeated 10 to 15 times, built up&nbsp;gradually.</p></article>
