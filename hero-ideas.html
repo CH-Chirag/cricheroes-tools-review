@@ -20,7 +20,7 @@
     --fill-grey-muted: rgb(var(--rgb-grey) / 0.08); --fill-grey-low: rgb(var(--rgb-grey) / 0.12); --fill-grey-high: rgb(var(--rgb-grey) / 0.2);
     --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08); --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
     --fill-secondary-prominent: #18958F; --brand-secondary-60: #157975; --brand-secondary-80: #103C3A;
-    --chart-grey: #8E8E93;
+    --chart-grey: #8E8E93; --brand-secondary-tint: #E1FFFE; --brand-primary: #E21C28;
     --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 999px;
     --elevation-2: 0 1px 2px rgb(var(--rgb-black) / 0.06), 0 1px 3px rgb(var(--rgb-black) / 0.08);
     --elevation-3: 0 4px 12px rgb(var(--rgb-black) / 0.1);
@@ -120,12 +120,67 @@
     .h2s-art { height: 250px; } .h2s-art .flow-1 { width: 300px; height: 200px; } .h2s-art .flow-2 { left: 60px; }
     .h2s-art .t1 { left: 8px; width: 180px; } .h2s-art .t2 { width: 128px; right: 0; } .h2s-art .t3 { left: 32px; }
   }
+
+  /* ===== Idea 3 · curved photo ===== */
+  .h3p { position: relative; display: flex; align-items: stretch; min-height: 280px; border-radius: var(--radius-lg); overflow: hidden; background: var(--brand-secondary-tint); }
+  .h3p-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: var(--sp-40); }
+  .h3p-text h3 { font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.01em; color: var(--brand-secondary-80); }
+  .h3p-text p { margin-top: var(--sp-8); max-width: 460px; font-size: 18px; line-height: 28px; color: var(--label-grey-medium); }
+  .h3p-btn { align-self: flex-start; margin-top: var(--sp-24); display: inline-flex; align-items: center; height: 48px; padding: 0 var(--sp-20); border-radius: var(--radius-sm); background: var(--fill-secondary-prominent); color: var(--label-static-white); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0.01em; text-decoration: none; transition: background-color 0.15s ease; }
+  .h3p-btn:hover { background: var(--brand-secondary-60); } .h3p-btn:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
+  /* the photo is cut by a curve, as in the Playbook's curved photo crops; a teal ellipse sits behind its edge */
+  .h3p-photo { position: relative; flex: 0 0 44%; min-height: 240px; }
+  .h3p-photo::before { content: ""; position: absolute; inset: -20% -10% -20% -6%; border-radius: 50% 0 0 50% / 50% 0 0 50%; background: var(--fill-secondary-prominent); }
+  .h3p-photo span { position: absolute; inset: -20% -10% -20% 3%; border-radius: 50% 0 0 50% / 50% 0 0 50%; background: linear-gradient(140deg, var(--brand-secondary-60), var(--brand-secondary-80)); display: flex; align-items: center; justify-content: center; padding-right: 10%; color: var(--label-static-white); font-size: 14px; line-height: 20px; font-weight: 500; }
+
+  /* ===== Idea 4 · tool first ===== */
+  .h4t { padding: var(--sp-8) 0; }
+  .h4t-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-24); flex-wrap: wrap; }
+  .h4t-head h3 { font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.01em; }
+  .h4t-head p { flex: 0 1 420px; font-size: 16px; line-height: 24px; color: var(--label-grey-medium); }
+  .h4t-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-16); margin-top: var(--sp-24); }
+  .h4t-go { display: flex; flex-direction: column; gap: var(--sp-12); min-height: 136px; padding: var(--sp-20); border-radius: var(--radius-md); background: var(--bg-primary); box-shadow: var(--elevation-2); color: var(--label-grey-high); text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .h4t-go:hover { transform: translateY(-2px); box-shadow: var(--elevation-3); } .h4t-go:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
+  .h4t-go .ico { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--fill-secondary-low); color: var(--label-secondary-high); }
+  .h4t-go .ico svg { width: 24px; height: 24px; display: block; }
+  .h4t-go b { font-size: 18px; line-height: 24px; font-weight: 700; margin-top: auto; }
+  .h4t-go small { font-size: 14px; line-height: 20px; color: var(--label-grey-medium); margin-top: calc(-1 * var(--sp-8)); }
+  .h4t-go.is-main { background: linear-gradient(120deg, var(--fill-secondary-prominent), var(--brand-secondary-80)); color: var(--label-static-white); }
+  .h4t-go.is-main .ico { background: rgb(var(--rgb-white) / 0.16); color: var(--label-static-white); }
+  .h4t-go.is-main small { color: var(--label-static-white-medium); }
+
+  /* ===== Idea 5 · ball flight ===== */
+  .h5a { position: relative; padding: var(--sp-48) var(--sp-24) var(--sp-40); border-radius: var(--radius-lg); background: var(--bg-primary); box-shadow: var(--elevation-2); text-align: center; overflow: hidden; }
+  .h5a-arc { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  .h5a-arc .path { fill: none; stroke: var(--fill-secondary-prominent); stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; opacity: 0.6; }
+  .h5a-arc .soft { fill: var(--fill-secondary-muted); }
+  .h5a .h5a-ball { position: absolute; left: 96.15%; top: 28.67%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: var(--radius-full); background: var(--brand-primary); }
+  .h5a-arc .start { fill: var(--fill-secondary-prominent); }
+  .h5a > :not(svg):not(.h5a-ball) { position: relative; }
+  .h5a .h2s-eyebrow { display: inline-block; }
+  .h5a h3 { margin-top: var(--sp-8); font-size: 48px; line-height: 56px; font-weight: 700; letter-spacing: -0.015em; }
+  .h5a p { margin: var(--sp-12) auto 0; max-width: 560px; font-size: 18px; line-height: 28px; color: var(--label-grey-medium); }
+  .h5a .search { margin: var(--sp-24) auto 0; max-width: 480px; text-align: left; }
+  .h5a .h2s-chips { justify-content: center; }
+
+  @media (max-width: 839px) {
+    .h3p { flex-direction: column; } .h3p-text { flex: none; padding: var(--sp-32) var(--sp-24); } .h3p-text h3 { font-size: 32px; line-height: 40px; }
+    .h3p-photo { flex: none; height: 200px; min-height: 0; } .h3p-photo::before { inset: -8% -20% -40% -20%; border-radius: 50% 50% 0 0 / 60% 60% 0 0; } .h3p-photo span { inset: 6% -20% -40% -20%; border-radius: 50% 50% 0 0 / 60% 60% 0 0; }
+    .h4t-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .h4t-head h3 { font-size: 32px; line-height: 40px; }
+    .h5a h3 { font-size: 40px; line-height: 48px; }
+  }
+  @media (max-width: 599px) {
+    .h3p-text { padding: var(--sp-24) var(--sp-16); } .h3p-text h3 { font-size: 28px; line-height: 36px; } .h3p-text p { font-size: 16px; line-height: 24px; } .h3p-photo { height: 160px; }
+    .h4t-head h3 { font-size: 28px; line-height: 36px; } .h4t-row { gap: var(--sp-12); } .h4t-go { padding: var(--sp-16); min-height: 128px; } .h4t-go b { font-size: 16px; }
+    .h5a { padding: var(--sp-32) var(--sp-16); } .h5a h3 { font-size: 32px; line-height: 40px; } .h5a p { font-size: 16px; line-height: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .h4t-go, .h3p-btn { transition: none; } .h4t-go:hover { transform: none; } }
 </style>
 </head>
 <body>
 <main class="doc">
-  <h1>Two more hero ideas for the listing pages</h1>
-  <p>Neither runs edge to edge. Each is shown on the Tools listing and on Cricket calculators, with the first cards under it. The numbers in the small tiles are the same sample figures the calculator drawings already&nbsp;use.</p>
+  <h1>Five hero ideas for the listing pages</h1>
+  <p>None runs edge to edge. Each is shown on the Tools listing and on Cricket calculators, with the first cards under it. The numbers in the small tiles are the same sample figures the calculator drawings already&nbsp;use.</p>
 
   <!-- ================= Idea 1 ================= -->
   <section class="idea">
@@ -226,6 +281,160 @@
           <div class="tile t2"><small>Required rate</small><strong>8.40</strong></div>
           <div class="tile t3"><small>Economy</small><strong>6.50</strong></div>
         </div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Net run rate calculator</b><span>Calculate team Net Run Rate using runs and&nbsp;overs.</span></div>
+        <div class="card"><b>DLS calculator</b><span>Compute a revised target for rain-affected&nbsp;matches.</span></div>
+        <div class="card"><b>Batting strike rate calculator</b><span>Find strike rate instantly from runs and&nbsp;balls.</span></div>
+      </div>
+    </div></div>
+  </section>
+
+
+  <!-- ================= Idea 3 ================= -->
+  <section class="idea">
+    <div class="idea-key">Idea 3</div>
+    <h2>Curved photo</h2>
+    <p class="idea-note">A light teal card inside the page width, with a cricket photo cut by a curve on the right, the way the brand book crops photos. It brings a real player into the page without a full-width band. The dark teal shape marks where the photo goes; we need a good CricHeroes match photo for&nbsp;it.</p>
+
+    <div class="frame-label">Tools listing</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h3p">
+        <div class="h3p-text">
+          <h3>Cricket tools and calculators</h3>
+          <p>Everything you need to plan, play, and run your cricket game — all in one&nbsp;place.</p>
+          <a class="h3p-btn" href="#">Explore calculators</a>
+        </div>
+        <div class="h3p-photo" aria-hidden="true"><span>Cricket photo goes here</span></div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Cricket calculators</b><span>Run rate, required rate, strike rate, and&nbsp;more.</span></div>
+        <div class="card"><b>Online toss</b><span>Flip a virtual coin to decide bat or&nbsp;bowl.</span></div>
+        <div class="card"><b>Cricket team generator</b><span>Split players into fair, random, or balanced&nbsp;teams.</span></div>
+      </div>
+    </div></div>
+
+    <div class="frame-label">Cricket calculators</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h3p">
+        <div class="h3p-text">
+          <h3>Cricket calculators</h3>
+          <p>Work out NRR, DLS, strike rate, required run rate and more. Free cricket calculators by CricHeroes, all in one&nbsp;place.</p>
+        </div>
+        <div class="h3p-photo" aria-hidden="true"><span>Cricket photo goes here</span></div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Net run rate calculator</b><span>Calculate team Net Run Rate using runs and&nbsp;overs.</span></div>
+        <div class="card"><b>DLS calculator</b><span>Compute a revised target for rain-affected&nbsp;matches.</span></div>
+        <div class="card"><b>Batting strike rate calculator</b><span>Find strike rate instantly from runs and&nbsp;balls.</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ================= Idea 4 ================= -->
+  <section class="idea">
+    <div class="idea-key">Idea 4</div>
+    <h2>Tool first</h2>
+    <p class="idea-note">No banner. A short heading, then the most used tools as four large tiles, so the hero does a job instead of decorating. The first tile carries the teal and is the one we want people to open. Which four go here is your call; these are a first&nbsp;pick.</p>
+
+    <div class="frame-label">Tools listing</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h4t">
+        <div class="h4t-head">
+          <h3>Cricket tools and calculators</h3>
+          <p>Everything you need to plan, play, and run your cricket game — all in one&nbsp;place.</p>
+        </div>
+        <div class="h4t-row">
+          <a class="h4t-go is-main" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></span><b>Calculators</b><small>NRR, DLS, strike rate and&nbsp;more</small></a>
+          <a class="h4t-go" href="#"><span class="ico"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="1435.68 1050.48 19.26 19.26" fill="none"><path d="M1451.94 1058.91C1451.94 1058.26 1451.4 1057.52 1450.15 1056.89C1448.95 1056.29 1447.24 1055.9 1445.32 1055.9C1443.4 1055.9 1441.69 1056.29 1440.48 1056.89C1439.24 1057.52 1438.7 1058.26 1438.7 1058.91C1438.7 1059.56 1439.24 1060.3 1440.48 1060.92C1441.69 1061.53 1443.4 1061.92 1445.32 1061.92C1447.24 1061.92 1448.95 1061.53 1450.15 1060.92C1451.4 1060.3 1451.94 1059.56 1451.94 1058.91ZM1453.14 1058.91C1453.14 1060.26 1452.06 1061.32 1450.69 1062C1449.29 1062.7 1447.38 1063.12 1445.32 1063.12C1443.25 1063.12 1441.35 1062.7 1439.94 1062C1438.57 1061.32 1437.49 1060.26 1437.49 1058.91C1437.49 1057.56 1438.57 1056.5 1439.94 1055.82C1441.35 1055.11 1443.25 1054.7 1445.32 1054.7C1447.38 1054.7 1449.29 1055.11 1450.69 1055.82C1452.06 1056.5 1453.14 1057.56 1453.14 1058.91Z" fill="currentColor" />
+<path d="M1445.32 1052.29C1447.24 1052.29 1449.01 1052.65 1450.38 1053.26C1450.68 1053.4 1450.82 1053.75 1450.68 1054.06C1450.55 1054.36 1450.19 1054.49 1449.89 1054.36C1448.7 1053.83 1447.1 1053.49 1445.32 1053.49C1443.54 1053.49 1441.94 1053.83 1440.75 1054.36C1440.44 1054.49 1440.09 1054.36 1439.95 1054.06C1439.82 1053.75 1439.95 1053.4 1440.26 1053.26C1441.62 1052.65 1443.4 1052.29 1445.32 1052.29Z" fill="currentColor" />
+<path d="M1445.32 1067.94C1447.24 1067.94 1449.01 1067.58 1450.38 1066.97C1450.68 1066.83 1450.82 1066.47 1450.68 1066.17C1450.55 1065.87 1450.19 1065.73 1449.89 1065.87C1448.7 1066.4 1447.1 1066.73 1445.32 1066.73C1443.54 1066.73 1441.94 1066.4 1440.75 1065.87C1440.44 1065.73 1440.09 1065.87 1439.95 1066.17C1439.82 1066.47 1439.95 1066.83 1440.26 1066.97C1441.62 1067.58 1443.4 1067.94 1445.32 1067.94Z" fill="currentColor" />
+<path d="M1437.49 1060.92V1058.91C1437.49 1058.58 1437.76 1058.31 1438.09 1058.31C1438.43 1058.31 1438.7 1058.58 1438.7 1058.91V1060.92C1438.7 1061.56 1439.24 1062.31 1440.48 1062.93C1441.69 1063.53 1443.4 1063.92 1445.32 1063.92C1447.24 1063.92 1448.95 1063.53 1450.15 1062.93C1451.4 1062.31 1451.94 1061.56 1451.94 1060.92V1058.91C1451.94 1058.58 1452.21 1058.31 1452.54 1058.31C1452.87 1058.31 1453.14 1058.58 1453.14 1058.91V1060.92C1453.14 1062.26 1452.06 1063.32 1450.69 1064.01C1449.29 1064.71 1447.38 1065.13 1445.32 1065.13C1443.25 1065.13 1441.35 1064.71 1439.94 1064.01C1438.57 1063.32 1437.49 1062.26 1437.49 1060.92Z" fill="currentColor" />
+<path d="M1439.9 1063.32V1061.72C1439.9 1061.39 1440.17 1061.12 1440.5 1061.12C1440.83 1061.12 1441.1 1061.39 1441.1 1061.72V1063.32C1441.1 1063.66 1440.83 1063.92 1440.5 1063.92C1440.17 1063.92 1439.9 1063.66 1439.9 1063.32Z" fill="currentColor" />
+<path d="M1450.73 1063.32V1061.72C1450.73 1061.39 1450.46 1061.12 1450.13 1061.12C1449.8 1061.12 1449.53 1061.39 1449.53 1061.72V1063.32C1449.53 1063.66 1449.8 1063.92 1450.13 1063.92C1450.46 1063.92 1450.73 1063.66 1450.73 1063.32Z" fill="currentColor" />
+<path d="M1442.31 1064.13V1062.52C1442.31 1062.19 1442.58 1061.92 1442.91 1061.92C1443.24 1061.92 1443.51 1062.19 1443.51 1062.52V1064.13C1443.51 1064.46 1443.24 1064.73 1442.91 1064.73C1442.58 1064.73 1442.31 1064.46 1442.31 1064.13Z" fill="currentColor" />
+<path d="M1448.33 1064.13V1062.52C1448.33 1062.19 1448.06 1061.92 1447.72 1061.92C1447.39 1061.92 1447.12 1062.19 1447.12 1062.52V1064.13C1447.12 1064.46 1447.39 1064.73 1447.72 1064.73C1448.06 1064.73 1448.33 1064.46 1448.33 1064.13Z" fill="currentColor" />
+<path d="M1444.71 1064.13V1062.52C1444.71 1062.19 1444.98 1061.92 1445.32 1061.92C1445.65 1061.92 1445.92 1062.19 1445.92 1062.52V1064.13C1445.92 1064.46 1445.65 1064.73 1445.32 1064.73C1444.98 1064.73 1444.71 1064.46 1444.71 1064.13Z" fill="currentColor" />
+</svg></span><b>Online toss</b><small>Bat or bowl in one&nbsp;tap</small></a>
+          <a class="h4t-go" href="#"><span class="ico"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="2145.10 2329.07 19.26 19.26" fill="none"><g>
+<path d="M2156.54 2333.89C2156.54 2332.9 2155.73 2332.09 2154.73 2332.09C2153.74 2332.09 2152.93 2332.9 2152.93 2333.89C2152.93 2334.89 2153.74 2335.7 2154.73 2335.7C2155.73 2335.7 2156.54 2334.89 2156.54 2333.89ZM2157.74 2333.89C2157.74 2335.56 2156.4 2336.9 2154.73 2336.9C2153.07 2336.9 2151.72 2335.56 2151.72 2333.89C2151.72 2332.23 2153.07 2330.88 2154.73 2330.88C2156.4 2330.88 2157.74 2332.23 2157.74 2333.89Z" fill="currentColor" />
+<path d="M2161.35 2335.5C2161.35 2334.94 2160.91 2334.5 2160.35 2334.5C2159.8 2334.5 2159.35 2334.94 2159.35 2335.5C2159.35 2336.05 2159.8 2336.5 2160.35 2336.5C2160.91 2336.5 2161.35 2336.05 2161.35 2335.5ZM2162.56 2335.5C2162.56 2336.72 2161.57 2337.71 2160.35 2337.71C2159.13 2337.71 2158.14 2336.72 2158.14 2335.5C2158.14 2334.28 2159.13 2333.29 2160.35 2333.29C2161.57 2333.29 2162.56 2334.28 2162.56 2335.5Z" fill="currentColor" />
+<path d="M2148.11 2335.5C2148.11 2334.94 2148.56 2334.5 2149.12 2334.5C2149.67 2334.5 2150.12 2334.94 2150.12 2335.5C2150.12 2336.05 2149.67 2336.5 2149.12 2336.5C2148.56 2336.5 2148.11 2336.05 2148.11 2335.5ZM2146.91 2335.5C2146.91 2336.72 2147.9 2337.71 2149.12 2337.71C2150.33 2337.71 2151.32 2336.72 2151.32 2335.5C2151.32 2334.28 2150.33 2333.29 2149.12 2333.29C2147.9 2333.29 2146.91 2334.28 2146.91 2335.5Z" fill="currentColor" />
+<path d="M2157.34 2339.51C2157.34 2338.96 2156.89 2338.51 2156.34 2338.51H2153.13C2152.57 2338.51 2152.13 2338.96 2152.13 2339.51V2345.33H2157.34V2339.51ZM2158.55 2345.93C2158.55 2346.26 2158.28 2346.53 2157.94 2346.53H2151.52C2151.19 2346.53 2150.92 2346.26 2150.92 2345.93V2339.51C2150.92 2338.29 2151.91 2337.3 2153.13 2337.3H2156.34C2157.56 2337.3 2158.55 2338.29 2158.55 2339.51V2345.93Z" fill="currentColor" />
+<path d="M2162.16 2341.12C2162.16 2340.56 2161.71 2340.11 2161.15 2340.11H2158.55V2345.33H2162.16V2341.12ZM2163.36 2345.93C2163.36 2346.26 2163.09 2346.53 2162.76 2346.53H2157.94C2157.61 2346.53 2157.34 2346.26 2157.34 2345.93V2339.51C2157.34 2339.18 2157.61 2338.91 2157.94 2338.91H2161.15C2162.37 2338.91 2163.36 2339.9 2163.36 2341.12V2345.93Z" fill="currentColor" />
+<path d="M2147.31 2341.12C2147.31 2340.56 2147.76 2340.11 2148.31 2340.11H2150.92V2345.33H2147.31V2341.12ZM2146.11 2345.93C2146.11 2346.26 2146.38 2346.53 2146.71 2346.53H2151.52C2151.86 2346.53 2152.13 2346.26 2152.13 2345.93V2339.51C2152.13 2339.18 2151.86 2338.91 2151.52 2338.91H2148.31C2147.09 2338.91 2146.11 2339.9 2146.11 2341.12V2345.93Z" fill="currentColor" />
+</g>
+</svg></span><b>Team generator</b><small>Fair sides in&nbsp;seconds</small></a>
+          <a class="h4t-go" href="#"><span class="ico"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="2620.19 1558.06 19.26 19.26" fill="none"><g>
+<path d="M2627.02 1571.43C2627.35 1571.43 2627.62 1571.7 2627.62 1572.03C2627.62 1572.36 2627.35 1572.63 2627.02 1572.63H2627.01C2626.68 1572.63 2626.41 1572.36 2626.41 1572.03C2626.41 1571.7 2626.68 1571.43 2627.01 1571.43H2627.02ZM2629.9 1571.43C2630.23 1571.43 2630.5 1571.7 2630.5 1572.03C2630.5 1572.36 2630.23 1572.63 2629.9 1572.63H2629.89C2629.56 1572.63 2629.29 1572.36 2629.29 1572.03C2629.29 1571.7 2629.56 1571.43 2629.89 1571.43H2629.9ZM2627.02 1568.54C2627.35 1568.54 2627.62 1568.81 2627.62 1569.14C2627.62 1569.48 2627.35 1569.75 2627.02 1569.75H2627.01C2626.68 1569.75 2626.41 1569.48 2626.41 1569.14C2626.41 1568.81 2626.68 1568.54 2627.01 1568.54H2627.02ZM2629.9 1568.54C2630.23 1568.54 2630.5 1568.81 2630.5 1569.14C2630.5 1569.48 2630.23 1569.75 2629.9 1569.75H2629.89C2629.56 1569.75 2629.29 1569.48 2629.29 1569.14C2629.29 1568.81 2629.56 1568.54 2629.89 1568.54H2629.9ZM2632.79 1568.54C2633.12 1568.54 2633.39 1568.81 2633.39 1569.14C2633.39 1569.48 2633.12 1569.75 2632.79 1569.75H2632.78C2632.45 1569.75 2632.18 1569.48 2632.18 1569.14C2632.18 1568.81 2632.45 1568.54 2632.78 1568.54H2632.79Z" fill="currentColor" />
+<path d="M2626.05 1563.37V1560.48C2626.05 1560.14 2626.32 1559.87 2626.65 1559.87C2626.98 1559.87 2627.25 1560.14 2627.25 1560.48V1563.37C2627.25 1563.7 2626.98 1563.97 2626.65 1563.97C2626.32 1563.97 2626.05 1563.7 2626.05 1563.37ZM2632.55 1563.37V1560.48C2632.55 1560.14 2632.82 1559.87 2633.15 1559.87C2633.48 1559.87 2633.75 1560.14 2633.75 1560.48V1563.37C2633.75 1563.7 2633.48 1563.97 2633.15 1563.97C2632.82 1563.97 2632.55 1563.7 2632.55 1563.37Z" fill="currentColor" />
+<path d="M2635.64 1564.49C2635.64 1563.49 2634.83 1562.68 2633.83 1562.68H2625.81C2624.81 1562.68 2624 1563.49 2624 1564.49V1572.51C2624 1573.51 2624.81 1574.32 2625.81 1574.32H2633.83C2634.83 1574.32 2635.64 1573.51 2635.64 1572.51V1564.49ZM2636.84 1572.51C2636.84 1574.18 2635.49 1575.52 2633.83 1575.52H2625.81C2624.14 1575.52 2622.8 1574.18 2622.8 1572.51V1564.49C2622.8 1562.83 2624.14 1561.48 2625.81 1561.48H2633.83C2635.49 1561.48 2636.84 1562.83 2636.84 1564.49V1572.51Z" fill="currentColor" />
+<path d="M2636.84 1565.65V1566.86H2622.8V1565.65H2636.84Z" fill="currentColor" />
+</g>
+</svg></span><b>Schedule maker</b><small>Fixtures for your&nbsp;tournament</small></a>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Cricket quiz</b><span>Test your cricket&nbsp;knowledge.</span></div>
+        <div class="card"><b>Tournament budget planner</b><span>Plan ground hire, kit, balls, umpires, and&nbsp;prizes.</span></div>
+        <div class="card"><b>Picker wheel</b><span>Spin to pick teams, batting order or&nbsp;opener.</span></div>
+      </div>
+    </div></div>
+
+    <div class="frame-label">Cricket calculators</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h4t">
+        <div class="h4t-head">
+          <h3>Cricket calculators</h3>
+          <p>Work out NRR, DLS, strike rate, required run rate and more. Free cricket calculators by CricHeroes, all in one&nbsp;place.</p>
+        </div>
+        <div class="h4t-row">
+          <a class="h4t-go is-main" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></span><b>Net run rate</b><small>For league tables and&nbsp;qualification</small></a>
+          <a class="h4t-go" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></span><b>DLS</b><small>Revised target after&nbsp;rain</small></a>
+          <a class="h4t-go" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></span><b>Strike rate</b><small>Runs per 100&nbsp;balls</small></a>
+          <a class="h4t-go" href="#"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></span><b>Required run rate</b><small>What the chase&nbsp;needs</small></a>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Economy rate calculator</b><span>Calculate bowling economy rate from runs and&nbsp;overs.</span></div>
+        <div class="card"><b>Quotient calculator</b><span>Classic league&nbsp;tiebreaker.</span></div>
+        <div class="card"><b>Follow-on calculator</b><span>Check whether the follow-on can be&nbsp;enforced.</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ================= Idea 5 ================= -->
+  <section class="idea">
+    <div class="idea-key">Idea 5</div>
+    <h2>Ball flight</h2>
+    <p class="idea-note">A calm white card with centred text. One dotted teal curve crosses it like a ball in flight and ends in a small red ball: the brand's parabola, drawn as a single line. The least colour of the five, and the closest to the white hero cards on the tool&nbsp;pages.</p>
+
+    <div class="frame-label">Tools listing</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h5a">
+        <svg class="h5a-arc" viewBox="0 0 1040 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse class="soft" cx="900" cy="-10" rx="260" ry="150"/><path class="path" d="M40 262 Q 520 -150 1000 86"/></svg>
+        <span class="h5a-ball" aria-hidden="true"></span>
+        <div class="h2s-eyebrow">Free cricket tools</div>
+        <h3>Cricket tools and calculators</h3>
+        <p>Everything you need to plan, play, and run your cricket game — all in one&nbsp;place.</p>
+        <div class="h2s-chips"><a class="chip" href="#">Calculators</a><a class="chip" href="#">Online toss</a><a class="chip" href="#">Team generator</a><a class="chip" href="#">Schedule maker</a></div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Cricket calculators</b><span>Run rate, required rate, strike rate, and&nbsp;more.</span></div>
+        <div class="card"><b>Online toss</b><span>Flip a virtual coin to decide bat or&nbsp;bowl.</span></div>
+        <div class="card"><b>Cricket team generator</b><span>Split players into fair, random, or balanced&nbsp;teams.</span></div>
+      </div>
+    </div></div>
+
+    <div class="frame-label">Cricket calculators</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h5a">
+        <svg class="h5a-arc" viewBox="0 0 1040 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse class="soft" cx="900" cy="-10" rx="260" ry="150"/><path class="path" d="M40 262 Q 520 -150 1000 86"/></svg>
+        <span class="h5a-ball" aria-hidden="true"></span>
+        <div class="h2s-eyebrow">Free cricket calculators</div>
+        <h3>Cricket calculators</h3>
+        <p>Work out NRR, DLS, strike rate, required run rate and more. Free cricket calculators by CricHeroes, all in one&nbsp;place.</p>
+        <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.75"/><path d="M13.5 13.5 17 17"/></svg><input type="search" placeholder="Search calculators" aria-label="Search calculators"></label>
       </div>
       <div class="cards">
         <div class="card"><b>Net run rate calculator</b><span>Calculate team Net Run Rate using runs and&nbsp;overs.</span></div>

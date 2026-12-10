@@ -657,6 +657,17 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   html:not(.ch-app) .elementor-widget-container:has(#cricheroes-picker-wheel) { margin-top: 0 !important; padding-top: 90px !important; }
   @media (max-width: 1024px) { html:not(.ch-app) .elementor-widget-container:has(#cricheroes-picker-wheel) { padding-top: 123px !important; } }
   @media (max-width: 768px) { html:not(.ch-app) .elementor-widget-container:has(#cricheroes-picker-wheel) { padding-top: 54px !important; } }
+  /* Phone shell (review, 10 Dec 2026): white from edge to edge with the theme side gap (16 px, 24 px from 600), the same as the tool pages that sit in the theme post card.
+     The page tokens are scoped to the tool, so the shell colour is set here as its own token: the DS --bg-primary value, light and dark. */
+  html:not(.ch-app) .elementor-section:has(#cricheroes-picker-wheel) { --ch-shell-bg: #FEFFFF; }
+  html:is([data-theme="dark"], .theme-dark):not(.ch-app) .elementor-section:has(#cricheroes-picker-wheel) { --ch-shell-bg: #0B0B0B; }
+  @media (max-width: 768px) {
+    html:not(.ch-app) .elementor-section:has(#cricheroes-picker-wheel) { background-color: var(--ch-shell-bg) !important; }
+    html:not(.ch-app) .elementor-widget-wrap:has(#cricheroes-picker-wheel) { padding-left: 0 !important; padding-right: 0 !important; }
+    html:not(.ch-app) .elementor-element:has(> .elementor-widget-container #cricheroes-picker-wheel) { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+    html:not(.ch-app) .elementor-widget-container #cricheroes-picker-wheel { width: auto !important; max-width: none !important; margin-left: var(--sp-24) !important; margin-right: var(--sp-24) !important; }
+  }
+  @media (max-width: 599px) { html:not(.ch-app) .elementor-widget-container #cricheroes-picker-wheel { margin-left: var(--sp-16) !important; margin-right: var(--sp-16) !important; } }
   .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
   .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
   .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }

@@ -1190,6 +1190,11 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   #ch-tool-calculators .card > .info { order: 1; margin-bottom: var(--sp-16); }
   #ch-tool-calculators .card-art svg { display: block; width: 100%; max-width: 280px; height: auto; font-family: var(--font-primary); }
   #ch-tool-calculators .card-art svg [class$="-art-card"] { fill: none; stroke: none; }
+  /* Phones (review, 10 Dec 2026): no drawings on the cards, so the list is short and all nine names fit in a few scrolls */
+  @media (max-width: 599px) {
+    #ch-tool-calculators .card-art { display: none; }
+    #ch-tool-calculators .card > .info { margin-bottom: 0; }
+  }
   /* Net Run Rate Calculator.html */
   #ch-tool-calculators .card-art .nrr-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
   #ch-tool-calculators .card-art .nrr-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
