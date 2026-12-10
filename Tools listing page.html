@@ -952,6 +952,62 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p { font-size: var(--ch-font-body-md); }
 }
 
+/* Hero · team decision, 10 Dec 2026: banner option 6 ("Night match") on the page colours, so it works in light and dark,
+   with a teal glow instead of red, and blended into the page: the banner runs from the surface colour down into the
+   page colour and the icon pattern fades out, so there is no edge above the cards.
+   This replaces the red website banner above (its rules stay for the layout; the colours here win). Fully on tokens. */
+#ch-tool-toolslist .ch-toolslist-header {
+  --tl-glow: 0.16; --tl-pat: 0.06; --tl-grad: 0.22; --tl-from: var(--bg-primary); --tl-page: var(--bg-secondary); /* --tl-page = the colour of the page under the banner */
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 280px; /* same height as the calculators banner */
+  color: var(--label-grey-high);
+  /* Gradient (review, 10 Dec 2026), top layer first: a fade into the page colour, a diagonal teal gradient, the surface */
+  background: linear-gradient(180deg, transparent 40%, var(--tl-page) 100%), linear-gradient(115deg, rgb(var(--rgb-secondary) / var(--tl-grad)) 0%, rgb(var(--rgb-secondary) / calc(var(--tl-grad) * 0.35)) 55%, rgb(var(--rgb-secondary) / calc(var(--tl-grad) * 0.1)) 100%), linear-gradient(180deg, var(--tl-from) 0%, var(--tl-page) 100%);
+}
+:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-header { --tl-glow: 0.4; --tl-pat: 0.1; --tl-grad: 0.4; --tl-from: var(--bg-secondary); --tl-page: var(--bg-primary); }
+#ch-tool-toolslist .ch-toolslist-header h1 { color: var(--label-grey-high); animation: tl-hero-in 0.5s ease both; }
+#ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p { color: var(--label-grey-medium); animation: tl-hero-in 0.5s ease 0.08s both; }
+/* The pattern: an outer box that fades it out towards the page, and an inner sheet of icons, tilted and
+   tall enough that the tilt leaves no empty corners at any screen width. */
+#ch-tool-toolslist .tl-hero-pat {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  color: var(--label-grey-high); opacity: var(--tl-pat); pointer-events: none;
+  -webkit-mask: linear-gradient(180deg, black 30%, transparent 96%); mask: linear-gradient(180deg, black 30%, transparent 96%);
+}
+#ch-tool-toolslist .tl-hero-pat-in {
+  position: absolute; inset: -200px -60px;
+  display: flex; flex-wrap: wrap; gap: 36px 56px; align-content: center; justify-content: center;
+  transform: rotate(-8deg);
+  animation: tl-hero-drift 14s ease-in-out infinite alternate;
+}
+#ch-tool-toolslist .tl-hero-pat .ic { width: 56px; height: 56px; }
+#ch-tool-toolslist .tl-hero-glow {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* wide and soft, with a long tail, so it reads as light and has no outline */
+  background: radial-gradient(75% 130% at 50% 45%, rgb(var(--rgb-secondary) / var(--tl-glow)) 0%, rgb(var(--rgb-secondary) / calc(var(--tl-glow) * 0.55)) 30%, rgb(var(--rgb-secondary) / calc(var(--tl-glow) * 0.2)) 60%, rgb(var(--rgb-secondary) / 0) 100%);
+  /* fades out before the bottom edge, so the banner ends exactly on the page colour */
+  -webkit-mask: linear-gradient(180deg, black 35%, transparent 92%); mask: linear-gradient(180deg, black 35%, transparent 92%);
+  animation: tl-hero-glow 4s ease-in-out infinite alternate;
+}
+@keyframes tl-hero-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes tl-hero-drift { from { translate: -14px 0; } to { translate: 14px 0; } }
+@keyframes tl-hero-glow { from { opacity: 0.6; } to { opacity: 1; } }
+/* Tablets, 769 to 1024 px: the blog header changes height here (107 to 134 px) and the page leaves room for the tallest.
+   The banner now starts 69 px higher, behind the header, so no strip of page colour shows between the two. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  #ch-tool-toolslist .ch-toolslist-header { margin-top: -69px; padding-top: calc(var(--sp-48) + 69px); min-height: 349px; }
+}
+@media (max-width: 839px) { #ch-tool-toolslist .ch-toolslist-header { min-height: 224px; } }
+@media (min-width: 769px) and (max-width: 839px) {
+  #ch-tool-toolslist .ch-toolslist-header { padding-top: calc(var(--sp-32) + 69px); min-height: 293px; }
+}
+@media (max-width: 599px) { #ch-tool-toolslist .ch-toolslist-header { min-height: 180px; } }
+@media (prefers-reduced-motion: reduce) {
+  #ch-tool-toolslist .ch-toolslist-header h1, #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p,
+  #ch-tool-toolslist .tl-hero-pat-in, #ch-tool-toolslist .tl-hero-glow { animation: none; }
+}
+
 
 /* Grid */
 #ch-tool-toolslist .ch-toolslist-grid {
@@ -1174,6 +1230,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <div class="ch-toolslist-inner">
 
   <div class="ch-toolslist-header">
+    <div class="tl-hero-pat" aria-hidden="true"><div class="tl-hero-pat-in"><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i></div></div>
+    <div class="tl-hero-glow" aria-hidden="true"></div>
     <div class="tl-ds-hero-text">
     <h1>Cricket tools and calculators</h1>
     <p class="ch-toolslist-subtitle">Everything you need to plan, play, and run your cricket game — all in one&nbsp;place.</p>

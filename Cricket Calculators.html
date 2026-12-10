@@ -1007,6 +1007,74 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   #ch-tool-calculators .page-head h1 { font-size: var(--ch-font-headline-sm) !important; }
 }
 
+/* Hero · team decision, 10 Dec 2026: banner option 8 (text left, floating tiles right) on the page colours, so it works in
+   light and dark, and blended into the page: a teal wash that thins out into the page colour, with no edge above the search.
+   This replaces the dark teal photo banner above (its rules stay for the full-width layout; these win). Fully on tokens.
+   The side padding lines the text up with the search and the cards below. */
+#ch-tool-calculators .page-head,
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head {
+  --calc-wash: 0.22; --calc-page: var(--bg-secondary); /* the colour of the page under the banner */
+  min-height: 280px; /* same height as the tools listing banner */
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--sp-40);
+  overflow: hidden;
+  padding: var(--sp-40) calc(50vw - 50%);
+  text-align: left;
+  /* Gradient (review, 10 Dec 2026), top layer first: a fade into the page colour, a diagonal teal gradient, the surface */
+  background: linear-gradient(180deg, transparent 40%, var(--calc-page) 100%), linear-gradient(115deg, rgb(var(--rgb-secondary) / var(--calc-wash)) 0%, rgb(var(--rgb-secondary) / calc(var(--calc-wash) * 0.35)) 55%, rgb(var(--rgb-secondary) / calc(var(--calc-wash) * 0.1)) 100%), linear-gradient(180deg, var(--bg-primary) 0%, var(--calc-page) 100%);
+}
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { --calc-wash: 0.4; --calc-page: var(--bg-primary); --calc-tile: linear-gradient(rgb(var(--rgb-secondary) / 0.22), rgb(var(--rgb-secondary) / 0.22)), var(--bg-secondary); /* teal-tinted tiles, so they stand out on dark */ }
+#ch-tool-calculators .page-head::before,
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head::before { display: none; }
+#ch-tool-calculators .page-head .calc-ds-hero-text { flex: 1 1 auto; width: auto; max-width: 560px; align-items: flex-start; animation: calc-hero-in 0.5s ease both; }
+#ch-tool-calculators .page-head h1 { text-align: left; color: var(--label-grey-high); }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p { text-align: left; color: var(--label-grey-medium); }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a,
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a:hover { color: var(--label-secondary-high); font-weight: 500; }
+/* The whole group is drawn at 80% ("make this small", review, 10 Dec 2026); the margins take back the space the scale leaves */
+#ch-tool-calculators .calc-hero-float { flex: none; position: relative; width: 340px; height: 200px; pointer-events: none; transform: scale(0.8); transform-origin: right center; margin: -20px 0 -20px -68px; }
+#ch-tool-calculators .calc-hero-float span {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  width: 72px; height: 72px; border-radius: var(--radius-lg);
+  background: var(--calc-tile, var(--bg-primary)); color: var(--label-secondary-high);
+  box-shadow: 0 10px 24px rgb(var(--rgb-black) / 0.16);
+  animation: calc-hero-bob 3.6s ease-in-out infinite alternate;
+}
+/* 32 px icons, dead centre in each tile. !important: the icon script writes its own 24 px width on the element (review, 10 Dec 2026) */
+#ch-tool-calculators .calc-hero-float :is(.ic, svg) { display: block; flex: none; width: 32px !important; height: 32px !important; margin: 0; }
+#ch-tool-calculators .calc-hero-float span:nth-child(2) svg { width: 40px !important; height: 40px !important; } /* bigger tile, bigger icon */
+#ch-tool-calculators .calc-hero-float span:nth-child(1) { left: 20px; top: 14px; transform: rotate(-10deg); }
+#ch-tool-calculators .calc-hero-float span:nth-child(2) { left: 132px; top: 0; width: 88px; height: 88px; transform: rotate(6deg); background: var(--fill-secondary-prominent); color: var(--label-static-white); animation-delay: -1.2s; }
+#ch-tool-calculators .calc-hero-float span:nth-child(3) { left: 254px; top: 30px; transform: rotate(12deg); animation-delay: -2.4s; }
+#ch-tool-calculators .calc-hero-float span:nth-child(4) { left: 70px; top: 112px; transform: rotate(8deg); animation-delay: -0.6s; }
+#ch-tool-calculators .calc-hero-float span:nth-child(5) { left: 190px; top: 118px; transform: rotate(-7deg); animation-delay: -1.8s; }
+@keyframes calc-hero-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes calc-hero-bob { from { translate: 0 -5px; } to { translate: 0 5px; } }
+@media (max-width: 839px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 224px; }
+  #ch-tool-calculators .calc-hero-float { transform: scale(0.6); margin: -40px 0 -40px -136px; }
+}
+/* Tablets, 769 to 1024 px: the blog header changes height here (107 to 134 px) and the page leaves room for the tallest.
+   The banner now starts 69 px higher, behind the header, so no strip of page colour shows between the two. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { margin-top: -69px; padding-top: calc(var(--sp-40) + 69px); min-height: 349px; }
+}
+@media (min-width: 769px) and (max-width: 839px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 293px; }
+}
+@media (max-width: 599px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 180px; padding: var(--sp-32) calc(50vw - 50%); }
+  #ch-tool-calculators .calc-hero-float { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ch-tool-calculators .page-head .calc-ds-hero-text, #ch-tool-calculators .calc-hero-float span { animation: none; }
+}
+
   /* Search + filters */
   #ch-tool-calculators .toolbar {
     max-width: none;
@@ -1517,6 +1585,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <a href="https://cricheroes.com/" target="_blank" rel="noopener">CricHeroes</a>, all in one&nbsp;place.
     </p>
     </div>
+    <div class="calc-hero-float" aria-hidden="true"><span><i class="ic" data-ic="ball" data-s="24"></i></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></span><span><i class="ic" data-ic="your-stats" data-s="24"></i></span><span><i class="ic" data-ic="points-table" data-s="24"></i></span><span><i class="ic" data-ic="bat" data-s="24"></i></span></div>
   </header>
 
   <!-- Search + filters -->
