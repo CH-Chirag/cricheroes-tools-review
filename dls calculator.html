@@ -2421,12 +2421,14 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <h2 id="dls-how-to-calculate-dls-a-worked">How to calculate DLS: a worked example</h2>
         <p>Here is how the <strong>DLS method calculator</strong> works on a real-world rain-affected match, step by&nbsp;step.</p>
         <p><strong>Scenario:</strong> Team A batted first and scored 180 in 20 overs. Team B is chasing. After 10 overs, Team B is 80 for 2. Rain stops play. The match is reduced to 15 overs per&nbsp;side.</p>
-        <p><strong>Step 1 — Identify resources used by Team A:</strong> Team A used 100% of its resources (full 20 overs, all 10 wickets available). Team A's total is&nbsp;180.</p>
-        <p><strong>Step 2 — Identify resources available to Team B before the break:</strong> At 10 overs with 8 wickets in hand, Team B had roughly 65.7% of its resources remaining. They had already used&nbsp;~34.3%.</p>
-        <p><strong>Step 3 — Identify resources available after the break:</strong> At 5 more overs (15 total) with 8 wickets in hand, Team B has roughly 33.5% of its resources&nbsp;remaining.</p>
-        <p><strong>Step 4 — Calculate total resources Team B will use:</strong> 34.3% (used) + 33.5% (remaining after rain) =&nbsp;67.8%.</p>
-        <p><strong>Step 5 — Apply the formula:</strong> Revised target = (Team A score) × (Team B resources ÷ Team A resources) + 1. = 180 × (67.8 ÷ 100) + 1 = <strong>123 runs off 15 overs</strong> to&nbsp;win.</p>
-        <p><strong>Step 6 — Par score at resumption:</strong> If rain had ended the match at the 10-over point instead of resuming, the par score would be Team A score × 34.3% = <strong>62</strong>. Team B was on 80, so Team B would have won by&nbsp;DLS.</p>
+        <ol class="dls-steps" role="list">
+          <li><span class="dls-step-num" aria-hidden="true">1</span><div class="dls-step-body"><strong class="dls-step-title"><span class="dls-step-sr">Step 1: </span>Identify resources used by Team A</strong><p>Team A used 100% of its resources (full 20 overs, all 10 wickets available). Team A's total is&nbsp;180.</p></div></li>
+          <li><span class="dls-step-num" aria-hidden="true">2</span><div class="dls-step-body"><strong class="dls-step-title"><span class="dls-step-sr">Step 2: </span>Identify resources available to Team B before the break</strong><p>At 10 overs with 8 wickets in hand, Team B had roughly 65.7% of its resources remaining. They had already used&nbsp;~34.3%.</p></div></li>
+          <li><span class="dls-step-num" aria-hidden="true">3</span><div class="dls-step-body"><strong class="dls-step-title"><span class="dls-step-sr">Step 3: </span>Identify resources available after the break</strong><p>At 5 more overs (15 total) with 8 wickets in hand, Team B has roughly 33.5% of its resources&nbsp;remaining.</p></div></li>
+          <li><span class="dls-step-num" aria-hidden="true">4</span><div class="dls-step-body"><strong class="dls-step-title"><span class="dls-step-sr">Step 4: </span>Calculate total resources Team B will use</strong><p>34.3% (used) + 33.5% (remaining after rain) =&nbsp;67.8%.</p></div></li>
+          <li><span class="dls-step-num" aria-hidden="true">5</span><div class="dls-step-body"><strong class="dls-step-title"><span class="dls-step-sr">Step 5: </span>Apply the formula</strong><p>Revised target = (Team A score) × (Team B resources ÷ Team A resources) + 1. = 180 × (67.8 ÷ 100) + 1 = <strong>123 runs off 15 overs</strong> to&nbsp;win.</p></div></li>
+          <li><span class="dls-step-num" aria-hidden="true">6</span><div class="dls-step-body"><strong class="dls-step-title"><span class="dls-step-sr">Step 6: </span>Par score at resumption</strong><p>If rain had ended the match at the 10-over point instead of resuming, the par score would be Team A score × 34.3% = <strong>62</strong>. Team B was on 80, so Team B would have won by&nbsp;DLS.</p></div></li>
+        </ol>
 
         <h2 id="dls-minimum-overs-for-dls-in-t20">Minimum overs for DLS in T20, ODI and IPL</h2>
         <p>The DLS method only applies once the chasing side has batted a minimum number of overs. Below that threshold there are not enough resources to model, so the match is abandoned with no&nbsp;result.</p>
@@ -2643,6 +2645,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #dls-content .dls-prose > ol { list-style: decimal outside !important; }
 #dls-content .dls-prose > :is(ul, ol) > li { display: list-item !important; margin: 0 !important; padding: 0 !important; }
 #dls-content .dls-prose > :is(ul, ol) > li::marker { color: var(--label-grey-medium); font-weight: 400; }
+
+/* Worked example as numbered steps (review, 10 Dec 2026): a numbered circle, the step name on its own line and
+   the working under it, joined by a thin line, so steps 1 to 6 are easy to follow. Same words as before. */
+#dls-content .dls-prose > ol.dls-steps { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex !important; flex-direction: column !important; gap: 0 !important; }
+#dls-content .dls-prose > ol.dls-steps > li { position: relative; display: grid !important; grid-template-columns: 32px minmax(0, 1fr); column-gap: var(--sp-16); margin: 0 !important; padding: 0 0 var(--sp-24) !important; }
+#dls-content .dls-prose > ol.dls-steps > li:last-child { padding-bottom: 0 !important; }
+#dls-content .dls-prose > ol.dls-steps > li:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 40px; bottom: var(--sp-8); width: 2px; border-radius: var(--radius-full); background-color: var(--fill-grey-low); }
+#dls-content .dls-steps .dls-step-num { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: var(--radius-full); background-color: var(--fill-secondary-muted); color: var(--label-secondary-high); font-size: var(--ch-font-label-md); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+#dls-content .dls-steps .dls-step-title { display: block; margin-top: var(--sp-4); font-size: var(--ch-font-body-md); line-height: 24px; font-weight: 700; color: var(--label-grey-high); text-wrap: balance; }
+#dls-content .dls-steps .dls-step-body > p { margin: var(--sp-4) 0 0 !important; font-size: var(--ch-font-body-md) !important; line-height: 24px !important; color: var(--label-grey-high); text-wrap: pretty; }
+#dls-content .dls-steps .dls-step-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Headings sit closer to their own text and further from the section above (review, 9 Dec 2026).
    The blocks are 20 px apart, so these margins add to or take from that gap: 48 px above a section heading and
    12 px below it; 32 px above a sub-heading and 8 px below it; 16 px between a section heading and a sub-heading. */

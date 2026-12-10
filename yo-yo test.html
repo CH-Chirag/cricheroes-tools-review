@@ -1882,6 +1882,21 @@ html.ch-app .elementor-14032 .elementor-element.elementor-element-cfa21f3 > .ele
   /* Article text starts 32px under the tool card (24px on phones), the same as every calculator post */
   #ch-yoyo .ch-yoyo-guide { margin-top: 32px !important; }
   @media (max-width: 599px) { #ch-yoyo .ch-yoyo-guide { margin-top: 24px !important; } }
+  /* The blog's own "Start Scoring Now" button under the tool (Elementor, id inside-blog-cta) is white text with a white
+     outline, so on the light page it cannot be seen until hover; it is the same on the live page today.
+     Shown here as a DS primary button: teal, 48 px, 8 px corners. The colours are written out because the tool's
+     tokens only exist inside #ch-yoyo: #18958F = --fill-secondary-prominent, #157975 = --brand-secondary-60,
+     #FEFFFF = --label-static-white. Developers: the lasting fix is the button's style in Elementor. (review, 10 Dec 2026) */
+  html:has(#ch-yoyo) a#inside-blog-cta.elementor-button {
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    min-height: 48px !important; padding: 0 24px !important;
+    border: 0 !important; border-radius: 8px !important;
+    background-color: #18958F !important; color: #FEFFFF !important; fill: #FEFFFF !important;
+    font-family: "Ubuntu Sans", sans-serif !important; font-size: 14px !important; line-height: 20px !important; font-weight: 500 !important;
+    transition: background-color 0.15s ease;
+  }
+  html:has(#ch-yoyo) a#inside-blog-cta.elementor-button:is(:hover, :focus) { background-color: #157975 !important; color: #FEFFFF !important; }
+  html:has(#ch-yoyo) a#inside-blog-cta.elementor-button:focus-visible { outline: 2px solid #18958F; outline-offset: 2px; }
 </style>
 <div id="ch-yoyo" data-logo="" data-version="24">
 <!-- ch-icons-extra: award/16, calendar/16, your-stats/16, challenges/16, premium/16, replay/16, badge/16, run-getter-badge/16, tick-mark/16, tick-mark/24/Solid -->

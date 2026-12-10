@@ -1565,6 +1565,15 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   font-weight: 600;
 }
 
+/* The sum (= fraction × 100) is one group that never breaks apart */
+#winprob-content .winprob-formula-sum {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-12);
+  white-space: nowrap;
+}
+
 #winprob-content .winprob-formula-term {
   font-size: var(--ch-font-title-md);
   font-weight: 700;
@@ -1759,7 +1768,11 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   #winprob-content .winprob-prose h2,
   #winprob-content .winprob-faq-section h2{font-size:var(--ch-font-title-md);}
   #winprob-content .winprob-prose h3{font-size:var(--ch-font-title-sm);}
-  #winprob-content .winprob-formula{flex-direction:column;gap:var(--sp-8);padding:var(--sp-16);}
+  /* Phones (review, 10 Dec 2026): name and sum side by side when they fit; if not, the name takes the first line and
+     the whole sum stays together on the next, never one symbol per line */
+  #winprob-content .winprob-formula{gap:var(--sp-8);padding:var(--sp-16) var(--sp-12);}
+  #winprob-content .winprob-formula-sum{gap:var(--sp-8);}
+  #winprob-content .winprob-formula-term{font-size:var(--ch-font-body-md);text-align:center;}
   #winprob-content .winprob-frac{font-size:var(--ch-font-body-sm);}
   #winprob-content .winprob-faq summary{padding:var(--sp-16);}
   #winprob-content .winprob-faq-a{padding:0 var(--sp-16) var(--sp-16);}
@@ -2251,13 +2264,13 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <p>People searching for how to calculate probability usually expect one tidy formula. Win probability is a little richer, but the foundation is&nbsp;simple.</p><h3>The core probability formula</h3>
 <p>At its heart, probability is favourable outcomes divided by total possible&nbsp;outcomes.</p>
 <div class="winprob-formula" role="img" aria-label="Probability of an event equals favourable outcomes divided by total possible outcomes">
-<span class="winprob-formula-term">Probability of an event</span><span>=</span>
-<span class="winprob-frac"><span>Favourable outcomes</span><span>Total possible outcomes</span></span>
+<span class="winprob-formula-term">Probability of an event</span><span class="winprob-formula-sum"><span>=</span>
+<span class="winprob-frac"><span>Favourable outcomes</span><span>Total possible outcomes</span></span></span>
 </div>
 <p>For a run chase, the most important driver is how the required run rate compares with what the batting side can realistically&nbsp;score.</p>
 <div class="winprob-formula" role="img" aria-label="Required run rate equals runs still needed divided by overs remaining">
-<span class="winprob-formula-term">Required run rate</span><span>=</span>
-<span class="winprob-frac"><span>Runs still needed</span><span>Overs remaining</span></span>
+<span class="winprob-formula-term">Required run rate</span><span class="winprob-formula-sum"><span>=</span>
+<span class="winprob-frac"><span>Runs still needed</span><span>Overs remaining</span></span></span>
 </div>
 <p>If a team needs 60 off 10 overs, the required run rate is 6 an over. Compare that with a healthy chase rate and you already have a rough read on the&nbsp;odds.</p>
 <h3>Why a single formula is not enough</h3>
@@ -2290,8 +2303,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <h2 id="percentage">How win percentage is calculated</h2>
 <p>If you came here for the season-record version, it's quick. Win percentage is total wins divided by total games played, multiplied by&nbsp;100.</p>
 <div class="winprob-formula" role="img" aria-label="Win percentage equals wins divided by total games, multiplied by 100">
-<span class="winprob-formula-term">Win percentage</span><span>=</span>
-<span class="winprob-frac"><span>Wins</span><span>Total games</span></span><span>× 100</span>
+<span class="winprob-formula-term">Win percentage</span><span class="winprob-formula-sum"><span>=</span>
+<span class="winprob-frac"><span>Wins</span><span>Total games</span></span><span>× 100</span></span>
 </div>
 <p>A team that wins 14 of 20 matches has a 70% win percentage. This measures past form, unlike win probability, which predicts the match in front of&nbsp;you.</p>
 <h2 id="example">Worked example: chasing 180</h2>

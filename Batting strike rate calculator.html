@@ -1890,10 +1890,15 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
         #sr-content .sr-prose h3 {
           font-size: var(--ch-font-title-sm);
         }
+        /* Phones (review, 10 Dec 2026): the name sits on its own line and the sum stays on one line under it,
+           so it reads as a formula and not as a stack of single symbols */
         #sr-content .sr-formula {
-          flex-direction: column;
-          gap: var(--sp-8);
+          gap: var(--sp-8) var(--sp-12);
           padding: var(--sp-16);
+        }
+        #sr-content .sr-formula > .sr-formula-term:first-child {
+          flex: 0 0 100%;
+          text-align: center;
         }
         #sr-content .sr-frac {
           font-size: var(--ch-font-body-sm);
