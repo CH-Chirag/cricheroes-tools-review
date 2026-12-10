@@ -1,0 +1,1751 @@
+<style>
+  /* ===== WordPress post fit (applies only inside the blog's .entry-content) =====
+     The theme's article card already pads the page, so the tool blocks use its
+     full width, and the theme's ".entry-content h2" style (red bar, padding,
+     Ubuntu font, margins) is kept off the tool's own headings.
+     The CricHeroes banner WordPress adds (#chnNudge) keeps its own styling.
+     (":is(..., #ch-wp-fit-x)" only raises specificity; that id is never used.) */
+  .entry-content > :is([id]:not(script):not(style):not(link), #ch-wp-fit-x) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  /* Tool posts: the article padding is the page margin, 32 / 24 / 16 (32 on desktop is Chirag's decision, 9 Dec 2026; the DS 2.0 grid says 40; as on the approved
+     Net run rate page), so every tool's hero sits the same distance from the header and the edges. */
+  .inside-article:has(> .entry-content > [id]) { padding: 32px !important; }
+  @media (max-width: 1199px) { .inside-article:has(> .entry-content > [id]) { padding: 24px !important; } }
+  @media (max-width: 599px) { .inside-article:has(> .entry-content > [id]) { padding: 16px !important; } }
+  /* Space under the blog header. The theme clears the header with 105px on #primary; this sets the rest
+     on .site-main. From 1025px it is 20px, the same as the sidebar's own top margin, so the post card
+     and the first sidebar card start on one line. Below that the values keep the card clear of the header. */
+  html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 20px !important; }
+  @media (max-width: 1024px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 53px !important; } }
+  /* Tablets with the sidebar beside the post (769 to 1024 px), review 10 Dec 2026: the sidebar kept the theme's 20 px while the
+     post card had 53 px, so the card started 33 px lower. The first sidebar card now gets the same 53 px on tool pages. */
+  @media (min-width: 769px) and (max-width: 1024px) { html:not(.ch-app) body:has(.inside-article > .entry-content > [id]) .inside-right-sidebar { margin-top: 53px !important; } }
+  @media (max-width: 768px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -16px !important; } }
+  @media (max-width: 599px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -24px !important; } }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(h1, h2, h3, h4, h5, h6):not(:where(#chnNudge *)) {
+    border-left: 0;
+    padding-left: 0;
+    margin: revert;
+    font-family: inherit;
+    font-size: revert;
+    font-weight: revert;
+    line-height: revert;
+    color: revert;
+  }
+  /* The theme forces 1.5em under every list and 1em above a paragraph after a
+     list (both !important), on top of the tool's own 20px gap. Every tool sets
+     its own list bottom margin to 0, so cancel the theme's extra space. */
+  .entry-content > [id] :is(ul, ol):not(:where(#chnNudge *)) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(ul, ol) + p:not(:where(#chnNudge *, #ch-yoyo *)) { margin-top: 0 !important; }
+  .entry-content > [id] .wp-block-image figure { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .entry-content > [id] .wp-block-image :is(a, img) { max-width: 100%; height: auto; }
+  .entry-content > #ch-tool-challenge > .container > :first-child { margin-top: 0 !important; }
+  /* Same outer box on every page: these tools wrap their content one level
+     deeper with their own side margins / top gap, so they started narrower or
+     lower than the rest. */
+  .entry-content > #ch-tool-calculators > main.wrap,
+  .entry-content > #ch-tool-winprob-wrap > #ch-tool-winprob { margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .entry-content > #cricket-toss-pro > .content-layer > .header-section:first-child { margin-top: 0 !important; }
+  /* Schedule Maker loads Tailwind, whose .container rule also hits the theme's
+     ".site.container" wrapper and widens the whole blog layout. Keep the theme's width. */
+  .site.grid-container.container { max-width: 1200px; }
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      /* =========================================================
+         CH Web Design System tokens (scoped to the tool and its
+         content so they never clash with the page's own :root tokens)
+         ========================================================= */
+      #sr-hero,
+      #sr-container,
+      #sr-content {
+        /* Tier 1 · foundations */
+        --brand-black: #0B0B0B;
+        --brand-primary-70: #8C151C;
+        --brand-secondary-60: #157975;
+        --rgb-primary: 226 28 40;
+        --rgb-secondary: 24 149 143;
+        --rgb-grey: 142 142 147;
+        --rgb-black: 11 11 11;
+        --rgb-white: 254 255 255;
+
+        /* Tier 2 · surfaces */
+        --bg-primary: #FEFFFF;
+        --bg-secondary: #F2F2F7;
+        --bg-primary-elevated: #FEFFFF;
+
+        /* Tier 2 · labels (text-safe steps only) */
+        --label-grey-high: rgb(var(--rgb-black) / 1);
+        --label-grey-medium: rgb(var(--rgb-black) / 0.60);
+        --label-primary-high: rgb(var(--rgb-primary) / 1);
+        --label-secondary-high: rgb(var(--rgb-secondary) / 1);
+        --label-static-white: rgb(var(--rgb-white) / 1);
+
+        /* Tier 2 · fills */
+        --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+        --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+        --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+        --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+        --fill-secondary-prominent: rgb(var(--rgb-secondary) / 1);
+        --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+        --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08);
+
+        /* Tier 2 · feedback */
+        --feedback-error-label: var(--brand-primary-70);
+        --feedback-icon-error: rgb(var(--rgb-primary) / 1);
+        --feedback-overlay-error: rgb(var(--rgb-primary) / 0.18);
+
+        /* Tier 3 · buttons */
+        --btn-bg-primary-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-primary-hover: var(--brand-secondary-60);
+        --btn-bg-primary-disable: rgb(var(--rgb-secondary) / 0.20);
+        --btn-label-primary-prominent: rgb(var(--rgb-white));
+        --btn-label-primary-text-prominent: rgb(var(--rgb-secondary));
+        --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.12);
+        --btn-bg-grey-hover: rgb(var(--rgb-grey) / 0.20);
+        --btn-label-grey-prominent: rgb(var(--rgb-black));
+
+        /* Tier 3 · icons */
+        --icon-grey-prominent: rgb(var(--rgb-black));
+
+        /* Dark-theme ready: colours that used raw brand values now go through tokens */
+        --chart-cat-1: rgb(var(--rgb-secondary));
+        --chart-cat-4: rgb(var(--rgb-grey));
+        --store-badge-bg: var(--brand-black);
+        --store-badge-bg-hover: rgb(var(--rgb-black) / 0.85);
+
+        /* Focus */
+        --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+        --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
+
+        /* Radius */
+        --radius-sm: 8px;
+        --radius-xs: 4px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-full: 9999px;
+
+        /* Spacing (4pt grid) */
+        --sp-2: 2px;
+        --sp-4: 4px;
+        --sp-8: 8px;
+        --sp-12: 12px;
+        --sp-16: 16px;
+        --sp-20: 20px;
+        --sp-24: 24px;
+        --sp-32: 32px;
+        --sp-40: 40px;
+        --sp-48: 48px;
+        --container-standard: 1040px;
+
+        /* Type */
+        --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+        --ch-font-headline-lg: 40px;
+        --ch-font-headline-md: 32px;
+        --ch-font-headline-sm: 28px;
+        --ch-font-title-lg: 24px;
+        --ch-font-title-md: 20px;
+        --ch-font-title-sm: 18px;
+        --ch-font-body-lg: 18px;
+        --ch-font-body-md: 16px;
+        --ch-font-body-sm: 14px;
+        --ch-font-label-lg: 16px;
+        --ch-font-label-md: 14px;
+        --ch-font-label-sm: 12px;
+
+        color-scheme: light;
+      }
+
+      /* Dark theme (ready, not active). Every colour on this page comes from the
+         tokens above, so a dark theme only has to redefine them, e.g.
+           html[data-theme="dark"] :is(#sr-hero, #sr-container, #sr-content) {
+             color-scheme: dark;
+             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
+             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
+             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
+           }
+         Values come from the CricHeroes design team (no dark palette exists yet).
+         Static tokens (--label-static-white, --btn-label-primary-prominent,
+         --store-badge-bg) keep their light values on purpose. */
+
+/* Hero on tablets (review, 10 Dec 2026). The title sat beside the drawing even when its column was only 160 to 200 px wide
+   (600 px screens, and 770 to 1000 px once the blog sidebar shows), so titles ran to three or four lines and long
+   words broke in the middle. Now the text keeps at least 340 px; when there is no room for that beside the 240 px
+   drawing, the drawing drops below the text, as it does on phones. */
+@media (min-width: 600px) {
+  :is(header, div):has(> svg[viewBox="0 0 240 168"]) { flex-wrap: wrap !important; }
+  :is(header, div):has(> svg[viewBox="0 0 240 168"]) > :not(svg) { flex: 1 1 340px !important; }
+}
+
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#sr-hero, #sr-container, #sr-content) { text-wrap: pretty; }
+:is(#sr-hero, #sr-container, #sr-content) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
+/* Article lists · the same on every tool page (review, 9 Dec 2026): bullets and numbers sit inside the text
+   column, 24px in from its edge, 12px between items. !important because the blog theme and Elementor force
+   their own list padding (27px on posts, 0 on Elementor pages, which pushed the bullets outside the column). */
+:is(#sr-hero, #sr-container, #sr-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) { margin-left: 0 !important; padding: 0 0 0 var(--sp-24) !important; list-style-position: outside !important; display: flex !important; flex-direction: column !important; gap: var(--sp-12) !important; }
+:is(#sr-hero, #sr-container, #sr-content) ul[class$="-faq-list"] { margin-left: 0 !important; padding-left: var(--sp-24) !important; list-style: disc outside !important; }
+:is(#sr-hero, #sr-container, #sr-content) [class$="-prose"] ul:not(:where(#chnNudge *)) { list-style-type: disc !important; }
+:is(#sr-hero, #sr-container, #sr-content) [class$="-prose"] ol:not(:where(#chnNudge *)) { list-style-type: decimal !important; }
+:is(#sr-hero, #sr-container, #sr-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) > li { display: list-item !important; margin: 0 !important; padding-left: 0 !important; }
+:is(#sr-hero, #sr-container, #sr-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) > li::marker { color: var(--label-grey-medium); }
+
+/* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
+   net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
+   the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
+   Static tokens keep their light values on purpose. */
+:is([data-theme="dark"], .theme-dark) :is(#sr-hero, #sr-container, #sr-content) {
+  color-scheme: dark;
+  --rgb-secondary-30: 116 191 188;
+  --bg-primary: #0B0B0B;
+  --bg-secondary: #1C1C1E;
+  --label-grey-high: rgb(var(--rgb-white));
+  --label-grey-medium: rgb(var(--rgb-white) / 0.60);
+  --label-primary-high: rgb(var(--rgb-primary));
+  --label-secondary-high: rgb(var(--rgb-secondary-30));
+  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.24);
+  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.18);
+  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.16);
+  --btn-label-grey-prominent: rgb(var(--rgb-white));
+  --icon-grey-prominent: rgb(var(--rgb-white));
+  --feedback-error-label: #EE777E;
+  --feedback-icon-error: #E21C28;
+  --feedback-overlay-error: rgb(226 28 40 / 0.24);
+  --bg-primary-elevated: var(--bg-secondary); /* raised cards: not in DS 2.0, set like the approved net run rate hero */
+  --btn-label-primary-text-prominent: var(--label-secondary-high);
+  --hero-bg: var(--bg-secondary);
+  --hero-border: var(--fill-grey-high);
+  --hero-parabola-opacity: 0.12;
+}
+/* Dark hero parabola: approved override (7 Dec 2026), as on the net run rate page */
+:is([data-theme="dark"], .theme-dark) #sr-hero {
+  --parabola-img: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB2aWV3Qm94PSIwIDAgMTkyMCAxMDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTAwMThfMTY3NzEpIj4KPGcgb3BhY2l0eT0iMC41Ij4KPG1hc2sgaWQ9Im1hc2swXzEwMDE4XzE2NzcxIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTMiIHk9Ii0yIiB3aWR0aD0iMTkyNiIgaGVpZ2h0PSIxMDg0Ij4KPHBhdGggZD0iTS0yLjYyODg5IC0xLjQ1MDY4TC0yLjYyODkxIDEwODEuNDVMMTkyMi42MyAxMDgxLjQ1TDE5MjIuNjMgLTEuNDUwNjZMLTIuNjI4ODkgLTEuNDUwNjhaIiBmaWxsPSJ3aGl0ZSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfMTAwMThfMTY3NzEpIj4KPHBhdGggZD0iTTE3ODguNDIgLTE5MS41MUMxOTg4LjU3IC0xMTIuMjcgMjAyMS4xNSAyNzkuNDcgMTg2MS4yIDY4My40NkMxNzAxLjI2IDEwODcuNDQgMTQwOS4zNCAxMzUwLjcgMTIwOS4yIDEyNzEuNDZDMTAwOS4wNSAxMTkyLjIyIDk3Ni40NyA4MDAuNDggMTEzNi40MiAzOTYuNDlDMTI5Ni4zNyAtNy41IDE1ODguMjggLTI3MC43NiAxNzg4LjQzIC0xOTEuNTEiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTk3OS4xNiAtMzY4LjA5MUMxMTY2LjYyIC0zNjMuNTYxIDEzMTEuMTYgLTUzLjE1MDYgMTMwMi4wMiAzMjUuMjI5QzEyOTIuODcgNzAzLjYwOSAxMTMzLjQ5IDEwMDYuNjcgOTQ2LjA0IDEwMDIuMTRDNzU4LjU4IDk5Ny42MDkgNjE0LjA0IDY4Ny4xOTkgNjIzLjE4IDMwOC44MTlDNjMyLjMzIC02OS41NjA3IDc5MS43MSAtMzcyLjYyMSA5NzkuMTYgLTM2OC4wODEiIGZpbGw9InVybCgjcGFpbnQxX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTM1MC4xMzEgODAuMTgwN0M0NzguNzIxIDQ2LjI2MDcgNjM4LjQ3MSAyMjkuMTcxIDcwNi45NDEgNDg4LjcyMUM3NzUuNDExIDc0OC4yNzEgNzI2LjY3MSA5ODYuMTgxIDU5OC4wOTEgMTAyMC4xQzQ2OS40OTEgMTA1NC4wMiAzMDkuNzQxIDg3MS4xMjEgMjQxLjI3MSA2MTEuNTYxQzE3Mi44MDEgMzUyLjAxMSAyMjEuNTQxIDExNC4xMDEgMzUwLjEyMSA4MC4xODA3IiBmaWxsPSJ1cmwoI3BhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEpIi8+CjxwYXRoIGQ9Ik00Mi4yNzA5IDU4MC43MDFDMTE5LjA1MSA1MjcuMzYxIDI2Ny42NDEgNjAwLjk4MSAzNzQuMTUxIDc0NS4xMzFDNDgwLjY2MSA4ODkuMjkxIDUwNC43NzEgMTA0OS4zOSA0MjcuOTkxIDExMDIuNzJDMzUxLjIyMSAxMTU2LjA2IDIwMi42MzEgMTA4Mi40NCA5Ni4xMTA5IDkzOC4yOTFDLTEwLjM5OTEgNzk0LjE0MSAtMzQuNTA5MSA2MzQuMDQxIDQyLjI3MDkgNTgwLjcwMVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPC9nPgo8L2c+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjExNDQuOTMiIHkxPSI0MDcuMjYiIHgyPSIxODU0LjYiIHkyPSI2NzMuMzkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MV9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI2MjIuNTQiIHkxPSIzMTkuNjU5IiB4Mj0iMTQ0NS42NSIgeTI9IjMxMy4yNjkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI3MDAuNzgxIiB5MT0iNDc2LjM3MSIgeDI9IjI0OC43MTEiIHkyPSI2MjMuNTAxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM4RThFOTMiLz4KPHN0b3Agb2Zmc2V0PSIwLjg4IiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjM3Mi44NzEiIHkxPSI3MzkuNDUxIiB4Mj0iOTEuNDAwOSIgeTI9Ijk0OC40MzEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8c3RvcCBvZmZzZXQ9IjAuODgiIHN0b3AtY29sb3I9IiNGRUZGRkYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xMDAxOF8xNjc3MSI+CjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==");
+}
+      /* =========================================================
+         Styling
+         ========================================================= */
+      #sr-hero,
+      #sr-hero *,
+      #sr-container,
+      #sr-container *,
+      #sr-content,
+      #sr-content * {
+        box-sizing: border-box;
+      }
+
+      #sr-container {
+        font-family: var(--font-primary);
+        background-color: var(--bg-primary-elevated);
+        color: var(--label-grey-high);
+        margin: var(--sp-24) auto;
+        max-width: var(--container-standard);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        box-shadow: none;
+        padding: var(--sp-24);
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Hero · white parabola at the mid tier (35%) */
+      #sr-hero {
+        --parabola-img: url("data:image/webp;base64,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");
+        --parabola-opacity: var(--hero-parabola-opacity, 0.35);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        max-width: var(--container-standard);
+        margin: var(--sp-24) auto 0;
+        padding: var(--sp-32);
+        border: 1px solid var(--hero-border, var(--fill-grey-low));
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-24);
+        font-family: var(--font-primary);
+        color: var(--label-grey-high);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+        background-color: var(--hero-bg, var(--bg-primary));
+      }
+
+      #sr-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: var(--parabola-img);
+        background-size: cover;
+        background-position: center;
+        opacity: var(--parabola-opacity);
+        pointer-events: none;
+      }
+
+      /* Hero illustration · run-rate gap */
+      .sr-ds-hero-art {
+        flex-shrink: 0;
+        width: 240px;
+        height: auto;
+        display: block;
+        font-family: var(--font-primary);
+      }
+
+      .sr-ds-art-card {
+        fill: var(--bg-primary);
+        stroke: var(--fill-grey-low);
+      }
+
+      .sr-ds-art-grid {
+        fill: none;
+        stroke: var(--fill-grey-low);
+        stroke-dasharray: 4 4;
+      }
+
+      .sr-ds-art-axis {
+        fill: none;
+        stroke: var(--fill-grey-high);
+      }
+
+      .sr-ds-art-area {
+        fill: url(#sr-ds-gap);
+      }
+
+      .sr-ds-art-stop-top {
+        stop-color: var(--chart-cat-1);
+        stop-opacity: 0.24;
+      }
+
+      .sr-ds-art-stop-bottom {
+        stop-color: var(--chart-cat-1);
+        stop-opacity: 0.04;
+      }
+
+      .sr-ds-art-line-you,
+      .sr-ds-art-line-them,
+      .sr-ds-art-gap {
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .sr-ds-art-line-you {
+        stroke: var(--fill-secondary-prominent);
+      }
+
+      .sr-ds-art-line-them {
+        stroke: var(--chart-cat-4);
+      }
+
+      .sr-ds-art-gap {
+        stroke: var(--fill-secondary-prominent);
+        stroke-width: 1.5;
+        stroke-dasharray: 2 4;
+      }
+
+      .sr-ds-art-dot-you {
+        fill: var(--fill-secondary-prominent);
+        stroke: var(--bg-primary);
+        stroke-width: 2;
+      }
+
+      .sr-ds-art-dot-them {
+        fill: var(--chart-cat-4);
+        stroke: var(--bg-primary);
+        stroke-width: 2;
+      }
+
+      .sr-ds-art-chip {
+        fill: var(--fill-secondary-muted);
+      }
+
+      .sr-ds-art-chip-label {
+        font-size: 12px;
+        font-weight: 500;
+        fill: var(--label-grey-medium);
+      }
+
+      .sr-ds-art-chip-value {
+        font-size: 14px;
+        font-weight: 700;
+        fill: var(--label-secondary-high);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .sr-ds-art-legend {
+        font-size: 12px;
+        font-weight: 400;
+        fill: var(--label-grey-medium);
+      }
+
+      #sr-hero .sr-hero-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      #sr-hero h1 {
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-headline-md);
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        text-transform: none;
+        color: var(--label-grey-high);
+      }
+
+      #sr-hero .sr-hero-lead {
+        margin: 0;
+        font-size: var(--ch-font-body-lg);
+        line-height: 1.6;
+        color: var(--label-grey-medium);
+      }
+
+      /* Input groups */
+      .sr-ds-grid {
+        order: 1;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: var(--sp-16);
+      }
+
+      .sr-ds-group {
+        background-color: var(--fill-grey-muted);
+        border-radius: var(--radius-md);
+        padding: var(--sp-16);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+      }
+
+      #sr-container .sr-ds-group-title {
+        margin: 0;
+        font-size: var(--ch-font-label-lg);
+        line-height: 24px;
+        font-weight: 700;
+        color: var(--label-grey-high);
+      }
+
+      #sr-container .sr-ds-group-sub {
+        display: block;
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        font-weight: 400;
+        color: var(--label-grey-medium);
+      }
+
+      #sr-container .gp-input-group {
+        margin: 0;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-8);
+      }
+
+      #sr-container .gp-input-group label {
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        margin: 0;
+        display: block;
+        color: var(--label-grey-high);
+      }
+
+      #sr-container .gp-input-group input {
+        width: 100%;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-body-md);
+        color: var(--label-grey-high);
+        background-color: var(--bg-primary);
+        border: 1px solid var(--fill-grey-high);
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      #sr-container .gp-input-group input::placeholder {
+        color: var(--label-grey-medium);
+        opacity: 1;
+      }
+
+      #sr-container .gp-input-group input:focus {
+        border-color: var(--fill-secondary-prominent);
+        box-shadow: var(--focus-ring-input);
+      }
+
+      #sr-container .sr-ds-helper {
+        margin: 0;
+        font-size: var(--ch-font-label-sm);
+        line-height: 16px;
+        color: var(--label-grey-medium);
+      }
+
+      /* Super Over note under the inputs */
+      #sr-container .sr-ds-note {
+        order: 1;
+        margin: 0;
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        color: var(--label-grey-medium);
+      }
+
+      /* DS icon library glyphs (embedded sprite, fill = currentColor) */
+      #sr-container .ic,
+      #sr-content .ic {
+        display: inline-flex;
+        flex: none;
+        color: inherit;
+      }
+
+      #sr-container .ic svg,
+      #sr-content .ic svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Primary action */
+      #sr-container #calculate-btn {
+        order: 2;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-8);
+        width: 100%;
+        height: 48px;
+        margin: var(--sp-8) 0 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        background-color: var(--btn-bg-primary-prominent);
+        color: var(--btn-label-primary-prominent);
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      #sr-container #calculate-btn:hover:not(:disabled) {
+        background-color: var(--btn-bg-primary-hover);
+      }
+
+      #sr-container #calculate-btn:disabled {
+        background-color: var(--btn-bg-primary-disable);
+        color: var(--btn-label-primary-text-prominent);
+        cursor: progress;
+      }
+
+      #sr-container #calculate-btn .ic {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* DS 2.0 §14.9 loading: circular spinner, small (20 px, 2 px ring) */
+      #sr-container #calculate-btn .sr-ds-spinner {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        border-radius: var(--radius-full);
+        border: 2px solid var(--fill-grey-muted);
+        border-top-color: var(--fill-secondary-prominent);
+        animation: sr-ds-spin 0.8s linear infinite;
+      }
+
+      @keyframes sr-ds-spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* State swap: calculator icon when ready, spinner while calculating */
+      #sr-container #calculate-btn .sr-ic-busy,
+      #sr-container #calculate-btn:disabled .sr-ic-idle {
+        display: none;
+      }
+
+      #sr-container #calculate-btn:disabled .sr-ic-busy {
+        display: inline-flex;
+      }
+
+      /* Progress bar while the result is being prepared */
+      #sr-container #calculate-btn:disabled::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: var(--sp-4);
+        background-color: var(--fill-secondary-prominent);
+        transform-origin: left center;
+        animation: sr-ds-progress 3s linear forwards;
+      }
+
+      /* Error */
+      #sr-container #error-message {
+        order: 3;
+        margin: 0;
+        padding: var(--sp-12) var(--sp-16);
+        border-radius: var(--radius-sm);
+        background-color: var(--feedback-overlay-error);
+        color: var(--feedback-error-label);
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        font-weight: 500;
+        display: none;
+      }
+
+      #sr-container #error-message .sr-ds-icon {
+        width: 16px;
+        height: 16px;
+        margin-right: var(--sp-8);
+        vertical-align: -3px;
+        color: var(--feedback-icon-error);
+      }
+
+      /* Result */
+      #sr-container #result {
+        order: 4;
+        margin: 0;
+        padding: var(--sp-20) var(--sp-16);
+        font-size: var(--ch-font-title-lg);
+        line-height: 32px;
+        color: var(--label-grey-high);
+        background-color: var(--fill-secondary-muted);
+        border: none;
+        font-weight: 700;
+        border-radius: var(--radius-md);
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        display: none;
+        animation: sr-ds-reveal 0.24s ease-out;
+      }
+
+      /* Share + reset */
+      #sr-container #btn-container {
+        order: 5;
+        margin: 0;
+        display: flex;
+        justify-content: space-between;
+        gap: var(--sp-12);
+        display: none;
+      }
+
+      #sr-container #btn-container > button:nth-of-type(1),
+      #sr-container #btn-container > button:nth-of-type(2) {
+        flex: 1;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        border: none;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-8);
+        cursor: pointer;
+        background-color: var(--btn-bg-grey-prominent);
+        color: var(--btn-label-grey-prominent);
+        box-shadow: none;
+        transition: background-color 0.15s ease;
+      }
+
+      #sr-container #btn-container > button:nth-of-type(1) {
+        font-size: 14px !important;
+      }
+
+      #sr-container #btn-container > button:nth-of-type(1):hover,
+      #sr-container #btn-container > button:nth-of-type(2):hover {
+        background-color: var(--btn-bg-grey-hover);
+        color: var(--btn-label-grey-prominent);
+        transform: none;
+        box-shadow: none;
+      }
+
+      #sr-container #btn-container > button:nth-of-type(1) .sr-ds-btn-icon,
+      #sr-container #btn-container > button:nth-of-type(2) .sr-ds-btn-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: var(--icon-grey-prominent);
+      }
+
+      /* Download CTA card - shown and hidden by the calculator script,
+         exactly as in the original tool. */
+      #sr-container #download-section {
+        order: 5;
+        margin: 0;
+        padding: var(--sp-16);
+        border-radius: var(--radius-md);
+        background-color: var(--fill-grey-muted);
+        text-align: center;
+        display: none;
+      }
+
+      #sr-container #download-section > div {
+        margin: 0 0 var(--sp-12);
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+      }
+
+      #sr-container #download-section > div .ic {
+        width: 20px;
+        height: 20px;
+        margin-right: var(--sp-8);
+        vertical-align: middle;
+        color: var(--icon-grey-prominent);
+      }
+
+      #sr-container #download-section button {
+        width: 100%;
+        height: 48px;
+        margin: 0;
+        padding: 0 var(--sp-16);
+        font-family: var(--font-primary);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+        background: var(--btn-bg-primary-prominent);
+        color: var(--btn-label-primary-prominent);
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+        transform: none;
+        transition: background-color 0.15s ease;
+      }
+
+      #sr-container #download-section button:hover {
+        background: var(--btn-bg-primary-hover);
+        box-shadow: none;
+        transform: none;
+      }
+
+      #sr-container #download-section button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      /* Focus · every interactive element */
+      #sr-container #calculate-btn:focus-visible,
+      #sr-container #btn-container > button:nth-of-type(1):focus-visible,
+      #sr-container #btn-container > button:nth-of-type(2):focus-visible,
+      #sr-container .other-tools a:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      /* Other tools */
+      #sr-container .other-tools {
+        order: 7;
+        margin: var(--sp-8) 0 0;
+        padding-top: var(--sp-16);
+        border-top: 1px solid var(--fill-grey-low);
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        text-align: left;
+        font-weight: 500;
+        color: var(--label-grey-medium);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-8);
+      }
+
+      #sr-container .other-tools .sr-ds-tools-title {
+        flex-basis: 100%;
+      }
+
+      #sr-container .other-tools a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 0 var(--sp-12);
+        border-radius: var(--radius-sm);
+        background-color: var(--fill-secondary-muted);
+        color: var(--label-secondary-high);
+        font-size: var(--ch-font-label-md);
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+
+      #sr-container .other-tools a:hover {
+        background-color: var(--fill-secondary-low);
+        color: var(--label-secondary-high);
+      }
+
+      @keyframes sr-ds-progress {
+        from { transform: scaleX(0); }
+        to   { transform: scaleX(1); }
+      }
+
+      @keyframes sr-ds-reveal {
+        from { opacity: 0; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #sr-container *,
+        #sr-container *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        #sr-container #calculate-btn:disabled::after {
+          display: none;
+        }
+      }
+
+      /* =========================================================
+         Content below the calculator
+         ========================================================= */
+      #sr-content {
+        font-family: var(--font-primary);
+        color: var(--label-grey-high);
+        max-width: var(--container-standard);
+        margin: var(--sp-32) auto var(--sp-48);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-32);
+        text-align: left;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Article */
+      #sr-content .sr-prose {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-20);
+        font-size: var(--ch-font-body-lg);
+        line-height: 1.7;
+        color: var(--label-grey-high);
+      }
+
+      #sr-content .sr-prose h2 {
+        margin: var(--sp-12) 0 0;
+        font-size: var(--ch-font-title-lg);
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--label-grey-high);
+        scroll-margin-top: var(--sp-24);
+      }
+
+      #sr-content .sr-prose h2:first-child {
+        margin-top: 0;
+      }
+
+      #sr-content .sr-prose p {
+        margin: 0;
+      }
+
+      #sr-content .sr-prose ul {
+        margin: 0;
+        padding-left: var(--sp-24);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-12);
+      }
+
+      #sr-content .sr-prose li {
+        margin: 0;
+      }
+
+      #sr-content .sr-prose strong {
+        font-weight: 600;
+      }
+
+      #sr-content .sr-prose > p a,
+      #sr-content .sr-prose > ul a,
+      #sr-content .sr-prose > ol a {
+        color: var(--label-secondary-high);
+        font-weight: 500;
+      }
+
+      /* Formula as a fraction */
+      #sr-content .sr-formula {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-12);
+        padding: var(--sp-20);
+        border-radius: var(--radius-md);
+        background-color: var(--fill-grey-muted);
+        font-size: var(--ch-font-body-md);
+        line-height: 1.4;
+        font-weight: 600;
+      }
+
+      #sr-content .sr-formula-term {
+        font-size: var(--ch-font-title-md);
+        font-weight: 700;
+      }
+
+      #sr-content .sr-frac {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      #sr-content .sr-frac > span {
+        padding: 0 var(--sp-4);
+      }
+
+      #sr-content .sr-frac > span:first-child {
+        padding-bottom: var(--sp-4);
+        border-bottom: 2px solid var(--label-grey-high);
+      }
+
+      #sr-content .sr-frac > span:last-child {
+        padding-top: var(--sp-4);
+      }
+
+      /* App store buttons */
+      #sr-content .sr-stores {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--sp-12);
+      }
+
+      #sr-content a.sr-store {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sp-12);
+        height: 48px;
+        padding: 0 var(--sp-16);
+        border-radius: var(--radius-sm);
+        background-color: var(--store-badge-bg);
+        color: var(--label-static-white);
+        text-decoration: none;
+      }
+
+      /* Keep the badge content white in every state, whatever the
+         theme or the article link styles say */
+      #sr-content a.sr-store,
+      #sr-content a.sr-store:link,
+      #sr-content a.sr-store:visited,
+      #sr-content a.sr-store:hover,
+      #sr-content a.sr-store:focus,
+      #sr-content a.sr-store:focus-visible,
+      #sr-content a.sr-store:active,
+      #sr-content a.sr-store *,
+      #sr-content a.sr-store:hover *,
+      #sr-content a.sr-store:visited * {
+        color: var(--label-static-white) !important;
+        -webkit-text-fill-color: var(--label-static-white) !important;
+        text-decoration: none !important;
+        border-bottom: 0 !important;
+      }
+
+      #sr-content a.sr-store svg,
+      #sr-content a.sr-store svg path {
+        fill: var(--label-static-white) !important;
+      }
+
+      #sr-content a.sr-store:hover {
+        background-color: var(--store-badge-bg-hover);
+      }
+
+      #sr-content .sr-store svg {
+        width: 24px;
+        height: 24px;
+        flex: none;
+        fill: currentColor;
+      }
+
+      #sr-content .sr-store span {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      #sr-content .sr-store small {
+        font-size: var(--ch-font-label-sm);
+        font-weight: 400;
+      }
+
+      #sr-content .sr-store b {
+        font-size: var(--ch-font-label-lg);
+        font-weight: 600;
+      }
+
+      /* FAQs */
+      #sr-content .sr-faq-section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-16);
+      }
+
+      #sr-content .sr-faq-section h2 {
+        margin: 0;
+        font-size: var(--ch-font-title-lg);
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--label-grey-high);
+      }
+
+      #sr-content .sr-faq {
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-primary);
+        overflow: hidden;
+      }
+
+      #sr-content .sr-faq details + details {
+        border-top: 1px solid var(--fill-grey-low);
+      }
+
+      #sr-content .sr-faq summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-16);
+        padding: var(--sp-20) var(--sp-24);
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+        cursor: pointer;
+      }
+
+      #sr-content .sr-faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      #sr-content .sr-faq summary:hover {
+        background-color: var(--fill-grey-muted);
+      }
+
+      #sr-content .sr-faq summary .ic {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        color: var(--label-secondary-high);
+        transform: rotate(90deg);
+        transition: transform 0.2s ease;
+      }
+
+      #sr-content .sr-faq details[open] summary .ic {
+        transform: rotate(-90deg);
+      }
+
+      #sr-content .sr-faq-a {
+        margin: 0;
+        padding: 0 var(--sp-24) var(--sp-20);
+        font-size: var(--ch-font-body-sm);
+        line-height: 1.7;
+        color: var(--label-grey-medium);
+      }
+
+      /* Focus · content links and controls */
+      #sr-content a:focus-visible,
+      #sr-content summary:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+        border-radius: var(--radius-sm);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #sr-content * {
+          transition: none !important;
+        }
+      }
+
+      /* Hero · smaller screens */
+      @media (max-width: 599px) {
+        #sr-hero {
+          margin-top: var(--sp-16);
+          padding: var(--sp-32) var(--sp-20);
+          gap: var(--sp-16);
+          flex-direction: column;
+          align-items: stretch;
+        }
+        #sr-hero .sr-ds-hero-art {
+          width: 100%;
+          max-width: 320px;
+        }
+        #sr-hero h1 {
+          font-size: var(--ch-font-headline-sm);
+        }
+        #sr-hero .sr-hero-lead {
+          font-size: var(--ch-font-body-md);
+        }
+      }
+
+      /* Page gutters · at least 32px on the left and right */
+      #sr-hero,
+      #sr-container,
+      #sr-content {
+        width: calc(100% - (2 * var(--sp-32)));
+        max-width: var(--container-standard);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (max-width: 599px) {
+        #sr-hero,
+        #sr-container,
+        #sr-content {
+          width: calc(100% - (2 * var(--sp-16)));
+        }
+      }
+
+      /* Fields side by side inside a single group */
+      .sr-ds-fields {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: var(--sp-16);
+      }
+
+      /* Hero illustration - extra shapes */
+      .sr-ds-art-bar {
+        fill: var(--fill-secondary-prominent);
+      }
+
+      .sr-ds-art-bar-muted {
+        fill: var(--chart-cat-4);
+      }
+
+      .sr-ds-art-target {
+        fill: none;
+        stroke: var(--chart-cat-4);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-dasharray: 6 5;
+      }
+
+      /* Article - sub-sections and numbered lists */
+      #sr-content .sr-prose h3 {
+        margin: 0;
+        font-size: var(--ch-font-title-md);
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--label-grey-high);
+      }
+
+      #sr-content .sr-prose ol {
+        margin: 0;
+        padding-left: var(--sp-24);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-12);
+      }
+
+      /* FAQ answers that are a list */
+      #sr-content .sr-faq-a:not(:last-child) {
+        padding-bottom: var(--sp-8);
+      }
+
+      #sr-content .sr-faq-list {
+        margin: 0;
+        padding: 0 var(--sp-24) var(--sp-20) var(--sp-48);
+        display: flex;
+        flex-direction: column;
+        gap: var(--sp-4);
+        font-size: var(--ch-font-body-sm);
+        line-height: 1.7;
+        color: var(--label-grey-medium);
+      }
+
+      #sr-content .sr-faq-list strong {
+        font-weight: 600;
+      }
+
+      /* App-download banner image link (live block) */
+      #sr-content .sr-prose .wp-block-image,
+      #sr-content .sr-prose figure {
+        margin: 0;
+        text-align: center;
+      }
+
+      #sr-content .sr-prose figure img {
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--radius-sm);
+        vertical-align: top;
+      }
+
+      /* Result panel stays hidden while it is empty */
+      #sr-container #result:empty {
+        display: none !important;
+      }
+
+      /* Secondary result lines under the result panel */
+      #sr-container #sr-none,
+      #sr-container #reaction,
+      #sr-container #cta {
+        order: 4;
+        margin: 0;
+        text-align: center;
+        font-size: var(--ch-font-body-sm);
+        line-height: 20px;
+        color: var(--label-grey-medium);
+      }
+
+      #sr-container #sr-none:empty,
+      #sr-container #reaction:empty,
+      #sr-container #cta:empty {
+        display: none;
+      }
+
+      #sr-container #cta a {
+        color: var(--label-secondary-high) !important;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      #sr-container #cta a:hover {
+        text-decoration: underline;
+      }
+
+      /* Other tools - original title paragraph and link row */
+      #sr-container .other-tools > p {
+        flex-basis: 100%;
+        margin: 0;
+        font: inherit;
+        color: inherit;
+      }
+
+      #sr-container .other-tools > div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp-8);
+      }
+
+      @media (max-width: 480px) {
+        #sr-container {
+          margin: var(--sp-16) auto;
+          padding: var(--sp-16);
+        }
+        #sr-container #result {
+          font-size: var(--ch-font-title-md);
+          line-height: 28px;
+        }
+        #sr-content {
+          margin: var(--sp-24) auto var(--sp-32);
+          gap: var(--sp-24);
+        }
+        #sr-content .sr-prose {
+          font-size: var(--ch-font-body-md);
+        }
+        #sr-content .sr-prose h2,
+        #sr-content .sr-faq-section h2 {
+          font-size: var(--ch-font-title-md);
+        }
+        #sr-content .sr-prose h3 {
+          font-size: var(--ch-font-title-sm);
+        }
+        /* Phones (review, 10 Dec 2026): the name sits on its own line and the sum stays on one line under it,
+           so it reads as a formula and not as a stack of single symbols */
+        #sr-content .sr-formula {
+          gap: var(--sp-8) var(--sp-12);
+          padding: var(--sp-16);
+        }
+        #sr-content .sr-formula > .sr-formula-term:first-child {
+          flex: 0 0 100%;
+          text-align: center;
+        }
+        #sr-content .sr-frac {
+          font-size: var(--ch-font-body-sm);
+        }
+        #sr-content .sr-faq summary {
+          padding: var(--sp-16);
+        }
+        #sr-content .sr-faq-a {
+          padding: 0 var(--sp-16) var(--sp-16);
+        }
+        #sr-content .sr-faq-list {
+          padding: 0 var(--sp-16) var(--sp-16) var(--sp-32);
+        }
+      }
+      /* Scoring CTA · one row, the same as the approved Net run rate page: icon tile and message on the
+         left, teal text action on the right. A text action, so Calculate stays the only filled teal
+         button in view (DS 2.0: one teal primary per view). */
+      #sr-container #download-section {
+        padding: var(--sp-16);
+        border: 1px solid var(--fill-grey-low);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-primary);
+        text-align: left;
+      }
+      #sr-container #download-section .ch-score-row {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-16);
+        margin: 0;
+      }
+      #sr-container #download-section .ch-score-icon {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-sm);
+        background-color: var(--fill-secondary-low);
+        color: var(--label-secondary-high);
+      }
+      #sr-container #download-section .ch-score-icon .ic {
+        width: 24px;
+        height: 24px;
+        margin: 0;
+        vertical-align: baseline;
+        color: inherit;
+      }
+      #sr-container #download-section .ch-score-row .ch-score-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        font-size: var(--ch-font-body-md);
+        line-height: 24px;
+        font-weight: 600;
+        color: var(--label-grey-high);
+      }
+      #sr-container #download-section .ch-score-row button {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--sp-8);
+        width: auto;
+        height: auto;
+        min-height: 44px;
+        margin: 0;
+        padding: 0 var(--sp-12);
+        font-size: var(--ch-font-label-md);
+        line-height: 20px;
+        font-weight: 500;
+        background: none !important;
+        color: var(--brand-secondary-60) !important;
+        border: none;
+        border-radius: var(--radius-sm);
+        box-shadow: none;
+        cursor: pointer;
+      }
+      #sr-container #download-section .ch-score-row button .ic {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        color: inherit;
+      }
+      #sr-container #download-section .ch-score-row button:hover {
+        background: var(--fill-secondary-muted) !important;
+      }
+      #sr-container #download-section .ch-score-row button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+      /* Phones: the action wraps under the message, lined up with its text */
+      @media (max-width: 599px) {
+        #sr-container #download-section .ch-score-row { flex-wrap: wrap; row-gap: var(--sp-4); }
+        #sr-container #download-section .ch-score-row .ch-score-text { flex-basis: calc(100% - 56px); }
+        /* 40 px icon tile + 16 px gap - 12 px button padding = 44 px */
+        #sr-container #download-section .ch-score-row button { margin-left: calc(var(--sp-40) + var(--sp-4)); }
+      }
+    </style>
+
+
+    <header id="sr-hero">
+      <div class="sr-hero-text">
+        <h1>Batting strike rate calculator</h1>
+        <p class="sr-hero-lead">Calculate batting strike rate instantly with&nbsp;CricHeroes</p>
+      </div>
+      <svg class="sr-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a batter scores 75 runs off 50 balls, a strike rate of 150">
+        <rect class="sr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
+        <path class="sr-ds-art-grid" d="M24 90H216M24 120H216"/>
+        <rect class="sr-ds-art-bar" x="60" y="66" width="48" height="70" rx="4"/>
+        <rect class="sr-ds-art-bar-muted" x="132" y="89" width="48" height="47" rx="4"/>
+        <text class="sr-ds-art-chip-value" x="84" y="60" text-anchor="middle">75</text>
+        <text class="sr-ds-art-legend" x="156" y="83" text-anchor="middle">50</text>
+        <path class="sr-ds-art-axis" d="M24 136H216"/>
+        <rect class="sr-ds-art-chip" x="16" y="14" width="124" height="28" rx="14"/>
+        <text class="sr-ds-art-chip-label" x="30" y="32">Strike rate</text>
+        <text class="sr-ds-art-chip-value" x="126" y="32" text-anchor="end">150</text>
+        <circle class="sr-ds-art-dot-you" cx="30" cy="152" r="4"/>
+        <text class="sr-ds-art-legend" x="40" y="156">Runs</text>
+        <circle class="sr-ds-art-dot-them" cx="90" cy="152" r="4"/>
+        <text class="sr-ds-art-legend" x="100" y="156">Balls faced</text>
+      </svg>
+    </header>
+
+    <div class="gp-container" id="sr-container">
+      <!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-bat-Stroke-24" viewBox="16.36 1300.76 19.26 19.26"><g> <path d="M23.6293 1317.21C22.7675 1318.07 21.3704 1318.07 20.5086 1317.21L19.1951 1315.9C18.3184 1315.02 18.3358 1313.59 19.2335 1312.74L25.1614 1307.09C25.5718 1306.7 26.1167 1306.48 26.6834 1306.48L27.1818 1306.48C27.7671 1306.48 28.3291 1306.72 28.7429 1307.13L29.2469 1307.63C29.6606 1308.05 29.8933 1308.61 29.8934 1309.19L29.8934 1310.03C29.8933 1310.62 29.6607 1311.18 29.2469 1311.59L23.6293 1317.21ZM28.6897 1309.19C28.6896 1308.93 28.5838 1308.67 28.3958 1308.48L27.8918 1307.98C27.7037 1307.79 27.4479 1307.69 27.1818 1307.69L26.6834 1307.69C26.4258 1307.69 26.1779 1307.79 25.9914 1307.96L20.0635 1313.61C19.6555 1314 19.6478 1314.65 20.0462 1315.04L21.3597 1316.36C21.7514 1316.75 22.3865 1316.75 22.7782 1316.36L28.3958 1310.74C28.5838 1310.55 28.6896 1310.3 28.6897 1310.03L28.6897 1309.19Z" fill="currentColor" /> <path d="M28.0635 1307.46C28.2985 1307.23 28.6795 1307.23 28.9146 1307.46C29.1496 1307.7 29.1496 1308.08 28.9146 1308.31L26.1058 1311.12C25.8708 1311.36 25.4898 1311.36 25.2547 1311.12C25.0197 1310.89 25.0197 1310.51 25.2547 1310.27L28.0635 1307.46Z" fill="currentColor" /> <path d="M28.9201 1308.1L32.1669 1304.86C32.3456 1304.68 32.3456 1304.39 32.1669 1304.21C31.9882 1304.03 31.6984 1304.03 31.5196 1304.21L28.2727 1307.46L27.4216 1306.61L30.6685 1303.36C31.3174 1302.71 32.3692 1302.71 33.018 1303.36C33.6668 1304.01 33.6669 1305.06 33.018 1305.71L29.7712 1308.95L28.9201 1308.1Z" fill="currentColor" /> <path d="M29.2271 1305.34L30.0782 1304.49L31.8839 1306.3L31.0328 1307.15L29.2271 1305.34Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-info-Stroke-16" viewBox="1200.55 3906.40 12.84 12.84"><g> <path d="M1211.39 3912.83C1211.39 3910.39 1209.41 3908.41 1206.97 3908.41C1204.53 3908.41 1202.56 3910.39 1202.56 3912.83C1202.56 3915.27 1204.53 3917.24 1206.97 3917.24C1209.41 3917.24 1211.39 3915.27 1211.39 3912.83ZM1212.19 3912.83C1212.19 3915.71 1209.85 3918.04 1206.97 3918.04C1204.09 3918.04 1201.76 3915.71 1201.76 3912.83C1201.76 3909.95 1204.09 3907.61 1206.97 3907.61C1209.85 3907.61 1212.19 3909.95 1212.19 3912.83Z" fill="currentColor" /> <path d="M1206.57 3914.75V3912.59C1206.57 3912.36 1206.75 3912.19 1206.97 3912.19C1207.19 3912.19 1207.37 3912.36 1207.37 3912.59V3914.75C1207.37 3914.98 1207.19 3915.15 1206.97 3915.15C1206.75 3915.15 1206.57 3914.98 1206.57 3914.75Z" fill="currentColor" /> <path d="M1206.57 3910.91V3910.9C1206.57 3910.68 1206.75 3910.5 1206.97 3910.5C1207.19 3910.5 1207.37 3910.68 1207.37 3910.9V3910.91C1207.37 3911.13 1207.19 3911.31 1206.97 3911.31C1206.75 3911.31 1206.57 3911.13 1206.57 3910.91Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-refresh-Stroke-20" viewBox="252.79 2136.26 16.05 16.05"><g> <path d="M257.062 2138.69C257.189 2138.7 257.315 2138.71 257.425 2138.73C257.479 2138.73 257.542 2138.75 257.603 2138.77C257.641 2138.78 257.705 2138.8 257.773 2138.85L257.841 2138.9L257.908 2138.96C257.966 2139.03 257.998 2139.1 258.016 2139.15C258.043 2139.22 258.06 2139.29 258.071 2139.34C258.092 2139.46 258.101 2139.59 258.104 2139.72C258.111 2139.98 258.096 2140.29 258.075 2140.58C258.054 2140.87 258.025 2141.15 258.002 2141.36C257.991 2141.47 257.981 2141.56 257.973 2141.62C257.97 2141.65 257.967 2141.67 257.965 2141.69C257.964 2141.7 257.963 2141.71 257.962 2141.71C257.962 2141.71 257.962 2141.71 257.962 2141.72L257.961 2141.72V2141.72C257.925 2141.99 257.674 2142.19 257.4 2142.15C257.125 2142.12 256.931 2141.86 256.966 2141.59V2141.59C256.966 2141.59 256.967 2141.59 256.967 2141.58C256.968 2141.58 256.968 2141.57 256.969 2141.57C256.971 2141.55 256.974 2141.53 256.977 2141.5C256.984 2141.44 256.994 2141.36 257.005 2141.26C257.028 2141.05 257.055 2140.78 257.075 2140.5C257.082 2140.41 257.086 2140.32 257.09 2140.23C257.066 2140.27 257.04 2140.3 257.006 2140.33C255.307 2141.77 254.883 2144.26 255.698 2146.35C256.499 2148.4 258.494 2150.04 261.643 2149.79C261.919 2149.77 262.161 2149.98 262.183 2150.25C262.204 2150.53 261.998 2150.77 261.722 2150.79C258.115 2151.08 255.719 2149.16 254.763 2146.71C253.847 2144.36 254.252 2141.49 256.194 2139.71C255.929 2139.72 255.673 2139.74 255.479 2139.75C255.376 2139.76 255.29 2139.76 255.231 2139.77C255.202 2139.77 255.178 2139.77 255.162 2139.77C255.155 2139.77 255.149 2139.77 255.145 2139.77C255.143 2139.77 255.141 2139.78 255.14 2139.78H255.14C254.864 2139.8 254.62 2139.59 254.596 2139.32C254.573 2139.04 254.777 2138.8 255.053 2138.78H255.056C255.057 2138.78 255.058 2138.78 255.06 2138.78C255.065 2138.77 255.072 2138.77 255.08 2138.77C255.097 2138.77 255.121 2138.77 255.152 2138.77C255.214 2138.76 255.302 2138.76 255.408 2138.75C255.621 2138.73 255.907 2138.72 256.202 2138.7C256.495 2138.69 256.806 2138.68 257.062 2138.69ZM259.897 2137.82C263.524 2137.49 265.922 2139.41 266.874 2141.87C267.778 2144.21 267.379 2147.07 265.479 2148.86C265.713 2148.84 265.938 2148.83 266.113 2148.82C266.218 2148.81 266.305 2148.8 266.366 2148.8C266.396 2148.8 266.42 2148.8 266.437 2148.79C266.444 2148.79 266.45 2148.79 266.455 2148.79C266.457 2148.79 266.458 2148.79 266.459 2148.79H266.461C266.737 2148.77 266.979 2148.98 267.002 2149.25C267.021 2149.49 266.867 2149.71 266.643 2149.77L266.542 2149.79H266.541C266.54 2149.79 266.537 2149.79 266.535 2149.79C266.531 2149.79 266.525 2149.79 266.516 2149.79C266.5 2149.8 266.475 2149.8 266.444 2149.8C266.381 2149.81 266.291 2149.81 266.183 2149.82C265.968 2149.83 265.679 2149.85 265.384 2149.87C265.091 2149.88 264.785 2149.89 264.539 2149.89C264.418 2149.89 264.298 2149.88 264.198 2149.87C264.149 2149.87 264.091 2149.86 264.033 2149.84C264 2149.83 263.867 2149.8 263.756 2149.69C263.685 2149.62 263.651 2149.54 263.637 2149.51C263.62 2149.46 263.61 2149.43 263.604 2149.4C263.592 2149.35 263.585 2149.29 263.581 2149.24C263.572 2149.15 263.569 2149.03 263.568 2148.91C263.567 2148.67 263.577 2148.37 263.591 2148.08C263.605 2147.78 263.622 2147.49 263.636 2147.28C263.643 2147.17 263.649 2147.08 263.654 2147.02C263.656 2146.99 263.658 2146.96 263.659 2146.95C263.66 2146.94 263.66 2146.93 263.661 2146.93V2146.92C263.681 2146.64 263.922 2146.44 264.198 2146.46C264.44 2146.47 264.628 2146.66 264.658 2146.89L264.661 2146.99V2147C264.661 2147 264.661 2147 264.661 2147C264.66 2147 264.66 2147.01 264.66 2147.02C264.659 2147.03 264.657 2147.06 264.654 2147.09C264.65 2147.15 264.644 2147.24 264.637 2147.34C264.623 2147.56 264.607 2147.84 264.593 2148.12C264.59 2148.19 264.588 2148.25 264.585 2148.32C264.596 2148.3 264.606 2148.29 264.618 2148.28C266.318 2146.84 266.751 2144.33 265.939 2142.23C265.142 2140.17 263.149 2138.53 259.987 2138.82C259.712 2138.84 259.468 2138.64 259.443 2138.36C259.418 2138.09 259.622 2137.84 259.897 2137.82Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-right-arrow-Stroke-16" viewBox="255.17 819.16 12.84 12.84"><path d="M259.705 822.113C259.846 821.943 260.099 821.92 260.27 822.062H260.27C260.271 822.062 260.271 822.063 260.272 822.063C260.274 822.065 260.276 822.067 260.279 822.07C260.285 822.075 260.295 822.082 260.306 822.092C260.33 822.112 260.365 822.142 260.409 822.179C260.498 822.254 260.624 822.362 260.776 822.492C261.079 822.753 261.483 823.107 261.889 823.478C262.293 823.848 262.703 824.241 263.016 824.58C263.171 824.748 263.31 824.911 263.412 825.056C263.463 825.129 263.512 825.206 263.549 825.282C263.582 825.351 263.624 825.458 263.624 825.58C263.624 825.702 263.582 825.809 263.549 825.878C263.512 825.954 263.463 826.031 263.412 826.103C263.31 826.249 263.171 826.412 263.016 826.58C262.703 826.918 262.293 827.312 261.889 827.682C261.483 828.053 261.079 828.407 260.776 828.668C260.624 828.798 260.498 828.906 260.409 828.98C260.365 829.018 260.33 829.047 260.306 829.067C260.295 829.077 260.285 829.085 260.279 829.09C260.276 829.093 260.274 829.095 260.272 829.096C260.271 829.097 260.271 829.098 260.27 829.098H260.27C260.099 829.24 259.846 829.217 259.705 829.047C259.563 828.877 259.586 828.623 259.756 828.481C259.757 828.481 259.757 828.48 259.758 828.48C259.759 828.478 259.762 828.477 259.765 828.474C259.771 828.469 259.779 828.462 259.791 828.452C259.814 828.433 259.848 828.404 259.892 828.368C259.979 828.294 260.103 828.188 260.252 828.06C260.551 827.802 260.949 827.455 261.346 827.091C261.745 826.726 262.137 826.35 262.426 826.036C262.572 825.878 262.684 825.745 262.757 825.641C262.773 825.618 262.783 825.597 262.794 825.58C262.783 825.563 262.773 825.542 262.757 825.519C262.684 825.415 262.572 825.282 262.426 825.124C262.137 824.81 261.745 824.434 261.346 824.069C260.949 823.705 260.551 823.358 260.252 823.1C260.103 822.972 259.979 822.866 259.892 822.792C259.848 822.756 259.814 822.727 259.791 822.708C259.779 822.698 259.771 822.691 259.765 822.686C259.762 822.683 259.759 822.681 259.758 822.68L259.755 822.678C259.586 822.536 259.563 822.283 259.705 822.113Z" fill="currentColor" /></symbol>
+<symbol id="ic-right-arrow-Stroke-20" viewBox="253.56 848.05 16.05 16.05"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></symbol>
+<symbol id="ic-share-Stroke-20" viewBox="2387.48 857.68 16.05 16.05"><path d="M2396.57 860.561C2396.76 860.483 2396.97 860.526 2397.12 860.669L2401.8 865.351C2401.99 865.547 2401.99 865.864 2401.8 866.06L2397.12 870.741C2396.97 870.884 2396.76 870.928 2396.57 870.85C2396.38 870.772 2396.26 870.59 2396.26 870.387V867.909H2394.27C2392.92 867.909 2391.85 868.569 2391.1 869.265C2390.72 869.612 2390.44 869.959 2390.24 870.22C2390.15 870.35 2390.08 870.457 2390.03 870.53C2390.01 870.567 2389.99 870.595 2389.98 870.613C2389.97 870.622 2389.97 870.628 2389.97 870.632C2389.96 870.633 2389.96 870.635 2389.96 870.635C2389.85 870.833 2389.62 870.929 2389.4 870.871C2389.18 870.813 2389.03 870.614 2389.03 870.387V868.259C2389.03 865.632 2391.16 863.501 2393.78 863.501H2396.26V861.024C2396.26 860.821 2396.38 860.638 2396.57 860.561ZM2390.03 868.918C2390.15 868.791 2390.28 868.659 2390.42 868.529C2391.28 867.736 2392.58 866.906 2394.27 866.906H2396.76C2397.04 866.906 2397.26 867.131 2397.26 867.407V869.175L2400.73 865.705L2397.26 862.236V864.003C2397.26 864.28 2397.04 864.504 2396.76 864.504H2393.78C2391.71 864.505 2390.03 866.186 2390.03 868.259V868.918Z" fill="currentColor" /></symbol>
+</svg>
+<script>
+/* CricHeroes icon loader (ch-master): <i class="ic" data-ic="slug" data-s="20" data-t="Stroke"></i> -> sprite symbol */
+window.CHIcons = { hydrate: function (root) {
+  (root || document).querySelectorAll('i.ic[data-ic]:not([data-done])').forEach(function (el) {
+    var s = el.dataset.s || '20', t = el.dataset.t || 'Stroke', id = 'ic-' + el.dataset.ic + '-' + t + '-' + s;
+    if (!document.getElementById(id)) { console.warn('CHIcons: not embedded', id); return; }
+    el.dataset.done = '1';
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.style.width) { el.style.width = s + 'px'; el.style.height = s + 'px'; }
+    el.innerHTML = '<svg width="100%" height="100%" focusable="false"><use href="#' + id + '"/></svg>';
+  });
+} };
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
+</script><!-- ch-icons:end -->
+      <div class="sr-ds-grid">
+        <div class="sr-ds-group" role="group" aria-labelledby="sr-ds-batting-title">
+          <h2 class="sr-ds-group-title" id="sr-ds-batting-title">
+            Batting
+            <span class="sr-ds-group-sub">Runs and balls for one batter</span>
+          </h2>
+
+          <div class="sr-ds-fields">
+            <div class="gp-input-group">
+              <label for="runs">Total runs scored</label>
+              <input type="number" id="runs" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 75" autocomplete="off">
+            </div>
+
+            <div class="gp-input-group">
+              <label for="balls">Total balls faced</label>
+              <input type="number" id="balls" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 50" autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="calculate-btn" onclick="calculateStrikeRate()">
+        <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
+        <i class="ic sr-ic-idle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
+        <span class="sr-ds-spinner sr-ic-busy" aria-hidden="true"></span>
+        <span class="sr-btn-label">Calculate Strike Rate</span>
+      </button>
+
+      <div id="result" aria-live="polite"></div>
+      <div id="reaction"></div>
+      <div id="cta"></div>
+
+      <!-- Download Section -->
+      <div id="download-section" style="display: none;">
+        <div class="ch-score-row">
+          <span class="ch-score-icon"><i class="ic" data-ic="bat" data-s="24" aria-hidden="true"></i></span>
+          <div class="ch-score-text">Score all your matches for FREE!</div>
+          <button id="download-btn" onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">Start Scoring Now – It's FREE!<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></button>
+        </div>
+      </div>
+
+      <div id="btn-container">
+        <button onclick="shareStrikeRate()">
+          <i class="ic sr-ds-btn-icon" data-ic="share" data-s="20" aria-hidden="true"></i>
+          Share Result
+        </button>
+        <button onclick="resetCalculator()">
+          <i class="ic sr-ds-btn-icon" data-ic="refresh" data-s="20" aria-hidden="true"></i>
+          Reset
+        </button>
+      </div>
+
+      <div id="error-message" role="alert"><i class="ic sr-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i>Please enter valid values for runs and balls.</div>
+
+      <div class="other-tools">
+        <p>More tools for&nbsp;cricketers</p>
+        <div>
+        <a href="https://blog.cricheroes.com/net-run-rate-calculator/" target="_blank" rel="noreferrer noopener">
+          Net Run Rate Calculator
+        </a>
+        <a href="https://blog.cricheroes.com/dls-calculator/" target="_blank" rel="noreferrer noopener">
+          DLS Calculator
+        </a>
+      </div>
+      </div>
+    </div>
+
+    <div id="sr-content">
+      <article class="sr-prose">
+        <h2 id="what">What is a strike rate calculator in cricket?</h2>
+        <p>A <strong>strike rate calculator in cricket</strong> is a simple tool that helps players, fans, and analysts measure how quickly a batsman scores runs. It shows the number of runs a batsman scores per 100 balls faced. This number is especially important in limited-overs formats like T20s and ODIs, where batting speed often decides the&nbsp;game.</p>
+
+
+        <h2 id="how">How to calculate batting strike rate in cricket?</h2>
+        <p>To calculate the <strong>batting strike rate</strong> in&nbsp;cricket:</p>
+        <ol>
+          <li>Divide the total runs scored by the total balls&nbsp;faced.</li>
+          <li>Multiply the result by&nbsp;100.</li>
+        </ol>
+        <p>This formula offers a clear measure of a batsman’s scoring rate, and it forms the basis of how most online batting strike rate calculators&nbsp;work.</p>
+
+        <h2 id="manual">Don’t want to calculate strike rate manually?</h2>
+        <p>If calculating <strong>strike rate</strong> manually feels like a hassle, let CricHeroes do the job for you! Use CricHeroes to manage your matches and get strike rates calculated automatically. That’s just the start – CricHeroes offers a wide range of features to boost your cricketing&nbsp;experience:</p>
+        <ul>
+          <li><strong>Automatic strike rate calculation:</strong> forget the math! CricHeroes calculates strike rates for every&nbsp;batsman.</li>
+          <li><strong>Ball-by-ball commentary:</strong> engage your audience with exciting <a href="https://cricheroes.com/live-matches?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noreferrer noopener"><strong>ball-by-ball commentary</strong></a>, bringing every moment to life. Capture the action as it happens, keeping fans hooked with each&nbsp;delivery.</li>
+          <li><strong>No more pen and paper:</strong> manage your scoring digitally, ensuring efficiency and&nbsp;accuracy.</li>
+          <li><strong>Live scoring:</strong> keep your fans updated with live match scores that sync in real&nbsp;time.</li>
+          <li><strong>CricInsights:</strong> gain access to in-depth analysis of matches, players, and team performance to strategize&nbsp;better.</li>
+          <li><strong>Player profiles:</strong> easily track and manage your stats, personal achievements, and team&nbsp;profiles.</li>
+          <li><strong>Cricket community:</strong> connect with cricket lovers worldwide, share your achievements, and grow your cricketing&nbsp;network.</li>
+        </ul>
+
+        <p>Let <strong><a href="https://cricheroes.com/?utm_source=blog.cricheroes.com&amp;utm_medium=organic_seo&amp;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noreferrer noopener">CricHeroes App</a></strong> handle the numbers while you focus on winning the game! Try it today for&nbsp;free!</p>
+        <div class="sr-stores">
+          <a class="sr-store" href="https://cricheroes.page.link/chdownloadv2?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noopener" aria-label="Download CricHeroes on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="sr-store" href="https://cricheroes.page.link/chdownloadv2?utm_source=blog.cricheroes.com&#038;utm_medium=organic_seo&#038;utm_campaign=batting-strike-rate-calculator" target="_blank" rel="noopener" aria-label="Get CricHeroes on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+        </div>
+
+        <h2 id="formula">What is the formula for batting strike rate?</h2>
+        <p>The formula for calculating batting strike rate&nbsp;is:</p>
+        <div class="sr-formula" role="img" aria-label="Batting strike rate equals total runs scored divided by total balls faced, multiplied by 100">
+          <span class="sr-formula-term">Batting strike rate</span><span>=</span>
+          <span class="sr-frac"><span>Total runs scored</span><span>Total balls faced</span></span><span>×</span><span>100</span>
+        </div>
+
+        <h3>Example calculation:</h3>
+        <ul>
+          <li>A batsman scoring <strong>75 runs off 50 balls</strong> will have a strike rate&nbsp;of:</li>
+        </ul>
+        <div class="sr-formula" role="img" aria-label="Strike rate equals 75 divided by 50, multiplied by 100, which equals 150">
+          <span class="sr-formula-term">Strike rate</span><span>=</span>
+          <span class="sr-frac"><span>75</span><span>50</span></span><span>×</span><span>100</span><span>=</span><span class="sr-formula-term">150</span>
+        </div>
+
+        <h2 id="good">What is a good strike rate in cricket?</h2>
+        <p>Strike rates can be categorized universally for all cricket formats as&nbsp;follows:</p>
+        <ul>
+          <li><strong>Above 100:</strong> Excellent – Demonstrates exceptional scoring ability and dominance over&nbsp;bowlers.</li>
+          <li><strong>80–100:</strong> Good – Indicates efficient run-scoring with a balanced&nbsp;approach.</li>
+          <li><strong>60–79:</strong> Average – Shows steady scoring but lacks&nbsp;aggressiveness.</li>
+          <li><strong>Below 60:</strong> Below Average – Reflects slow scoring and potential difficulty in rotating the&nbsp;strike.</li>
+        </ul>
+
+        <h3>Explanation:</h3>
+        <p>These universal categories are applicable across all match formats, providing a standard metric to evaluate a batsman’s efficiency regardless of whether it’s Test, ODI, or T20 cricket. While format-specific considerations exist, these benchmarks help in generalized&nbsp;comparisons.</p>
+
+        <h2 id="improve">How can I improve my strike rate in cricket?</h2>
+        <p>To <strong><em><a href="https://blog.cricheroes.com/three-ways-to-improve-your-batting-strike-rate/?utm_source=blog&amp;utm_medium=strike-rate-calculator&amp;utm_campaign=organic" target="_blank" rel="noreferrer noopener">improve your batting strike rate:</a></em></strong></p>
+        <ol>
+          <li><strong>Improve shot selection</strong> – Identify gaps and play aggressive yet smart&nbsp;shots.</li>
+          <li><strong>Practice power-hitting</strong> – Work on hitting boundaries&nbsp;effectively.</li>
+          <li><strong>Rotate strike</strong> – Minimize dot balls by taking singles and&nbsp;doubles.</li>
+          <li><strong>Focus on fitness</strong> – Enhance speed between the&nbsp;wickets.</li>
+          <li><strong>Analyze bowlers</strong> – Adapt strategies to target weaker&nbsp;deliveries.</li>
+        </ol>
+
+        <h2 id="calculator">What is a batting strike rate calculator in cricket?</h2>
+        <p>A <strong>batting strike rate calculator</strong> is an online or manual tool that allows players and analysts to quickly calculate a batsman’s strike rate. By entering the total runs scored and balls faced, the calculator instantly provides the strike rate. It’s widely used in cricket analytics for evaluating player&nbsp;performance.</p>
+      </article>
+
+      <section class="sr-faq-section" aria-labelledby="sr-faq-title">
+        <h2 id="sr-faq-title">FAQs on batting strike rate</h2>
+        <div class="sr-faq">
+          <details>
+            <summary>How to calculate batting strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">Divide total runs by total balls faced and multiply by&nbsp;100.</p>
+          </details>
+          <details>
+            <summary>What is the strike rate in batting?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">Batting strike rate is the number of runs a batsman scores per 100 balls faced, indicating their scoring&nbsp;efficiency.</p>
+          </details>
+          <details>
+            <summary>What is the meaning of 200 strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">A strike rate of 200 means the batsman scores 200 runs per 100 balls, indicating an exceptionally fast scoring&nbsp;rate..</p>
+          </details>
+          <details>
+            <summary>What is 100 strike rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">A strike rate of 100 means the batsman scores exactly 1 run per ball faced (100 runs per 100&nbsp;balls).</p>
+          </details>
+          <details>
+            <summary>How do you calculate strike rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">To calculate strike rate: Divide total runs scored by total balls faced and multiply by&nbsp;100.</p>
+          </details>
+          <details>
+            <summary>What is a good strike rate in cricket?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">A good strike rate varies by&nbsp;format:</p>
+            <ul class="sr-faq-list">
+              <li>Test:&nbsp;50–70</li>
+              <li>ODI:&nbsp;80–100</li>
+              <li>T20:&nbsp;130+.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Which batsman has the highest strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">Andre Russell in T20s (min&nbsp;qualification).</p>
+          </details>
+          <details>
+            <summary>What does 100% strike rate mean?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">A 100% strike rate means the batsman scores exactly 1 run per ball&nbsp;faced.</p>
+          </details>
+          <details>
+            <summary>What is Virat Kohli’s strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">Virat Kohli’s strike rate varies by&nbsp;format:</p>
+            <ul class="sr-faq-list">
+              <li>ODI:&nbsp;~93</li>
+              <li>T20I:&nbsp;~138</li>
+              <li>Test: ~55 (as of&nbsp;2023).</li>
+            </ul>
+          </details>
+          <details>
+            <summary>What is the IPL strike rate?<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+            <p class="sr-faq-a">The IPL strike rate measures how many runs a player scores per 100 balls in IPL matches, highlighting their effectiveness in the&nbsp;tournament.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+<script>
+    function calculateStrikeRate() {
+        var runs = parseFloat(document.getElementById("runs").value);
+        var balls = parseFloat(document.getElementById("balls").value);
+        var calculateBtn = document.getElementById("calculate-btn");
+        var result = document.getElementById("result");
+        var reaction = document.getElementById("reaction");
+        var cta = document.getElementById("cta");
+        var downloadSection = document.getElementById("download-section");
+        var btnContainer = document.getElementById("btn-container");
+        var errorMessage = document.getElementById("error-message");
+
+        errorMessage.style.display = 'none';
+
+        if (isNaN(runs) || isNaN(balls) || runs < 0 || balls <= 0) {
+            errorMessage.style.display = 'block';
+            return;
+        }
+
+        calculateBtn.disabled = true;
+        downloadSection.style.display = "block"; // Show download section immediately
+        
+        let countdown = 3;
+        calculateBtn.querySelector(".sr-btn-label").textContent = `Calculating... ${countdown}s`;
+
+        const interval = setInterval(() => {
+            countdown--;
+            if (countdown > 0) {
+                calculateBtn.querySelector(".sr-btn-label").textContent = `Calculating... ${countdown}s`;
+            } else {
+                clearInterval(interval);
+                let strikeRate = (runs / balls) * 100;
+                result.textContent = `Strike Rate: ${strikeRate.toFixed(2)}`;
+                result.style.display = 'block';
+                btnContainer.style.display = 'flex';
+
+                let reactionText = strikeRate > 100 ? "Your strike rate is Excellent! You're on fire!" :
+                    strikeRate >= 80 ? "Your strike rate is Good! Well played!" :
+                    strikeRate >= 60 ? "Your strike rate is Average. Keep improving!" :
+                    "Your strike rate is Below Average. Time to step up!";
+
+                let ctaMessage = strikeRate < 80 ? `Don't Worry, <a href="https://blog.cricheroes.com/three-ways-to-improve-your-batting-strike-rate/?utm_source=blog&utm_medium=strike-rate-calculator&utm_campaign=organic" target="_blank" style="color: var(--label-primary-high); text-decoration: none;">Improve Your Batting Strike Rate</a> Now!` : "";
+
+                reaction.innerHTML = reactionText;
+                cta.innerHTML = ctaMessage;
+
+                // Reset button text
+                calculateBtn.querySelector(".sr-btn-label").textContent = "Calculate Strike Rate";
+                calculateBtn.disabled = false;
+            }
+        }, 1000);
+    }
+
+    function shareStrikeRate() {
+        const resultText = document.getElementById('result').textContent;
+        const shareMessage = `Here is My Batting Strike Rate 🏏\n*${resultText}*\n\nTry Your Strike Rate for FREE On CricHeroes! 🔥\n\nhttps://blog.cricheroes.com/batting-strike-rate-calculator/?utm_source=blog&utm_medium=strike-rate-calculator&utm_campaign=organic`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
+    }
+
+    function resetCalculator() {
+        document.getElementById("runs").value = "";
+        document.getElementById("balls").value = "";
+        document.getElementById("result").textContent = "";
+        document.getElementById("reaction").textContent = "";
+        document.getElementById("cta").textContent = "";
+        document.getElementById("download-section").style.display = "none"; // Hide download section on reset
+        document.getElementById("btn-container").style.display = "none";
+        document.getElementById("error-message").style.display = "none";
+
+        var calculateBtn = document.getElementById("calculate-btn");
+        calculateBtn.querySelector(".sr-btn-label").textContent = "Calculate Strike Rate";
+        calculateBtn.disabled = false;
+    }
+</script>
+
+<style>
+/* Written content, the same on every tool page (review, 9 Dec 2026: bullets, numbers, headings and descriptions must
+   match across pages). DS 2.0 body text: 16 px on a 24 px line, used for paragraphs and list items alike.
+   Lists: 24 px indent, 12 px between items, grey bullets and numbers at normal weight.
+   Spacing: 20 px between blocks; heading spacing below. */
+#sr-content .sr-prose { font-size: var(--ch-font-body-md) !important; line-height: 24px !important; }
+#sr-content .sr-prose > p,
+#sr-content .sr-prose > :is(ul, ol) > li { font-size: var(--ch-font-body-md) !important; line-height: 24px !important; color: var(--label-grey-high); }
+#sr-content .sr-prose > :is(ul, ol) { margin: 0 !important; padding: 0 0 0 var(--sp-24) !important; display: flex !important; flex-direction: column !important; gap: var(--sp-12) !important; }
+#sr-content .sr-prose > ul { list-style: disc outside !important; }
+#sr-content .sr-prose > ol { list-style: decimal outside !important; }
+#sr-content .sr-prose > :is(ul, ol) > li { display: list-item !important; margin: 0 !important; padding: 0 !important; }
+#sr-content .sr-prose > :is(ul, ol) > li::marker { color: var(--label-grey-medium); font-weight: 400; }
+/* Headings sit closer to their own text and further from the section above (review, 9 Dec 2026).
+   The blocks are 20 px apart, so these margins add to or take from that gap: 48 px above a section heading and
+   12 px below it; 32 px above a sub-heading and 8 px below it; 16 px between a section heading and a sub-heading. */
+#sr-content .sr-prose > h2 { margin-top: calc(var(--sp-48) - var(--sp-20)) !important; }
+/* DS heading line heights (review, 9 Dec 2026): title-large 24 px on 30 px, title-medium 20 px on 28 px */
+#sr-content .sr-prose > h2 { line-height: 1.875rem !important; } /* DS title-large line height */
+#sr-content .sr-prose > h3 { line-height: 1.75rem !important; }
+#sr-content .sr-prose > h2:first-child { margin-top: 0 !important; }
+#sr-content .sr-prose > h2 + * { margin-top: calc(var(--sp-12) - var(--sp-20)) !important; }
+#sr-content .sr-prose > h3 { margin-top: calc(var(--sp-32) - var(--sp-20)) !important; }
+#sr-content .sr-prose > h3 + * { margin-top: calc(var(--sp-8) - var(--sp-20)) !important; }
+#sr-content .sr-prose > h2 + h3 { margin-top: calc(var(--sp-16) - var(--sp-20)) !important; }
+/* The FAQ heading follows the same rule: 48 px above it (the FAQ block sits 32 px below the article) and
+   12 px between it and the questions (the FAQ block spaces its parts 16 px apart). */
+#sr-content #sr-faq-title { margin-top: calc(var(--sp-48) - var(--sp-32)) !important; }
+#sr-content #sr-faq-title { line-height: 1.875rem !important; } /* DS title-large: 24 px on 30 px */
+#sr-content #sr-faq-title + * { margin-top: calc(var(--sp-12) - var(--sp-16)) !important; }
+@media (max-width: 599px) { #sr-content #sr-faq-title { margin-top: calc(var(--sp-48) - var(--sp-24)) !important; } } /* the FAQ block sits 24 px below the article on phones */
+</style>
+
+<style>
+/* FAQ answer lists line up with the answer text (review, 9 Dec 2026): bullets start where the answer text starts,
+   with the usual 24 px indent for the item text, and items use the answer's own size, line height and colour. */
+#sr-content .sr-faq details > ul.sr-faq-list { margin: 0 !important; padding: 0 var(--sp-24) var(--sp-20) calc(var(--sp-24) + var(--sp-24)) !important; display: flex !important; flex-direction: column !important; gap: var(--sp-8) !important; list-style: disc outside !important; }
+#sr-content .sr-faq details > ul.sr-faq-list > li { display: list-item !important; margin: 0 !important; padding: 0 !important; font-size: var(--ch-font-body-sm) !important; line-height: 1.7 !important; color: var(--label-grey-medium) !important; }
+#sr-content .sr-faq details > ul.sr-faq-list > li::marker { color: var(--label-grey-medium); }
+@media (max-width: 599px) {
+  #sr-content .sr-faq details > ul.sr-faq-list { padding: 0 var(--sp-16) var(--sp-16) calc(var(--sp-16) + var(--sp-24)) !important; }
+}
+@media (max-width: 374px) { #sr-hero h1:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
+</style>

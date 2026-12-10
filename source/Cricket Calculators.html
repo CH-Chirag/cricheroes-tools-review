@@ -1,0 +1,1203 @@
+<style>
+  /* ===== WordPress post fit (applies only inside the blog's .entry-content) =====
+     The theme's article card already pads the page, so the tool blocks use its
+     full width, and the theme's ".entry-content h2" style (red bar, padding,
+     Ubuntu font, margins) is kept off the tool's own headings.
+     The CricHeroes banner WordPress adds (#chnNudge) keeps its own styling.
+     (":is(..., #ch-wp-fit-x)" only raises specificity; that id is never used.) */
+  .entry-content > :is([id]:not(script):not(style):not(link), #ch-wp-fit-x) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(h1, h2, h3, h4, h5, h6):not(:where(#chnNudge *)) {
+    border-left: 0;
+    padding-left: 0;
+    margin: revert;
+    font-family: inherit;
+    font-size: revert;
+    font-weight: revert;
+    line-height: revert;
+    color: revert;
+  }
+  /* The theme forces 1.5em under every list and 1em above a paragraph after a
+     list (both !important), on top of the tool's own 20px gap. Every tool sets
+     its own list bottom margin to 0, so cancel the theme's extra space. */
+  .entry-content > [id] :is(ul, ol):not(:where(#chnNudge *)) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(ul, ol) + p:not(:where(#chnNudge *, #ch-yoyo *)) { margin-top: 0 !important; }
+  .entry-content > [id] .wp-block-image figure { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .entry-content > [id] .wp-block-image :is(a, img) { max-width: 100%; height: auto; }
+  .entry-content > #ch-tool-challenge > .container > :first-child { margin-top: 0 !important; }
+  /* Same outer box on every page: these tools wrap their content one level
+     deeper with their own side margins / top gap, so they started narrower or
+     lower than the rest. */
+  .entry-content > #ch-tool-calculators > main.wrap,
+  .entry-content > #ch-tool-winprob-wrap > #ch-tool-winprob { margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .entry-content > #cricket-toss-pro > .content-layer > .header-section:first-child { margin-top: 0 !important; }
+  /* Schedule Maker loads Tailwind, whose .container rule also hits the theme's
+     ".site.container" wrapper and widens the whole blog layout. Keep the theme's width. */
+  .site.grid-container.container { max-width: 1200px; }
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+<title>Cricket Calculators - CricHeroes</title>
+<meta name="description" content="Free cricket calculators by CricHeroes: NRR, DLS, strike rate, required run rate, economy rate, quotient, follow-on, win probability and Yo-Yo test.">
+
+<style>
+  /* =========================================================
+     CH Web Design System tokens (scoped to the tool so they
+     never clash with the page's own :root tokens)
+     ========================================================= */
+  #ch-tool-calculators > main.wrap {
+  /* Tier 1 · foundations */
+  --brand-black: #0B0B0B;
+  --brand-primary-70: #8C151C;
+  --brand-secondary-60: #157975;
+  --brand-secondary-80: #104240;
+  --rgb-primary: 226 28 40;
+  --rgb-secondary: 24 149 143;
+  --rgb-grey: 142 142 147;
+  --rgb-black: 11 11 11;
+  --rgb-white: 254 255 255;
+
+  /* Tier 2 · surfaces */
+  --bg-primary: #FEFFFF;
+  --bg-secondary: #F2F2F7;
+
+  /* Tier 2 · labels (text-safe steps only) */
+  --label-grey-high: rgb(var(--rgb-black) / 1);
+  --label-grey-medium: rgb(var(--rgb-black) / 0.60);
+  --label-primary-high: rgb(var(--rgb-primary) / 1);
+  --label-secondary-high: rgb(var(--rgb-secondary) / 1);
+  --label-static-white: rgb(var(--rgb-white) / 1);
+
+  /* Tier 2 · fills */
+  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+  --fill-secondary-prominent: rgb(var(--rgb-secondary) / 1);
+  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08);
+
+  /* Tier 2 · feedback */
+  --feedback-error-label: var(--brand-primary-70);
+  --feedback-icon-error: rgb(var(--rgb-primary) / 1);
+  --feedback-overlay-error: rgb(var(--rgb-primary) / 0.18);
+
+  /* Tier 3 · buttons */
+  --btn-bg-primary-prominent: rgb(var(--rgb-secondary));
+  --btn-bg-primary-hover: var(--brand-secondary-60);
+  --btn-bg-primary-disable: rgb(var(--rgb-secondary) / 0.20);
+  --btn-label-primary-prominent: rgb(var(--rgb-white));
+  --btn-label-primary-text-prominent: rgb(var(--rgb-secondary));
+  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.12);
+  --btn-bg-grey-hover: rgb(var(--rgb-grey) / 0.20);
+  --btn-label-grey-prominent: rgb(var(--rgb-black));
+
+  /* Tier 3 · icons */
+  --icon-grey-prominent: rgb(var(--rgb-black));
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+
+  /* Used by the card illustrations (same values as on the calculator pages) */
+  --chart-cat-1: rgb(var(--rgb-secondary));
+  --chart-cat-4: rgb(var(--rgb-grey));
+  --icon-grey-high: rgb(var(--rgb-black) / 0.60);
+  --nrr-teal-text: var(--brand-secondary-60);
+  --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
+
+  /* Elevation (copied from cricheroes-design-guidelines.html) */
+  --elevation-2: 0 1px 2px rgb(var(--rgb-black) / 0.04), 0 1px 3px rgb(var(--rgb-black) / 0.06);
+  --elevation-3: 0 4px 12px rgb(var(--rgb-black) / 0.06), 0 1px 3px rgb(var(--rgb-black) / 0.04);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-xs: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing (4pt grid) */
+  --sp-2: 2px;
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-40: 40px;
+  --sp-48: 48px;
+  --container-standard: 1040px;
+
+  /* Type */
+  --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ch-font-headline-lg: 40px;
+  --ch-font-headline-md: 32px;
+  --ch-font-headline-sm: 28px;
+  --ch-font-title-lg: 24px;
+  --ch-font-title-md: 20px;
+  --ch-font-title-sm: 18px;
+  --ch-font-body-lg: 18px;
+  --ch-font-body-md: 16px;
+  --ch-font-body-sm: 14px;
+  --ch-font-label-lg: 16px;
+  --ch-font-label-md: 14px;
+  --ch-font-label-sm: 12px;
+
+  color-scheme: light;
+  }
+
+      /* Dark theme (ready, not active). Every colour on this page comes from the
+         tokens above, so a dark theme only has to redefine them, e.g.
+           html[data-theme="dark"] :is(#ch-tool-calculators > main.wrap) {
+             color-scheme: dark;
+             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
+             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
+             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
+           }
+         Values come from the CricHeroes design team (no dark palette exists yet).
+         Static tokens (--label-static-white, --btn-label-primary-prominent,
+         --store-badge-bg) keep their light values on purpose. */
+
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-tool-calculators > main.wrap) { text-wrap: pretty; }
+:is(#ch-tool-calculators > main.wrap) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
+/* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
+   net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
+   the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
+   Static tokens keep their light values on purpose. */
+:is([data-theme="dark"], .theme-dark) :is(#ch-tool-calculators > main.wrap) {
+  color-scheme: dark;
+  --rgb-secondary-30: 116 191 188;
+  --bg-primary: #0B0B0B;
+  --bg-secondary: #1C1C1E;
+  --label-grey-high: rgb(var(--rgb-white));
+  --label-grey-medium: rgb(var(--rgb-white) / 0.60);
+  --label-primary-high: rgb(var(--rgb-primary));
+  --label-secondary-high: rgb(var(--rgb-secondary-30));
+  --icon-grey-high: rgb(var(--rgb-white) / 0.60);
+  --nrr-teal-text: var(--label-secondary-high);
+  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.24);
+  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.18);
+  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.16);
+  --btn-label-grey-prominent: rgb(var(--rgb-white));
+  --icon-grey-prominent: rgb(var(--rgb-white));
+  --feedback-error-label: #EE777E;
+  --feedback-icon-error: #E21C28;
+  --feedback-overlay-error: rgb(226 28 40 / 0.24);
+  --btn-label-primary-text-prominent: var(--label-secondary-high);
+  --hero-bg: var(--bg-secondary);
+  --hero-border: var(--fill-grey-high);
+  --hero-parabola-opacity: 0.12;
+}
+/* Dark hero parabola: approved override (7 Dec 2026), as on the net run rate page */
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head {
+  --parabola-img: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB2aWV3Qm94PSIwIDAgMTkyMCAxMDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTAwMThfMTY3NzEpIj4KPGcgb3BhY2l0eT0iMC41Ij4KPG1hc2sgaWQ9Im1hc2swXzEwMDE4XzE2NzcxIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTMiIHk9Ii0yIiB3aWR0aD0iMTkyNiIgaGVpZ2h0PSIxMDg0Ij4KPHBhdGggZD0iTS0yLjYyODg5IC0xLjQ1MDY4TC0yLjYyODkxIDEwODEuNDVMMTkyMi42MyAxMDgxLjQ1TDE5MjIuNjMgLTEuNDUwNjZMLTIuNjI4ODkgLTEuNDUwNjhaIiBmaWxsPSJ3aGl0ZSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfMTAwMThfMTY3NzEpIj4KPHBhdGggZD0iTTE3ODguNDIgLTE5MS41MUMxOTg4LjU3IC0xMTIuMjcgMjAyMS4xNSAyNzkuNDcgMTg2MS4yIDY4My40NkMxNzAxLjI2IDEwODcuNDQgMTQwOS4zNCAxMzUwLjcgMTIwOS4yIDEyNzEuNDZDMTAwOS4wNSAxMTkyLjIyIDk3Ni40NyA4MDAuNDggMTEzNi40MiAzOTYuNDlDMTI5Ni4zNyAtNy41IDE1ODguMjggLTI3MC43NiAxNzg4LjQzIC0xOTEuNTEiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTk3OS4xNiAtMzY4LjA5MUMxMTY2LjYyIC0zNjMuNTYxIDEzMTEuMTYgLTUzLjE1MDYgMTMwMi4wMiAzMjUuMjI5QzEyOTIuODcgNzAzLjYwOSAxMTMzLjQ5IDEwMDYuNjcgOTQ2LjA0IDEwMDIuMTRDNzU4LjU4IDk5Ny42MDkgNjE0LjA0IDY4Ny4xOTkgNjIzLjE4IDMwOC44MTlDNjMyLjMzIC02OS41NjA3IDc5MS43MSAtMzcyLjYyMSA5NzkuMTYgLTM2OC4wODEiIGZpbGw9InVybCgjcGFpbnQxX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTM1MC4xMzEgODAuMTgwN0M0NzguNzIxIDQ2LjI2MDcgNjM4LjQ3MSAyMjkuMTcxIDcwNi45NDEgNDg4LjcyMUM3NzUuNDExIDc0OC4yNzEgNzI2LjY3MSA5ODYuMTgxIDU5OC4wOTEgMTAyMC4xQzQ2OS40OTEgMTA1NC4wMiAzMDkuNzQxIDg3MS4xMjEgMjQxLjI3MSA2MTEuNTYxQzE3Mi44MDEgMzUyLjAxMSAyMjEuNTQxIDExNC4xMDEgMzUwLjEyMSA4MC4xODA3IiBmaWxsPSJ1cmwoI3BhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEpIi8+CjxwYXRoIGQ9Ik00Mi4yNzA5IDU4MC43MDFDMTE5LjA1MSA1MjcuMzYxIDI2Ny42NDEgNjAwLjk4MSAzNzQuMTUxIDc0NS4xMzFDNDgwLjY2MSA4ODkuMjkxIDUwNC43NzEgMTA0OS4zOSA0MjcuOTkxIDExMDIuNzJDMzUxLjIyMSAxMTU2LjA2IDIwMi42MzEgMTA4Mi40NCA5Ni4xMTA5IDkzOC4yOTFDLTEwLjM5OTEgNzk0LjE0MSAtMzQuNTA5MSA2MzQuMDQxIDQyLjI3MDkgNTgwLjcwMVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPC9nPgo8L2c+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjExNDQuOTMiIHkxPSI0MDcuMjYiIHgyPSIxODU0LjYiIHkyPSI2NzMuMzkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MV9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI2MjIuNTQiIHkxPSIzMTkuNjU5IiB4Mj0iMTQ0NS42NSIgeTI9IjMxMy4yNjkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI3MDAuNzgxIiB5MT0iNDc2LjM3MSIgeDI9IjI0OC43MTEiIHkyPSI2MjMuNTAxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM4RThFOTMiLz4KPHN0b3Agb2Zmc2V0PSIwLjg4IiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjM3Mi44NzEiIHkxPSI3MzkuNDUxIiB4Mj0iOTEuNDAwOSIgeTI9Ijk0OC40MzEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8c3RvcCBvZmZzZXQ9IjAuODgiIHN0b3AtY29sb3I9IiNGRUZGRkYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xMDAxOF8xNjc3MSI+CjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==");
+}
+  #ch-tool-calculators > main.wrap,
+  #ch-tool-calculators * {
+    box-sizing: border-box;
+  }
+
+  /* Contain main.wrap's top margin. Without this it collapses through the blog's #page / #content
+     wrappers onto <body>, which pushes the fixed header down and leaves an empty band above it. */
+  #ch-tool-calculators { display: flow-root; }
+
+  /* Page top, same on every tool page: the banner starts one DS page margin (40 / 24 / 16) below the
+     blog's fixed header (65px tall; up to 134px between 769 and 1024px).
+     Plain px: the spacing tokens aren't defined at this level. No blog header in the app (html.ch-app). */
+  #ch-tool-calculators { --ch-tool-top: calc(65px + 40px); }
+  @media (max-width: 1024px) { #ch-tool-calculators { --ch-tool-top: calc(134px + 24px); } }
+  @media (max-width: 768px) { #ch-tool-calculators { --ch-tool-top: calc(65px + 24px); } }
+  @media (max-width: 599px) { #ch-tool-calculators { --ch-tool-top: calc(65px + 16px); } }
+  html.ch-app #ch-tool-calculators { --ch-tool-top: 16px; }
+
+  /* Page block · no backdrop, approved gutters and width.
+     The top margin clears the blog's fixed header (--ch-tool-top, above). */
+  #ch-tool-calculators > main.wrap {
+    font-family: var(--font-primary);
+    font-size: var(--ch-font-body-md);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--label-grey-high);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    width: calc(100% - (2 * var(--sp-40)));
+    max-width: var(--container-standard);
+    margin: var(--ch-tool-top) auto var(--sp-24);
+    padding: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-24);
+    -webkit-font-smoothing: antialiased;
+  }
+
+/* Hero · the tool's existing header restyled as the approved hero card (white parabola at 35%) */
+#ch-tool-calculators .page-head {
+  --parabola-img: url("data:image/webp;base64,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");
+  --parabola-opacity: var(--hero-parabola-opacity, 0.35);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  margin: 0;
+  padding: var(--sp-32);
+  border: 1px solid var(--hero-border, var(--fill-grey-low));
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-24);
+  font-family: var(--font-primary);
+  color: var(--label-grey-high);
+  text-align: left;
+  background: none;
+  background-color: var(--hero-bg, var(--bg-primary));
+}
+#ch-tool-calculators .page-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: var(--parabola-img);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--parabola-opacity);
+  pointer-events: none;
+}
+#ch-tool-calculators .page-head::after { content: none; }
+#ch-tool-calculators .page-head .calc-ds-hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}
+#ch-tool-calculators .page-head h1 {
+  position: static;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-headline-md) !important;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  text-align: left;
+  color: var(--label-grey-high);
+}
+#ch-tool-calculators .page-head .calc-ds-hero-text > p {
+  position: static;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-lg);
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  color: var(--label-grey-medium);
+}
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a { color: var(--label-secondary-high); font-weight: 500; text-decoration: none; }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a:hover { color: var(--btn-bg-primary-hover); text-decoration: none; }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a:focus-visible { outline: none; border-radius: var(--radius-xs); box-shadow: var(--focus-ring); }
+
+/* Hero illustration */
+.calc-ds-hero-art { flex-shrink: 0; width: 240px; height: auto; display: block; font-family: var(--font-primary); }
+.calc-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+.calc-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+.calc-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+.calc-ds-art-panel { fill: var(--fill-grey-muted); }
+.calc-ds-art-tonal { fill: var(--fill-secondary-muted); }
+.calc-ds-art-teal { fill: var(--fill-secondary-prominent); }
+.calc-ds-art-grey { fill: var(--fill-grey-high); }
+.calc-ds-art-line { fill: none; stroke: var(--fill-secondary-prominent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.calc-ds-art-outline { fill: var(--fill-secondary-muted); stroke: var(--fill-secondary-prominent); stroke-width: 1.5; }
+.calc-ds-art-chip { fill: var(--fill-secondary-muted); }
+.calc-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+.calc-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+.calc-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+.calc-ds-art-num { font-size: 12px; font-weight: 700; fill: var(--label-secondary-high); text-anchor: middle; }
+
+@media (max-width: 599px) {
+  #ch-tool-calculators .page-head {
+    padding: var(--sp-32) var(--sp-20);
+    gap: var(--sp-16);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #ch-tool-calculators .page-head .calc-ds-hero-art { width: 100%; max-width: 320px; }
+  #ch-tool-calculators .page-head h1 { font-size: var(--ch-font-headline-sm) !important; }
+  #ch-tool-calculators .page-head .calc-ds-hero-text > p { font-size: var(--ch-font-body-md); }
+}
+
+/* Hero · teal banner, full width (Chirag, 9 Dec 2026: option D of the hero options, "make full width", then
+   "this way" as the Tools listing banner: an image, the curved shape, centred text).
+   Sets this landing page apart from the detail pages, which keep the card hero with an illustration.
+   Edge to edge and flush under the blog header, like the Tools listing banner.
+   The picture is the website's own inner-page banner (photo + curved shape), shown in teal: only its light and
+   dark are used (luminosity blend) over a DS teal 80 to teal 60 surface. Open: Chirag asked for a different
+   photo here; swap the url below when the photo file arrives (it needs the same curved shape, or add the shape).
+   Approved override (Chirag's decision): a dark teal surface (DS 2.0 has none). Same in light and dark theme. */
+html:has(#ch-tool-calculators), html:has(#ch-tool-calculators) body { overflow-x: clip; }
+#ch-tool-calculators { --ch-tool-top: 65px; }
+@media (max-width: 1024px) { #ch-tool-calculators { --ch-tool-top: 134px; } }
+@media (max-width: 768px) { #ch-tool-calculators { --ch-tool-top: 65px; } }
+html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
+#ch-tool-calculators .page-head,
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head {
+  isolation: isolate;
+  width: 100vw;
+  max-width: none;
+  margin: 0 0 0 calc(50% - 50vw);
+  min-height: 250px;
+  padding: var(--sp-48) var(--sp-40);
+  border: 0;
+  border-radius: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(100deg, var(--brand-secondary-80) 0%, var(--brand-secondary-60) 100%);
+}
+#ch-tool-calculators .page-head::before,
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head::before {
+  background-image: url("https://media.cricheroes.in/server_images/website_images/inner-page-bg.png");
+  background-size: cover;
+  background-position: 50%;
+  opacity: 1;
+  mix-blend-mode: luminosity;
+}
+#ch-tool-calculators .page-head .calc-ds-hero-text { flex: none; width: 100%; max-width: 720px; align-items: center; }
+#ch-tool-calculators .page-head h1 { font-size: var(--ch-font-headline-lg) !important; line-height: 1.2; text-align: center; color: var(--label-static-white); }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p { text-align: center; text-wrap: balance; color: var(--label-static-white); }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a,
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a:hover { color: var(--label-static-white); font-weight: 700; }
+@media (max-width: 599px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 200px; padding: var(--sp-32) var(--sp-16); }
+  #ch-tool-calculators .page-head h1 { font-size: var(--ch-font-headline-sm) !important; }
+}
+
+/* Hero · team decision, 10 Dec 2026: banner option 8 (text left, floating tiles right) on the page colours, so it works in
+   light and dark, and blended into the page: a teal wash that thins out into the page colour, with no edge above the search.
+   This replaces the dark teal photo banner above (its rules stay for the full-width layout; these win). Fully on tokens.
+   The side padding lines the text up with the search and the cards below. */
+#ch-tool-calculators .page-head,
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head {
+  --calc-wash: 0.22; --calc-page: var(--bg-secondary); /* the colour of the page under the banner */
+  min-height: 280px; /* same height as the tools listing banner */
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--sp-40);
+  overflow: hidden;
+  padding: var(--sp-40) calc(50vw - 50%);
+  text-align: left;
+  /* Gradient (review, 10 Dec 2026), top layer first: a fade into the page colour, a diagonal teal gradient, the surface */
+  background: linear-gradient(180deg, transparent 40%, var(--calc-page) 100%), linear-gradient(115deg, rgb(var(--rgb-secondary) / var(--calc-wash)) 0%, rgb(var(--rgb-secondary) / calc(var(--calc-wash) * 0.35)) 55%, rgb(var(--rgb-secondary) / calc(var(--calc-wash) * 0.1)) 100%), linear-gradient(180deg, var(--bg-primary) 0%, var(--calc-page) 100%);
+}
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { --calc-wash: 0.4; --calc-page: var(--bg-primary); --calc-tile: linear-gradient(rgb(var(--rgb-secondary) / 0.22), rgb(var(--rgb-secondary) / 0.22)), var(--bg-secondary); /* teal-tinted tiles, so they stand out on dark */ }
+#ch-tool-calculators .page-head::before,
+:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head::before { display: none; }
+#ch-tool-calculators .page-head .calc-ds-hero-text { flex: 1 1 auto; width: auto; max-width: 560px; align-items: flex-start; animation: calc-hero-in 0.5s ease both; }
+#ch-tool-calculators .page-head h1 { text-align: left; color: var(--label-grey-high); }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p { text-align: left; color: var(--label-grey-medium); }
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a,
+#ch-tool-calculators .page-head .calc-ds-hero-text > p a:hover { color: var(--label-secondary-high); font-weight: 500; }
+/* The whole group is drawn at 80% ("make this small", review, 10 Dec 2026); the margins take back the space the scale leaves */
+#ch-tool-calculators .calc-hero-float { flex: none; position: relative; width: 340px; height: 200px; pointer-events: none; transform: scale(0.8); transform-origin: right center; margin: -20px 0 -20px -68px; }
+#ch-tool-calculators .calc-hero-float span {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  width: 72px; height: 72px; border-radius: var(--radius-lg);
+  background: var(--calc-tile, var(--bg-primary)); color: var(--label-secondary-high);
+  box-shadow: 0 10px 24px rgb(var(--rgb-black) / 0.16);
+  animation: calc-hero-bob 3.6s ease-in-out infinite alternate;
+}
+/* 32 px icons, dead centre in each tile. !important: the icon script writes its own 24 px width on the element (review, 10 Dec 2026) */
+#ch-tool-calculators .calc-hero-float :is(.ic, svg) { display: block; flex: none; width: 32px !important; height: 32px !important; margin: 0; }
+#ch-tool-calculators .calc-hero-float span:nth-child(2) svg { width: 40px !important; height: 40px !important; } /* bigger tile, bigger icon */
+#ch-tool-calculators .calc-hero-float span:nth-child(1) { left: 20px; top: 14px; transform: rotate(-10deg); }
+#ch-tool-calculators .calc-hero-float span:nth-child(2) { left: 132px; top: 0; width: 88px; height: 88px; transform: rotate(6deg); background: var(--fill-secondary-prominent); color: var(--label-static-white); animation-delay: -1.2s; }
+#ch-tool-calculators .calc-hero-float span:nth-child(3) { left: 254px; top: 30px; transform: rotate(12deg); animation-delay: -2.4s; }
+#ch-tool-calculators .calc-hero-float span:nth-child(4) { left: 70px; top: 112px; transform: rotate(8deg); animation-delay: -0.6s; }
+#ch-tool-calculators .calc-hero-float span:nth-child(5) { left: 190px; top: 118px; transform: rotate(-7deg); animation-delay: -1.8s; }
+@keyframes calc-hero-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes calc-hero-bob { from { translate: 0 -5px; } to { translate: 0 5px; } }
+@media (max-width: 839px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 224px; }
+  #ch-tool-calculators .calc-hero-float { transform: scale(0.6); margin: -40px 0 -40px -136px; }
+}
+/* Tablets, 769 to 1024 px: the blog header changes height here (107 to 134 px) and the page leaves room for the tallest.
+   The banner now starts 69 px higher, behind the header, so no strip of page colour shows between the two. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { margin-top: -69px; padding-top: calc(var(--sp-40) + 69px); min-height: 349px; }
+}
+@media (min-width: 769px) and (max-width: 839px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 293px; }
+}
+@media (max-width: 599px) {
+  #ch-tool-calculators .page-head,
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 180px; padding: var(--sp-32) calc(50vw - 50%); }
+  #ch-tool-calculators .calc-hero-float { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ch-tool-calculators .page-head .calc-ds-hero-text, #ch-tool-calculators .calc-hero-float span { animation: none; }
+}
+
+  /* Search + filters */
+  #ch-tool-calculators .toolbar {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-16);
+  }
+  /* Compact (review, 9 Dec 2026): from 840 px up, the filters and the search share one row,
+     filters on the left, a 320 px search on the right. Below that they stack as before. */
+  @media (min-width: 840px) {
+    #ch-tool-calculators .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+    #ch-tool-calculators .toolbar .filters { order: 1; flex: 1 1 auto; min-width: 0; }
+    #ch-tool-calculators .toolbar .search { order: 2; flex: 0 0 320px; }
+  }
+
+  #ch-tool-calculators .search {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+    height: 48px;
+    margin: 0;
+    padding: 0 var(--sp-16);
+    background-color: var(--bg-primary);
+    border: 1px solid var(--fill-grey-high);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    font-family: var(--font-primary);
+    cursor: text;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  #ch-tool-calculators .search:focus-within {
+    border-color: var(--fill-secondary-prominent);
+    box-shadow: var(--focus-ring-input);
+  }
+  #ch-tool-calculators .search .ic {
+    width: 20px;
+    height: 20px;
+    color: var(--label-grey-medium);
+  }
+  #ch-tool-calculators .search input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    color: var(--label-grey-high);
+    font-family: var(--font-primary);
+    font-size: var(--ch-font-body-md);
+    font-weight: 400;
+    line-height: 24px;
+  }
+  #ch-tool-calculators .search input::placeholder { color: var(--label-grey-medium); opacity: 1; }
+  #ch-tool-calculators .search input::-webkit-search-cancel-button { cursor: pointer; }
+
+  /* Filter chips · tonal; !important kept so the site theme's button styles can't override them */
+  #ch-tool-calculators .filters {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: var(--sp-8);
+    margin: 0;
+    padding: 0;
+  }
+  #ch-tool-calculators .filters .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    height: 32px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 var(--sp-12);
+    background: var(--fill-grey-muted) !important;
+    border: 0 !important;
+    border-radius: var(--radius-sm);
+    box-shadow: none !important;
+    color: var(--label-grey-high) !important;
+    font-family: var(--font-primary);
+    font-size: var(--ch-font-label-md);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  #ch-tool-calculators .filters .chip:hover { background: var(--fill-grey-high) !important; }
+  #ch-tool-calculators .filters .chip .chip-check { display: none; width: 16px; height: 16px; }
+
+  #ch-tool-calculators .filters .chip[aria-pressed="true"],
+  #ch-tool-calculators .filters .chip[aria-pressed="true"]:hover,
+  #ch-tool-calculators .filters .chip[aria-pressed="true"]:focus,
+  #ch-tool-calculators .filters .chip[aria-pressed="true"]:active {
+    background: var(--fill-secondary-muted) !important;
+    color: var(--label-secondary-high) !important;
+  }
+  #ch-tool-calculators .filters .chip[aria-pressed="true"] .chip-check { display: inline-flex; }
+
+  #ch-tool-calculators .filters .chip:focus { box-shadow: none !important; }
+  #ch-tool-calculators .filters .chip:focus-visible { box-shadow: var(--focus-ring) !important; }
+
+  /* Grid */
+  #ch-tool-calculators .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--sp-16);
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Card · DS §12 interactive card: shadow only (one separator, §7), --elevation-2 at rest,
+     lifts to --elevation-3 on hover (§1 Listing archetype: "card hover lift L2 → L3") */
+  #ch-tool-calculators .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+    padding: var(--sp-20);
+    background-color: var(--bg-primary);
+    border: 0;
+    border-radius: var(--radius-md);
+    box-shadow: var(--elevation-2);
+    overflow: hidden;
+    color: var(--label-grey-high);
+    cursor: pointer;
+    transform: none;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  /* Hidden cards must stay hidden even though .card uses display:flex */
+  #ch-tool-calculators .card[hidden],
+  #ch-tool-calculators .card.is-hidden { display: none !important; }
+
+  #ch-tool-calculators .card:hover {
+    background-color: var(--bg-primary);
+    box-shadow: var(--elevation-3);
+    transform: translateY(calc(-1 * var(--sp-2)));
+  }
+  #ch-tool-calculators .card:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring), var(--elevation-3);
+  }
+  /* Dark theme (review, 9 Dec 2026): a shadow does not show on a black page, so the card had no visible edge.
+     In dark the card sits on the raised surface colour instead, and hover lightens it a step. */
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .card { background-color: var(--bg-secondary); }
+  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .card:hover {
+    background-color: var(--bg-secondary);
+    background-image: linear-gradient(var(--fill-grey-muted), var(--fill-grey-muted));
+  }
+
+  /* Card illustration (review, 9 Dec 2026: no icons for the calculators, use illustrations). Each card shows the
+     hero illustration of its own calculator page. Review, 9 Dec 2026: the teal panel on every box looked odd, and
+     an all-white card gave the drawing nothing to stand apart from. So the drawing sits on a neutral grey panel
+     that runs edge to edge across the top of the card, and its own white box is switched off (one box, not two).
+     The drawings and their styles below are copied from the calculator pages; keep them in step when a page's
+     illustration changes. */
+  #ch-tool-calculators .card-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Review, 10 Dec 2026: the drawing came first and overpowered the name. The name and description now lead,
+       and the drawing follows at the foot of the card, smaller, so the eye lands on the name first. */
+    order: 2;
+    margin: auto calc(-1 * var(--sp-20)) calc(-1 * var(--sp-20));
+    padding: var(--sp-8) var(--sp-12);
+    background-color: var(--fill-grey-muted);
+    pointer-events: none;
+  }
+  #ch-tool-calculators .card > .info { order: 1; margin-bottom: var(--sp-16); }
+  #ch-tool-calculators .card-art svg { display: block; width: 100%; max-width: 280px; height: auto; font-family: var(--font-primary); }
+  #ch-tool-calculators .card-art svg [class$="-art-card"] { fill: none; stroke: none; }
+  /* Phones (review, 10 Dec 2026): no drawings on the cards, so the list is short and all nine names fit in a few scrolls */
+  @media (max-width: 599px) {
+    #ch-tool-calculators .card-art { display: none; }
+    #ch-tool-calculators .card > .info { margin-bottom: 0; }
+  }
+  /* Net Run Rate Calculator.html */
+  #ch-tool-calculators .card-art .nrr-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .nrr-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .nrr-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .nrr-ds-art-area { fill: url(#nrr-ds-gap); }
+  #ch-tool-calculators .card-art .nrr-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .nrr-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .nrr-ds-art-line-you, #ch-tool-calculators .card-art .nrr-ds-art-line-them, #ch-tool-calculators .card-art .nrr-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .nrr-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .nrr-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .nrr-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .nrr-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .nrr-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .nrr-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .nrr-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .nrr-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--nrr-teal-text); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .nrr-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  /* dls calculator.html */
+  #ch-tool-calculators .card-art .dls-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .dls-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .dls-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .dls-ds-art-line-a, #ch-tool-calculators .card-art .dls-ds-art-line-b, #ch-tool-calculators .card-art .dls-ds-art-mark { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .dls-ds-art-line-a { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .dls-ds-art-line-b { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .dls-ds-art-mark { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .dls-ds-art-fill-a { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .dls-ds-art-fill-b { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .dls-ds-art-fill-soft { fill: var(--fill-secondary-low); }
+  #ch-tool-calculators .card-art .dls-ds-art-fill-muted { fill: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .dls-ds-art-dot-a { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .dls-ds-art-dot-b { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .dls-ds-art-ring-a { fill: var(--bg-primary); stroke: var(--fill-secondary-prominent); stroke-width: 2.5; }
+  #ch-tool-calculators .card-art .dls-ds-art-ring-b { fill: var(--bg-primary); stroke: var(--chart-cat-4); stroke-width: 2.5; }
+  #ch-tool-calculators .card-art .dls-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .dls-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .dls-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .dls-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .dls-ds-art-glyph-a { font-size: 20px; font-weight: 700; fill: var(--label-secondary-high); }
+  #ch-tool-calculators .card-art .dls-ds-art-glyph-b { font-size: 20px; font-weight: 700; fill: var(--label-grey-medium); }
+  /* Batting strike rate calculator.html */
+  #ch-tool-calculators .card-art .sr-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .sr-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .sr-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .sr-ds-art-area { fill: url(#sr-ds-gap); }
+  #ch-tool-calculators .card-art .sr-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .sr-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .sr-ds-art-line-you, #ch-tool-calculators .card-art .sr-ds-art-line-them, #ch-tool-calculators .card-art .sr-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .sr-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .sr-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .sr-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .sr-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .sr-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .sr-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .sr-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .sr-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .sr-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .sr-ds-art-bar { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .sr-ds-art-bar-muted { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .sr-ds-art-target { fill: none; stroke: var(--chart-cat-4); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 5; }
+  /* Required Run Rate Calculator.html */
+  #ch-tool-calculators .card-art .rrr-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .rrr-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .rrr-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .rrr-ds-art-area { fill: url(#rrr-ds-gap); }
+  #ch-tool-calculators .card-art .rrr-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .rrr-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .rrr-ds-art-line-you, #ch-tool-calculators .card-art .rrr-ds-art-line-them, #ch-tool-calculators .card-art .rrr-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .rrr-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .rrr-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .rrr-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .rrr-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .rrr-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .rrr-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .rrr-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .rrr-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .rrr-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .rrr-ds-art-bar { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .rrr-ds-art-bar-muted { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .rrr-ds-art-target { fill: none; stroke: var(--chart-cat-4); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 5; }
+  /* Cricket Economy Rate Calculator.html */
+  #ch-tool-calculators .card-art .er-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .er-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .er-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .er-ds-art-area { fill: url(#er-ds-gap); }
+  #ch-tool-calculators .card-art .er-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .er-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .er-ds-art-line-you, #ch-tool-calculators .card-art .er-ds-art-line-them, #ch-tool-calculators .card-art .er-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .er-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .er-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .er-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .er-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .er-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .er-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .er-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .er-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .er-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .er-ds-art-bar { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .er-ds-art-bar-muted { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .er-ds-art-target { fill: none; stroke: var(--chart-cat-4); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 5; }
+  /* Cricket Quotient Calculator.html */
+  #ch-tool-calculators .card-art .quotient-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .quotient-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .quotient-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .quotient-ds-art-area { fill: url(#quotient-ds-gap); }
+  #ch-tool-calculators .card-art .quotient-ds-art-stop-top { stop-color: var(--chart-cat-1); stop-opacity: 0.24; }
+  #ch-tool-calculators .card-art .quotient-ds-art-stop-bottom { stop-color: var(--chart-cat-1); stop-opacity: 0.04; }
+  #ch-tool-calculators .card-art .quotient-ds-art-line-you, #ch-tool-calculators .card-art .quotient-ds-art-line-them, #ch-tool-calculators .card-art .quotient-ds-art-gap { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .quotient-ds-art-line-you { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .quotient-ds-art-line-them { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .quotient-ds-art-gap { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .quotient-ds-art-dot-you { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .quotient-ds-art-dot-them { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .quotient-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .quotient-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .quotient-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .quotient-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .quotient-ds-art-bar { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .quotient-ds-art-bar-muted { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .quotient-ds-art-target { fill: none; stroke: var(--chart-cat-4); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 5; }
+  /* Cricket follow-on calculator.html */
+  #ch-tool-calculators .card-art .followon-ds-art-card { fill: var(--bg-primary); stroke: var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .followon-ds-art-grid { fill: none; stroke: var(--fill-grey-low); stroke-dasharray: 4 4; }
+  #ch-tool-calculators .card-art .followon-ds-art-axis { fill: none; stroke: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .followon-ds-art-line-a, #ch-tool-calculators .card-art .followon-ds-art-line-b, #ch-tool-calculators .card-art .followon-ds-art-mark { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  #ch-tool-calculators .card-art .followon-ds-art-line-a { stroke: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .followon-ds-art-line-b { stroke: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .followon-ds-art-mark { stroke: var(--fill-secondary-prominent); stroke-width: 1.5; stroke-dasharray: 2 4; }
+  #ch-tool-calculators .card-art .followon-ds-art-fill-a { fill: var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .followon-ds-art-fill-b { fill: var(--chart-cat-4); }
+  #ch-tool-calculators .card-art .followon-ds-art-fill-soft { fill: var(--fill-secondary-low); }
+  #ch-tool-calculators .card-art .followon-ds-art-fill-muted { fill: var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .followon-ds-art-dot-a { fill: var(--fill-secondary-prominent); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .followon-ds-art-dot-b { fill: var(--chart-cat-4); stroke: var(--bg-primary); stroke-width: 2; }
+  #ch-tool-calculators .card-art .followon-ds-art-ring-a { fill: var(--bg-primary); stroke: var(--fill-secondary-prominent); stroke-width: 2.5; }
+  #ch-tool-calculators .card-art .followon-ds-art-ring-b { fill: var(--bg-primary); stroke: var(--chart-cat-4); stroke-width: 2.5; }
+  #ch-tool-calculators .card-art .followon-ds-art-chip { fill: var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .followon-ds-art-chip-label { font-size: 12px; font-weight: 500; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .followon-ds-art-chip-value { font-size: 14px; font-weight: 700; fill: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  #ch-tool-calculators .card-art .followon-ds-art-legend { font-size: 12px; font-weight: 400; fill: var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .followon-ds-art-glyph-a { font-size: 20px; font-weight: 700; fill: var(--label-secondary-high); }
+  #ch-tool-calculators .card-art .followon-ds-art-glyph-b { font-size: 20px; font-weight: 700; fill: var(--label-grey-medium); }
+  /* Cricket Win Probability Calculator.html */
+  #ch-tool-calculators .card-art .winprob-ds-art-card { fill:var(--bg-primary);stroke:var(--fill-grey-low); }
+  #ch-tool-calculators .card-art .winprob-ds-art-grid { fill:none;stroke:var(--fill-grey-low);stroke-dasharray:4 4; }
+  #ch-tool-calculators .card-art .winprob-ds-art-axis { fill:none;stroke:var(--fill-grey-high); }
+  #ch-tool-calculators .card-art .winprob-ds-art-area { fill:url(#winprob-ds-trend); }
+  #ch-tool-calculators .card-art .winprob-ds-art-stop-top { stop-color:var(--fill-secondary-prominent);stop-opacity:0.24; }
+  #ch-tool-calculators .card-art .winprob-ds-art-stop-bottom { stop-color:var(--fill-secondary-prominent);stop-opacity:0.04; }
+  #ch-tool-calculators .card-art .winprob-ds-art-line-you, #ch-tool-calculators .card-art .winprob-ds-art-line-even { fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round; }
+  #ch-tool-calculators .card-art .winprob-ds-art-line-you { stroke:var(--fill-secondary-prominent); }
+  #ch-tool-calculators .card-art .winprob-ds-art-line-even { stroke:var(--chart-cat-4);stroke-width:1.5;stroke-dasharray:2 4; }
+  #ch-tool-calculators .card-art .winprob-ds-art-dot-you { fill:var(--fill-secondary-prominent);stroke:var(--bg-primary);stroke-width:2; }
+  #ch-tool-calculators .card-art .winprob-ds-art-dot-them { fill:var(--chart-cat-4);stroke:var(--bg-primary);stroke-width:2; }
+  #ch-tool-calculators .card-art .winprob-ds-art-chip { fill:var(--fill-secondary-muted); }
+  #ch-tool-calculators .card-art .winprob-ds-art-chip-label { font-size:12px;font-weight:500;fill:var(--label-grey-medium); }
+  #ch-tool-calculators .card-art .winprob-ds-art-chip-value { font-size:14px;font-weight:700;fill:var(--label-secondary-high);font-variant-numeric:tabular-nums; }
+  #ch-tool-calculators .card-art .winprob-ds-art-legend { font-size:12px;font-weight:400;fill:var(--label-grey-medium); }
+  /* yo-yo test.html */
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-card { fill:var(--bg-primary);stroke:var(--fill-grey-low) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-grid { fill:none;stroke:var(--fill-grey-low);stroke-dasharray:4 4 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-axis { fill:none;stroke:var(--fill-grey-high) }
+  #ch-yoyo :is(#ch-tool-calculators .card-art .ch-yoyo-ds-art-line-out, #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-back, #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-rest) { fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-out { stroke:var(--fill-secondary-prominent) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-back { stroke:var(--fill-secondary-prominent);stroke-width:1.5;stroke-dasharray:2 4 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-line-rest { stroke:var(--icon-grey-high);stroke-width:1.5;stroke-dasharray:2 4 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-cone { fill:var(--fill-secondary-prominent) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-cone-rest { fill:var(--icon-grey-high) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-dot { fill:var(--fill-secondary-prominent);stroke:var(--bg-primary);stroke-width:2 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-dot-rest { fill:var(--icon-grey-high);stroke:var(--bg-primary);stroke-width:2 }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-chip { fill:var(--fill-secondary-muted) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-chip-label { font-size:12px;font-weight:500;fill:var(--label-grey-medium) }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-chip-value { font-size:14px;font-weight:700;fill:var(--label-secondary-high);font-variant-numeric:tabular-nums }
+  #ch-tool-calculators .card-art .ch-yoyo-ds-art-legend { font-size:12px;font-weight:400;fill:var(--label-grey-medium) }
+
+  /* Icon tile · tonal teal, library icon 24 px (DS §15) */
+  #ch-tool-calculators .icon {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    margin: 0 0 var(--sp-16);
+    border-radius: var(--radius-sm);
+    background-color: var(--fill-secondary-low);
+    color: var(--label-secondary-high);
+    opacity: 1;
+    pointer-events: none;
+  }
+  #ch-tool-calculators .icon .ic { width: 24px; height: 24px; }
+
+  /* DS icon library glyphs (embedded sprite, fill = currentColor) */
+  #ch-tool-calculators .ic { display: inline-flex; flex: none; color: inherit; }
+  #ch-tool-calculators .ic svg { width: 100%; height: 100%; }
+
+  #ch-tool-calculators .info {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #ch-tool-calculators .title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    margin: 0 0 var(--sp-8);
+  }
+
+  #ch-tool-calculators .info h2 {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    font-family: var(--font-primary);
+    font-size: var(--ch-font-title-sm);
+    font-weight: 700;
+    line-height: 1.5rem; /* DS title-small emphasized: 18 px on a 24 px line, no tracking (review, 9 Dec 2026) */
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--label-grey-high);
+    overflow-wrap: break-word;
+  }
+
+  #ch-tool-calculators .desc {
+    margin: 0 0 var(--sp-16);
+    padding: 0;
+    font-family: var(--font-primary);
+    font-size: var(--ch-font-body-sm);
+    font-weight: 400;
+    line-height: 1.25rem; /* DS body-small: 14 px on a 20 px line (review, 9 Dec 2026) */
+    letter-spacing: 0;
+    color: var(--label-grey-medium);
+  }
+
+  /* The calculator's name is the link (review, 9 Dec 2026: a "Calculate" link repeated on every card added nothing,
+     since the whole card already opens the calculator). It reads as the heading; keyboard users reach it by Tab. */
+  #ch-tool-calculators .card-link {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+  }
+  #ch-tool-calculators .card-link:hover,
+  #ch-tool-calculators .card:hover .card-link { color: var(--label-secondary-high); text-decoration: none; }
+  #ch-tool-calculators .card-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  /* The keyword chips under the description are gone (review, 9 Dec 2026); their words stay in data-keywords for the search */
+  #ch-tool-calculators .info > .desc:last-child { margin-bottom: 0; }
+
+  #ch-tool-calculators .empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: var(--sp-40) var(--sp-16);
+    text-align: center;
+    color: var(--label-grey-medium);
+    font-family: var(--font-primary);
+    font-size: var(--ch-font-body-sm);
+    line-height: 1.5;
+  }
+  #ch-tool-calculators .empty[hidden] { display: none !important; }
+
+
+  /* Side margins on the DS 2.0 grid, the same as the tools listing: 40 / 24 / 16 */
+  @media (max-width: 1199px) {
+    #ch-tool-calculators > main.wrap { width: calc(100% - (2 * var(--sp-24))); }
+  }
+  @media (max-width: 599px) {
+    #ch-tool-calculators > main.wrap {
+      width: calc(100% - (2 * var(--sp-16)));
+      gap: var(--sp-16);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #ch-tool-calculators * { transition: none !important; }
+    #ch-tool-calculators .card:hover { transform: none; }
+  }
+
+  .quiz-wrap { display: none; }
+</style>
+
+
+<div id="ch-tool-calculators">
+<!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-ball-Stroke-24" viewBox="15.25 1044.06 19.26 19.26"><g> <path d="M31.4984 1053.69C31.4984 1050.04 28.5342 1047.07 24.8777 1047.07C21.2212 1047.07 18.2571 1050.04 18.2571 1053.69C18.2571 1057.35 21.2212 1060.31 24.8777 1060.31C28.5342 1060.31 31.4984 1057.35 31.4984 1053.69ZM32.7022 1053.69C32.7022 1058.01 29.1991 1061.52 24.8777 1061.52C20.5564 1061.52 17.0533 1058.01 17.0533 1053.69C17.0533 1049.37 20.5564 1045.87 24.8777 1045.87C29.1991 1045.87 32.7022 1049.37 32.7022 1053.69Z" fill="currentColor" /> <path d="M29.9102 1048.59C30.1929 1048.4 30.5772 1048.48 30.7684 1048.76C30.9596 1049.04 30.8849 1049.43 30.6022 1049.62C27.8411 1051.49 24.6223 1054.83 24.6931 1060.51C24.6974 1060.85 24.4239 1061.13 24.0826 1061.13C23.7416 1061.14 23.4616 1060.86 23.4572 1060.52C23.3793 1054.28 26.9537 1050.59 29.9102 1048.59Z" fill="currentColor" /> <path d="M27.4454 1046.58C27.738 1046.41 28.1178 1046.5 28.2934 1046.79C28.469 1047.09 28.3737 1047.47 28.081 1047.64C25.1726 1049.39 21.2375 1052.98 21.4831 1059.29C21.4962 1059.63 21.2299 1059.91 20.889 1059.93C20.5481 1059.94 20.2612 1059.68 20.2479 1059.33C19.9775 1052.39 24.3462 1048.44 27.4454 1046.58Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-bat-Stroke-24" viewBox="16.36 1300.76 19.26 19.26"><g> <path d="M23.6293 1317.21C22.7675 1318.07 21.3704 1318.07 20.5086 1317.21L19.1951 1315.9C18.3184 1315.02 18.3358 1313.59 19.2335 1312.74L25.1614 1307.09C25.5718 1306.7 26.1167 1306.48 26.6834 1306.48L27.1818 1306.48C27.7671 1306.48 28.3291 1306.72 28.7429 1307.13L29.2469 1307.63C29.6606 1308.05 29.8933 1308.61 29.8934 1309.19L29.8934 1310.03C29.8933 1310.62 29.6607 1311.18 29.2469 1311.59L23.6293 1317.21ZM28.6897 1309.19C28.6896 1308.93 28.5838 1308.67 28.3958 1308.48L27.8918 1307.98C27.7037 1307.79 27.4479 1307.69 27.1818 1307.69L26.6834 1307.69C26.4258 1307.69 26.1779 1307.79 25.9914 1307.96L20.0635 1313.61C19.6555 1314 19.6478 1314.65 20.0462 1315.04L21.3597 1316.36C21.7514 1316.75 22.3865 1316.75 22.7782 1316.36L28.3958 1310.74C28.5838 1310.55 28.6896 1310.3 28.6897 1310.03L28.6897 1309.19Z" fill="currentColor" /> <path d="M28.0635 1307.46C28.2985 1307.23 28.6795 1307.23 28.9146 1307.46C29.1496 1307.7 29.1496 1308.08 28.9146 1308.31L26.1058 1311.12C25.8708 1311.36 25.4898 1311.36 25.2547 1311.12C25.0197 1310.89 25.0197 1310.51 25.2547 1310.27L28.0635 1307.46Z" fill="currentColor" /> <path d="M28.9201 1308.1L32.1669 1304.86C32.3456 1304.68 32.3456 1304.39 32.1669 1304.21C31.9882 1304.03 31.6984 1304.03 31.5196 1304.21L28.2727 1307.46L27.4216 1306.61L30.6685 1303.36C31.3174 1302.71 32.3692 1302.71 33.018 1303.36C33.6668 1304.01 33.6669 1305.06 33.018 1305.71L29.7712 1308.95L28.9201 1308.1Z" fill="currentColor" /> <path d="M29.2271 1305.34L30.0782 1304.49L31.8839 1306.3L31.0328 1307.15L29.2271 1305.34Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-challenges-Stroke-24" viewBox="1678.12 1566.03 19.26 19.26"><g> <path d="M1683.46 1575.72C1683.46 1573.4 1685.35 1571.51 1687.67 1571.51C1688.01 1571.51 1688.28 1571.78 1688.28 1572.11C1688.28 1572.45 1688.01 1572.71 1687.67 1572.71C1686.01 1572.71 1684.66 1574.06 1684.66 1575.72C1684.66 1577.39 1686.01 1578.73 1687.67 1578.73C1689.34 1578.73 1690.68 1577.39 1690.68 1575.72C1690.68 1575.39 1690.95 1575.12 1691.29 1575.12C1691.62 1575.12 1691.89 1575.39 1691.89 1575.72C1691.89 1578.05 1690 1579.94 1687.67 1579.94C1685.35 1579.94 1683.46 1578.05 1683.46 1575.72Z" fill="currentColor" /> <path d="M1679.85 1575.72C1679.85 1571.4 1683.35 1567.9 1687.67 1567.9C1688.21 1567.9 1688.73 1567.95 1689.24 1568.06C1689.56 1568.12 1689.77 1568.44 1689.71 1568.77C1689.64 1569.09 1689.32 1569.3 1689 1569.24C1688.57 1569.15 1688.13 1569.1 1687.67 1569.1C1684.02 1569.1 1681.05 1572.07 1681.05 1575.72C1681.05 1579.38 1684.02 1582.34 1687.67 1582.34C1691.33 1582.34 1694.29 1579.38 1694.29 1575.72C1694.29 1575.27 1694.25 1574.83 1694.16 1574.4C1694.1 1574.07 1694.31 1573.76 1694.63 1573.69C1694.96 1573.62 1695.28 1573.83 1695.34 1574.16C1695.44 1574.67 1695.5 1575.19 1695.5 1575.72C1695.5 1580.05 1692 1583.55 1687.67 1583.55C1683.35 1583.55 1679.85 1580.05 1679.85 1575.72Z" fill="currentColor" /> <path d="M1692.29 1568.11C1692.63 1567.77 1693.21 1567.94 1693.31 1568.42L1693.31 1568.42L1693.59 1569.78L1695.01 1570.08C1695.49 1570.18 1695.65 1570.77 1695.31 1571.11L1695.31 1571.11L1693.14 1573.25L1693.14 1573.26C1693.03 1573.36 1692.88 1573.43 1692.72 1573.43H1690.82L1688.09 1576.15C1687.86 1576.39 1687.48 1576.39 1687.24 1576.15C1687.01 1575.92 1687.01 1575.53 1687.24 1575.3L1689.96 1572.58V1570.67C1689.96 1570.51 1690.03 1570.36 1690.14 1570.25L1692.29 1568.11L1692.29 1568.11ZM1691.17 1570.92V1572.22H1692.47L1693.68 1571.03L1692.97 1570.88V1570.88C1692.75 1570.84 1692.59 1570.69 1692.52 1570.49L1692.49 1570.41L1692.35 1569.74L1691.17 1570.92Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-compare-Stroke-24" viewBox="16.05 3614.09 19.26 19.26"><g> <path d="M24.7861 3626.79C24.9766 3626.52 25.3515 3626.45 25.6238 3626.64L25.3676 3627.01L25.6246 3626.64V3626.64L25.6262 3626.64C25.6274 3626.64 25.6295 3626.65 25.6317 3626.65C25.636 3626.65 25.6419 3626.65 25.6497 3626.66C25.6655 3626.67 25.6884 3626.69 25.7171 3626.71C25.7745 3626.75 25.8563 3626.81 25.9538 3626.88C26.1478 3627.03 26.4087 3627.23 26.6716 3627.45C26.9315 3627.67 27.2092 3627.93 27.4263 3628.18C27.5345 3628.3 27.6402 3628.44 27.7218 3628.58C27.7974 3628.72 27.8871 3628.91 27.8871 3629.14C27.8871 3629.37 27.7974 3629.57 27.7218 3629.7C27.6402 3629.84 27.5345 3629.98 27.4263 3630.1C27.2092 3630.35 26.9315 3630.61 26.6716 3630.83C26.4087 3631.05 26.1478 3631.25 25.9538 3631.4C25.8563 3631.47 25.7745 3631.53 25.7171 3631.57C25.6884 3631.59 25.6655 3631.61 25.6497 3631.62C25.6419 3631.63 25.636 3631.63 25.6317 3631.64C25.6295 3631.64 25.6274 3631.64 25.6262 3631.64L25.6246 3631.64V3631.64H25.6238C25.3515 3631.83 24.9766 3631.76 24.7861 3631.49C24.5956 3631.22 24.6619 3630.84 24.9342 3630.65V3630.65C24.9349 3630.65 24.9365 3630.65 24.9381 3630.65C24.9413 3630.65 24.9463 3630.65 24.953 3630.64C24.9665 3630.63 24.9873 3630.62 25.0133 3630.6C25.0656 3630.56 25.1407 3630.51 25.2312 3630.44C25.4133 3630.3 25.6542 3630.11 25.8926 3629.91C25.9585 3629.86 26.023 3629.8 26.0854 3629.74H22.4702C20.8082 3629.74 19.4608 3628.4 19.4608 3626.73V3619.91C19.4608 3619.58 19.7303 3619.31 20.0627 3619.31C20.3951 3619.31 20.6646 3619.58 20.6646 3619.91V3626.73C20.6646 3627.73 21.473 3628.54 22.4702 3628.54H26.0854C26.023 3628.48 25.9585 3628.43 25.8926 3628.37C25.6542 3628.17 25.4133 3627.98 25.2312 3627.84C25.1407 3627.78 25.0656 3627.72 25.0133 3627.68C24.9873 3627.67 24.9665 3627.65 24.953 3627.64C24.9463 3627.64 24.9413 3627.63 24.9381 3627.63C24.9365 3627.63 24.9349 3627.63 24.9342 3627.63V3627.63C24.6619 3627.44 24.5956 3627.06 24.7861 3626.79Z" fill="currentColor" /> <path d="M21.0658 3618.31C21.0658 3617.75 20.6167 3617.3 20.0627 3617.3C19.5087 3617.3 19.0596 3617.75 19.0596 3618.31C19.0596 3618.86 19.5087 3619.31 20.0627 3619.31C20.6167 3619.31 21.0658 3618.86 21.0658 3618.31ZM22.2696 3618.31C22.2696 3619.53 21.2815 3620.51 20.0627 3620.51C18.8439 3620.51 17.8558 3619.53 17.8558 3618.31C17.8558 3617.09 18.8439 3616.1 20.0627 3616.1C21.2815 3616.1 22.2696 3617.09 22.2696 3618.31Z" fill="currentColor" /> <path d="M30.6959 3627.54V3620.71C30.6959 3619.72 29.8875 3618.91 28.8903 3618.91H25.2751C25.3375 3618.97 25.402 3619.02 25.4679 3619.08C25.7063 3619.28 25.9472 3619.47 26.1293 3619.6C26.2198 3619.67 26.2949 3619.73 26.3472 3619.76C26.3732 3619.78 26.394 3619.8 26.4075 3619.81C26.4142 3619.81 26.4192 3619.82 26.4224 3619.82C26.424 3619.82 26.4256 3619.82 26.4263 3619.82V3619.82C26.6986 3620.01 26.7649 3620.39 26.5745 3620.66C26.3839 3620.93 26.009 3621 25.7367 3620.81L26.0815 3620.31L25.7359 3620.81V3620.81L25.7343 3620.81C25.7331 3620.8 25.731 3620.8 25.7288 3620.8C25.7245 3620.8 25.7186 3620.79 25.7108 3620.79C25.695 3620.78 25.6721 3620.76 25.6434 3620.74C25.586 3620.7 25.5042 3620.64 25.4067 3620.57C25.2127 3620.42 24.9518 3620.22 24.6889 3619.99C24.429 3619.77 24.1513 3619.52 23.9342 3619.27C23.826 3619.15 23.7203 3619.01 23.6387 3618.87C23.5631 3618.73 23.4734 3618.54 23.4734 3618.31C23.4734 3618.08 23.5631 3617.88 23.6387 3617.75C23.7203 3617.61 23.826 3617.47 23.9342 3617.34C24.1513 3617.1 24.429 3616.84 24.6889 3616.62C24.9518 3616.4 25.2127 3616.19 25.4067 3616.05C25.5042 3615.98 25.586 3615.92 25.6434 3615.87C25.6721 3615.85 25.695 3615.84 25.7108 3615.83C25.7186 3615.82 25.7245 3615.82 25.7288 3615.81C25.731 3615.81 25.7331 3615.81 25.7343 3615.81L25.7359 3615.81V3615.81H25.7367C26.009 3615.62 26.3839 3615.68 26.5745 3615.96C26.7649 3616.23 26.6986 3616.6 26.4263 3616.79V3616.79C26.4256 3616.8 26.424 3616.8 26.4224 3616.8C26.4192 3616.8 26.4142 3616.8 26.4075 3616.81C26.394 3616.82 26.3732 3616.83 26.3472 3616.85C26.2949 3616.89 26.2198 3616.94 26.1293 3617.01C25.9472 3617.15 25.7063 3617.33 25.4679 3617.54C25.402 3617.59 25.3375 3617.65 25.2751 3617.71H28.8903C30.5523 3617.71 31.8997 3619.05 31.8997 3620.71V3627.54C31.8997 3627.87 31.6302 3628.14 31.2978 3628.14C30.9654 3628.14 30.6959 3627.87 30.6959 3627.54Z" fill="currentColor" /> <path d="M32.3009 3629.14C32.3009 3628.59 31.8518 3628.14 31.2978 3628.14C30.7438 3628.14 30.2947 3628.59 30.2947 3629.14C30.2947 3629.7 30.7438 3630.14 31.2978 3630.14C31.8518 3630.14 32.3009 3629.7 32.3009 3629.14ZM33.5047 3629.14C33.5047 3630.36 32.5167 3631.35 31.2978 3631.35C30.0789 3631.35 29.0909 3630.36 29.0909 3629.14C29.0909 3627.92 30.0789 3626.93 31.2978 3626.93C32.5167 3626.93 33.5047 3627.92 33.5047 3629.14Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-distance-Stroke-24" viewBox="489.53 3614.09 19.26 19.26"><g> <path d="M501.086 3620.15C501.286 3619.89 501.663 3619.83 501.929 3620.03H501.929C501.93 3620.03 501.931 3620.03 501.932 3620.03C501.934 3620.04 501.936 3620.04 501.939 3620.04C501.945 3620.05 501.955 3620.05 501.967 3620.06C501.991 3620.08 502.027 3620.11 502.072 3620.14C502.162 3620.21 502.29 3620.31 502.443 3620.43C502.748 3620.67 503.158 3621.01 503.569 3621.37C503.977 3621.72 504.4 3622.12 504.726 3622.48C504.888 3622.67 505.038 3622.86 505.152 3623.04C505.254 3623.21 505.379 3623.45 505.379 3623.72C505.379 3624 505.254 3624.24 505.152 3624.41C505.039 3624.59 504.888 3624.78 504.726 3624.96C504.4 3625.33 503.977 3625.73 503.569 3626.08C503.158 3626.44 502.748 3626.78 502.443 3627.02C502.29 3627.14 502.162 3627.24 502.072 3627.31C502.027 3627.34 501.991 3627.37 501.967 3627.39C501.955 3627.4 501.945 3627.4 501.939 3627.41C501.936 3627.41 501.934 3627.41 501.932 3627.41C501.931 3627.41 501.93 3627.42 501.929 3627.42H501.929V3627.42C501.663 3627.62 501.286 3627.56 501.086 3627.3C500.887 3627.03 500.94 3626.65 501.206 3626.45L501.208 3626.45C501.209 3626.45 501.211 3626.45 501.214 3626.45C501.22 3626.44 501.229 3626.44 501.24 3626.43C501.262 3626.41 501.296 3626.38 501.339 3626.35C501.424 3626.29 501.547 3626.19 501.695 3626.07C501.991 3625.84 502.384 3625.52 502.776 3625.18C503.103 3624.89 503.419 3624.6 503.675 3624.33H494.645C494.901 3624.6 495.217 3624.89 495.544 3625.18C495.935 3625.52 496.328 3625.84 496.625 3626.07C496.772 3626.19 496.895 3626.29 496.981 3626.35C497.024 3626.38 497.057 3626.41 497.08 3626.43C497.091 3626.44 497.1 3626.44 497.106 3626.45C497.109 3626.45 497.111 3626.45 497.112 3626.45L497.114 3626.45C497.379 3626.65 497.433 3627.03 497.234 3627.3C497.046 3627.54 496.703 3627.61 496.442 3627.45L496.391 3627.42H496.39C496.39 3627.42 496.389 3627.41 496.388 3627.41C496.386 3627.41 496.384 3627.41 496.381 3627.41C496.374 3627.4 496.365 3627.4 496.353 3627.39C496.328 3627.37 496.293 3627.34 496.248 3627.31C496.158 3627.24 496.03 3627.14 495.877 3627.02C495.571 3626.78 495.162 3626.44 494.751 3626.08C494.343 3625.73 493.92 3625.33 493.594 3624.96C493.432 3624.78 493.281 3624.59 493.168 3624.41C493.066 3624.24 492.94 3624 492.94 3623.72C492.94 3623.45 493.066 3623.21 493.168 3623.04C493.281 3622.86 493.432 3622.67 493.594 3622.48C493.92 3622.12 494.343 3621.72 494.751 3621.37C495.162 3621.01 495.571 3620.67 495.877 3620.43C496.03 3620.31 496.158 3620.21 496.248 3620.14C496.293 3620.11 496.328 3620.08 496.353 3620.06C496.365 3620.05 496.374 3620.05 496.381 3620.04C496.384 3620.04 496.386 3620.04 496.388 3620.03C496.389 3620.03 496.39 3620.03 496.39 3620.03H496.391C496.657 3619.83 497.034 3619.89 497.234 3620.15C497.433 3620.42 497.379 3620.8 497.114 3621L497.112 3621C497.111 3621 497.109 3621 497.106 3621C497.1 3621.01 497.091 3621.01 497.08 3621.02C497.057 3621.04 497.024 3621.06 496.981 3621.1C496.895 3621.16 496.772 3621.26 496.625 3621.37C496.328 3621.61 495.935 3621.93 495.544 3622.27C495.217 3622.56 494.901 3622.85 494.645 3623.12H503.675C503.419 3622.85 503.103 3622.56 502.776 3622.27C502.385 3621.93 501.991 3621.61 501.695 3621.37C501.547 3621.26 501.424 3621.16 501.339 3621.1C501.296 3621.06 501.262 3621.04 501.24 3621.02C501.229 3621.01 501.22 3621.01 501.214 3621C501.211 3621 501.209 3621 501.208 3621L501.206 3621C500.94 3620.8 500.887 3620.42 501.086 3620.15Z" fill="currentColor" /> <path d="M491.335 3626.93V3620.51C491.335 3620.18 491.605 3619.91 491.937 3619.91C492.27 3619.91 492.539 3620.18 492.539 3620.51V3626.93C492.539 3627.27 492.27 3627.54 491.937 3627.54C491.605 3627.54 491.335 3627.27 491.335 3626.93Z" fill="currentColor" /> <path d="M505.781 3626.93V3620.51C505.781 3620.18 506.05 3619.91 506.382 3619.91C506.715 3619.91 506.984 3620.18 506.984 3620.51V3626.93C506.984 3627.27 506.715 3627.54 506.382 3627.54C506.05 3627.54 505.781 3627.27 505.781 3626.93Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-points-table-Stroke-24" viewBox="490.33 2843.08 19.26 19.26"><g> <path d="M506.583 2847.9C506.583 2846.9 505.775 2846.09 504.777 2846.09H495.147C494.15 2846.09 493.342 2846.9 493.342 2847.9V2857.53C493.342 2858.53 494.15 2859.34 495.147 2859.34H504.777C505.775 2859.34 506.583 2858.53 506.583 2857.53V2847.9ZM507.787 2857.53C507.787 2859.19 506.439 2860.54 504.777 2860.54H495.147C493.485 2860.54 492.138 2859.19 492.138 2857.53V2847.9C492.138 2846.24 493.485 2844.89 495.147 2844.89H504.777C506.439 2844.89 507.787 2846.24 507.787 2847.9V2857.53Z" fill="currentColor" /> <path d="M496.953 2859.94V2845.49H498.157V2859.94C498.157 2860.27 497.887 2860.54 497.555 2860.54C497.222 2860.54 496.953 2860.27 496.953 2859.94Z" fill="currentColor" /> <path d="M507.185 2849.71C507.517 2849.71 507.787 2849.97 507.787 2850.31C507.787 2850.64 507.517 2850.91 507.185 2850.91H492.74C492.407 2850.91 492.138 2850.64 492.138 2850.31C492.138 2849.97 492.407 2849.71 492.74 2849.71H507.185Z" fill="currentColor" /> <path d="M507.185 2854.52C507.517 2854.52 507.787 2854.79 507.787 2855.12C507.787 2855.45 507.517 2855.72 507.185 2855.72H492.74C492.407 2855.72 492.138 2855.45 492.138 2855.12C492.138 2854.79 492.407 2854.52 492.74 2854.52H507.185Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-replace-batter-Stroke-24" viewBox="1674.03 2843.06 19.26 19.26"><g> <path d="M1679.16 2845.99C1679.31 2845.99 1679.46 2846 1679.59 2846.02C1679.66 2846.03 1679.73 2846.05 1679.81 2846.07C1679.87 2846.09 1679.98 2846.14 1680.09 2846.23C1680.21 2846.33 1680.27 2846.46 1680.3 2846.53C1680.34 2846.62 1680.36 2846.7 1680.37 2846.77C1680.39 2846.91 1680.4 2847.06 1680.41 2847.21C1680.42 2847.52 1680.4 2847.9 1680.37 2848.24C1680.35 2848.6 1680.31 2848.94 1680.29 2849.19C1680.27 2849.32 1680.26 2849.42 1680.25 2849.5C1680.25 2849.53 1680.24 2849.56 1680.24 2849.58C1680.24 2849.59 1680.24 2849.6 1680.24 2849.61C1680.24 2849.61 1680.24 2849.61 1680.24 2849.61V2849.61C1680.19 2849.94 1679.89 2850.18 1679.56 2850.13C1679.23 2850.09 1679 2849.79 1679.04 2849.46V2849.46C1679.04 2849.46 1679.04 2849.46 1679.04 2849.45C1679.04 2849.45 1679.05 2849.44 1679.05 2849.43C1679.05 2849.41 1679.05 2849.39 1679.06 2849.35C1679.06 2849.28 1679.08 2849.18 1679.09 2849.06C1679.12 2848.82 1679.15 2848.49 1679.17 2848.16C1679.18 2848.05 1679.19 2847.94 1679.19 2847.83C1679.16 2847.87 1679.13 2847.91 1679.09 2847.95C1677.05 2849.68 1676.54 2852.66 1677.52 2855.17C1678.48 2857.63 1680.88 2859.61 1684.65 2859.31C1684.99 2859.28 1685.28 2859.53 1685.3 2859.86C1685.33 2860.19 1685.08 2860.48 1684.75 2860.51C1680.42 2860.85 1677.55 2858.55 1676.4 2855.61C1675.3 2852.79 1675.79 2849.34 1678.12 2847.2C1677.8 2847.22 1677.49 2847.24 1677.26 2847.25C1677.13 2847.26 1677.03 2847.27 1676.96 2847.28C1676.93 2847.28 1676.9 2847.28 1676.88 2847.28C1676.87 2847.28 1676.86 2847.28 1676.86 2847.28C1676.86 2847.28 1676.85 2847.28 1676.85 2847.28H1676.85C1676.52 2847.31 1676.23 2847.07 1676.2 2846.74C1676.17 2846.4 1676.42 2846.11 1676.75 2846.08H1676.75L1676.75 2846.08C1676.75 2846.08 1676.75 2846.08 1676.76 2846.08C1676.76 2846.08 1676.77 2846.08 1676.78 2846.08C1676.8 2846.08 1676.83 2846.08 1676.87 2846.07C1676.94 2846.07 1677.05 2846.06 1677.17 2846.05C1677.43 2846.03 1677.77 2846.01 1678.13 2846C1678.48 2845.98 1678.85 2845.98 1679.16 2845.99ZM1682.56 2844.93C1686.91 2844.54 1689.79 2846.85 1690.93 2849.8C1692.02 2852.61 1691.54 2856.03 1689.26 2858.18C1689.54 2858.17 1689.81 2858.15 1690.02 2858.14C1690.15 2858.13 1690.25 2858.12 1690.32 2858.11C1690.36 2858.11 1690.39 2858.11 1690.41 2858.11C1690.42 2858.11 1690.42 2858.11 1690.43 2858.1H1690.44C1690.77 2858.08 1691.06 2858.32 1691.09 2858.66C1691.11 2858.99 1690.87 2859.28 1690.53 2859.3L1690.53 2859.3C1690.53 2859.3 1690.53 2859.3 1690.53 2859.3C1690.52 2859.31 1690.51 2859.31 1690.5 2859.31C1690.48 2859.31 1690.45 2859.31 1690.42 2859.31C1690.34 2859.32 1690.23 2859.33 1690.1 2859.34C1689.85 2859.36 1689.5 2859.38 1689.14 2859.39C1688.79 2859.41 1688.43 2859.42 1688.13 2859.42C1687.98 2859.42 1687.84 2859.41 1687.72 2859.4C1687.66 2859.39 1687.59 2859.38 1687.52 2859.36C1687.48 2859.35 1687.32 2859.31 1687.19 2859.18C1687.11 2859.09 1687.06 2859 1687.05 2858.96C1687.03 2858.91 1687.02 2858.87 1687.01 2858.83C1686.99 2858.77 1686.99 2858.7 1686.98 2858.65C1686.97 2858.53 1686.97 2858.39 1686.97 2858.25C1686.96 2857.96 1686.98 2857.6 1686.99 2857.25C1687.01 2856.89 1687.03 2856.55 1687.05 2856.29C1687.06 2856.16 1687.06 2856.05 1687.07 2855.98C1687.07 2855.94 1687.07 2855.91 1687.07 2855.89C1687.08 2855.88 1687.08 2855.87 1687.08 2855.87C1687.08 2855.86 1687.08 2855.86 1687.08 2855.86L1687.08 2855.86C1687.1 2855.53 1687.39 2855.28 1687.72 2855.3C1688.05 2855.33 1688.3 2855.61 1688.28 2855.95V2855.95C1688.28 2855.96 1688.28 2855.97 1688.28 2855.98C1688.27 2856 1688.27 2856.02 1688.27 2856.06C1688.26 2856.13 1688.26 2856.24 1688.25 2856.37C1688.23 2856.62 1688.21 2856.96 1688.2 2857.3C1688.19 2857.38 1688.19 2857.45 1688.19 2857.53C1688.2 2857.52 1688.21 2857.5 1688.23 2857.49C1690.26 2855.76 1690.78 2852.75 1689.81 2850.24C1688.85 2847.76 1686.46 2845.79 1682.67 2846.13C1682.34 2846.16 1682.04 2845.92 1682.01 2845.59C1681.99 2845.26 1682.23 2844.96 1682.56 2844.93Z" fill="currentColor" /> <path d="M1684.25 2849.27C1685.03 2848.49 1686.3 2848.49 1687.08 2849.27C1687.88 2850.06 1687.86 2851.36 1687.05 2852.13L1684.23 2854.82C1683.89 2855.14 1683.44 2855.32 1682.97 2855.32C1682.48 2855.32 1682.01 2855.13 1681.67 2854.79L1681.63 2854.75C1681.26 2854.38 1681.05 2853.87 1681.05 2853.35V2853.32C1681.05 2852.77 1681.27 2852.25 1681.66 2851.86L1684.25 2849.27ZM1682.26 2853.35C1682.26 2853.55 1682.34 2853.75 1682.48 2853.89L1682.52 2853.93C1682.64 2854.05 1682.8 2854.12 1682.97 2854.12C1683.13 2854.12 1683.29 2854.06 1683.4 2853.95L1686.22 2851.26C1686.54 2850.95 1686.55 2850.44 1686.23 2850.12C1685.92 2849.81 1685.41 2849.81 1685.1 2850.12L1682.51 2852.71C1682.35 2852.87 1682.26 2853.09 1682.26 2853.32V2853.35Z" fill="currentColor" /> <path d="M1681.2 2853.49C1681.43 2853.26 1681.82 2853.26 1682.05 2853.49C1682.26 2853.7 1682.28 2854.01 1682.13 2854.25C1682.36 2854.09 1682.68 2854.12 1682.88 2854.33C1683.12 2854.56 1683.12 2854.94 1682.88 2855.18L1681.08 2856.98C1680.61 2857.45 1679.86 2857.45 1679.4 2856.98C1678.93 2856.52 1678.93 2855.76 1679.4 2855.3L1681.2 2853.49Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-revise-target-Stroke-24" viewBox="1198.94 2586.08 19.26 19.26"><path d="M1215.2 2595.71C1215.2 2592.06 1212.23 2589.09 1208.58 2589.09C1204.92 2589.09 1201.96 2592.06 1201.96 2595.71C1201.96 2599.37 1204.92 2602.33 1208.58 2602.33C1212.23 2602.33 1215.2 2599.37 1215.2 2595.71ZM1216.4 2595.71C1216.4 2600.03 1212.9 2603.54 1208.58 2603.54C1204.26 2603.54 1200.75 2600.03 1200.75 2595.71C1200.75 2591.39 1204.26 2587.89 1208.58 2587.89C1212.9 2587.89 1216.4 2591.39 1216.4 2595.71Z" fill="currentColor" /> <path d="M1212.2 2592.41C1212.19 2592.28 1212.13 2592.17 1212.02 2592.09C1211.92 2592.02 1211.78 2591.98 1211.6 2591.98C1211.48 2591.98 1211.38 2592 1211.3 2592.03C1211.21 2592.06 1211.15 2592.11 1211.1 2592.17C1211.06 2592.23 1211.04 2592.29 1211.04 2592.37C1211.04 2592.43 1211.05 2592.49 1211.08 2592.53C1211.11 2592.58 1211.15 2592.62 1211.2 2592.66C1211.25 2592.69 1211.31 2592.72 1211.38 2592.74C1211.45 2592.77 1211.52 2592.79 1211.59 2592.8L1211.91 2592.88C1212.06 2592.91 1212.2 2592.96 1212.33 2593.02C1212.46 2593.07 1212.57 2593.14 1212.66 2593.23C1212.75 2593.31 1212.83 2593.41 1212.88 2593.52C1212.93 2593.63 1212.96 2593.76 1212.96 2593.91C1212.96 2594.12 1212.9 2594.31 1212.79 2594.47C1212.69 2594.62 1212.53 2594.74 1212.33 2594.83C1212.13 2594.92 1211.88 2594.96 1211.6 2594.96C1211.32 2594.96 1211.07 2594.92 1210.86 2594.83C1210.65 2594.74 1210.49 2594.61 1210.37 2594.44C1210.26 2594.27 1210.19 2594.06 1210.19 2593.81H1210.9C1210.91 2593.93 1210.95 2594.03 1211.01 2594.1C1211.07 2594.18 1211.15 2594.24 1211.25 2594.28C1211.35 2594.32 1211.46 2594.34 1211.59 2594.34C1211.72 2594.34 1211.82 2594.32 1211.92 2594.28C1212.01 2594.25 1212.08 2594.2 1212.13 2594.13C1212.19 2594.07 1212.21 2593.99 1212.21 2593.91C1212.21 2593.83 1212.19 2593.76 1212.14 2593.71C1212.1 2593.66 1212.03 2593.61 1211.94 2593.57C1211.85 2593.53 1211.74 2593.5 1211.62 2593.47L1211.23 2593.37C1210.94 2593.3 1210.71 2593.19 1210.54 2593.04C1210.36 2592.88 1210.28 2592.68 1210.28 2592.42C1210.28 2592.21 1210.34 2592.02 1210.45 2591.86C1210.57 2591.71 1210.72 2591.58 1210.92 2591.49C1211.12 2591.4 1211.35 2591.36 1211.61 2591.36C1211.87 2591.36 1212.09 2591.4 1212.29 2591.49C1212.48 2591.58 1212.63 2591.71 1212.74 2591.86C1212.85 2592.02 1212.91 2592.21 1212.91 2592.41H1212.2Z" fill="currentColor" /> <path d="M1207.57 2594.91V2591.41H1208.31V2594.3H1209.81V2594.91H1207.57Z" fill="currentColor" /> <path d="M1205.31 2594.91H1204.07V2591.41H1205.32C1205.67 2591.41 1205.97 2591.48 1206.23 2591.62C1206.48 2591.76 1206.68 2591.96 1206.81 2592.22C1206.95 2592.48 1207.02 2592.79 1207.02 2593.15C1207.02 2593.52 1206.95 2593.83 1206.81 2594.1C1206.68 2594.36 1206.48 2594.56 1206.22 2594.7C1205.97 2594.84 1205.66 2594.91 1205.31 2594.91ZM1204.81 2594.27H1205.28C1205.5 2594.27 1205.68 2594.24 1205.83 2594.16C1205.98 2594.08 1206.09 2593.96 1206.17 2593.79C1206.24 2593.63 1206.28 2593.42 1206.28 2593.15C1206.28 2592.9 1206.24 2592.68 1206.17 2592.52C1206.09 2592.36 1205.98 2592.24 1205.83 2592.16C1205.68 2592.08 1205.5 2592.04 1205.28 2592.04H1204.81V2594.27Z" fill="currentColor" /> <path d="M1211.19 2600.53H1209.95V2597.02H1211.2C1211.55 2597.02 1211.86 2597.09 1212.11 2597.24C1212.36 2597.37 1212.56 2597.57 1212.7 2597.84C1212.83 2598.1 1212.9 2598.41 1212.9 2598.77C1212.9 2599.14 1212.83 2599.45 1212.7 2599.71C1212.56 2599.98 1212.36 2600.18 1212.11 2600.32C1211.85 2600.46 1211.55 2600.53 1211.19 2600.53ZM1210.69 2599.89H1211.16C1211.38 2599.89 1211.56 2599.85 1211.71 2599.78C1211.86 2599.7 1211.97 2599.58 1212.05 2599.41C1212.13 2599.25 1212.16 2599.03 1212.16 2598.77C1212.16 2598.51 1212.13 2598.3 1212.05 2598.14C1211.97 2597.97 1211.86 2597.85 1211.71 2597.78C1211.56 2597.7 1211.38 2597.66 1211.16 2597.66H1210.69V2599.89Z" fill="currentColor" /> <path d="M1208.6 2597.02H1209.34V2599.47C1209.34 2599.69 1209.29 2599.89 1209.18 2600.05C1209.08 2600.22 1208.94 2600.35 1208.77 2600.44C1208.59 2600.53 1208.38 2600.57 1208.14 2600.57C1207.93 2600.57 1207.74 2600.54 1207.57 2600.46C1207.4 2600.39 1207.26 2600.27 1207.16 2600.12C1207.06 2599.97 1207.01 2599.77 1207.01 2599.54H1207.75C1207.75 2599.63 1207.77 2599.71 1207.8 2599.78C1207.84 2599.84 1207.89 2599.89 1207.95 2599.93C1208.02 2599.96 1208.09 2599.98 1208.18 2599.98C1208.27 2599.98 1208.35 2599.96 1208.41 2599.92C1208.47 2599.88 1208.52 2599.83 1208.56 2599.75C1208.59 2599.67 1208.6 2599.58 1208.6 2599.47V2597.02Z" fill="currentColor" /> <path d="M1204.7 2597.02L1205.55 2599.69H1205.58L1206.43 2597.02H1207.25L1206.04 2600.53H1205.09L1203.88 2597.02H1204.7Z" fill="currentColor" /></symbol>
+<symbol id="ic-right-arrow-Stroke-16" viewBox="255.17 819.16 12.84 12.84"><path d="M259.705 822.113C259.846 821.943 260.099 821.92 260.27 822.062H260.27C260.271 822.062 260.271 822.063 260.272 822.063C260.274 822.065 260.276 822.067 260.279 822.07C260.285 822.075 260.295 822.082 260.306 822.092C260.33 822.112 260.365 822.142 260.409 822.179C260.498 822.254 260.624 822.362 260.776 822.492C261.079 822.753 261.483 823.107 261.889 823.478C262.293 823.848 262.703 824.241 263.016 824.58C263.171 824.748 263.31 824.911 263.412 825.056C263.463 825.129 263.512 825.206 263.549 825.282C263.582 825.351 263.624 825.458 263.624 825.58C263.624 825.702 263.582 825.809 263.549 825.878C263.512 825.954 263.463 826.031 263.412 826.103C263.31 826.249 263.171 826.412 263.016 826.58C262.703 826.918 262.293 827.312 261.889 827.682C261.483 828.053 261.079 828.407 260.776 828.668C260.624 828.798 260.498 828.906 260.409 828.98C260.365 829.018 260.33 829.047 260.306 829.067C260.295 829.077 260.285 829.085 260.279 829.09C260.276 829.093 260.274 829.095 260.272 829.096C260.271 829.097 260.271 829.098 260.27 829.098H260.27C260.099 829.24 259.846 829.217 259.705 829.047C259.563 828.877 259.586 828.623 259.756 828.481C259.757 828.481 259.757 828.48 259.758 828.48C259.759 828.478 259.762 828.477 259.765 828.474C259.771 828.469 259.779 828.462 259.791 828.452C259.814 828.433 259.848 828.404 259.892 828.368C259.979 828.294 260.103 828.188 260.252 828.06C260.551 827.802 260.949 827.455 261.346 827.091C261.745 826.726 262.137 826.35 262.426 826.036C262.572 825.878 262.684 825.745 262.757 825.641C262.773 825.618 262.783 825.597 262.794 825.58C262.783 825.563 262.773 825.542 262.757 825.519C262.684 825.415 262.572 825.282 262.426 825.124C262.137 824.81 261.745 824.434 261.346 824.069C260.949 823.705 260.551 823.358 260.252 823.1C260.103 822.972 259.979 822.866 259.892 822.792C259.848 822.756 259.814 822.727 259.791 822.708C259.779 822.698 259.771 822.691 259.765 822.686C259.762 822.683 259.759 822.681 259.758 822.68L259.755 822.678C259.586 822.536 259.563 822.283 259.705 822.113Z" fill="currentColor" /></symbol>
+<symbol id="ic-search-Stroke-20" viewBox="489.55 599.90 16.05 16.05"><g> <path d="M500.544 610.888C500.739 610.693 501.058 610.693 501.254 610.888L503.928 613.564C504.124 613.76 504.124 614.077 503.928 614.273C503.733 614.469 503.415 614.469 503.219 614.273L500.544 611.598C500.348 611.403 500.348 611.084 500.544 610.888Z" fill="currentColor" /> <path d="M501.734 607.231C501.734 604.554 499.564 602.383 496.886 602.382C494.209 602.382 492.038 604.553 492.038 607.231C492.038 609.909 494.209 612.079 496.886 612.079C499.564 612.079 501.734 609.909 501.734 607.231ZM502.737 607.231C502.737 610.463 500.118 613.082 496.886 613.082C493.655 613.082 491.035 610.463 491.034 607.231C491.034 603.999 493.655 601.379 496.886 601.379C500.118 601.379 502.737 604 502.737 607.231Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-tick-mark-Stroke-16" viewBox="1913.18 3649.40 12.84 12.84"><g> <path d="M1924.01 3655.82C1924.01 3653.39 1922.04 3651.41 1919.6 3651.41C1917.16 3651.41 1915.18 3653.39 1915.18 3655.82C1915.18 3658.26 1917.16 3660.24 1919.6 3660.24C1922.04 3660.24 1924.01 3658.26 1924.01 3655.82ZM1924.82 3655.82C1924.82 3658.71 1922.48 3661.04 1919.6 3661.04C1916.72 3661.04 1914.38 3658.71 1914.38 3655.82C1914.38 3652.94 1916.72 3650.61 1919.6 3650.61C1922.48 3650.61 1924.82 3652.94 1924.82 3655.82Z" fill="currentColor" /> <path d="M1921.24 3654.1C1921.39 3653.94 1921.64 3653.94 1921.8 3654.09C1921.96 3654.24 1921.97 3654.5 1921.81 3654.66C1921.12 3655.38 1920.45 3656.1 1919.95 3656.64C1919.7 3656.91 1919.49 3657.13 1919.35 3657.29C1919.28 3657.37 1919.22 3657.43 1919.18 3657.47C1919.17 3657.5 1919.15 3657.51 1919.14 3657.52C1919.14 3657.53 1919.13 3657.53 1919.13 3657.53L1919.13 3657.54C1918.98 3657.7 1918.74 3657.72 1918.58 3657.58C1918.57 3657.58 1918.57 3657.58 1918.56 3657.57C1918.56 3657.57 1918.56 3657.57 1918.56 3657.57C1918.55 3657.56 1918.55 3657.56 1918.55 3657.56C1918.55 3657.56 1918.54 3657.55 1918.54 3657.55C1918.53 3657.54 1918.53 3657.54 1918.52 3657.54C1918.51 3657.53 1918.52 3657.54 1918.51 3657.53C1918.51 3657.53 1918.51 3657.53 1918.5 3657.52C1918.5 3657.52 1918.5 3657.52 1918.5 3657.52C1918.49 3657.51 1918.49 3657.51 1918.48 3657.51C1918.48 3657.51 1918.48 3657.5 1918.48 3657.5C1918.48 3657.5 1918.47 3657.5 1918.47 3657.5C1918.46 3657.48 1918.46 3657.49 1918.45 3657.48C1918.45 3657.48 1918.44 3657.47 1918.44 3657.47C1918.44 3657.47 1918.44 3657.47 1918.43 3657.47C1918.43 3657.46 1918.43 3657.46 1918.42 3657.46L1918.37 3657.42C1918.37 3657.42 1918.37 3657.42 1918.37 3657.41C1918.37 3657.41 1918.36 3657.41 1918.36 3657.41C1918.36 3657.41 1918.36 3657.41 1918.36 3657.4C1918.35 3657.4 1918.35 3657.4 1918.35 3657.4C1918.35 3657.4 1918.33 3657.38 1918.33 3657.38C1918.31 3657.37 1918.32 3657.38 1918.3 3657.36C1918.3 3657.36 1918.28 3657.35 1918.28 3657.34C1918.28 3657.34 1918.27 3657.34 1918.27 3657.34C1918.27 3657.33 1918.27 3657.33 1918.27 3657.33C1918.26 3657.33 1918.26 3657.33 1918.26 3657.33C1918.26 3657.33 1918.25 3657.32 1918.25 3657.32C1918.25 3657.32 1918.25 3657.31 1918.24 3657.31C1918.24 3657.31 1918.24 3657.31 1918.24 3657.31C1918.2 3657.28 1918.23 3657.3 1918.2 3657.27C1918.16 3657.25 1918.15 3657.24 1918.12 3657.21C1918.1 3657.2 1918.1 3657.19 1918.08 3657.18L1918.07 3657.17C1918.06 3657.17 1918.07 3657.17 1918.06 3657.17C1918.06 3657.16 1918.06 3657.16 1918.05 3657.16C1918.05 3657.16 1918.05 3657.16 1918.05 3657.16C1918.05 3657.15 1918.05 3657.15 1918.04 3657.15C1918 3657.12 1917.94 3657.07 1917.91 3657.04C1917.88 3657.02 1917.88 3657.02 1917.85 3657C1917.84 3656.99 1917.81 3656.97 1917.8 3656.96C1917.78 3656.94 1917.79 3656.95 1917.77 3656.93C1917.76 3656.93 1917.76 3656.92 1917.75 3656.92C1917.75 3656.91 1917.75 3656.91 1917.74 3656.91C1917.74 3656.91 1917.74 3656.91 1917.74 3656.91L1917.74 3656.91C1917.73 3656.9 1917.73 3656.9 1917.73 3656.9C1917.71 3656.88 1917.72 3656.89 1917.7 3656.88L1917.7 3656.88C1917.69 3656.87 1917.7 3656.88 1917.69 3656.87C1917.69 3656.87 1917.69 3656.87 1917.68 3656.86C1917.68 3656.86 1917.68 3656.86 1917.68 3656.86C1917.68 3656.86 1917.68 3656.86 1917.68 3656.86C1917.67 3656.85 1917.68 3656.86 1917.67 3656.86C1917.66 3656.85 1917.68 3656.86 1917.67 3656.85C1917.67 3656.85 1917.67 3656.85 1917.67 3656.85C1917.66 3656.85 1917.66 3656.85 1917.66 3656.85C1917.65 3656.83 1917.67 3656.85 1917.65 3656.84C1917.65 3656.84 1917.65 3656.84 1917.65 3656.84C1917.65 3656.84 1917.65 3656.84 1917.65 3656.84C1917.64 3656.83 1917.65 3656.84 1917.64 3656.83C1917.63 3656.82 1917.65 3656.83 1917.64 3656.83L1917.63 3656.82C1917.63 3656.82 1917.63 3656.82 1917.63 3656.82C1917.6 3656.79 1917.59 3656.79 1917.57 3656.77C1917.55 3656.76 1917.55 3656.76 1917.54 3656.75C1917.53 3656.74 1917.53 3656.74 1917.53 3656.74C1917.52 3656.73 1917.53 3656.74 1917.52 3656.73C1917.5 3656.72 1917.49 3656.71 1917.48 3656.7L1917.42 3656.66C1917.42 3656.65 1917.42 3656.65 1917.42 3656.65C1917.25 3656.51 1917.22 3656.26 1917.36 3656.09C1917.5 3655.92 1917.75 3655.89 1917.92 3656.03V3656.03C1917.92 3656.03 1917.93 3656.03 1917.93 3656.03L1917.93 3656.03H1917.93C1917.93 3656.03 1917.93 3656.03 1917.93 3656.03C1917.93 3656.04 1917.94 3656.04 1917.94 3656.04C1917.95 3656.05 1917.96 3656.06 1917.98 3656.08C1918 3656.09 1917.99 3656.08 1918 3656.09L1918 3656.09C1918 3656.09 1918 3656.09 1918.01 3656.09L1918.01 3656.1L1918.01 3656.1L1918.01 3656.1C1918.02 3656.1 1918.01 3656.1 1918.02 3656.11C1918.04 3656.12 1918.02 3656.1 1918.04 3656.12L1918.04 3656.12L1918.05 3656.13C1918.05 3656.13 1918.05 3656.13 1918.05 3656.13C1918.06 3656.13 1918.05 3656.13 1918.06 3656.13C1918.08 3656.15 1918.04 3656.12 1918.07 3656.14C1918.1 3656.17 1918.06 3656.14 1918.1 3656.17L1918.1 3656.17C1918.1 3656.17 1918.1 3656.17 1918.1 3656.17L1918.11 3656.18L1918.11 3656.18L1918.12 3656.18L1918.12 3656.19C1918.12 3656.18 1918.13 3656.19 1918.13 3656.19C1918.13 3656.19 1918.13 3656.19 1918.13 3656.19C1918.16 3656.22 1918.17 3656.23 1918.21 3656.25C1918.22 3656.27 1918.2 3656.25 1918.22 3656.26C1918.23 3656.27 1918.22 3656.26 1918.23 3656.27C1918.23 3656.27 1918.24 3656.28 1918.24 3656.28L1918.25 3656.29L1918.26 3656.3C1918.27 3656.3 1918.26 3656.3 1918.27 3656.3L1918.27 3656.31C1918.28 3656.31 1918.3 3656.33 1918.3 3656.33C1918.31 3656.34 1918.3 3656.33 1918.31 3656.34C1918.31 3656.34 1918.32 3656.34 1918.32 3656.34C1918.32 3656.34 1918.32 3656.34 1918.32 3656.34C1918.32 3656.35 1918.32 3656.35 1918.32 3656.35C1918.32 3656.35 1918.32 3656.35 1918.33 3656.35C1918.33 3656.35 1918.33 3656.36 1918.33 3656.36C1918.33 3656.36 1918.33 3656.36 1918.34 3656.36C1918.34 3656.36 1918.34 3656.36 1918.34 3656.36C1918.35 3656.37 1918.34 3656.36 1918.35 3656.37C1918.35 3656.37 1918.36 3656.37 1918.36 3656.38C1918.36 3656.38 1918.36 3656.38 1918.36 3656.38C1918.36 3656.38 1918.37 3656.38 1918.37 3656.38C1918.39 3656.4 1918.36 3656.38 1918.38 3656.4C1918.38 3656.4 1918.38 3656.4 1918.39 3656.4L1918.4 3656.41C1918.4 3656.41 1918.4 3656.41 1918.4 3656.41L1918.41 3656.42C1918.45 3656.45 1918.44 3656.44 1918.48 3656.47C1918.51 3656.5 1918.51 3656.5 1918.54 3656.53C1918.55 3656.53 1918.61 3656.58 1918.62 3656.59C1918.64 3656.61 1918.63 3656.59 1918.66 3656.62C1918.67 3656.63 1918.69 3656.64 1918.7 3656.65C1918.73 3656.68 1918.75 3656.69 1918.78 3656.72L1918.79 3656.72C1918.93 3656.56 1919.13 3656.35 1919.36 3656.09C1919.86 3655.55 1920.54 3654.83 1921.24 3654.1Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-your-stats-Stroke-24" viewBox="253.59 2843.08 19.26 19.26"><g> <path d="M269.442 2851.11C269.442 2851 269.352 2850.91 269.241 2850.91H268.439C268.328 2850.91 268.238 2851 268.238 2851.11V2859.13C268.238 2859.25 268.328 2859.34 268.439 2859.34H269.241C269.352 2859.34 269.442 2859.25 269.442 2859.13V2851.11ZM270.646 2859.13C270.646 2859.91 270.017 2860.54 269.241 2860.54H268.439C267.663 2860.54 267.034 2859.91 267.034 2859.13V2851.11C267.034 2850.33 267.663 2849.71 268.439 2849.71H269.241C270.017 2849.71 270.646 2850.33 270.646 2851.11V2859.13Z" fill="currentColor" /> <path d="M268.639 2847.9V2846.09H266.834C266.501 2846.09 266.232 2845.82 266.232 2845.49C266.232 2845.16 266.501 2844.89 266.834 2844.89H269.241C269.574 2844.89 269.843 2845.16 269.843 2845.49V2847.9C269.843 2848.23 269.574 2848.5 269.241 2848.5C268.909 2848.5 268.639 2848.23 268.639 2847.9Z" fill="currentColor" /> <path d="M268.37 2845.52C268.578 2845.26 268.957 2845.22 269.216 2845.42C269.476 2845.63 269.518 2846.01 269.31 2846.27L268.84 2845.89C269.272 2846.24 269.307 2846.27 269.31 2846.27V2846.27L269.308 2846.27C269.307 2846.27 269.306 2846.27 269.305 2846.28C269.302 2846.28 269.299 2846.28 269.295 2846.29C269.286 2846.3 269.275 2846.31 269.26 2846.33C269.231 2846.36 269.188 2846.41 269.132 2846.47C269.019 2846.6 268.852 2846.78 268.626 2847C268.174 2847.43 267.488 2848.04 266.537 2848.74C264.633 2850.13 261.668 2851.86 257.394 2853.29C257.079 2853.39 256.738 2853.22 256.632 2852.91C256.527 2852.59 256.698 2852.25 257.013 2852.14C261.165 2850.76 264.019 2849.08 265.827 2847.76C266.731 2847.11 267.374 2846.53 267.788 2846.13C267.994 2845.93 268.144 2845.77 268.24 2845.67C268.288 2845.61 268.322 2845.57 268.343 2845.55C268.354 2845.54 268.362 2845.53 268.366 2845.52C268.368 2845.52 268.369 2845.52 268.37 2845.52Z" fill="currentColor" /> <path d="M263.824 2853.92C263.824 2853.81 263.735 2853.72 263.624 2853.72H262.821C262.711 2853.72 262.621 2853.81 262.621 2853.92V2859.13C262.621 2859.25 262.711 2859.34 262.821 2859.34H263.624C263.735 2859.34 263.824 2859.25 263.824 2859.13V2853.92ZM265.028 2859.13C265.028 2859.91 264.399 2860.54 263.624 2860.54H262.821C262.046 2860.54 261.417 2859.91 261.417 2859.13V2853.92C261.417 2853.14 262.046 2852.51 262.821 2852.51H263.624C264.399 2852.51 265.028 2853.14 265.028 2853.92V2859.13Z" fill="currentColor" /> <path d="M258.207 2855.92C258.207 2855.81 258.117 2855.72 258.006 2855.72H257.204C257.093 2855.72 257.003 2855.81 257.003 2855.92V2859.13C257.003 2859.25 257.093 2859.34 257.204 2859.34H258.006C258.117 2859.34 258.207 2859.25 258.207 2859.13V2855.92ZM259.411 2859.13C259.411 2859.91 258.782 2860.54 258.006 2860.54H257.204C256.428 2860.54 255.799 2859.91 255.799 2859.13V2855.92C255.799 2855.15 256.428 2854.52 257.204 2854.52H258.006C258.782 2854.52 259.411 2855.15 259.411 2855.92V2859.13Z" fill="currentColor" /> </g></symbol>
+</svg>
+<script>
+/* CricHeroes icon loader (ch-master): <i class="ic" data-ic="slug" data-s="20" data-t="Stroke"></i> -> sprite symbol */
+window.CHIcons = { hydrate: function (root) {
+  (root || document).querySelectorAll('i.ic[data-ic]:not([data-done])').forEach(function (el) {
+    var s = el.dataset.s || '20', t = el.dataset.t || 'Stroke', id = 'ic-' + el.dataset.ic + '-' + t + '-' + s;
+    if (!document.getElementById(id)) { console.warn('CHIcons: not embedded', id); return; }
+    el.dataset.done = '1';
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.style.width) { el.style.width = s + 'px'; el.style.height = s + 'px'; }
+    el.innerHTML = '<svg width="100%" height="100%" focusable="false"><use href="#' + id + '"/></svg>';
+  });
+} };
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
+</script><!-- ch-icons:end -->
+<main class="wrap">
+  <header class="page-head">
+    <div class="calc-ds-hero-text">
+    <h1>Cricket calculators</h1>
+    <p class="desc-intro">
+      Work out NRR, DLS, strike rate, required run rate and more. Free cricket calculators by
+      <a href="https://cricheroes.com/" target="_blank" rel="noopener">CricHeroes</a>, all in one&nbsp;place.
+    </p>
+    </div>
+    <div class="calc-hero-float" aria-hidden="true"><span><i class="ic" data-ic="ball" data-s="24"></i></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></span><span><i class="ic" data-ic="your-stats" data-s="24"></i></span><span><i class="ic" data-ic="points-table" data-s="24"></i></span><span><i class="ic" data-ic="bat" data-s="24"></i></span></div>
+  </header>
+
+  <!-- Search + filters -->
+  <div class="toolbar">
+    <label class="search" role="search">
+      <i class="ic" data-ic="search" data-s="20" aria-hidden="true"></i>
+      <input id="ch-calc-search" type="search" autocomplete="off" placeholder="Search calculators" aria-label="Search calculators">
+    </label>
+
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>All</button>
+      <button type="button" class="chip" data-filter="match" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Match situation</button>
+      <button type="button" class="chip" data-filter="player" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Player stats</button>
+      <button type="button" class="chip" data-filter="league" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Team &amp; league</button>
+      <button type="button" class="chip" data-filter="fitness" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Fitness</button>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <section class="grid" id="ch-calc-cards" aria-label="Calculator list">
+
+    <!-- Net Run Rate -->
+    <article class="card" data-category="league" data-url="https://blog.cricheroes.com/net-run-rate-calculator/" data-keywords="nrr net run rate points table team metric runs/over points table">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><defs><linearGradient id="nrr-ds-gap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="nrr-ds-art-stop-top"/><stop offset="1" class="nrr-ds-art-stop-bottom"/></linearGradient></defs><rect class="nrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="nrr-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><path class="nrr-ds-art-axis" d="M24 136H216"/><path class="nrr-ds-art-area" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50 L216 92 L176 98 L138 104 L100 110 L62 116 L24 122 Z"/><path class="nrr-ds-art-line-them" d="M24 122 L62 116 L100 110 L138 104 L176 98 L216 92"/><path class="nrr-ds-art-line-you" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50"/><path class="nrr-ds-art-gap" d="M216 56V86"/><circle class="nrr-ds-art-dot-them" cx="216" cy="92" r="4"/><circle class="nrr-ds-art-dot-you" cx="216" cy="50" r="4"/><rect class="nrr-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="nrr-ds-art-chip-label" x="30" y="32">NRR</text><text class="nrr-ds-art-chip-value" x="60" y="32">+0.69</text><circle class="nrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="nrr-ds-art-legend" x="40" y="156">Scored</text><circle class="nrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="nrr-ds-art-legend" x="114" y="156">Conceded</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/net-run-rate-calculator/" target="_blank" rel="noopener">Net run rate calculator</a></h2>
+        </div>
+        <p class="desc">Calculate team Net Run Rate using runs and overs for/against. Crucial for league tables and&nbsp;qualification.</p>
+      </div>
+    </article>
+
+    <!-- DLS -->
+    <article class="card" data-category="match" data-url="https://blog.cricheroes.com/dls-calculator/" data-keywords="dls duckworth lewis stern rain target rain-affected resources% par score">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="dls-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><rect class="dls-ds-art-chip" x="16" y="14" width="140" height="28" rx="14"/><text class="dls-ds-art-chip-label" x="30" y="32">Revised target</text><text class="dls-ds-art-chip-value" x="142" y="32" text-anchor="end">152</text><path class="dls-ds-art-fill-muted" d="M190 36a8 8 0 0 1 0-16a11 11 0 0 1 21-2a8 8 0 0 1 3 18z"/><path class="dls-ds-art-line-a" d="M194 43l-2 5M203 43l-2 5M212 43l-2 5"/><text class="dls-ds-art-legend" x="24" y="70">Before rain &#183; 20 overs</text><text class="dls-ds-art-legend" x="216" y="70" text-anchor="end">180</text><rect class="dls-ds-art-fill-b" x="24" y="78" width="192" height="12" rx="6"/><text class="dls-ds-art-legend" x="24" y="110">After rain &#183; 16 overs</text><text class="dls-ds-art-chip-value" x="216" y="110" text-anchor="end">152</text><rect class="dls-ds-art-fill-soft" x="24" y="118" width="192" height="12" rx="6"/><rect class="dls-ds-art-fill-a" x="24" y="118" width="162" height="12" rx="6"/><circle class="dls-ds-art-dot-b" cx="30" cy="152" r="4"/><text class="dls-ds-art-legend" x="40" y="156">Original target</text><circle class="dls-ds-art-dot-a" cx="140" cy="152" r="4"/><text class="dls-ds-art-legend" x="150" y="156">DLS target</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/dls-calculator/" target="_blank" rel="noopener">DLS calculator</a></h2>
+        </div>
+        <p class="desc">Compute a revised target for rain-affected matches using official DLS resource&nbsp;percentages.</p>
+      </div>
+    </article>
+
+    <!-- Batting Strike Rate -->
+    <article class="card" data-category="player" data-url="https://blog.cricheroes.com/batting-strike-rate-calculator/" data-keywords="sr strike rate batting runs/balls batting stats per 100 balls">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="sr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="sr-ds-art-grid" d="M24 90H216M24 120H216"/><rect class="sr-ds-art-bar" x="60" y="66" width="48" height="70" rx="4"/><rect class="sr-ds-art-bar-muted" x="132" y="89" width="48" height="47" rx="4"/><text class="sr-ds-art-chip-value" x="84" y="60" text-anchor="middle">75</text><text class="sr-ds-art-legend" x="156" y="83" text-anchor="middle">50</text><path class="sr-ds-art-axis" d="M24 136H216"/><rect class="sr-ds-art-chip" x="16" y="14" width="124" height="28" rx="14"/><text class="sr-ds-art-chip-label" x="30" y="32">Strike rate</text><text class="sr-ds-art-chip-value" x="126" y="32" text-anchor="end">150</text><circle class="sr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="sr-ds-art-legend" x="40" y="156">Runs</text><circle class="sr-ds-art-dot-them" cx="90" cy="152" r="4"/><text class="sr-ds-art-legend" x="100" y="156">Balls faced</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/batting-strike-rate-calculator/" target="_blank" rel="noopener">Batting strike rate calculator</a></h2>
+        </div>
+        <p class="desc">Find strike rate instantly from runs and balls faced. Perfect for quick batting&nbsp;analysis.</p>
+      </div>
+    </article>
+
+    <!-- Required Run Rate -->
+    <article class="card" data-category="match" data-url="https://blog.cricheroes.com/required-run-rate-calculator/" data-keywords="rrr required run rate chase target chase target run rate match strategy">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="rrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="rrr-ds-art-grid" d="M24 90H216M24 120H216"/><path class="rrr-ds-art-axis" d="M24 136H216"/><path class="rrr-ds-art-target" d="M24 60H216"/><path class="rrr-ds-art-line-you" d="M24 128 L56 120 L88 114 L120 102 L150 94"/><path class="rrr-ds-art-gap" d="M150 94 L216 60"/><circle class="rrr-ds-art-dot-you" cx="150" cy="94" r="4"/><circle class="rrr-ds-art-dot-them" cx="216" cy="60" r="4"/><rect class="rrr-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="rrr-ds-art-chip-label" x="30" y="32">RRR</text><text class="rrr-ds-art-chip-value" x="62" y="32">8.40</text><circle class="rrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="rrr-ds-art-legend" x="40" y="156">Current</text><circle class="rrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="rrr-ds-art-legend" x="114" y="156">Target</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/required-run-rate-calculator/" target="_blank" rel="noopener">Required run rate calculator</a></h2>
+        </div>
+        <p class="desc">Calculate the run rate needed to chase a target within remaining overs. Essential for match&nbsp;strategy.</p>
+      </div>
+    </article>
+
+    <!-- Economy Rate -->
+    <article class="card" data-category="player" data-url="https://blog.cricheroes.com/cricket-economy-rate-calculator/" data-keywords="economy rate bowling econ bowling stats runs per over performance">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="er-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="er-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><rect class="er-ds-art-bar" x="32" y="96" width="16" height="40" rx="4"/><rect class="er-ds-art-bar" x="64" y="112" width="16" height="24" rx="4"/><rect class="er-ds-art-bar" x="96" y="80" width="16" height="56" rx="4"/><rect class="er-ds-art-bar" x="128" y="104" width="16" height="32" rx="4"/><rect class="er-ds-art-bar" x="160" y="88" width="16" height="48" rx="4"/><rect class="er-ds-art-bar" x="192" y="100" width="16" height="36" rx="4"/><path class="er-ds-art-target" d="M24 97H216"/><path class="er-ds-art-axis" d="M24 136H216"/><rect class="er-ds-art-chip" x="16" y="14" width="124" height="28" rx="14"/><text class="er-ds-art-chip-label" x="30" y="32">Economy</text><text class="er-ds-art-chip-value" x="88" y="32">6.50</text><circle class="er-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="er-ds-art-legend" x="40" y="156">Runs conceded per over</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/cricket-economy-rate-calculator/" target="_blank" rel="noopener">Economy rate calculator</a></h2>
+        </div>
+        <p class="desc">Calculate bowling economy rate from runs conceded and overs bowled. Essential for bowling&nbsp;analysis.</p>
+      </div>
+    </article>
+
+    <!-- Quotient -->
+    <article class="card" data-category="league" data-url="https://blog.cricheroes.com/quotient-calculator-cricket/" data-keywords="quotient tie breaker tiebreaker runs per wicket tie-breaker runs/wkts league tables">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="quotient-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="quotient-ds-art-grid" d="M24 90H216M24 120H216"/><text class="quotient-ds-art-legend" x="216" y="60" text-anchor="end">Runs per wicket</text><rect class="quotient-ds-art-bar" x="60" y="76" width="48" height="60" rx="4"/><rect class="quotient-ds-art-bar-muted" x="132" y="88" width="48" height="48" rx="4"/><text class="quotient-ds-art-chip-value" x="84" y="70" text-anchor="middle">30</text><text class="quotient-ds-art-legend" x="156" y="82" text-anchor="middle">24</text><path class="quotient-ds-art-axis" d="M24 136H216"/><rect class="quotient-ds-art-chip" x="16" y="14" width="132" height="28" rx="14"/><text class="quotient-ds-art-chip-label" x="30" y="32">Quotient</text><text class="quotient-ds-art-chip-value" x="88" y="32">1.250</text><circle class="quotient-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="quotient-ds-art-legend" x="40" y="156">Your team</text><circle class="quotient-ds-art-dot-them" cx="120" cy="152" r="4"/><text class="quotient-ds-art-legend" x="130" y="156">Opposition</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/quotient-calculator-cricket/" target="_blank" rel="noopener">Quotient calculator</a></h2>
+        </div>
+        <p class="desc">Classic league tiebreaker: (Runs/Wickets For) ÷ (Runs/Wickets Against). Higher quotient ranks&nbsp;above.</p>
+      </div>
+    </article>
+
+    <!-- Follow-On -->
+    <article class="card" data-category="match" data-url="https://blog.cricheroes.com/follow-on-calculator/" data-keywords="follow on followon test first class lead red-ball lead rule test/fc">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="followon-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="followon-ds-art-grid" d="M24 60H216M24 120H216"/><rect class="followon-ds-art-fill-a" x="112" y="52" width="40" height="84" rx="4"/><rect class="followon-ds-art-fill-b" x="168" y="98" width="40" height="38" rx="4"/><path class="followon-ds-art-axis" d="M24 136H216"/><path class="followon-ds-art-mark" d="M24 94H216"/><text class="followon-ds-art-legend" x="24" y="88">Follow-on line</text><rect class="followon-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="followon-ds-art-chip-label" x="30" y="32">Lead</text><text class="followon-ds-art-chip-value" x="66" y="32">220</text><circle class="followon-ds-art-dot-a" cx="30" cy="152" r="4"/><text class="followon-ds-art-legend" x="40" y="156">Team A</text><circle class="followon-ds-art-dot-b" cx="104" cy="152" r="4"/><text class="followon-ds-art-legend" x="114" y="156">Team B</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/follow-on-calculator/" target="_blank" rel="noopener">Follow-on calculator</a></h2>
+        </div>
+        <p class="desc">Check whether Team 1 can enforce the follow-on based on match length and first-innings&nbsp;lead.</p>
+      </div>
+    </article>
+
+    <!-- Win Probability -->
+    <article class="card" data-category="match" data-url="https://blog.cricheroes.com/win-probability-calculator/" data-keywords="win probability chance predictor odds percentage live odds chase predictor match situation">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><defs><linearGradient id="winprob-ds-trend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="winprob-ds-art-stop-top"/><stop offset="1" class="winprob-ds-art-stop-bottom"/></linearGradient></defs><rect class="winprob-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="winprob-ds-art-grid" d="M24 60H216M24 120H216"/><path class="winprob-ds-art-axis" d="M24 136H216"/><path class="winprob-ds-art-area" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54 L216 136 L24 136 Z"/><path class="winprob-ds-art-line-even" d="M24 90H216"/><path class="winprob-ds-art-line-you" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54"/><circle class="winprob-ds-art-dot-you" cx="216" cy="54" r="4"/><rect class="winprob-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="winprob-ds-art-chip-label" x="30" y="32">Win</text><text class="winprob-ds-art-chip-value" x="60" y="32">62%</text><circle class="winprob-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="winprob-ds-art-legend" x="40" y="156">Chasing</text><circle class="winprob-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="winprob-ds-art-legend" x="114" y="156">50/50 mark</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/win-probability-calculator/" target="_blank" rel="noopener">Win probability calculator</a></h2>
+        </div>
+        <p class="desc">Estimate each team's chance of winning from the live match situation: score, overs, wickets and&nbsp;target.</p>
+      </div>
+    </article>
+
+    <!-- Yo-Yo Test -->
+    <article class="card" data-category="fitness" data-url="https://blog.cricheroes.com/yo-yo-test-calculator/" data-keywords="yoyo yo-yo test fitness beep shuttle vo2 max level fitness test level/shuttle vo2 max">
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="ch-yoyo-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="ch-yoyo-ds-art-grid" d="M24 62H216"/><path class="ch-yoyo-ds-art-axis" d="M24 126H216"/><path class="ch-yoyo-ds-art-line-out" d="M92 92H186M178 86l8 6-8 6"/><path class="ch-yoyo-ds-art-line-back" d="M186 108H92"/><path class="ch-yoyo-ds-art-line-rest" d="M68 108H52"/><path class="ch-yoyo-ds-art-cone-rest" d="M34 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M74 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M194 126l6-16 6 16z"/><circle class="ch-yoyo-ds-art-dot" cx="140" cy="92" r="4"/><text class="ch-yoyo-ds-art-legend" x="140" y="80" text-anchor="middle">20 m</text><text class="ch-yoyo-ds-art-legend" x="60" y="98" text-anchor="middle">5 m</text><rect class="ch-yoyo-ds-art-chip" x="16" y="14" width="104" height="28" rx="14"/><text class="ch-yoyo-ds-art-chip-label" x="30" y="32">Level</text><text class="ch-yoyo-ds-art-chip-value" x="68" y="32">16.1</text><circle class="ch-yoyo-ds-art-dot" cx="30" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="40" y="152">Shuttle</text><circle class="ch-yoyo-ds-art-dot-rest" cx="104" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="114" y="152">Recovery jog</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/yo-yo-test-calculator/" target="_blank" rel="noopener">Yo-Yo test calculator</a></h2>
+        </div>
+        <p class="desc">Convert your Yo-Yo test level and shuttle into total distance covered and estimated VO2 max. Track your fitness&nbsp;score.</p>
+      </div>
+    </article>
+
+    <p id="ch-calc-empty" class="empty" hidden="">No calculators match. Try another search or choose&nbsp;All.</p>
+  </section>
+</main>
+</div>
+
+<script>
+(function () {
+  function init() {
+    var grid  = document.getElementById('ch-calc-cards');
+    var input = document.getElementById('ch-calc-search');
+    var empty = document.getElementById('ch-calc-empty');
+    if (!grid) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+
+    // Make each card keyboard-focusable and announce it as a link
+    cards.forEach(function (card) {
+      card.tabIndex = 0;
+      card.setAttribute('role', 'link');
+      var h = card.querySelector('h2');
+      if (h) card.setAttribute('aria-label', 'Open ' + h.textContent);
+    });
+
+    // Normalize text: lowercase, hyphens/dashes to spaces, collapse spaces
+    function norm(s) {
+      return (s || '').toLowerCase().replace(/[-–—]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    // Build search text once per card
+    var index = cards.map(function (c) {
+      return norm(c.textContent + ' ' + (c.getAttribute('data-keywords') || ''));
+    });
+
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.filters .chip'));
+    var category = 'all';
+
+    function filter() {
+      var term = input ? norm(input.value) : '';
+      var shown = 0;
+      cards.forEach(function (c, i) {
+        var inCat = category === 'all' || c.getAttribute('data-category') === category;
+        var match = inCat && (!term || index[i].indexOf(term) !== -1);
+        // Inline style + class so no theme CSS can override it
+        c.style.display = match ? '' : 'none';
+        c.classList.toggle('is-hidden', !match);
+        if (match) shown++;
+      });
+      if (empty) {
+        empty.hidden = shown !== 0;
+        empty.style.display = shown === 0 ? 'block' : 'none';
+      }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        category = chip.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        filter();
+      });
+    });
+
+    if (input) {
+      input.addEventListener('input', filter);
+      input.addEventListener('search', filter); // fires when the native ✕ clears the box
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { input.value = ''; filter(); }
+      });
+    }
+
+    // Whole card opens the calculator (one listener for all cards)
+    function open(card) {
+      if (card && card.getAttribute('data-url')) {
+        window.open(card.getAttribute('data-url'), '_blank', 'noopener');
+      }
+    }
+
+    grid.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return; // the name is a real link and opens itself
+      open(e.target.closest('.card'));
+    });
+
+    grid.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) {
+        e.preventDefault();
+        open(e.target);
+      }
+    });
+  }
+
+  // Works whether the script loads before or after the page content
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>

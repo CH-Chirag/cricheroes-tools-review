@@ -1,0 +1,737 @@
+<style>
+  /* ===== WordPress post fit (applies only inside the blog's .entry-content) =====
+     The theme's article card already pads the page, so the tool blocks use its
+     full width, and the theme's ".entry-content h2" style (red bar, padding,
+     Ubuntu font, margins) is kept off the tool's own headings.
+     The CricHeroes banner WordPress adds (#chnNudge) keeps its own styling.
+     (":is(..., #ch-wp-fit-x)" only raises specificity; that id is never used.) */
+  .entry-content > :is([id]:not(script):not(style):not(link), #ch-wp-fit-x) {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
+  .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(h1, h2, h3, h4, h5, h6):not(:where(#chnNudge *)) {
+    border-left: 0;
+    padding-left: 0;
+    margin: revert;
+    font-family: inherit;
+    font-size: revert;
+    font-weight: revert;
+    line-height: revert;
+    color: revert;
+  }
+  /* The theme forces 1.5em under every list and 1em above a paragraph after a
+     list (both !important), on top of the tool's own 20px gap. Every tool sets
+     its own list bottom margin to 0, so cancel the theme's extra space. */
+  .entry-content > [id] :is(ul, ol):not(:where(#chnNudge *)) { margin-bottom: 0 !important; }
+  .entry-content > [id] :is(ul, ol) + p:not(:where(#chnNudge *, #ch-yoyo *)) { margin-top: 0 !important; }
+  .entry-content > [id] .wp-block-image figure { display: block; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; }
+  .entry-content > [id] .wp-block-image :is(a, img) { max-width: 100%; height: auto; }
+  .entry-content > #ch-tool-challenge > .container > :first-child { margin-top: 0 !important; }
+  /* Same outer box on every page: these tools wrap their content one level
+     deeper with their own side margins / top gap, so they started narrower or
+     lower than the rest. */
+  .entry-content > #ch-tool-calculators > main.wrap,
+  .entry-content > #ch-tool-winprob-wrap > #ch-tool-winprob { margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .entry-content > #cricket-toss-pro > .content-layer > .header-section:first-child { margin-top: 0 !important; }
+  /* Schedule Maker loads Tailwind, whose .container rule also hits the theme's
+     ".site.container" wrapper and widens the whole blog layout. Keep the theme's width. */
+  .site.grid-container.container { max-width: 1200px; }
+  /* Elementor pages (e.g. /cricket-tools/): the HTML widget's column adds 10px padding on top of
+     the tool's own outer margin. Drop it around this tool only, so the DS 2.0 margins (16/24/40) apply. */
+  /* Page top, same on every tool page: the banner starts one DS page margin (40 / 24 / 16) below the
+     blog's fixed header (65px tall; up to 134px between 769 and 1024px). Elementor's own spacing above
+     the tool is cleared. Padding, not margin, so it can't collapse onto <body> and push the fixed
+     header down. Not in the app (html.ch-app): no blog header there. */
+  /* Tools listing (9 Dec 2026): its banner is full width and sits flush under the header, so its top
+     padding is the header height only, and the page never scrolls sideways because of the 100vw banner. */
+  html:has(#ch-tool-toolslist), html:has(#ch-tool-toolslist) body { overflow-x: clip; }
+  html:not(.ch-app) .elementor-section:has(#ch-tool-toolslist) { margin-top: 0 !important; padding-top: 0 !important; }
+  html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { margin-top: 0 !important; padding-top: 65px !important; }
+  @media (max-width: 1024px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { padding-top: 134px !important; } }
+  @media (max-width: 768px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { padding-top: 65px !important; } }
+  @media (max-width: 599px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-tool-toolslist) { padding-top: 65px !important; } }
+  .elementor-widget-wrap:has(> .elementor-element > .elementor-widget-container > #ch-tool-toolslist) { padding: 0 !important; }
+</style>
+<!-- CricHeroes Tool: Tools listing page · Archetype: 06 Listing / Discovery (DS 2.0 §1) -->
+
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   CH Web Design System tokens (scoped to the tool so they
+   never clash with the page's own :root tokens)
+   ========================================================= */
+#ch-tool-toolslist {
+  /* Tier 1 · foundations */
+  --brand-black: #0B0B0B;
+  --brand-primary-70: #8C151C;
+  --brand-secondary-60: #157975;
+  --rgb-primary: 226 28 40;
+  --rgb-secondary: 24 149 143;
+  --rgb-grey: 142 142 147;
+  --rgb-black: 11 11 11;
+  --rgb-white: 254 255 255;
+
+  /* Tier 2 · surfaces */
+  --bg-primary: #FEFFFF;
+  --bg-secondary: #F2F2F7;
+
+  /* Tier 2 · labels (text-safe steps only) */
+  --label-grey-high: rgb(var(--rgb-black) / 1);
+  --label-grey-medium: rgb(var(--rgb-black) / 0.60);
+  --label-primary-high: rgb(var(--rgb-primary) / 1);
+  --label-secondary-high: rgb(var(--rgb-secondary) / 1);
+  --label-static-white: rgb(var(--rgb-white) / 1);
+
+  /* Tier 2 · fills */
+  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+  --fill-secondary-prominent: rgb(var(--rgb-secondary) / 1);
+  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08);
+
+  /* Tier 2 · feedback */
+  --feedback-error-label: var(--brand-primary-70);
+  --feedback-icon-error: rgb(var(--rgb-primary) / 1);
+  --feedback-overlay-error: rgb(var(--rgb-primary) / 0.18);
+
+  /* Tier 3 · buttons */
+  --btn-bg-primary-prominent: rgb(var(--rgb-secondary));
+  --btn-bg-primary-hover: var(--brand-secondary-60);
+  --btn-bg-primary-disable: rgb(var(--rgb-secondary) / 0.20);
+  --btn-label-primary-prominent: rgb(var(--rgb-white));
+  --btn-label-primary-text-prominent: rgb(var(--rgb-secondary));
+  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.12);
+  --btn-bg-grey-hover: rgb(var(--rgb-grey) / 0.20);
+  --btn-label-grey-prominent: rgb(var(--rgb-black));
+
+  /* Tier 3 · icons */
+  --icon-grey-prominent: rgb(var(--rgb-black));
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.30);
+  --focus-ring-input: 0 0 0 3px rgb(var(--rgb-secondary) / 0.18);
+
+  /* Elevation (copied from cricheroes-design-guidelines.html) */
+  --elevation-2: 0 1px 2px rgb(var(--rgb-black) / 0.04), 0 1px 3px rgb(var(--rgb-black) / 0.06);
+  --elevation-3: 0 4px 12px rgb(var(--rgb-black) / 0.06), 0 1px 3px rgb(var(--rgb-black) / 0.04);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-xs: 4px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing (4pt grid) */
+  --sp-2: 2px;
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-20: 20px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-40: 40px;
+  --sp-48: 48px;
+  --container-standard: 1040px;
+
+  /* Type */
+  --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ch-font-headline-lg: 40px;
+  --ch-font-headline-md: 32px;
+  --ch-font-headline-sm: 28px;
+  --ch-font-title-lg: 24px;
+  --ch-font-title-md: 20px;
+  --ch-font-title-sm: 18px;
+  --ch-font-body-lg: 18px;
+  --ch-font-body-md: 16px;
+  --ch-font-body-sm: 14px;
+  --ch-font-label-lg: 16px;
+  --ch-font-label-md: 14px;
+  --ch-font-label-sm: 12px;
+
+  color-scheme: light;
+}
+
+      /* Dark theme (ready, not active). Every colour on this page comes from the
+         tokens above, so a dark theme only has to redefine them, e.g.
+           html[data-theme="dark"] :is(#ch-tool-toolslist) {
+             color-scheme: dark;
+             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
+             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
+             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
+           }
+         Values come from the CricHeroes design team (no dark palette exists yet).
+         Static tokens (--label-static-white, --btn-label-primary-prominent,
+         --store-badge-bg) keep their light values on purpose. */
+
+/* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
+   Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
+   without text-wrap. */
+:is(#ch-tool-toolslist) { text-wrap: pretty; }
+:is(#ch-tool-toolslist) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
+
+/* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
+   net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
+   the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
+   Static tokens keep their light values on purpose. */
+:is([data-theme="dark"], .theme-dark) :is(#ch-tool-toolslist) {
+  color-scheme: dark;
+  --rgb-secondary-30: 116 191 188;
+  --bg-primary: #0B0B0B;
+  --bg-secondary: #1C1C1E;
+  --label-grey-high: rgb(var(--rgb-white));
+  --label-grey-medium: rgb(var(--rgb-white) / 0.60);
+  --label-primary-high: rgb(var(--rgb-primary));
+  --label-secondary-high: rgb(var(--rgb-secondary-30));
+  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
+  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
+  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
+  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
+  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.24);
+  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.18);
+  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.16);
+  --btn-label-grey-prominent: rgb(var(--rgb-white));
+  --icon-grey-prominent: rgb(var(--rgb-white));
+  --feedback-error-label: #EE777E;
+  --feedback-icon-error: #E21C28;
+  --feedback-overlay-error: rgb(226 28 40 / 0.24);
+  --btn-label-primary-text-prominent: var(--label-secondary-high);
+  --hero-bg: var(--bg-secondary);
+  --hero-border: var(--fill-grey-high);
+  --hero-parabola-opacity: 0.12;
+}
+#ch-tool-toolslist,
+#ch-tool-toolslist * {
+  box-sizing: border-box;
+}
+
+/* Page block · no backdrop, approved gutters and width */
+#ch-tool-toolslist {
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-md);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--label-grey-high);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  width: calc(100% - (2 * var(--sp-40)));
+  max-width: var(--container-standard);
+  margin: 0 auto var(--sp-24);
+  padding: 0;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+#ch-tool-toolslist .ch-toolslist-inner {
+  max-width: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-24);
+}
+
+/* Hero · the cricheroes.com inner-page banner (Chirag's decision, 9 Dec 2026: "take this banner" from
+   cricheroes.com/cricheroes-pro). Full width, flush under the blog header, centred white text, as on the website.
+   This is what sets the listing apart from the tool banners (white card, text left, illustration right).
+   Approved override: a red surface outside the profile pages (DS 2.0 keeps red for accent and destructive).
+   The image is the website's own file; the red behind it shows while it loads. Same in light and dark theme. */
+#ch-tool-toolslist .ch-toolslist-header {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin: 0 0 0 calc(50% - 50vw);
+  min-height: 250px;
+  padding: var(--sp-48) var(--sp-40);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-primary);
+  color: var(--label-static-white);
+  text-align: center;
+  background: rgb(var(--rgb-primary)) url("https://media.cricheroes.in/server_images/website_images/inner-page-bg.png") 50% / cover no-repeat;
+}
+#ch-tool-toolslist .ch-toolslist-header::before,
+#ch-tool-toolslist .ch-toolslist-header::after { content: none; }
+#ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text {
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-8);
+}
+#ch-tool-toolslist .ch-toolslist-header h1 {
+  position: static;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-headline-lg) !important;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  text-align: center;
+  color: var(--label-static-white);
+}
+#ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p {
+  position: static;
+  max-width: 480px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-lg);
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--label-static-white);
+}
+
+/* Tablet and phone: the website's own banner heights (200 / 180). The mobile layout is still to be designed. */
+@media (max-width: 839px) {
+  #ch-tool-toolslist .ch-toolslist-header { min-height: 200px; padding: var(--sp-32) var(--sp-24); }
+  #ch-tool-toolslist .ch-toolslist-header h1 { font-size: var(--ch-font-headline-md) !important; }
+}
+@media (max-width: 599px) {
+  #ch-tool-toolslist .ch-toolslist-header { min-height: 180px; padding: var(--sp-32) var(--sp-16); }
+  #ch-tool-toolslist .ch-toolslist-header h1 { font-size: var(--ch-font-headline-sm) !important; }
+  #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p { font-size: var(--ch-font-body-md); }
+}
+
+/* Hero · team decision, 10 Dec 2026: banner option 6 ("Night match") on the page colours, so it works in light and dark,
+   with a teal glow instead of red, and blended into the page: the banner runs from the surface colour down into the
+   page colour and the icon pattern fades out, so there is no edge above the cards.
+   This replaces the red website banner above (its rules stay for the layout; the colours here win). Fully on tokens. */
+#ch-tool-toolslist .ch-toolslist-header {
+  --tl-glow: 0.16; --tl-pat: 0.06; --tl-grad: 0.22; --tl-from: var(--bg-primary); --tl-page: var(--bg-secondary); /* --tl-page = the colour of the page under the banner */
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 280px; /* same height as the calculators banner */
+  color: var(--label-grey-high);
+  /* Gradient (review, 10 Dec 2026), top layer first: a fade into the page colour, a diagonal teal gradient, the surface */
+  background: linear-gradient(180deg, transparent 40%, var(--tl-page) 100%), linear-gradient(115deg, rgb(var(--rgb-secondary) / var(--tl-grad)) 0%, rgb(var(--rgb-secondary) / calc(var(--tl-grad) * 0.35)) 55%, rgb(var(--rgb-secondary) / calc(var(--tl-grad) * 0.1)) 100%), linear-gradient(180deg, var(--tl-from) 0%, var(--tl-page) 100%);
+}
+:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-header { --tl-glow: 0.4; --tl-pat: 0.1; --tl-grad: 0.4; --tl-from: var(--bg-secondary); --tl-page: var(--bg-primary); }
+#ch-tool-toolslist .ch-toolslist-header h1 { color: var(--label-grey-high); animation: tl-hero-in 0.5s ease both; }
+#ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p { color: var(--label-grey-medium); animation: tl-hero-in 0.5s ease 0.08s both; }
+/* The pattern: an outer box that fades it out towards the page, and an inner sheet of icons, tilted and
+   tall enough that the tilt leaves no empty corners at any screen width. */
+#ch-tool-toolslist .tl-hero-pat {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  color: var(--label-grey-high); opacity: var(--tl-pat); pointer-events: none;
+  -webkit-mask: linear-gradient(180deg, black 30%, transparent 96%); mask: linear-gradient(180deg, black 30%, transparent 96%);
+}
+#ch-tool-toolslist .tl-hero-pat-in {
+  position: absolute; inset: -200px -60px;
+  display: flex; flex-wrap: wrap; gap: 36px 56px; align-content: center; justify-content: center;
+  transform: rotate(-8deg);
+  animation: tl-hero-drift 14s ease-in-out infinite alternate;
+}
+#ch-tool-toolslist .tl-hero-pat .ic { width: 56px; height: 56px; }
+#ch-tool-toolslist .tl-hero-glow {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* wide and soft, with a long tail, so it reads as light and has no outline */
+  background: radial-gradient(75% 130% at 50% 45%, rgb(var(--rgb-secondary) / var(--tl-glow)) 0%, rgb(var(--rgb-secondary) / calc(var(--tl-glow) * 0.55)) 30%, rgb(var(--rgb-secondary) / calc(var(--tl-glow) * 0.2)) 60%, rgb(var(--rgb-secondary) / 0) 100%);
+  /* fades out before the bottom edge, so the banner ends exactly on the page colour */
+  -webkit-mask: linear-gradient(180deg, black 35%, transparent 92%); mask: linear-gradient(180deg, black 35%, transparent 92%);
+  animation: tl-hero-glow 4s ease-in-out infinite alternate;
+}
+@keyframes tl-hero-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes tl-hero-drift { from { translate: -14px 0; } to { translate: 14px 0; } }
+@keyframes tl-hero-glow { from { opacity: 0.6; } to { opacity: 1; } }
+/* Tablets, 769 to 1024 px: the blog header changes height here (107 to 134 px) and the page leaves room for the tallest.
+   The banner now starts 69 px higher, behind the header, so no strip of page colour shows between the two. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  #ch-tool-toolslist .ch-toolslist-header { margin-top: -69px; padding-top: calc(var(--sp-48) + 69px); min-height: 349px; }
+}
+@media (max-width: 839px) { #ch-tool-toolslist .ch-toolslist-header { min-height: 224px; } }
+@media (min-width: 769px) and (max-width: 839px) {
+  #ch-tool-toolslist .ch-toolslist-header { padding-top: calc(var(--sp-32) + 69px); min-height: 293px; }
+}
+@media (max-width: 599px) { #ch-tool-toolslist .ch-toolslist-header { min-height: 180px; } }
+@media (prefers-reduced-motion: reduce) {
+  #ch-tool-toolslist .ch-toolslist-header h1, #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p,
+  #ch-tool-toolslist .tl-hero-pat-in, #ch-tool-toolslist .tl-hero-glow { animation: none; }
+}
+
+
+/* Grid */
+#ch-tool-toolslist .ch-toolslist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--sp-16);
+}
+
+/* Card · DS §12 interactive card: shadow only (one separator, §7), --elevation-2 at rest,
+   lifts to --elevation-3 on hover (§1 Listing archetype: "card hover lift L2 → L3") */
+#ch-tool-toolslist .ch-toolslist-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-2);
+  padding: var(--sp-20);
+  text-decoration: none;
+  color: var(--label-grey-high);
+  transform: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+#ch-tool-toolslist .ch-toolslist-card::before { content: none; }
+#ch-tool-toolslist .ch-toolslist-card:hover {
+  background-color: var(--bg-primary);
+  box-shadow: var(--elevation-3);
+  transform: translateY(calc(-1 * var(--sp-2)));
+  text-decoration: none;
+}
+#ch-tool-toolslist .ch-toolslist-card:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring), var(--elevation-3);
+}
+/* Dark theme (review, 9 Dec 2026): a shadow does not show on a black page, so the card had no visible edge.
+   In dark the card sits on the raised surface colour instead, and hover lightens it a step. The link text
+   uses the dark teal label, because #157975 is too dim on a dark card. */
+:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-card { background-color: var(--bg-secondary); }
+:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-card:hover {
+  background-color: var(--bg-secondary);
+  background-image: linear-gradient(var(--fill-grey-muted), var(--fill-grey-muted));
+}
+:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-card-cta { color: var(--label-secondary-high); }
+
+/* Icon and name side by side (review, 9 Dec 2026) */
+#ch-tool-toolslist .ch-toolslist-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sp-12);
+  margin: 0 0 var(--sp-12);
+}
+#ch-tool-toolslist .ch-toolslist-card-top .ch-toolslist-card-title { margin: 0; min-width: 0; text-wrap: balance; }
+
+/* Icon tile · tonal teal */
+#ch-tool-toolslist .ch-toolslist-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* DS icon library glyphs (embedded sprite, fill = currentColor) */
+#ch-tool-toolslist .ic { display: inline-flex; flex: none; color: inherit; }
+#ch-tool-toolslist .ic svg { width: 100%; height: 100%; }
+#ch-tool-toolslist .ch-toolslist-icon .ic {
+  width: 24px;
+  height: 24px;
+  color: var(--label-secondary-high);
+}
+#ch-tool-toolslist .ch-toolslist-icon-red,
+#ch-tool-toolslist .ch-toolslist-icon-teal,
+#ch-tool-toolslist .ch-toolslist-icon-deep {
+  background-color: var(--fill-secondary-low);
+}
+
+#ch-tool-toolslist .ch-toolslist-card-title {
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-title-sm);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.5rem; /* DS title-small emphasized: 18 px on a 24 px line (review, 9 Dec 2026) */
+  text-transform: none;
+  color: var(--label-grey-high);
+  margin: 0 0 var(--sp-8);
+  padding: 0;
+}
+
+#ch-tool-toolslist .ch-toolslist-card-desc {
+  /* Lines run the full width of the card (review, 9 Dec 2026). The card is a link, and links are set to
+     text-wrap: balance, which made every line short; pretty keeps the last line from being one word. */
+  text-wrap: pretty;
+  font-family: var(--font-primary);
+  font-size: var(--ch-font-body-sm);
+  font-weight: 400;
+  line-height: 1.25rem; /* DS body-small: 14 px on a 20 px line (review, 9 Dec 2026) */
+  letter-spacing: 0;
+  color: var(--label-grey-medium);
+  margin: 0 0 var(--sp-16);
+  padding: 0;
+  flex-grow: 1;
+}
+
+/* Text action · teal label */
+#ch-tool-toolslist .ch-toolslist-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-8);
+  margin-top: auto;
+  font-size: var(--ch-font-label-md);
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  /* 14 px teal text: --label-secondary-high (#18958F) is 3.66:1 on white and fails AA,
+     so small teal text uses --brand-secondary-60 (#157975) as DS 2.0 allows. */
+  color: var(--brand-secondary-60);
+}
+/* Card hover, same as the Cricket calculators cards (review, 9 Dec 2026): the name turns teal.
+   The link's arrow stays after the label and moves 4 px to the right on hover. */
+#ch-tool-toolslist .ch-toolslist-card-title { transition: color 0.15s ease; }
+#ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-card-title { color: var(--label-secondary-high); }
+#ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-card-cta { text-decoration: none; }
+/* Icon tile reverses on card hover: solid teal tile, white glyph (review, 9 Dec 2026) */
+#ch-tool-toolslist .ch-toolslist-icon { transition: background-color 0.15s ease; }
+#ch-tool-toolslist .ch-toolslist-icon .ic { transition: color 0.15s ease; }
+#ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-icon { background-color: var(--fill-secondary-prominent); }
+#ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-icon .ic { color: var(--label-static-white); }
+#ch-tool-toolslist .ch-toolslist-card-cta .ic { width: 16px; height: 16px; transition: transform 0.15s ease; }
+#ch-tool-toolslist .ch-toolslist-card:hover .ch-toolslist-card-cta .ic { transform: translateX(var(--sp-4)); }
+
+/* Cricket calculators card (review, 9 Dec 2026 · option D): full width on top, the other six tools three by three below.
+   White card like the others; the drawing sits on a grey panel that runs to the card edge. On narrow screens the
+   panel sits across the top of the card instead of on the right. */
+#ch-tool-toolslist .ch-toolslist-card-feature { grid-column: 1 / -1; }
+#ch-tool-toolslist .ch-toolslist-feature-art {
+  order: -1;
+  display: flex; align-items: center; justify-content: center;
+  margin: calc(-1 * var(--sp-20)) calc(-1 * var(--sp-20)) var(--sp-16);
+  padding: var(--sp-12) var(--sp-16);
+  background-color: var(--fill-grey-muted);
+  pointer-events: none;
+}
+#ch-tool-toolslist .ch-toolslist-feature-art > svg { display: block; width: 100%; max-width: 328px; height: auto; overflow: visible; font-family: var(--font-primary); }
+#ch-tool-toolslist .ch-toolslist-feature-art .t { fill: var(--label-secondary-high); }
+#ch-tool-toolslist .ch-toolslist-feature-art .ts { stroke: var(--label-secondary-high); fill: none; }
+#ch-tool-toolslist .ch-toolslist-feature-art .tl { fill: var(--fill-secondary-low); }
+#ch-tool-toolslist .ch-toolslist-feature-art .gl { fill: var(--fill-grey-high); }
+#ch-tool-toolslist .ch-toolslist-feature-art .w { fill: var(--bg-primary); }
+#ch-tool-toolslist .ch-toolslist-feature-art .seam { fill: none; stroke: var(--label-static-white); stroke-width: 1.25; stroke-linecap: round; }
+#ch-tool-toolslist .ch-toolslist-feature-art .lift-lg { filter: drop-shadow(0 6px 12px rgb(var(--rgb-black) / 0.10)); }
+#ch-tool-toolslist .ch-toolslist-feature-art .lift-sm { filter: drop-shadow(0 2px 6px rgb(var(--rgb-black) / 0.08)); }
+#ch-tool-toolslist .ch-toolslist-feature-art text { font-weight: 500; }
+#ch-tool-toolslist .ch-toolslist-feature-art text.m { fill: var(--label-grey-medium); }
+#ch-tool-toolslist .ch-toolslist-feature-art text.tt { fill: var(--label-secondary-high); font-weight: 700; }
+#ch-tool-toolslist .ch-toolslist-feature-art text.eq { fill: var(--label-static-white); font-weight: 700; }
+#ch-tool-toolslist .ch-toolslist-feature-art .s9 { font-size: 9px; }
+#ch-tool-toolslist .ch-toolslist-feature-art .s95 { font-size: 9.5px; }
+#ch-tool-toolslist .ch-toolslist-feature-art .s14 { font-size: 14px; }
+#ch-tool-toolslist .ch-toolslist-feature-art .s17 { font-size: 17px; }
+@media (min-width: 768px) {
+  #ch-tool-toolslist .ch-toolslist-card-feature {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-32);
+    align-content: center; align-items: center; padding: var(--sp-24);
+  }
+  #ch-tool-toolslist .ch-toolslist-card-feature > * { grid-column: 1; }
+  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-card-title { font-size: var(--ch-font-title-lg); line-height: 1.875rem; } /* DS title-large: 24 px on a 30 px line */
+  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-card-desc { max-width: 560px; text-wrap: balance; flex-grow: 0; } /* same DS body-small as every other card description; balanced so the last line is not two words (review, 9 Dec 2026) */
+  #ch-tool-toolslist .ch-toolslist-card-feature .ch-toolslist-feature-art {
+    order: 0; grid-column: 2; grid-row: 1 / span 3; align-self: stretch; width: 360px;
+    margin: calc(-1 * var(--sp-24)) calc(-1 * var(--sp-24)) calc(-1 * var(--sp-24)) 0;
+  }
+}
+
+@media (max-width: 1199px) {
+  #ch-tool-toolslist { width: calc(100% - (2 * var(--sp-24))); }
+}
+@media (max-width: 599px) {
+  #ch-tool-toolslist {
+    width: calc(100% - (2 * var(--sp-16)));
+    margin: 0 auto var(--sp-16);
+  }
+  #ch-tool-toolslist .ch-toolslist-inner { gap: var(--sp-16); }
+  /* Phones (review, 10 Dec 2026): no drawing on the calculators card, only its icon, like the other cards */
+  #ch-tool-toolslist .ch-toolslist-feature-art { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ch-tool-toolslist * { transition: none !important; }
+  #ch-tool-toolslist .ch-toolslist-card:hover { transform: none; }
+}
+</style>
+
+<div id="ch-tool-toolslist">
+<!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-calendar-Stroke-24" viewBox="2620.19 1558.06 19.26 19.26"><g> <path d="M2627.02 1571.43C2627.35 1571.43 2627.62 1571.7 2627.62 1572.03C2627.62 1572.36 2627.35 1572.63 2627.02 1572.63H2627.01C2626.68 1572.63 2626.41 1572.36 2626.41 1572.03C2626.41 1571.7 2626.68 1571.43 2627.01 1571.43H2627.02ZM2629.9 1571.43C2630.23 1571.43 2630.5 1571.7 2630.5 1572.03C2630.5 1572.36 2630.23 1572.63 2629.9 1572.63H2629.89C2629.56 1572.63 2629.29 1572.36 2629.29 1572.03C2629.29 1571.7 2629.56 1571.43 2629.89 1571.43H2629.9ZM2627.02 1568.54C2627.35 1568.54 2627.62 1568.81 2627.62 1569.14C2627.62 1569.48 2627.35 1569.75 2627.02 1569.75H2627.01C2626.68 1569.75 2626.41 1569.48 2626.41 1569.14C2626.41 1568.81 2626.68 1568.54 2627.01 1568.54H2627.02ZM2629.9 1568.54C2630.23 1568.54 2630.5 1568.81 2630.5 1569.14C2630.5 1569.48 2630.23 1569.75 2629.9 1569.75H2629.89C2629.56 1569.75 2629.29 1569.48 2629.29 1569.14C2629.29 1568.81 2629.56 1568.54 2629.89 1568.54H2629.9ZM2632.79 1568.54C2633.12 1568.54 2633.39 1568.81 2633.39 1569.14C2633.39 1569.48 2633.12 1569.75 2632.79 1569.75H2632.78C2632.45 1569.75 2632.18 1569.48 2632.18 1569.14C2632.18 1568.81 2632.45 1568.54 2632.78 1568.54H2632.79Z" fill="currentColor" /> <path d="M2626.05 1563.37V1560.48C2626.05 1560.14 2626.32 1559.87 2626.65 1559.87C2626.98 1559.87 2627.25 1560.14 2627.25 1560.48V1563.37C2627.25 1563.7 2626.98 1563.97 2626.65 1563.97C2626.32 1563.97 2626.05 1563.7 2626.05 1563.37ZM2632.55 1563.37V1560.48C2632.55 1560.14 2632.82 1559.87 2633.15 1559.87C2633.48 1559.87 2633.75 1560.14 2633.75 1560.48V1563.37C2633.75 1563.7 2633.48 1563.97 2633.15 1563.97C2632.82 1563.97 2632.55 1563.7 2632.55 1563.37Z" fill="currentColor" /> <path d="M2635.64 1564.49C2635.64 1563.49 2634.83 1562.68 2633.83 1562.68H2625.81C2624.81 1562.68 2624 1563.49 2624 1564.49V1572.51C2624 1573.51 2624.81 1574.32 2625.81 1574.32H2633.83C2634.83 1574.32 2635.64 1573.51 2635.64 1572.51V1564.49ZM2636.84 1572.51C2636.84 1574.18 2635.49 1575.52 2633.83 1575.52H2625.81C2624.14 1575.52 2622.8 1574.18 2622.8 1572.51V1564.49C2622.8 1562.83 2624.14 1561.48 2625.81 1561.48H2633.83C2635.49 1561.48 2636.84 1562.83 2636.84 1564.49V1572.51Z" fill="currentColor" /> <path d="M2636.84 1565.65V1566.86H2622.8V1565.65H2636.84Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-faqs-Stroke-24" viewBox="731.08 1566.09 19.26 19.26"><g> <path d="M747.335 1575.72C747.335 1572.07 744.371 1569.1 740.715 1569.1C737.058 1569.1 734.094 1572.07 734.094 1575.72C734.094 1579.38 737.058 1582.34 740.715 1582.34C744.371 1582.34 747.335 1579.38 747.335 1575.72ZM748.539 1575.72C748.539 1580.05 745.036 1583.55 740.715 1583.55C736.393 1583.55 732.89 1580.05 732.89 1575.72C732.89 1571.4 736.393 1567.9 740.715 1567.9C745.036 1567.9 748.539 1571.4 748.539 1575.72Z" fill="currentColor" /> <path d="M740.113 1576.81V1576.45C740.113 1575.69 740.729 1575.22 741.183 1575.03C741.616 1574.84 741.918 1574.42 741.918 1573.92C741.918 1573.25 741.38 1572.71 740.715 1572.71C740.05 1572.71 739.511 1573.25 739.511 1573.92C739.511 1574.25 739.242 1574.52 738.909 1574.52C738.577 1574.52 738.307 1574.25 738.307 1573.92C738.307 1572.59 739.385 1571.51 740.715 1571.51C742.044 1571.51 743.122 1572.59 743.122 1573.92C743.122 1574.92 742.515 1575.77 741.653 1576.14C741.535 1576.19 741.439 1576.26 741.379 1576.32C741.323 1576.39 741.317 1576.43 741.317 1576.45V1576.81C741.317 1577.14 741.047 1577.41 740.715 1577.41C740.382 1577.41 740.113 1577.14 740.113 1576.81Z" fill="currentColor" /> <path d="M740.722 1578.73C741.054 1578.73 741.324 1579 741.324 1579.34C741.324 1579.67 741.054 1579.94 740.722 1579.94H740.715C740.382 1579.94 740.113 1579.67 740.113 1579.34C740.113 1579 740.382 1578.73 740.715 1578.73H740.722Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-invoice-bill-Stroke-24" viewBox="2145.90 2586.08 19.26 19.26"><g> <path d="M2155.34 2600.33H2148.92V2601.33C2148.92 2601.88 2149.36 2602.33 2149.92 2602.33H2155.58C2155.42 2602.03 2155.34 2601.69 2155.34 2601.33V2600.33ZM2162.16 2590.09C2162.16 2589.54 2161.71 2589.09 2161.15 2589.09C2160.6 2589.09 2160.15 2589.54 2160.15 2590.09V2591.9H2162.16V2590.09ZM2163.36 2592.5C2163.36 2592.83 2163.09 2593.1 2162.76 2593.1H2160.15V2601.33C2160.15 2602.55 2159.16 2603.54 2157.94 2603.54H2149.92C2148.7 2603.54 2147.71 2602.55 2147.71 2601.33V2599.72C2147.71 2599.39 2147.98 2599.12 2148.31 2599.12H2155.94C2156.27 2599.12 2156.54 2599.39 2156.54 2599.72V2601.33C2156.54 2601.88 2156.99 2602.33 2157.54 2602.33H2157.94C2158.5 2602.33 2158.95 2601.88 2158.95 2601.33V2590.09C2158.95 2588.88 2159.93 2587.89 2161.15 2587.89C2162.37 2587.89 2163.36 2588.88 2163.36 2590.09V2592.5Z" fill="currentColor" /> <path d="M2158.95 2590.09C2158.95 2589.73 2159.04 2589.39 2159.19 2589.09H2152.33C2151.33 2589.09 2150.52 2589.9 2150.52 2590.9V2599.12H2155.94C2156.27 2599.12 2156.54 2599.39 2156.54 2599.72V2601.13C2156.54 2601.79 2157.08 2602.33 2157.74 2602.33C2158.41 2602.33 2158.95 2601.79 2158.95 2601.13V2590.09ZM2160.15 2601.13C2160.15 2602.46 2159.07 2603.54 2157.74 2603.54C2156.41 2603.54 2155.34 2602.46 2155.34 2601.13V2600.33H2149.92C2149.59 2600.33 2149.32 2600.06 2149.32 2599.72V2590.9C2149.32 2589.23 2150.66 2587.89 2152.33 2587.89H2161.15C2161.49 2587.89 2161.76 2588.16 2161.76 2588.49C2161.76 2588.8 2161.52 2589.06 2161.22 2589.09L2161.15 2589.09C2160.6 2589.09 2160.15 2589.54 2160.15 2590.09V2601.13Z" fill="currentColor" /> <path d="M2155.54 2591.1C2155.87 2591.1 2156.14 2591.37 2156.14 2591.7C2156.14 2592.03 2155.87 2592.3 2155.54 2592.3H2152.33C2151.99 2592.3 2151.72 2592.03 2151.72 2591.7C2151.72 2591.37 2151.99 2591.1 2152.33 2591.1H2155.54Z" fill="currentColor" /> <path d="M2157.14 2593.5C2157.47 2593.5 2157.74 2593.77 2157.74 2594.11C2157.74 2594.44 2157.47 2594.71 2157.14 2594.71H2152.33C2151.99 2594.71 2151.72 2594.44 2151.72 2594.11C2151.72 2593.77 2151.99 2593.5 2152.33 2593.5H2157.14Z" fill="currentColor" /> <path d="M2157.14 2595.91C2157.47 2595.91 2157.74 2596.18 2157.74 2596.51C2157.74 2596.85 2157.47 2597.12 2157.14 2597.12H2152.33C2151.99 2597.12 2151.72 2596.85 2151.72 2596.51C2151.72 2596.18 2151.99 2595.91 2152.33 2595.91H2157.14Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-right-arrow-Stroke-16" viewBox="255.17 819.16 12.84 12.84"><path d="M259.705 822.113C259.846 821.943 260.099 821.92 260.27 822.062H260.27C260.271 822.062 260.271 822.063 260.272 822.063C260.274 822.065 260.276 822.067 260.279 822.07C260.285 822.075 260.295 822.082 260.306 822.092C260.33 822.112 260.365 822.142 260.409 822.179C260.498 822.254 260.624 822.362 260.776 822.492C261.079 822.753 261.483 823.107 261.889 823.478C262.293 823.848 262.703 824.241 263.016 824.58C263.171 824.748 263.31 824.911 263.412 825.056C263.463 825.129 263.512 825.206 263.549 825.282C263.582 825.351 263.624 825.458 263.624 825.58C263.624 825.702 263.582 825.809 263.549 825.878C263.512 825.954 263.463 826.031 263.412 826.103C263.31 826.249 263.171 826.412 263.016 826.58C262.703 826.918 262.293 827.312 261.889 827.682C261.483 828.053 261.079 828.407 260.776 828.668C260.624 828.798 260.498 828.906 260.409 828.98C260.365 829.018 260.33 829.047 260.306 829.067C260.295 829.077 260.285 829.085 260.279 829.09C260.276 829.093 260.274 829.095 260.272 829.096C260.271 829.097 260.271 829.098 260.27 829.098H260.27C260.099 829.24 259.846 829.217 259.705 829.047C259.563 828.877 259.586 828.623 259.756 828.481C259.757 828.481 259.757 828.48 259.758 828.48C259.759 828.478 259.762 828.477 259.765 828.474C259.771 828.469 259.779 828.462 259.791 828.452C259.814 828.433 259.848 828.404 259.892 828.368C259.979 828.294 260.103 828.188 260.252 828.06C260.551 827.802 260.949 827.455 261.346 827.091C261.745 826.726 262.137 826.35 262.426 826.036C262.572 825.878 262.684 825.745 262.757 825.641C262.773 825.618 262.783 825.597 262.794 825.58C262.783 825.563 262.773 825.542 262.757 825.519C262.684 825.415 262.572 825.282 262.426 825.124C262.137 824.81 261.745 824.434 261.346 824.069C260.949 823.705 260.551 823.358 260.252 823.1C260.103 822.972 259.979 822.866 259.892 822.792C259.848 822.756 259.814 822.727 259.791 822.708C259.779 822.698 259.771 822.691 259.765 822.686C259.762 822.683 259.759 822.681 259.758 822.68L259.755 822.678C259.586 822.536 259.563 822.283 259.705 822.113Z" fill="currentColor" /></symbol>
+<symbol id="ic-teams-for-my-tournament-Stroke-24" viewBox="2145.10 2329.07 19.26 19.26"><g> <path d="M2156.54 2333.89C2156.54 2332.9 2155.73 2332.09 2154.73 2332.09C2153.74 2332.09 2152.93 2332.9 2152.93 2333.89C2152.93 2334.89 2153.74 2335.7 2154.73 2335.7C2155.73 2335.7 2156.54 2334.89 2156.54 2333.89ZM2157.74 2333.89C2157.74 2335.56 2156.4 2336.9 2154.73 2336.9C2153.07 2336.9 2151.72 2335.56 2151.72 2333.89C2151.72 2332.23 2153.07 2330.88 2154.73 2330.88C2156.4 2330.88 2157.74 2332.23 2157.74 2333.89Z" fill="currentColor" /> <path d="M2161.35 2335.5C2161.35 2334.94 2160.91 2334.5 2160.35 2334.5C2159.8 2334.5 2159.35 2334.94 2159.35 2335.5C2159.35 2336.05 2159.8 2336.5 2160.35 2336.5C2160.91 2336.5 2161.35 2336.05 2161.35 2335.5ZM2162.56 2335.5C2162.56 2336.72 2161.57 2337.71 2160.35 2337.71C2159.13 2337.71 2158.14 2336.72 2158.14 2335.5C2158.14 2334.28 2159.13 2333.29 2160.35 2333.29C2161.57 2333.29 2162.56 2334.28 2162.56 2335.5Z" fill="currentColor" /> <path d="M2148.11 2335.5C2148.11 2334.94 2148.56 2334.5 2149.12 2334.5C2149.67 2334.5 2150.12 2334.94 2150.12 2335.5C2150.12 2336.05 2149.67 2336.5 2149.12 2336.5C2148.56 2336.5 2148.11 2336.05 2148.11 2335.5ZM2146.91 2335.5C2146.91 2336.72 2147.9 2337.71 2149.12 2337.71C2150.33 2337.71 2151.32 2336.72 2151.32 2335.5C2151.32 2334.28 2150.33 2333.29 2149.12 2333.29C2147.9 2333.29 2146.91 2334.28 2146.91 2335.5Z" fill="currentColor" /> <path d="M2157.34 2339.51C2157.34 2338.96 2156.89 2338.51 2156.34 2338.51H2153.13C2152.57 2338.51 2152.13 2338.96 2152.13 2339.51V2345.33H2157.34V2339.51ZM2158.55 2345.93C2158.55 2346.26 2158.28 2346.53 2157.94 2346.53H2151.52C2151.19 2346.53 2150.92 2346.26 2150.92 2345.93V2339.51C2150.92 2338.29 2151.91 2337.3 2153.13 2337.3H2156.34C2157.56 2337.3 2158.55 2338.29 2158.55 2339.51V2345.93Z" fill="currentColor" /> <path d="M2162.16 2341.12C2162.16 2340.56 2161.71 2340.11 2161.15 2340.11H2158.55V2345.33H2162.16V2341.12ZM2163.36 2345.93C2163.36 2346.26 2163.09 2346.53 2162.76 2346.53H2157.94C2157.61 2346.53 2157.34 2346.26 2157.34 2345.93V2339.51C2157.34 2339.18 2157.61 2338.91 2157.94 2338.91H2161.15C2162.37 2338.91 2163.36 2339.9 2163.36 2341.12V2345.93Z" fill="currentColor" /> <path d="M2147.31 2341.12C2147.31 2340.56 2147.76 2340.11 2148.31 2340.11H2150.92V2345.33H2147.31V2341.12ZM2146.11 2345.93C2146.11 2346.26 2146.38 2346.53 2146.71 2346.53H2151.52C2151.86 2346.53 2152.13 2346.26 2152.13 2345.93V2339.51C2152.13 2339.18 2151.86 2338.91 2151.52 2338.91H2148.31C2147.09 2338.91 2146.11 2339.9 2146.11 2341.12V2345.93Z" fill="currentColor" /> </g></symbol>
+<symbol id="ic-toss-Stroke-24" viewBox="1435.68 1050.48 19.26 19.26"><path d="M1451.94 1058.91C1451.94 1058.26 1451.4 1057.52 1450.15 1056.89C1448.95 1056.29 1447.24 1055.9 1445.32 1055.9C1443.4 1055.9 1441.69 1056.29 1440.48 1056.89C1439.24 1057.52 1438.7 1058.26 1438.7 1058.91C1438.7 1059.56 1439.24 1060.3 1440.48 1060.92C1441.69 1061.53 1443.4 1061.92 1445.32 1061.92C1447.24 1061.92 1448.95 1061.53 1450.15 1060.92C1451.4 1060.3 1451.94 1059.56 1451.94 1058.91ZM1453.14 1058.91C1453.14 1060.26 1452.06 1061.32 1450.69 1062C1449.29 1062.7 1447.38 1063.12 1445.32 1063.12C1443.25 1063.12 1441.35 1062.7 1439.94 1062C1438.57 1061.32 1437.49 1060.26 1437.49 1058.91C1437.49 1057.56 1438.57 1056.5 1439.94 1055.82C1441.35 1055.11 1443.25 1054.7 1445.32 1054.7C1447.38 1054.7 1449.29 1055.11 1450.69 1055.82C1452.06 1056.5 1453.14 1057.56 1453.14 1058.91Z" fill="currentColor" /> <path d="M1445.32 1052.29C1447.24 1052.29 1449.01 1052.65 1450.38 1053.26C1450.68 1053.4 1450.82 1053.75 1450.68 1054.06C1450.55 1054.36 1450.19 1054.49 1449.89 1054.36C1448.7 1053.83 1447.1 1053.49 1445.32 1053.49C1443.54 1053.49 1441.94 1053.83 1440.75 1054.36C1440.44 1054.49 1440.09 1054.36 1439.95 1054.06C1439.82 1053.75 1439.95 1053.4 1440.26 1053.26C1441.62 1052.65 1443.4 1052.29 1445.32 1052.29Z" fill="currentColor" /> <path d="M1445.32 1067.94C1447.24 1067.94 1449.01 1067.58 1450.38 1066.97C1450.68 1066.83 1450.82 1066.47 1450.68 1066.17C1450.55 1065.87 1450.19 1065.73 1449.89 1065.87C1448.7 1066.4 1447.1 1066.73 1445.32 1066.73C1443.54 1066.73 1441.94 1066.4 1440.75 1065.87C1440.44 1065.73 1440.09 1065.87 1439.95 1066.17C1439.82 1066.47 1439.95 1066.83 1440.26 1066.97C1441.62 1067.58 1443.4 1067.94 1445.32 1067.94Z" fill="currentColor" /> <path d="M1437.49 1060.92V1058.91C1437.49 1058.58 1437.76 1058.31 1438.09 1058.31C1438.43 1058.31 1438.7 1058.58 1438.7 1058.91V1060.92C1438.7 1061.56 1439.24 1062.31 1440.48 1062.93C1441.69 1063.53 1443.4 1063.92 1445.32 1063.92C1447.24 1063.92 1448.95 1063.53 1450.15 1062.93C1451.4 1062.31 1451.94 1061.56 1451.94 1060.92V1058.91C1451.94 1058.58 1452.21 1058.31 1452.54 1058.31C1452.87 1058.31 1453.14 1058.58 1453.14 1058.91V1060.92C1453.14 1062.26 1452.06 1063.32 1450.69 1064.01C1449.29 1064.71 1447.38 1065.13 1445.32 1065.13C1443.25 1065.13 1441.35 1064.71 1439.94 1064.01C1438.57 1063.32 1437.49 1062.26 1437.49 1060.92Z" fill="currentColor" /> <path d="M1439.9 1063.32V1061.72C1439.9 1061.39 1440.17 1061.12 1440.5 1061.12C1440.83 1061.12 1441.1 1061.39 1441.1 1061.72V1063.32C1441.1 1063.66 1440.83 1063.92 1440.5 1063.92C1440.17 1063.92 1439.9 1063.66 1439.9 1063.32Z" fill="currentColor" /> <path d="M1450.73 1063.32V1061.72C1450.73 1061.39 1450.46 1061.12 1450.13 1061.12C1449.8 1061.12 1449.53 1061.39 1449.53 1061.72V1063.32C1449.53 1063.66 1449.8 1063.92 1450.13 1063.92C1450.46 1063.92 1450.73 1063.66 1450.73 1063.32Z" fill="currentColor" /> <path d="M1442.31 1064.13V1062.52C1442.31 1062.19 1442.58 1061.92 1442.91 1061.92C1443.24 1061.92 1443.51 1062.19 1443.51 1062.52V1064.13C1443.51 1064.46 1443.24 1064.73 1442.91 1064.73C1442.58 1064.73 1442.31 1064.46 1442.31 1064.13Z" fill="currentColor" /> <path d="M1448.33 1064.13V1062.52C1448.33 1062.19 1448.06 1061.92 1447.72 1061.92C1447.39 1061.92 1447.12 1062.19 1447.12 1062.52V1064.13C1447.12 1064.46 1447.39 1064.73 1447.72 1064.73C1448.06 1064.73 1448.33 1064.46 1448.33 1064.13Z" fill="currentColor" /> <path d="M1444.71 1064.13V1062.52C1444.71 1062.19 1444.98 1061.92 1445.32 1061.92C1445.65 1061.92 1445.92 1062.19 1445.92 1062.52V1064.13C1445.92 1064.46 1445.65 1064.73 1445.32 1064.73C1444.98 1064.73 1444.71 1064.46 1444.71 1064.13Z" fill="currentColor" /></symbol>
+</svg>
+<script>
+/* CricHeroes icon loader (ch-master): <i class="ic" data-ic="slug" data-s="20" data-t="Stroke"></i> -> sprite symbol */
+window.CHIcons = { hydrate: function (root) {
+  (root || document).querySelectorAll('i.ic[data-ic]:not([data-done])').forEach(function (el) {
+    var s = el.dataset.s || '20', t = el.dataset.t || 'Stroke', id = 'ic-' + el.dataset.ic + '-' + t + '-' + s;
+    if (!document.getElementById(id)) { console.warn('CHIcons: not embedded', id); return; }
+    el.dataset.done = '1';
+    el.setAttribute('aria-hidden', 'true');
+    if (!el.style.width) { el.style.width = s + 'px'; el.style.height = s + 'px'; }
+    el.innerHTML = '<svg width="100%" height="100%" focusable="false"><use href="#' + id + '"/></svg>';
+  });
+} };
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
+</script><!-- ch-icons:end -->
+<div class="ch-toolslist-inner">
+
+  <div class="ch-toolslist-header">
+    <div class="tl-hero-pat" aria-hidden="true"><div class="tl-hero-pat-in"><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="calendar" data-s="24"></i><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i><i class="ic" data-ic="invoice-bill" data-s="24"></i><i class="ic" data-ic="toss" data-s="24"></i><i class="ic" data-ic="faqs" data-s="24"></i></div></div>
+    <div class="tl-hero-glow" aria-hidden="true"></div>
+    <div class="tl-ds-hero-text">
+    <h1>Cricket tools and calculators</h1>
+    <p class="ch-toolslist-subtitle">Everything you need to plan, play, and run your cricket game — all in one&nbsp;place.</p>
+    </div>
+  </div>
+
+  <div class="ch-toolslist-grid">
+
+    <!-- Cricket calculators -->
+    <a href="https://blog.cricheroes.com/cricket-calculators/" class="ch-toolslist-card ch-toolslist-card-feature ch-btn-toolslist-cricket-calculators">
+      <div class="ch-toolslist-card-top">
+        <div class="ch-toolslist-icon ch-toolslist-icon-teal">
+          <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
+          <i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
+        </div>
+        <h2 class="ch-toolslist-card-title">Cricket calculators</h2>
+      </div>
+      <p class="ch-toolslist-card-desc">Run rate, required rate, strike rate, and more&nbsp;— every cricket calculator you need in one&nbsp;hub.</p>
+      <span class="ch-toolslist-card-cta">
+        Explore calculators
+        <i class="ic" data-ic="right-arrow" data-s="16"></i>
+      </span>
+      <!-- Drawing (review, 9 Dec 2026, option D top card 1 · drawing a). Decorative: hidden from screen readers. -->
+      <div class="ch-toolslist-feature-art" aria-hidden="true">
+        <svg viewBox="0 -6 328 180" role="presentation" focusable="false">
+          <!-- bat (DS icon library: bat, Stroke) top left, ball top right, the ball's flight over the calculator -->
+          <path class="ts" d="M52 14 Q168 -12 284 16" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1 5"/>
+          <svg x="14" y="4" width="34" height="34" viewBox="16.36 1300.76 19.26 19.26"><path class="t" d="M23.6293 1317.21C22.7675 1318.07 21.3704 1318.07 20.5086 1317.21L19.1951 1315.9C18.3184 1315.02 18.3358 1313.59 19.2335 1312.74L25.1614 1307.09C25.5718 1306.7 26.1167 1306.48 26.6834 1306.48L27.1818 1306.48C27.7671 1306.48 28.3291 1306.72 28.7429 1307.13L29.2469 1307.63C29.6606 1308.05 29.8933 1308.61 29.8934 1309.19L29.8934 1310.03C29.8933 1310.62 29.6607 1311.18 29.2469 1311.59L23.6293 1317.21ZM28.6897 1309.19C28.6896 1308.93 28.5838 1308.67 28.3958 1308.48L27.8918 1307.98C27.7037 1307.79 27.4479 1307.69 27.1818 1307.69L26.6834 1307.69C26.4258 1307.69 26.1779 1307.79 25.9914 1307.96L20.0635 1313.61C19.6555 1314 19.6478 1314.65 20.0462 1315.04L21.3597 1316.36C21.7514 1316.75 22.3865 1316.75 22.7782 1316.36L28.3958 1310.74C28.5838 1310.55 28.6896 1310.3 28.6897 1310.03L28.6897 1309.19Z"/><path class="t" d="M28.0635 1307.46C28.2985 1307.23 28.6795 1307.23 28.9146 1307.46C29.1496 1307.7 29.1496 1308.08 28.9146 1308.31L26.1058 1311.12C25.8708 1311.36 25.4898 1311.36 25.2547 1311.12C25.0197 1310.89 25.0197 1310.51 25.2547 1310.27L28.0635 1307.46Z"/><path class="t" d="M28.9201 1308.1L32.1669 1304.86C32.3456 1304.68 32.3456 1304.39 32.1669 1304.21C31.9882 1304.03 31.6984 1304.03 31.5196 1304.21L28.2727 1307.46L27.4216 1306.61L30.6685 1303.36C31.3174 1302.71 32.3692 1302.71 33.018 1303.36C33.6668 1304.01 33.6669 1305.06 33.018 1305.71L29.7712 1308.95L28.9201 1308.1Z"/><path class="t" d="M29.2271 1305.34L30.0782 1304.49L31.8839 1306.3L31.0328 1307.15L29.2271 1305.34Z"/></svg>
+          <circle class="t" cx="298" cy="22" r="9"/><path class="seam" d="M293 15.5q4 6.5 0 13M303 15.5q-4 6.5 0 13"/>
+          <!-- calculator -->
+          <g class="lift-lg"><rect class="w" x="110" y="12" width="108" height="144" rx="14"/></g>
+          <rect class="tl" x="120" y="22" width="88" height="38" rx="8"/><text class="m s9" x="128" y="36">Net run rate</text><text class="tt s17" x="200" y="53" text-anchor="end">+0.69</text>
+          <rect class="gl" x="120" y="68" width="19" height="17" rx="5"/><text class="m s9" x="129.5" y="80" text-anchor="middle">7</text><rect class="gl" x="143" y="68" width="19" height="17" rx="5"/><text class="m s9" x="152.5" y="80" text-anchor="middle">8</text><rect class="gl" x="166" y="68" width="19" height="17" rx="5"/><text class="m s9" x="175.5" y="80" text-anchor="middle">9</text><rect class="tl" x="189" y="68" width="19" height="17" rx="5"/><text class="tt s9" x="198.5" y="80" text-anchor="middle">÷</text>
+          <rect class="gl" x="120" y="89" width="19" height="17" rx="5"/><text class="m s9" x="129.5" y="101" text-anchor="middle">4</text><rect class="gl" x="143" y="89" width="19" height="17" rx="5"/><text class="m s9" x="152.5" y="101" text-anchor="middle">5</text><rect class="gl" x="166" y="89" width="19" height="17" rx="5"/><text class="m s9" x="175.5" y="101" text-anchor="middle">6</text><rect class="tl" x="189" y="89" width="19" height="17" rx="5"/><text class="tt s9" x="198.5" y="101" text-anchor="middle">×</text>
+          <rect class="gl" x="120" y="110" width="19" height="17" rx="5"/><text class="m s9" x="129.5" y="122" text-anchor="middle">1</text><rect class="gl" x="143" y="110" width="19" height="17" rx="5"/><text class="m s9" x="152.5" y="122" text-anchor="middle">2</text><rect class="gl" x="166" y="110" width="19" height="17" rx="5"/><text class="m s9" x="175.5" y="122" text-anchor="middle">3</text><rect class="tl" x="189" y="110" width="19" height="17" rx="5"/><text class="tt s9" x="198.5" y="122" text-anchor="middle">−</text>
+          <rect class="gl" x="120" y="131" width="19" height="17" rx="5"/><text class="m s9" x="129.5" y="143" text-anchor="middle">0</text><rect class="gl" x="143" y="131" width="19" height="17" rx="5"/><text class="m s9" x="152.5" y="143" text-anchor="middle">.</text><rect class="tl" x="166" y="131" width="19" height="17" rx="5"/><text class="tt s9" x="175.5" y="143" text-anchor="middle">+</text><rect class="t" x="189" y="131" width="19" height="17" rx="5"/><text class="eq s9" x="198.5" y="143" text-anchor="middle">=</text>
+          <!-- results, two each side at the same heights -->
+          <g class="lift-sm"><rect class="w" x="12" y="46" width="86" height="42" rx="10"/></g><text class="m s95" x="24" y="63">Strike rate</text><text class="tt s14" x="24" y="79">150.0</text>
+          <g class="lift-sm"><rect class="w" x="12" y="100" width="86" height="42" rx="10"/></g><text class="m s95" x="24" y="117">Economy</text><text class="tt s14" x="24" y="133">6.50</text>
+          <g class="lift-sm"><rect class="w" x="230" y="46" width="86" height="42" rx="10"/></g><text class="m s95" x="242" y="63">Required rate</text><text class="tt s14" x="242" y="79">8.40</text>
+          <g class="lift-sm"><rect class="w" x="230" y="100" width="86" height="42" rx="10"/></g><text class="m s95" x="242" y="117">Win chance</text><text class="tt s14" x="242" y="133">62%</text>
+        </svg>
+      </div>
+    </a>
+
+    <!-- Online toss -->
+    <a href="https://blog.cricheroes.com/flip-a-coin-online" class="ch-toolslist-card ch-btn-toolslist-online-toss">
+      <div class="ch-toolslist-card-top">
+        <div class="ch-toolslist-icon ch-toolslist-icon-teal">
+          <i class="ic" data-ic="toss" data-s="24"></i>
+        </div>
+        <h2 class="ch-toolslist-card-title">Online toss</h2>
+      </div>
+      <p class="ch-toolslist-card-desc">Flip a virtual coin to decide bat or bowl — fair, fast, and ready when you don't have a coin&nbsp;handy.</p>
+      <span class="ch-toolslist-card-cta">
+        Toss now
+        <i class="ic" data-ic="right-arrow" data-s="16"></i>
+      </span>
+    </a>
+
+    <!-- Cricket team generator -->
+    <a href="https://blog.cricheroes.com/cricket-team-generator/" class="ch-toolslist-card ch-btn-toolslist-cricket-team-generator">
+      <div class="ch-toolslist-card-top">
+        <div class="ch-toolslist-icon ch-toolslist-icon-teal">
+          <i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i>
+        </div>
+        <h2 class="ch-toolslist-card-title">Cricket team generator</h2>
+      </div>
+      <p class="ch-toolslist-card-desc">Split players into fair, random, or balanced teams in seconds — then copy, download, or share the&nbsp;sides.</p>
+      <span class="ch-toolslist-card-cta">
+        Generate teams
+        <i class="ic" data-ic="right-arrow" data-s="16"></i>
+      </span>
+    </a>
+
+    <!-- Cricket quiz -->
+    <a href="https://blog.cricheroes.com/cricket-quiz/" class="ch-toolslist-card ch-btn-toolslist-cricket-quiz">
+      <div class="ch-toolslist-card-top">
+        <div class="ch-toolslist-icon ch-toolslist-icon-teal">
+          <i class="ic" data-ic="faqs" data-s="24"></i>
+        </div>
+        <h2 class="ch-toolslist-card-title">Cricket quiz</h2>
+      </div>
+      <p class="ch-toolslist-card-desc">Test your cricket knowledge — players, records, rules, and moments from across the cricketing&nbsp;world.</p>
+      <span class="ch-toolslist-card-cta">
+        Take the quiz
+        <i class="ic" data-ic="right-arrow" data-s="16"></i>
+      </span>
+    </a>
+
+    <!-- Tournament budget planner -->
+    <a href="https://blog.cricheroes.com/cricket-tournament-budget-planner/" class="ch-toolslist-card ch-btn-toolslist-tournament-budget">
+      <div class="ch-toolslist-card-top">
+        <div class="ch-toolslist-icon ch-toolslist-icon-teal">
+          <i class="ic" data-ic="invoice-bill" data-s="24"></i>
+        </div>
+        <h2 class="ch-toolslist-card-title">Tournament budget planner</h2>
+      </div>
+      <p class="ch-toolslist-card-desc">Plan ground hire, kit, balls, umpires, and prizes — get a clear cost estimate for your next&nbsp;tournament.</p>
+      <span class="ch-toolslist-card-cta">
+        Plan your budget
+        <i class="ic" data-ic="right-arrow" data-s="16"></i>
+      </span>
+    </a>
+
+<!-- Picker wheel -->
+
+<a href="https://blog.cricheroes.com/picker-wheel/" class="ch-toolslist-card ch-btn-toolslist-picker-wheel">
+  <div class="ch-toolslist-card-top">
+    <div class="ch-toolslist-icon ch-toolslist-icon-teal">
+          <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/picker-wheel.svg (not in the library yet) -->
+      <i class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="13.5" r="7.5"/><circle cx="12" cy="13.5" r="1.5"/><path d="M13.5 13.5h6M12.75 12.2l3-5.2M11.25 12.2l-3-5.2M10.5 13.5h-6M11.25 14.8l-3 5.2M12.75 14.8l3 5.2"/><path d="M10.25 2.75h3.5L12 5.25z"/></svg></i>
+        </div>
+    <h2 class="ch-toolslist-card-title">Picker wheel</h2>
+  </div>
+  <p class="ch-toolslist-card-desc">Spin to pick teams, batting order, opener, or man of the match — quick, fair, and fully&nbsp;random.</p>
+  <span class="ch-toolslist-card-cta">
+    Spin the wheel
+        <i class="ic" data-ic="right-arrow" data-s="16"></i>
+      </span>
+</a>
+
+    <!-- Cricket schedule maker -->
+    <a href="https://blog.cricheroes.com/cricket-schedule-maker/" class="ch-toolslist-card ch-btn-toolslist-cricket-schedule-maker">
+      <div class="ch-toolslist-card-top">
+        <div class="ch-toolslist-icon ch-toolslist-icon-teal">
+          <i class="ic" data-ic="calendar" data-s="24"></i>
+        </div>
+        <h2 class="ch-toolslist-card-title">Cricket schedule maker</h2>
+      </div>
+      <p class="ch-toolslist-card-desc">Generate round-robin or knockout fixtures in seconds — add your teams and get a clean, ready-to-share match&nbsp;schedule.</p>
+      <span class="ch-toolslist-card-cta">
+        Create your schedule
+        <i class="ic" data-ic="right-arrow" data-s="16"></i>
+      </span>
+    </a>
+
+  </div>
+
+</div>
+</div>
