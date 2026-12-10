@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hero ideas for the two listing pages</title>
+<!-- Archetype: Listing (DS 2.0 section 1). Two more hero ideas for the Tools listing and the Cricket calculators hub
+     (review, 10 Dec 2026: "not sure about keeping the hero full width, can we come up with 1 or 2 more ideas").
+     Options page for review only, not a final page. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* DS 2.0 values, copied from the tool pages */
+    --rgb-white: 254 255 255; --rgb-grey: 142 142 147; --rgb-secondary: 24 149 143; --rgb-black: 11 11 11;
+    --bg-primary: #FEFFFF; --bg-secondary: #F2F2F7;
+    --label-grey-high: #0B0B0B; --label-grey-medium: rgb(var(--rgb-black) / 0.6);
+    --label-secondary-high: #157975; --label-static-white: #FEFFFF; --label-static-white-medium: rgb(var(--rgb-white) / 0.8);
+    --fill-grey-muted: rgb(var(--rgb-grey) / 0.08); --fill-grey-low: rgb(var(--rgb-grey) / 0.12); --fill-grey-high: rgb(var(--rgb-grey) / 0.2);
+    --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.08); --fill-secondary-low: rgb(var(--rgb-secondary) / 0.12);
+    --fill-secondary-prominent: #18958F; --brand-secondary-60: #157975; --brand-secondary-80: #103C3A;
+    --chart-grey: #8E8E93;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 999px;
+    --elevation-2: 0 1px 2px rgb(var(--rgb-black) / 0.06), 0 1px 3px rgb(var(--rgb-black) / 0.08);
+    --elevation-3: 0 4px 12px rgb(var(--rgb-black) / 0.1);
+    --focus-ring: 0 0 0 3px rgb(var(--rgb-secondary) / 0.32);
+    --sp-4: 4px; --sp-8: 8px; --sp-12: 12px; --sp-16: 16px; --sp-20: 20px; --sp-24: 24px; --sp-32: 32px; --sp-40: 40px; --sp-48: 48px; --sp-64: 64px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg-primary); color: var(--label-grey-high); font: 400 16px/24px "Ubuntu Sans", system-ui, sans-serif; text-wrap: pretty; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  .doc { max-width: 1200px; margin: 0 auto; padding: var(--sp-40) var(--sp-40) var(--sp-64); }
+  .doc > h1 { font-size: 32px; line-height: 40px; font-weight: 700; }
+  .doc > p { margin-top: var(--sp-8); max-width: 760px; font-size: 18px; line-height: 28px; color: var(--label-grey-medium); }
+  .idea { margin-top: var(--sp-48); }
+  .idea-key { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-secondary-high); }
+  .idea h2 { margin-top: var(--sp-4); font-size: 24px; line-height: 30px; font-weight: 700; }
+  .idea-note { margin-top: var(--sp-8); max-width: 760px; color: var(--label-grey-medium); }
+  .frame-label { margin: var(--sp-24) 0 var(--sp-8); font-size: 14px; line-height: 20px; font-weight: 500; color: var(--label-grey-medium); }
+  /* a piece of the page: grey page background, the hero, then the first row of cards */
+  .frame { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: var(--sp-32); overflow: hidden; }
+  .frame-inner { max-width: 1040px; margin: 0 auto; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-16); margin-top: var(--sp-24); }
+  .card { background: var(--bg-primary); border-radius: var(--radius-md); box-shadow: var(--elevation-2); padding: var(--sp-20); }
+  .card b { display: block; font-size: 18px; line-height: 24px; font-weight: 700; }
+  .card span { display: block; margin-top: var(--sp-8); font-size: 14px; line-height: 20px; color: var(--label-grey-medium); }
+
+  /* shared hero parts */
+  .tile { background: var(--bg-primary); border-radius: var(--radius-md); box-shadow: var(--elevation-3); padding: var(--sp-12) var(--sp-16); }
+  .tile small { display: block; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--label-grey-medium); }
+  .tile strong { display: block; font-size: 24px; line-height: 30px; font-weight: 700; color: var(--label-secondary-high); font-variant-numeric: tabular-nums; }
+  .tile svg { display: block; width: 100%; height: auto; margin-top: var(--sp-8); }
+  .chip { display: inline-flex; align-items: center; height: 32px; padding: 0 var(--sp-12); border-radius: var(--radius-sm); font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; }
+  .search { display: flex; align-items: center; gap: var(--sp-8); height: 48px; padding: 0 var(--sp-16); border-radius: var(--radius-sm); background: var(--bg-primary); border: 1px solid var(--fill-grey-high); color: var(--label-grey-medium); }
+  .search svg { flex: none; width: 20px; height: 20px; }
+  .search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; font: inherit; color: var(--label-grey-high); }
+  .search input::placeholder { color: var(--label-grey-medium); opacity: 1; }
+  .search:focus-within { border-color: var(--fill-secondary-prominent); box-shadow: var(--focus-ring); }
+
+  /* ===== Idea 1 · colour card with flow shapes ===== */
+  .h1c { position: relative; display: flex; align-items: center; gap: var(--sp-32); min-height: 280px; padding: var(--sp-40); border-radius: var(--radius-lg); overflow: hidden;
+         background: linear-gradient(120deg, var(--fill-secondary-prominent), var(--brand-secondary-80)); color: var(--label-static-white); }
+  /* the state of flow: the ball stretching into ellipses along a curve (Brand Playbook, visual language) */
+  .h1c .flow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .h1c .flow-1 { width: 620px; height: 620px; right: -140px; top: -210px; background: rgb(var(--rgb-white) / 0.08); }
+  .h1c .flow-2 { width: 460px; height: 460px; right: -60px; top: -70px; background: rgb(var(--rgb-white) / 0.08); }
+  .h1c .flow-3 { width: 300px; height: 300px; right: 20px; top: 60px; background: rgb(var(--rgb-white) / 0.1); }
+  .h1c-text { position: relative; flex: 1 1 380px; min-width: 0; }
+  .h1c-text h3 { font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.01em; }
+  .h1c-text p { margin-top: var(--sp-8); max-width: 480px; font-size: 18px; line-height: 28px; color: var(--label-static-white-medium); }
+  .h1c-chips { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-top: var(--sp-20); }
+  .h1c-chips .chip { background: rgb(var(--rgb-white) / 0.16); color: var(--label-static-white); }
+  .h1c-art { position: relative; flex: 0 0 320px; height: 200px; }
+  .h1c-art .tile { position: absolute; }
+  .h1c-art .t1 { left: 0; top: 8px; width: 190px; }
+  .h1c-art .t2 { right: 0; top: 56px; width: 140px; }
+  .h1c-art .t3 { left: 48px; bottom: 0; width: 150px; }
+
+  /* ===== Idea 2 · light, split, no band ===== */
+  .h2s { display: flex; align-items: center; gap: var(--sp-48); padding: var(--sp-16) 0 var(--sp-8); }
+  .h2s-text { flex: 1 1 420px; min-width: 0; }
+  .h2s-eyebrow { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--label-secondary-high); }
+  .h2s-text h3 { margin-top: var(--sp-8); font-size: 48px; line-height: 56px; font-weight: 700; letter-spacing: -0.015em; }
+  .h2s-text h3 em { font-style: normal; color: var(--label-secondary-high); }
+  .h2s-text p { margin-top: var(--sp-12); max-width: 520px; font-size: 18px; line-height: 28px; color: var(--label-grey-medium); }
+  .h2s-text .search { margin-top: var(--sp-24); max-width: 440px; }
+  .h2s-chips { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin-top: var(--sp-24); }
+  .h2s-chips .chip { background: var(--fill-secondary-low); color: var(--label-secondary-high); text-decoration: none; }
+  .h2s-chips .chip:hover { background: rgb(var(--rgb-secondary) / 0.2); }
+  .h2s-chips .chip:focus-visible { outline: 0; box-shadow: var(--focus-ring); }
+  .h2s-art { position: relative; flex: 0 0 400px; height: 280px; }
+  .h2s-art .flow { position: absolute; border-radius: 50%; }
+  .h2s-art .flow-1 { width: 380px; height: 250px; left: 10px; top: 16px; background: var(--fill-secondary-low); transform: rotate(-12deg); }
+  .h2s-art .flow-2 { width: 250px; height: 164px; left: 110px; top: 84px; background: rgb(var(--rgb-secondary) / 0.16); transform: rotate(-12deg); }
+  .h2s-art .tile { position: absolute; }
+  .h2s-art .t1 { left: 24px; top: 20px; width: 210px; }
+  .h2s-art .t2 { right: 8px; top: 96px; width: 150px; }
+  .h2s-art .t3 { left: 76px; bottom: 6px; width: 160px; }
+
+  @media (max-width: 839px) {
+    .doc { padding: var(--sp-24) var(--sp-24) var(--sp-48); }
+    .frame { padding: var(--sp-16); }
+    .h1c { flex-direction: column; align-items: stretch; padding: var(--sp-32) var(--sp-24); }
+    .h1c-text, .h2s-text { flex: none; }
+    .h1c-text h3 { font-size: 32px; line-height: 40px; }
+    .h1c-art { flex: none; width: 100%; max-width: 320px; }
+    .h2s { flex-direction: column; align-items: stretch; gap: var(--sp-24); }
+    .h2s-text h3 { font-size: 40px; line-height: 48px; }
+    .h2s-art { flex: none; width: 100%; max-width: 400px; }
+  }
+  @media (max-width: 599px) {
+    .doc { padding: var(--sp-24) var(--sp-16) var(--sp-48); }
+    .doc > h1 { font-size: 28px; line-height: 36px; } .doc > p { font-size: 16px; line-height: 24px; }
+    .h1c { padding: var(--sp-24) var(--sp-16); }
+    .h1c-text h3 { font-size: 28px; line-height: 36px; } .h2s-text h3 { font-size: 32px; line-height: 40px; }
+    .h1c-text p, .h2s-text p { font-size: 16px; line-height: 24px; }
+    .h1c-art { height: 190px; } .h1c-art .t1 { width: 170px; } .h1c-art .t2 { width: 124px; } .h1c-art .t3 { left: 24px; }
+    .h2s-art { height: 250px; } .h2s-art .flow-1 { width: 300px; height: 200px; } .h2s-art .flow-2 { left: 60px; }
+    .h2s-art .t1 { left: 8px; width: 180px; } .h2s-art .t2 { width: 128px; right: 0; } .h2s-art .t3 { left: 32px; }
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+  <h1>Two more hero ideas for the listing pages</h1>
+  <p>Neither runs edge to edge. Each is shown on the Tools listing and on Cricket calculators, with the first cards under it. The numbers in the small tiles are the same sample figures the calculator drawings already&nbsp;use.</p>
+
+  <!-- ================= Idea 1 ================= -->
+  <section class="idea">
+    <div class="idea-key">Idea 1</div>
+    <h2>Colour card with flow shapes</h2>
+    <p class="idea-note">A rounded teal card that sits inside the page width, lined up with the cards below. The circles on the right are the brand's flow shapes, and three small result tiles hint at what the tools do. Text stays on the left, so the name is read&nbsp;first.</p>
+
+    <div class="frame-label">Tools listing</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h1c">
+        <span class="flow flow-1"></span><span class="flow flow-2"></span><span class="flow flow-3"></span>
+        <div class="h1c-text">
+          <h3>Cricket tools and calculators</h3>
+          <p>Everything you need to plan, play, and run your cricket game — all in one&nbsp;place.</p>
+          <div class="h1c-chips"><span class="chip">7 tools</span><span class="chip">9 calculators</span><span class="chip">Free to use</span></div>
+        </div>
+        <div class="h1c-art" aria-hidden="true">
+          <div class="tile t1"><small>Net run rate</small><strong>+0.69</strong>
+            <svg viewBox="0 0 160 36" fill="none"><path d="M2 30 L40 22 L78 18 L116 10 L158 4" stroke="#18958F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 33 L158 20" stroke="#8E8E93" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="tile t2"><small>Win chance</small><strong>62%</strong></div>
+          <div class="tile t3"><small>Strike rate</small><strong>150.0</strong></div>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Cricket calculators</b><span>Run rate, required rate, strike rate, and&nbsp;more.</span></div>
+        <div class="card"><b>Online toss</b><span>Flip a virtual coin to decide bat or&nbsp;bowl.</span></div>
+        <div class="card"><b>Cricket team generator</b><span>Split players into fair, random, or balanced&nbsp;teams.</span></div>
+      </div>
+    </div></div>
+
+    <div class="frame-label">Cricket calculators</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h1c">
+        <span class="flow flow-1"></span><span class="flow flow-2"></span><span class="flow flow-3"></span>
+        <div class="h1c-text">
+          <h3>Cricket calculators</h3>
+          <p>Work out NRR, DLS, strike rate, required run rate and more. Free cricket calculators by CricHeroes, all in one&nbsp;place.</p>
+          <div class="h1c-chips"><span class="chip">9 calculators</span><span class="chip">Free to use</span></div>
+        </div>
+        <div class="h1c-art" aria-hidden="true">
+          <div class="tile t1"><small>Net run rate</small><strong>+0.69</strong>
+            <svg viewBox="0 0 160 36" fill="none"><path d="M2 30 L40 22 L78 18 L116 10 L158 4" stroke="#18958F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 33 L158 20" stroke="#8E8E93" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="tile t2"><small>Required rate</small><strong>8.40</strong></div>
+          <div class="tile t3"><small>Economy</small><strong>6.50</strong></div>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Net run rate calculator</b><span>Calculate team Net Run Rate using runs and&nbsp;overs.</span></div>
+        <div class="card"><b>DLS calculator</b><span>Compute a revised target for rain-affected&nbsp;matches.</span></div>
+        <div class="card"><b>Batting strike rate calculator</b><span>Find strike rate instantly from runs and&nbsp;balls.</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ================= Idea 2 ================= -->
+  <section class="idea">
+    <div class="idea-key">Idea 2</div>
+    <h2>Light and open, no band</h2>
+    <p class="idea-note">No coloured block at all. A large heading sits straight on the page with a small label above it, and the result tiles rest on two soft teal flow shapes on the right. The first action is in the hero itself: jump links on the Tools listing, the search box on Cricket&nbsp;calculators.</p>
+
+    <div class="frame-label">Tools listing</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h2s">
+        <div class="h2s-text">
+          <div class="h2s-eyebrow">Free cricket tools</div>
+          <h3>Cricket tools and <em>calculators</em></h3>
+          <p>Everything you need to plan, play, and run your cricket game — all in one&nbsp;place.</p>
+          <div class="h2s-chips"><a class="chip" href="#">Calculators</a><a class="chip" href="#">Online toss</a><a class="chip" href="#">Team generator</a><a class="chip" href="#">Schedule maker</a></div>
+        </div>
+        <div class="h2s-art" aria-hidden="true">
+          <span class="flow flow-1"></span><span class="flow flow-2"></span>
+          <div class="tile t1"><small>Net run rate</small><strong>+0.69</strong>
+            <svg viewBox="0 0 160 36" fill="none"><path d="M2 30 L40 22 L78 18 L116 10 L158 4" stroke="#18958F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 33 L158 20" stroke="#8E8E93" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="tile t2"><small>Win chance</small><strong>62%</strong></div>
+          <div class="tile t3"><small>Strike rate</small><strong>150.0</strong></div>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Cricket calculators</b><span>Run rate, required rate, strike rate, and&nbsp;more.</span></div>
+        <div class="card"><b>Online toss</b><span>Flip a virtual coin to decide bat or&nbsp;bowl.</span></div>
+        <div class="card"><b>Cricket team generator</b><span>Split players into fair, random, or balanced&nbsp;teams.</span></div>
+      </div>
+    </div></div>
+
+    <div class="frame-label">Cricket calculators</div>
+    <div class="frame"><div class="frame-inner">
+      <div class="h2s">
+        <div class="h2s-text">
+          <div class="h2s-eyebrow">Free cricket calculators</div>
+          <h3>Cricket <em>calculators</em></h3>
+          <p>Work out NRR, DLS, strike rate, required run rate and more. Free cricket calculators by CricHeroes, all in one&nbsp;place.</p>
+          <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.75"/><path d="M13.5 13.5 17 17"/></svg><input type="search" placeholder="Search calculators" aria-label="Search calculators"></label>
+        </div>
+        <div class="h2s-art" aria-hidden="true">
+          <span class="flow flow-1"></span><span class="flow flow-2"></span>
+          <div class="tile t1"><small>Net run rate</small><strong>+0.69</strong>
+            <svg viewBox="0 0 160 36" fill="none"><path d="M2 30 L40 22 L78 18 L116 10 L158 4" stroke="#18958F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 33 L158 20" stroke="#8E8E93" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="tile t2"><small>Required rate</small><strong>8.40</strong></div>
+          <div class="tile t3"><small>Economy</small><strong>6.50</strong></div>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card"><b>Net run rate calculator</b><span>Calculate team Net Run Rate using runs and&nbsp;overs.</span></div>
+        <div class="card"><b>DLS calculator</b><span>Compute a revised target for rain-affected&nbsp;matches.</span></div>
+        <div class="card"><b>Batting strike rate calculator</b><span>Find strike rate instantly from runs and&nbsp;balls.</span></div>
+      </div>
+    </div></div>
+  </section>
+</main>
+</body>
+</html>

@@ -636,6 +636,9 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
      and the first sidebar card start on one line. Below that the values keep the card clear of the header. */
   html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 20px !important; }
   @media (max-width: 1024px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: 53px !important; } }
+  /* Tablets with the sidebar beside the post (769 to 1024 px), review 10 Dec 2026: the sidebar kept the theme's 20 px while the
+     post card had 53 px, so the card started 33 px lower. The first sidebar card now gets the same 53 px on tool pages. */
+  @media (min-width: 769px) and (max-width: 1024px) { html:not(.ch-app) body:has(.inside-article > .entry-content > [id]) .inside-right-sidebar { margin-top: 53px !important; } }
   @media (max-width: 768px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -16px !important; } }
   @media (max-width: 599px) { html:not(.ch-app) .site-main:has(.inside-article > .entry-content > [id]) { margin-top: -24px !important; } }
   .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }

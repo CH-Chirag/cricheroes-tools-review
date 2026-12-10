@@ -1871,7 +1871,7 @@ html.ch-app .elementor-14032 .elementor-element.elementor-element-cfa21f3 > .ele
      the tool is cleared. Padding, not margin, so it can't collapse onto <body> and push the fixed
      header down. Not in the app (html.ch-app): no blog header there. */
   html:not(.ch-app) .elementor-section:has(#ch-yoyo) { margin-top: 0 !important; padding-top: 0 !important; }
-  html:not(.ch-app) .elementor-widget-container:has(> #ch-yoyo) { margin-top: 0 !important; padding-top: calc(65px + 40px) !important; }
+  html:not(.ch-app) .elementor-widget-container:has(> #ch-yoyo) { margin-top: 0 !important; padding-top: calc(65px + 60px) !important; } /* 60 px under the header on desktop, where the post card starts on the calculator pages (review, 10 Dec 2026; was 40) */
   @media (max-width: 1024px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-yoyo) { padding-top: calc(134px + 24px) !important; } }
   @media (max-width: 768px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-yoyo) { padding-top: calc(65px + 24px) !important; } }
   @media (max-width: 599px) { html:not(.ch-app) .elementor-widget-container:has(> #ch-yoyo) { padding-top: calc(65px + 16px) !important; } }

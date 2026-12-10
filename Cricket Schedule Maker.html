@@ -653,6 +653,15 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
     margin-right: 0 !important;
   }
   .inside-article > .entry-content:has(> [id]) { margin-top: 0 !important; }
+  /* Space under the blog header on pages without a post card (review, 10 Dec 2026). These pages sit in an Elementor section, whose own
+     padding put the banner 17 to 40 px under the header on desktop, 72 to 81 px on phones, and behind the header on tablets.
+     Now the section adds nothing and the widget clears the fixed header itself, so the banner starts where the post card
+     starts on the calculator pages: 60 px under the header on desktop, 24 to 47 px on tablets (the blog header grows
+     from 111 to 135 px there), 16 px on phones. Same method as the tools listing page; the values are what is left after the theme's own offset on this page. */
+  html:not(.ch-app) .elementor-section:has(#root) { margin-top: 0 !important; padding-top: 0 !important; }
+  html:not(.ch-app) .elementor-widget-container:has(#root) { margin-top: 0 !important; padding-top: 71px !important; }
+  @media (max-width: 1024px) { html:not(.ch-app) .elementor-widget-container:has(#root) { padding-top: 106px !important; } }
+  @media (max-width: 768px) { html:not(.ch-app) .elementor-widget-container:has(#root) { padding-top: 35px !important; } }
   .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-top: 0 !important; }
   .entry-content > :is(:nth-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) > :is(:nth-child(1 of :not(style, script, link, canvas, template)), #ch-wp-fit-x) { margin-top: 0 !important; }
   .entry-content > :is(:nth-last-child(1 of [id]:not(script):not(style):not(link)), #ch-wp-fit-x) { margin-bottom: 0 !important; }
