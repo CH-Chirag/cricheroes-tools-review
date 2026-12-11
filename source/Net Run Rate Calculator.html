@@ -127,13 +127,13 @@
         --chart-cat-1: rgb(var(--rgb-secondary));
         --chart-cat-4: rgb(var(--rgb-grey));
 
-        /* App store badges (the official badges stay black in both themes) */
+        /* App store badges (the official badges are black) */
         --store-badge-bg: var(--brand-black);
         --store-badge-bg-hover: rgb(var(--rgb-black) / 0.85);
         --store-badge-border: transparent;
 
-        /* Small teal text (links, chips, text actions). Light: --brand-secondary-60
-           for AA, as DS 2.0 allows. Dark: --label-secondary-high (brand-secondary-30). */
+        /* Small teal text (links, chips, text actions): --brand-secondary-60
+           for AA, as DS 2.0 allows. */
         --nrr-teal-text: var(--brand-secondary-60);
 
         /* Focus */
@@ -178,12 +178,6 @@
         color-scheme: light;
       }
 
-      /* Dark theme · DS 2.0 dark values (AI-CONTEXT §2D and the guidelines'
-         :root[data-theme="dark"] block). It turns on when the page, or any wrapper
-         around the tool, has data-theme="dark" or the class theme-dark. It does not
-         follow the device setting by itself, because the blog around it is light.
-         Static tokens (--label-static-white, --btn-label-primary-prominent,
-         --store-badge-bg) keep their light values on purpose. */
       /* Hero on tablets (review, 10 Dec 2026). The title sat beside the drawing even when its column was only 160 to 200 px wide
    (600 px screens, and 770 to 1000 px once the blog sidebar shows), so titles ran to three or four lines and long
    words broke in the middle. Now the text keeps at least 340 px; when there is no room for that beside the 240 px
@@ -209,142 +203,9 @@
 :is(#nrr-hero, #nrr-container, #nrr-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) > li { display: list-item !important; margin: 0 !important; padding-left: 0 !important; }
 :is(#nrr-hero, #nrr-container, #nrr-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) > li::marker { color: var(--label-grey-medium); }
 
-:is([data-theme="dark"], .theme-dark) :is(#nrr-hero, #nrr-container, #nrr-content, body:has(> #nrr-hero)) {
-        color-scheme: dark;
-        --rgb-secondary-30: 116 191 188;
-
-        --bg-primary: #0B0B0B;
-        --bg-secondary: #1C1C1E;
-
-        --label-grey-high: rgb(var(--rgb-white) / 1);
-        --label-grey-medium: rgb(var(--rgb-white) / 0.60);
-        --label-secondary-high: rgb(var(--rgb-secondary-30) / 1);
-
-        /* Teal tints rise in dark; grey fills hold */
-        --fill-secondary-low: rgb(var(--rgb-secondary) / 0.24);
-        --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.18);
-
-        --feedback-error-label: #EE777E;
-        --feedback-overlay-error: rgb(var(--rgb-primary) / 0.24);
-
-        --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.16);
-        --btn-label-grey-prominent: rgb(var(--rgb-white));
-        --btn-label-primary-text-prominent: var(--label-secondary-high);
-        --icon-grey-prominent: rgb(var(--rgb-white));
-
-        --nrr-teal-text: var(--label-secondary-high);
-
-        /* The official black store badges need an outline on a black page */
-        --store-badge-bg-hover: rgb(var(--rgb-grey) / 0.24);
-        --store-badge-border: rgb(var(--rgb-grey));
-
-        /* Hero: the raised dark surface and a stronger border, so it doesn't
-           melt into the black article */
-        --hero-bg: var(--bg-secondary);
-        --hero-border: var(--fill-grey-high);
-      }
-
-      /* Dark hero parabola · APPROVED OVERRIDE (7 Dec 2026, review feedback):
-         DS says to swap in the dark parabola file, but its shapes fade to black and
-         read as shadows, so the dark banner didn't look like the light one. With
-         approval it uses the Design Book's transparent LIGHT file instead (not
-         recoloured): parabolas/svg/grey - light parabola horizontal - without bg.svg.
-         Its shapes fade to white and show as soft highlights in the same places as
-         the light hero. Same position and crop as light, at 12 percent (approved). */
-      :is([data-theme="dark"], .theme-dark) #nrr-hero {
-        --parabola-img: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB2aWV3Qm94PSIwIDAgMTkyMCAxMDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTAwMThfMTY3NzEpIj4KPGcgb3BhY2l0eT0iMC41Ij4KPG1hc2sgaWQ9Im1hc2swXzEwMDE4XzE2NzcxIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTMiIHk9Ii0yIiB3aWR0aD0iMTkyNiIgaGVpZ2h0PSIxMDg0Ij4KPHBhdGggZD0iTS0yLjYyODg5IC0xLjQ1MDY4TC0yLjYyODkxIDEwODEuNDVMMTkyMi42MyAxMDgxLjQ1TDE5MjIuNjMgLTEuNDUwNjZMLTIuNjI4ODkgLTEuNDUwNjhaIiBmaWxsPSJ3aGl0ZSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfMTAwMThfMTY3NzEpIj4KPHBhdGggZD0iTTE3ODguNDIgLTE5MS41MUMxOTg4LjU3IC0xMTIuMjcgMjAyMS4xNSAyNzkuNDcgMTg2MS4yIDY4My40NkMxNzAxLjI2IDEwODcuNDQgMTQwOS4zNCAxMzUwLjcgMTIwOS4yIDEyNzEuNDZDMTAwOS4wNSAxMTkyLjIyIDk3Ni40NyA4MDAuNDggMTEzNi40MiAzOTYuNDlDMTI5Ni4zNyAtNy41IDE1ODguMjggLTI3MC43NiAxNzg4LjQzIC0xOTEuNTEiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTk3OS4xNiAtMzY4LjA5MUMxMTY2LjYyIC0zNjMuNTYxIDEzMTEuMTYgLTUzLjE1MDYgMTMwMi4wMiAzMjUuMjI5QzEyOTIuODcgNzAzLjYwOSAxMTMzLjQ5IDEwMDYuNjcgOTQ2LjA0IDEwMDIuMTRDNzU4LjU4IDk5Ny42MDkgNjE0LjA0IDY4Ny4xOTkgNjIzLjE4IDMwOC44MTlDNjMyLjMzIC02OS41NjA3IDc5MS43MSAtMzcyLjYyMSA5NzkuMTYgLTM2OC4wODEiIGZpbGw9InVybCgjcGFpbnQxX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTM1MC4xMzEgODAuMTgwN0M0NzguNzIxIDQ2LjI2MDcgNjM4LjQ3MSAyMjkuMTcxIDcwNi45NDEgNDg4LjcyMUM3NzUuNDExIDc0OC4yNzEgNzI2LjY3MSA5ODYuMTgxIDU5OC4wOTEgMTAyMC4xQzQ2OS40OTEgMTA1NC4wMiAzMDkuNzQxIDg3MS4xMjEgMjQxLjI3MSA2MTEuNTYxQzE3Mi44MDEgMzUyLjAxMSAyMjEuNTQxIDExNC4xMDEgMzUwLjEyMSA4MC4xODA3IiBmaWxsPSJ1cmwoI3BhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEpIi8+CjxwYXRoIGQ9Ik00Mi4yNzA5IDU4MC43MDFDMTE5LjA1MSA1MjcuMzYxIDI2Ny42NDEgNjAwLjk4MSAzNzQuMTUxIDc0NS4xMzFDNDgwLjY2MSA4ODkuMjkxIDUwNC43NzEgMTA0OS4zOSA0MjcuOTkxIDExMDIuNzJDMzUxLjIyMSAxMTU2LjA2IDIwMi42MzEgMTA4Mi40NCA5Ni4xMTA5IDkzOC4yOTFDLTEwLjM5OTEgNzk0LjE0MSAtMzQuNTA5MSA2MzQuMDQxIDQyLjI3MDkgNTgwLjcwMVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPC9nPgo8L2c+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjExNDQuOTMiIHkxPSI0MDcuMjYiIHgyPSIxODU0LjYiIHkyPSI2NzMuMzkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MV9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI2MjIuNTQiIHkxPSIzMTkuNjU5IiB4Mj0iMTQ0NS42NSIgeTI9IjMxMy4yNjkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI3MDAuNzgxIiB5MT0iNDc2LjM3MSIgeDI9IjI0OC43MTEiIHkyPSI2MjMuNTAxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM4RThFOTMiLz4KPHN0b3Agb2Zmc2V0PSIwLjg4IiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjM3Mi44NzEiIHkxPSI3MzkuNDUxIiB4Mj0iOTEuNDAwOSIgeTI9Ijk0OC40MzEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8c3RvcCBvZmZzZXQ9IjAuODgiIHN0b3AtY29sb3I9IiNGRUZGRkYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xMDAxOF8xNjc3MSI+CjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==");
-        --hero-parabola-opacity: 0.12;
-      }
-
-      /* Review control · light / dark toggle. It shows only when this file is
-         opened on its own (the tool sits straight in <body>); inside WordPress it
-         stays hidden and does nothing. Not part of the blog build. */
-      .nrr-theme-toggle {
-        display: none;
-      }
-
       body:has(> #nrr-hero) {
         background-color: var(--bg-primary);
         color: var(--label-grey-high);
-      }
-
-      body:has(> #nrr-hero) > .nrr-theme-toggle {
-        position: fixed;
-        right: var(--sp-16);
-        bottom: var(--sp-16);
-        z-index: 10;
-        display: inline-flex;
-        align-items: center;
-        gap: var(--sp-8);
-        height: 48px;
-        margin: 0;
-        padding: 0 var(--sp-16);
-        font-family: var(--font-primary);
-        font-size: var(--ch-font-label-md);
-        line-height: 20px;
-        letter-spacing: 0.01em;
-        font-weight: 500;
-        color: var(--btn-label-grey-prominent);
-        background-color: var(--bg-primary);
-        border: 1px solid var(--fill-grey-high);
-        border-radius: var(--radius-sm);
-        cursor: pointer;
-        transition: background-color 0.15s ease;
-      }
-
-      body:has(> #nrr-hero) > .nrr-theme-toggle:hover {
-        background-color: var(--bg-secondary);
-      }
-
-      body:has(> #nrr-hero) > .nrr-theme-toggle:focus-visible {
-        outline: none;
-        box-shadow: var(--focus-ring);
-      }
-
-      .nrr-theme-toggle .ic {
-        width: 20px;
-        height: 20px;
-        flex: none;
-        display: inline-flex;
-        color: var(--icon-grey-prominent);
-      }
-
-      .nrr-theme-toggle .ic svg {
-        width: 100%;
-        height: 100%;
-      }
-
-      /* Moon in light (switch to dark), sun in dark (switch to light) */
-      .nrr-theme-toggle .nrr-theme-ic-sun,
-      :is([data-theme="dark"], .theme-dark) .nrr-theme-toggle .nrr-theme-ic-moon {
-        display: none;
-      }
-
-      :is([data-theme="dark"], .theme-dark) .nrr-theme-toggle .nrr-theme-ic-sun {
-        display: inline-flex;
-      }
-
-      /* Phones: icon only, 48 x 48 */
-      @media (max-width: 599px) {
-        body:has(> #nrr-hero) > .nrr-theme-toggle {
-          width: 48px;
-          padding: 0;
-          justify-content: center;
-        }
-        .nrr-theme-toggle .nrr-theme-label {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          overflow: hidden;
-          clip-path: inset(50%);
-          white-space: nowrap;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .nrr-theme-toggle {
-          transition: none;
-        }
       }
 
       /* =========================================================
@@ -1375,39 +1236,6 @@
       /*custom-css end*/
     </style>
 
-
-    <!-- Review control: light / dark theme toggle. Shows only when this file is opened
-         on its own; inside WordPress it stays hidden and does nothing.
-         Also works as ?theme=dark or ?theme=light, and remembers the last choice. -->
-    <button type="button" class="nrr-theme-toggle" aria-label="Switch to dark theme">
-      <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/moon.svg (not in the library yet) -->
-      <i class="ic nrr-theme-ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85z"/></svg></i>
-      <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/sun.svg (not in the library yet) -->
-      <i class="ic nrr-theme-ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.5M12 19.75v1.5M2.75 12h1.5M19.75 12h1.5M5.46 5.46l1.06 1.06M17.48 17.48l1.06 1.06M5.46 18.54l1.06-1.06M17.48 6.52l1.06-1.06"/></svg></i>
-      <span class="nrr-theme-label">Dark theme</span>
-    </button>
-    <script>
-      (function () {
-        var btn = document.currentScript.previousElementSibling;
-        if (!btn || btn.parentElement !== document.body) return; // inside WordPress: do nothing
-        var root = document.documentElement;
-        function applyTheme(dark) {
-          if (dark) root.setAttribute("data-theme", "dark");
-          else root.removeAttribute("data-theme");
-          btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-          btn.querySelector(".nrr-theme-label").textContent = dark ? "Light theme" : "Dark theme";
-        }
-        var asked = /[?&]theme=(dark|light)\b/.exec(location.search);
-        var saved = null;
-        try { saved = localStorage.getItem("nrr-theme"); } catch (e) {}
-        applyTheme((asked ? asked[1] : saved) === "dark");
-        btn.addEventListener("click", function () {
-          var dark = root.getAttribute("data-theme") !== "dark";
-          applyTheme(dark);
-          try { localStorage.setItem("nrr-theme", dark ? "dark" : "light"); } catch (e) {}
-        });
-      })();
-    </script>
 
     <header id="nrr-hero">
       <div class="nrr-hero-text">

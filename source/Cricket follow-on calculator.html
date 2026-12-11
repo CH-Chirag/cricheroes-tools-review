@@ -117,7 +117,7 @@
         /* Tier 3 · icons */
         --icon-grey-prominent: rgb(var(--rgb-black));
 
-        /* Dark-theme ready: colours that used raw brand values now go through tokens */
+        /* Colours that used raw brand values now go through tokens */
         --chart-cat-4: rgb(var(--rgb-grey));
         --store-badge-bg: var(--brand-black);
         --store-badge-bg-hover: rgb(var(--rgb-black) / 0.85);
@@ -164,17 +164,6 @@
         color-scheme: light;
       }
 
-      /* Dark theme (ready, not active). Every colour on this page comes from the
-         tokens above, so a dark theme only has to redefine them, e.g.
-           html[data-theme="dark"] :is(#followon-tool-wrapper, #followon-content) {
-             color-scheme: dark;
-             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
-             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
-             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
-           }
-         Values come from the CricHeroes design team (no dark palette exists yet).
-         Static tokens (--label-static-white, --btn-label-primary-prominent,
-         --store-badge-bg) keep their light values on purpose. */
 
 /* Hero on tablets (review, 10 Dec 2026). The title sat beside the drawing even when its column was only 160 to 200 px wide
    (600 px screens, and 770 to 1000 px once the blog sidebar shows), so titles ran to three or four lines and long
@@ -201,41 +190,6 @@
 :is(#followon-tool-wrapper, #followon-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) > li { display: list-item !important; margin: 0 !important; padding-left: 0 !important; }
 :is(#followon-tool-wrapper, #followon-content) [class$="-prose"] :is(ul, ol):not(:where(#chnNudge *)) > li::marker { color: var(--label-grey-medium); }
 
-/* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
-   net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
-   the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
-   Static tokens keep their light values on purpose. */
-:is([data-theme="dark"], .theme-dark) :is(#followon-tool-wrapper, #followon-content) {
-  color-scheme: dark;
-  --rgb-secondary-30: 116 191 188;
-  --bg-primary: #0B0B0B;
-  --bg-secondary: #1C1C1E;
-  --label-grey-high: rgb(var(--rgb-white));
-  --label-grey-medium: rgb(var(--rgb-white) / 0.60);
-  --label-primary-high: rgb(var(--rgb-primary));
-  --label-secondary-high: rgb(var(--rgb-secondary-30));
-  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
-  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
-  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
-  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
-  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.24);
-  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.18);
-  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.16);
-  --btn-label-grey-prominent: rgb(var(--rgb-white));
-  --icon-grey-prominent: rgb(var(--rgb-white));
-  --feedback-error-label: #EE777E;
-  --feedback-icon-error: #E21C28;
-  --feedback-overlay-error: rgb(226 28 40 / 0.24);
-  --bg-primary-elevated: var(--bg-secondary); /* raised cards: not in DS 2.0, set like the approved net run rate hero */
-  --btn-label-primary-text-prominent: var(--label-secondary-high);
-  --hero-bg: var(--bg-secondary);
-  --hero-border: var(--fill-grey-high);
-  --hero-parabola-opacity: 0.12;
-}
-/* Dark hero parabola: approved override (7 Dec 2026), as on the net run rate page */
-:is([data-theme="dark"], .theme-dark) #followon-tool-wrapper .followon-hero {
-  --parabola-img: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB2aWV3Qm94PSIwIDAgMTkyMCAxMDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTAwMThfMTY3NzEpIj4KPGcgb3BhY2l0eT0iMC41Ij4KPG1hc2sgaWQ9Im1hc2swXzEwMDE4XzE2NzcxIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTMiIHk9Ii0yIiB3aWR0aD0iMTkyNiIgaGVpZ2h0PSIxMDg0Ij4KPHBhdGggZD0iTS0yLjYyODg5IC0xLjQ1MDY4TC0yLjYyODkxIDEwODEuNDVMMTkyMi42MyAxMDgxLjQ1TDE5MjIuNjMgLTEuNDUwNjZMLTIuNjI4ODkgLTEuNDUwNjhaIiBmaWxsPSJ3aGl0ZSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfMTAwMThfMTY3NzEpIj4KPHBhdGggZD0iTTE3ODguNDIgLTE5MS41MUMxOTg4LjU3IC0xMTIuMjcgMjAyMS4xNSAyNzkuNDcgMTg2MS4yIDY4My40NkMxNzAxLjI2IDEwODcuNDQgMTQwOS4zNCAxMzUwLjcgMTIwOS4yIDEyNzEuNDZDMTAwOS4wNSAxMTkyLjIyIDk3Ni40NyA4MDAuNDggMTEzNi40MiAzOTYuNDlDMTI5Ni4zNyAtNy41IDE1ODguMjggLTI3MC43NiAxNzg4LjQzIC0xOTEuNTEiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTk3OS4xNiAtMzY4LjA5MUMxMTY2LjYyIC0zNjMuNTYxIDEzMTEuMTYgLTUzLjE1MDYgMTMwMi4wMiAzMjUuMjI5QzEyOTIuODcgNzAzLjYwOSAxMTMzLjQ5IDEwMDYuNjcgOTQ2LjA0IDEwMDIuMTRDNzU4LjU4IDk5Ny42MDkgNjE0LjA0IDY4Ny4xOTkgNjIzLjE4IDMwOC44MTlDNjMyLjMzIC02OS41NjA3IDc5MS43MSAtMzcyLjYyMSA5NzkuMTYgLTM2OC4wODEiIGZpbGw9InVybCgjcGFpbnQxX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTM1MC4xMzEgODAuMTgwN0M0NzguNzIxIDQ2LjI2MDcgNjM4LjQ3MSAyMjkuMTcxIDcwNi45NDEgNDg4LjcyMUM3NzUuNDExIDc0OC4yNzEgNzI2LjY3MSA5ODYuMTgxIDU5OC4wOTEgMTAyMC4xQzQ2OS40OTEgMTA1NC4wMiAzMDkuNzQxIDg3MS4xMjEgMjQxLjI3MSA2MTEuNTYxQzE3Mi44MDEgMzUyLjAxMSAyMjEuNTQxIDExNC4xMDEgMzUwLjEyMSA4MC4xODA3IiBmaWxsPSJ1cmwoI3BhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEpIi8+CjxwYXRoIGQ9Ik00Mi4yNzA5IDU4MC43MDFDMTE5LjA1MSA1MjcuMzYxIDI2Ny42NDEgNjAwLjk4MSAzNzQuMTUxIDc0NS4xMzFDNDgwLjY2MSA4ODkuMjkxIDUwNC43NzEgMTA0OS4zOSA0MjcuOTkxIDExMDIuNzJDMzUxLjIyMSAxMTU2LjA2IDIwMi42MzEgMTA4Mi40NCA5Ni4xMTA5IDkzOC4yOTFDLTEwLjM5OTEgNzk0LjE0MSAtMzQuNTA5MSA2MzQuMDQxIDQyLjI3MDkgNTgwLjcwMVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPC9nPgo8L2c+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjExNDQuOTMiIHkxPSI0MDcuMjYiIHgyPSIxODU0LjYiIHkyPSI2NzMuMzkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MV9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI2MjIuNTQiIHkxPSIzMTkuNjU5IiB4Mj0iMTQ0NS42NSIgeTI9IjMxMy4yNjkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI3MDAuNzgxIiB5MT0iNDc2LjM3MSIgeDI9IjI0OC43MTEiIHkyPSI2MjMuNTAxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM4RThFOTMiLz4KPHN0b3Agb2Zmc2V0PSIwLjg4IiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjM3Mi44NzEiIHkxPSI3MzkuNDUxIiB4Mj0iOTEuNDAwOSIgeTI9Ijk0OC40MzEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8c3RvcCBvZmZzZXQ9IjAuODgiIHN0b3AtY29sb3I9IiNGRUZGRkYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xMDAxOF8xNjc3MSI+CjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==");
-}
       #followon-tool-wrapper,
       #followon-tool-wrapper *,
       #followon-content,

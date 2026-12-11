@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- DESIGN PREVIEW, built 2026-12-10 from the live page https://blog.cricheroes.com/cricket-tools/.
+<!-- DESIGN PREVIEW, built 2026-12-11 from the live page https://blog.cricheroes.com/cricket-tools/.
      Header, sidebar and footer are the live WordPress output, unchanged. Only the Elementor widget that holds #ch-tool-toolslist
      holds the new design. WordPress scripts are removed; theme CSS and images load from the live site. -->
 
@@ -800,17 +800,6 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   color-scheme: light;
 }
 
-      /* Dark theme (ready, not active). Every colour on this page comes from the
-         tokens above, so a dark theme only has to redefine them, e.g.
-           html[data-theme="dark"] :is(#ch-tool-toolslist) {
-             color-scheme: dark;
-             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
-             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
-             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
-           }
-         Values come from the CricHeroes design team (no dark palette exists yet).
-         Static tokens (--label-static-white, --btn-label-primary-prominent,
-         --store-badge-bg) keep their light values on purpose. */
 
 /* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
    Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
@@ -818,36 +807,6 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
 :is(#ch-tool-toolslist) { text-wrap: pretty; }
 :is(#ch-tool-toolslist) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
 
-/* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
-   net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
-   the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
-   Static tokens keep their light values on purpose. */
-:is([data-theme="dark"], .theme-dark) :is(#ch-tool-toolslist) {
-  color-scheme: dark;
-  --rgb-secondary-30: 116 191 188;
-  --bg-primary: #0B0B0B;
-  --bg-secondary: #1C1C1E;
-  --label-grey-high: rgb(var(--rgb-white));
-  --label-grey-medium: rgb(var(--rgb-white) / 0.60);
-  --label-primary-high: rgb(var(--rgb-primary));
-  --label-secondary-high: rgb(var(--rgb-secondary-30));
-  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
-  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
-  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
-  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
-  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.24);
-  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.18);
-  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.16);
-  --btn-label-grey-prominent: rgb(var(--rgb-white));
-  --icon-grey-prominent: rgb(var(--rgb-white));
-  --feedback-error-label: #EE777E;
-  --feedback-icon-error: #E21C28;
-  --feedback-overlay-error: rgb(226 28 40 / 0.24);
-  --btn-label-primary-text-prominent: var(--label-secondary-high);
-  --hero-bg: var(--bg-secondary);
-  --hero-border: var(--fill-grey-high);
-  --hero-parabola-opacity: 0.12;
-}
 #ch-tool-toolslist,
 #ch-tool-toolslist * {
   box-sizing: border-box;
@@ -883,7 +842,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
    cricheroes.com/cricheroes-pro). Full width, flush under the blog header, centred white text, as on the website.
    This is what sets the listing apart from the tool banners (white card, text left, illustration right).
    Approved override: a red surface outside the profile pages (DS 2.0 keeps red for accent and destructive).
-   The image is the website's own file; the red behind it shows while it loads. Same in light and dark theme. */
+   The image is the website's own file; the red behind it shows while it loads. */
 #ch-tool-toolslist .ch-toolslist-header {
   position: relative;
   width: 100vw;
@@ -952,7 +911,7 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p { font-size: var(--ch-font-body-md); }
 }
 
-/* Hero · team decision, 10 Dec 2026: banner option 6 ("Night match") on the page colours, so it works in light and dark,
+/* Hero · team decision, 10 Dec 2026: banner option 6 ("Night match") on the page colours,
    with a teal glow instead of red, and blended into the page: the banner runs from the surface colour down into the
    page colour and the icon pattern fades out, so there is no edge above the cards.
    This replaces the red website banner above (its rules stay for the layout; the colours here win). Fully on tokens. */
@@ -965,7 +924,6 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   /* Gradient (review, 10 Dec 2026), top layer first: a fade into the page colour, a diagonal teal gradient, the surface */
   background: linear-gradient(180deg, transparent 40%, var(--tl-page) 100%), linear-gradient(115deg, rgb(var(--rgb-secondary) / var(--tl-grad)) 0%, rgb(var(--rgb-secondary) / calc(var(--tl-grad) * 0.35)) 55%, rgb(var(--rgb-secondary) / calc(var(--tl-grad) * 0.1)) 100%), linear-gradient(180deg, var(--tl-from) 0%, var(--tl-page) 100%);
 }
-:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-header { --tl-glow: 0.4; --tl-pat: 0.1; --tl-grad: 0.4; --tl-from: var(--bg-secondary); --tl-page: var(--bg-primary); }
 #ch-tool-toolslist .ch-toolslist-header h1 { color: var(--label-grey-high); animation: tl-hero-in 0.5s ease both; }
 #ch-tool-toolslist .ch-toolslist-header .tl-ds-hero-text > p { color: var(--label-grey-medium); animation: tl-hero-in 0.5s ease 0.08s both; }
 /* The pattern: an outer box that fades it out towards the page, and an inner sheet of icons, tilted and
@@ -1044,15 +1002,6 @@ height="0" width="0" style="display:none;visibility:hidden" src="data:image/svg+
   outline: none;
   box-shadow: var(--focus-ring), var(--elevation-3);
 }
-/* Dark theme (review, 9 Dec 2026): a shadow does not show on a black page, so the card had no visible edge.
-   In dark the card sits on the raised surface colour instead, and hover lightens it a step. The link text
-   uses the dark teal label, because #157975 is too dim on a dark card. */
-:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-card { background-color: var(--bg-secondary); }
-:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-card:hover {
-  background-color: var(--bg-secondary);
-  background-image: linear-gradient(var(--fill-grey-muted), var(--fill-grey-muted));
-}
-:is([data-theme="dark"], .theme-dark) #ch-tool-toolslist .ch-toolslist-card-cta { color: var(--label-secondary-high); }
 
 /* Icon and name side by side (review, 9 Dec 2026) */
 #ch-tool-toolslist .ch-toolslist-card-top {
@@ -1488,58 +1437,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             	
 		
 	
-<!-- ===== Review control (preview only, not part of the design or the blog build): light / dark switch =====
-     Sets data-theme="dark" on <html>, which turns on each tool's DS 2.0 dark tokens. The blog's header, sidebar
-     and footer have no dark theme, so they stay as they are; only the page background and the post card follow. -->
-<style>
-  .ch-review-theme { position: fixed; right: 16px; bottom: 16px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 8px;
-    height: 48px; margin: 0; padding: 0 16px; font: 500 14px/20px "Ubuntu Sans", system-ui, sans-serif; letter-spacing: 0.01em;
-    color: #0B0B0B; background: #FEFFFF; border: 1px solid rgb(142 142 147 / 0.2); border-radius: 8px; cursor: pointer;
-    box-shadow: 0 4px 12px rgb(11 11 11 / 0.1); transition: background-color 0.15s ease; text-transform: none; }
-  .ch-review-theme:hover { background: #F2F2F7; color: #0B0B0B; }
-  .ch-review-theme:focus-visible { outline: none; box-shadow: 0 0 0 3px rgb(24 149 143 / 0.3); }
-  .ch-review-theme svg { width: 20px; height: 20px; flex: none; display: block; }
-  .ch-review-theme .ch-review-sun, html[data-theme="dark"] .ch-review-theme .ch-review-moon { display: none; }
-  html[data-theme="dark"] .ch-review-theme .ch-review-sun { display: block; }
-  html[data-theme="dark"] .ch-review-theme { color: #FEFFFF; background: #1C1C1E; border-color: rgb(142 142 147 / 0.2); }
-  html[data-theme="dark"] .ch-review-theme:hover { background: #2C2C2E; color: #FEFFFF; }
-  /* page background and post card follow the tool, so a dark tool is not framed in white */
-  html[data-theme="dark"] body, html[data-theme="dark"] #page, html[data-theme="dark"] .site-content,
-  html[data-theme="dark"] .inside-article, html[data-theme="dark"] .elementor[data-elementor-type="wp-page"] { background-color: #0B0B0B !important; }
-  /* the blog footer has no dark theme: keep its own light strip so its text stays readable */
-  html[data-theme="dark"] .site-footer { background-color: #FEFFFF !important; }
-  @media (max-width: 599px) { .ch-review-theme { width: 48px; padding: 0; justify-content: center; }
-    .ch-review-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-  @media (prefers-reduced-motion: reduce) { .ch-review-theme { transition: none; } }
-  /* Blog sidebar "Register now" button: the DS primary teal, the same as the tools' main buttons (review, 9 Dec 2026).
-     Preview only: on the live blog this button takes the theme's accent colour, a WordPress setting for the developers. */
-  .sidebar .gb-button, #right-sidebar .gb-button { background-color: #18958F !important; }
-  .sidebar .gb-button:hover, .sidebar .gb-button:focus, #right-sidebar .gb-button:hover, #right-sidebar .gb-button:focus { background-color: #157975 !important; }
-</style>
-<button type="button" class="ch-review-theme" aria-label="Switch to dark theme">
-  <svg class="ch-review-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.25 14.6A8.25 8.25 0 0 1 9.4 3.75a8.25 8.25 0 1 0 10.85 10.85z"/></svg>
-  <svg class="ch-review-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v1.5M12 19.75v1.5M2.75 12h1.5M19.75 12h1.5M5.46 5.46l1.06 1.06M17.48 17.48l1.06 1.06M5.46 18.54l1.06-1.06M17.48 6.52l1.06-1.06"/></svg>
-  <span>Dark theme</span>
-</button>
-<script>
-  (function () {
-    var btn = document.currentScript.previousElementSibling, root = document.documentElement;
-    function apply(dark) {
-      if (dark) root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-      btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-      btn.querySelector("span").textContent = dark ? "Light theme" : "Dark theme";
-    }
-    var asked = /[?&]theme=(dark|light)\b/.exec(location.search), saved = null;
-    try { saved = localStorage.getItem("ch-review-theme"); } catch (e) {}
-    apply((asked ? asked[1] : saved) === "dark");
-    btn.addEventListener("click", function () {
-      var dark = root.getAttribute("data-theme") !== "dark";
-      apply(dark);
-      try { localStorage.setItem("ch-review-theme", dark ? "dark" : "light"); } catch (e) {}
-    });
-  })();
-</script>
-<!-- ===== End of review control ===== -->
 </body>
 </html>
 

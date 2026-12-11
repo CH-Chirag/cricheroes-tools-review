@@ -159,17 +159,6 @@
   color-scheme: light;
   }
 
-      /* Dark theme (ready, not active). Every colour on this page comes from the
-         tokens above, so a dark theme only has to redefine them, e.g.
-           html[data-theme="dark"] :is(#ch-tool-calculators > main.wrap) {
-             color-scheme: dark;
-             --bg-*: ...; --label-grey-*: ...; --fill-grey-*: ...;
-             --btn-bg-grey-*: ...; --btn-label-grey-prominent: ...; --icon-grey-prominent: ...;
-             --chart-cat-4: ...; --label-secondary-hover: ...; --hero-parabola-opacity: ...; --hero-bg: ...; --hero-border: ...;
-           }
-         Values come from the CricHeroes design team (no dark palette exists yet).
-         Static tokens (--label-static-white, --btn-label-primary-prominent,
-         --store-badge-bg) keep their light values on purpose. */
 
 /* Line breaks · no single word left alone on the last line where text wraps (review, 8 Dec 2026).
    Paragraphs and list items also carry a non-breaking space between their last two words, for browsers
@@ -177,42 +166,6 @@
 :is(#ch-tool-calculators > main.wrap) { text-wrap: pretty; }
 :is(#ch-tool-calculators > main.wrap) :is(h1, h2, h3, h4, h5, h6, summary, label, legend, button, a, th, td, dt, figcaption) { text-wrap: balance; }
 
-/* Dark theme · DS 2.0 dark values (guidelines' :root[data-theme="dark"] block), the same set as the approved
-   net run rate page. It turns on when the page, or any wrapper around the tool, has data-theme="dark" or
-   the class theme-dark. It does not follow the device setting by itself, because the blog around it is light.
-   Static tokens keep their light values on purpose. */
-:is([data-theme="dark"], .theme-dark) :is(#ch-tool-calculators > main.wrap) {
-  color-scheme: dark;
-  --rgb-secondary-30: 116 191 188;
-  --bg-primary: #0B0B0B;
-  --bg-secondary: #1C1C1E;
-  --label-grey-high: rgb(var(--rgb-white));
-  --label-grey-medium: rgb(var(--rgb-white) / 0.60);
-  --label-primary-high: rgb(var(--rgb-primary));
-  --label-secondary-high: rgb(var(--rgb-secondary-30));
-  --icon-grey-high: rgb(var(--rgb-white) / 0.60);
-  --nrr-teal-text: var(--label-secondary-high);
-  --fill-grey-high: rgb(var(--rgb-grey) / 0.20);
-  --fill-grey-medium: rgb(var(--rgb-grey) / 0.16);
-  --fill-grey-low: rgb(var(--rgb-grey) / 0.12);
-  --fill-grey-muted: rgb(var(--rgb-grey) / 0.08);
-  --fill-secondary-low: rgb(var(--rgb-secondary) / 0.24);
-  --fill-secondary-muted: rgb(var(--rgb-secondary) / 0.18);
-  --btn-bg-grey-prominent: rgb(var(--rgb-grey) / 0.16);
-  --btn-label-grey-prominent: rgb(var(--rgb-white));
-  --icon-grey-prominent: rgb(var(--rgb-white));
-  --feedback-error-label: #EE777E;
-  --feedback-icon-error: #E21C28;
-  --feedback-overlay-error: rgb(226 28 40 / 0.24);
-  --btn-label-primary-text-prominent: var(--label-secondary-high);
-  --hero-bg: var(--bg-secondary);
-  --hero-border: var(--fill-grey-high);
-  --hero-parabola-opacity: 0.12;
-}
-/* Dark hero parabola: approved override (7 Dec 2026), as on the net run rate page */
-:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head {
-  --parabola-img: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB2aWV3Qm94PSIwIDAgMTkyMCAxMDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMTAwMThfMTY3NzEpIj4KPGcgb3BhY2l0eT0iMC41Ij4KPG1hc2sgaWQ9Im1hc2swXzEwMDE4XzE2NzcxIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTMiIHk9Ii0yIiB3aWR0aD0iMTkyNiIgaGVpZ2h0PSIxMDg0Ij4KPHBhdGggZD0iTS0yLjYyODg5IC0xLjQ1MDY4TC0yLjYyODkxIDEwODEuNDVMMTkyMi42MyAxMDgxLjQ1TDE5MjIuNjMgLTEuNDUwNjZMLTIuNjI4ODkgLTEuNDUwNjhaIiBmaWxsPSJ3aGl0ZSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfMTAwMThfMTY3NzEpIj4KPHBhdGggZD0iTTE3ODguNDIgLTE5MS41MUMxOTg4LjU3IC0xMTIuMjcgMjAyMS4xNSAyNzkuNDcgMTg2MS4yIDY4My40NkMxNzAxLjI2IDEwODcuNDQgMTQwOS4zNCAxMzUwLjcgMTIwOS4yIDEyNzEuNDZDMTAwOS4wNSAxMTkyLjIyIDk3Ni40NyA4MDAuNDggMTEzNi40MiAzOTYuNDlDMTI5Ni4zNyAtNy41IDE1ODguMjggLTI3MC43NiAxNzg4LjQzIC0xOTEuNTEiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTk3OS4xNiAtMzY4LjA5MUMxMTY2LjYyIC0zNjMuNTYxIDEzMTEuMTYgLTUzLjE1MDYgMTMwMi4wMiAzMjUuMjI5QzEyOTIuODcgNzAzLjYwOSAxMTMzLjQ5IDEwMDYuNjcgOTQ2LjA0IDEwMDIuMTRDNzU4LjU4IDk5Ny42MDkgNjE0LjA0IDY4Ny4xOTkgNjIzLjE4IDMwOC44MTlDNjMyLjMzIC02OS41NjA3IDc5MS43MSAtMzcyLjYyMSA5NzkuMTYgLTM2OC4wODEiIGZpbGw9InVybCgjcGFpbnQxX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPHBhdGggZD0iTTM1MC4xMzEgODAuMTgwN0M0NzguNzIxIDQ2LjI2MDcgNjM4LjQ3MSAyMjkuMTcxIDcwNi45NDEgNDg4LjcyMUM3NzUuNDExIDc0OC4yNzEgNzI2LjY3MSA5ODYuMTgxIDU5OC4wOTEgMTAyMC4xQzQ2OS40OTEgMTA1NC4wMiAzMDkuNzQxIDg3MS4xMjEgMjQxLjI3MSA2MTEuNTYxQzE3Mi44MDEgMzUyLjAxMSAyMjEuNTQxIDExNC4xMDEgMzUwLjEyMSA4MC4xODA3IiBmaWxsPSJ1cmwoI3BhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEpIi8+CjxwYXRoIGQ9Ik00Mi4yNzA5IDU4MC43MDFDMTE5LjA1MSA1MjcuMzYxIDI2Ny42NDEgNjAwLjk4MSAzNzQuMTUxIDc0NS4xMzFDNDgwLjY2MSA4ODkuMjkxIDUwNC43NzEgMTA0OS4zOSA0MjcuOTkxIDExMDIuNzJDMzUxLjIyMSAxMTU2LjA2IDIwMi42MzEgMTA4Mi40NCA5Ni4xMTA5IDkzOC4yOTFDLTEwLjM5OTEgNzk0LjE0MSAtMzQuNTA5MSA2MzQuMDQxIDQyLjI3MDkgNTgwLjcwMVoiIGZpbGw9InVybCgjcGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSkiLz4KPC9nPgo8L2c+CjwvZz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQwX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjExNDQuOTMiIHkxPSI0MDcuMjYiIHgyPSIxODU0LjYiIHkyPSI2NzMuMzkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MV9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI2MjIuNTQiIHkxPSIzMTkuNjU5IiB4Mj0iMTQ0NS42NSIgeTI9IjMxMy4yNjkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agb2Zmc2V0PSIwLjEyIiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50Ml9saW5lYXJfMTAwMThfMTY3NzEiIHgxPSI3MDAuNzgxIiB5MT0iNDc2LjM3MSIgeDI9IjI0OC43MTEiIHkyPSI2MjMuNTAxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM4RThFOTMiLz4KPHN0b3Agb2Zmc2V0PSIwLjg4IiBzdG9wLWNvbG9yPSIjRkVGRkZGIi8+CjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGFpbnQzX2xpbmVhcl8xMDAxOF8xNjc3MSIgeDE9IjM3Mi44NzEiIHkxPSI3MzkuNDUxIiB4Mj0iOTEuNDAwOSIgeTI9Ijk0OC40MzEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzhFOEU5MyIvPgo8c3RvcCBvZmZzZXQ9IjAuODgiIHN0b3AtY29sb3I9IiNGRUZGRkYiLz4KPC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJjbGlwMF8xMDAxOF8xNjc3MSI+CjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==");
-}
   #ch-tool-calculators > main.wrap,
   #ch-tool-calculators * {
     box-sizing: border-box;
@@ -364,14 +317,13 @@
    The picture is the website's own inner-page banner (photo + curved shape), shown in teal: only its light and
    dark are used (luminosity blend) over a DS teal 80 to teal 60 surface. Open: Chirag asked for a different
    photo here; swap the url below when the photo file arrives (it needs the same curved shape, or add the shape).
-   Approved override (Chirag's decision): a dark teal surface (DS 2.0 has none). Same in light and dark theme. */
+   Approved override (Chirag's decision): a dark teal surface (DS 2.0 has none). */
 html:has(#ch-tool-calculators), html:has(#ch-tool-calculators) body { overflow-x: clip; }
 #ch-tool-calculators { --ch-tool-top: 65px; }
 @media (max-width: 1024px) { #ch-tool-calculators { --ch-tool-top: 134px; } }
 @media (max-width: 768px) { #ch-tool-calculators { --ch-tool-top: 65px; } }
 html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
-#ch-tool-calculators .page-head,
-:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head {
+#ch-tool-calculators .page-head {
   isolation: isolate;
   width: 100vw;
   max-width: none;
@@ -386,8 +338,7 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   text-align: center;
   background: linear-gradient(100deg, var(--brand-secondary-80) 0%, var(--brand-secondary-60) 100%);
 }
-#ch-tool-calculators .page-head::before,
-:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head::before {
+#ch-tool-calculators .page-head::before {
   background-image: url("https://media.cricheroes.in/server_images/website_images/inner-page-bg.png");
   background-size: cover;
   background-position: 50%;
@@ -400,17 +351,15 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
 #ch-tool-calculators .page-head .calc-ds-hero-text > p a,
 #ch-tool-calculators .page-head .calc-ds-hero-text > p a:hover { color: var(--label-static-white); font-weight: 700; }
 @media (max-width: 599px) {
-  #ch-tool-calculators .page-head,
-  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 200px; padding: var(--sp-32) var(--sp-16); }
+  #ch-tool-calculators .page-head { min-height: 200px; padding: var(--sp-32) var(--sp-16); }
   #ch-tool-calculators .page-head h1 { font-size: var(--ch-font-headline-sm) !important; }
 }
 
-/* Hero · team decision, 10 Dec 2026: banner option 8 (text left, floating tiles right) on the page colours, so it works in
-   light and dark, and blended into the page: a teal wash that thins out into the page colour, with no edge above the search.
+/* Hero · team decision, 10 Dec 2026: banner option 8 (text left, floating tiles right) on the page colours,
+   and blended into the page: a teal wash that thins out into the page colour, with no edge above the search.
    This replaces the dark teal photo banner above (its rules stay for the full-width layout; these win). Fully on tokens.
    The side padding lines the text up with the search and the cards below. */
-#ch-tool-calculators .page-head,
-:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head {
+#ch-tool-calculators .page-head {
   --calc-wash: 0.22; --calc-page: var(--bg-secondary); /* the colour of the page under the banner */
   min-height: 280px; /* same height as the tools listing banner */
   flex-direction: row;
@@ -422,9 +371,7 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   /* Gradient (review, 10 Dec 2026), top layer first: a fade into the page colour, a diagonal teal gradient, the surface */
   background: linear-gradient(180deg, transparent 40%, var(--calc-page) 100%), linear-gradient(115deg, rgb(var(--rgb-secondary) / var(--calc-wash)) 0%, rgb(var(--rgb-secondary) / calc(var(--calc-wash) * 0.35)) 55%, rgb(var(--rgb-secondary) / calc(var(--calc-wash) * 0.1)) 100%), linear-gradient(180deg, var(--bg-primary) 0%, var(--calc-page) 100%);
 }
-:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { --calc-wash: 0.4; --calc-page: var(--bg-primary); --calc-tile: linear-gradient(rgb(var(--rgb-secondary) / 0.22), rgb(var(--rgb-secondary) / 0.22)), var(--bg-secondary); /* teal-tinted tiles, so they stand out on dark */ }
-#ch-tool-calculators .page-head::before,
-:is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head::before { display: none; }
+#ch-tool-calculators .page-head::before { display: none; }
 #ch-tool-calculators .page-head .calc-ds-hero-text { flex: 1 1 auto; width: auto; max-width: 560px; align-items: flex-start; animation: calc-hero-in 0.5s ease both; }
 #ch-tool-calculators .page-head h1 { text-align: left; color: var(--label-grey-high); }
 #ch-tool-calculators .page-head .calc-ds-hero-text > p { text-align: left; color: var(--label-grey-medium); }
@@ -450,23 +397,19 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
 @keyframes calc-hero-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
 @keyframes calc-hero-bob { from { translate: 0 -5px; } to { translate: 0 5px; } }
 @media (max-width: 839px) {
-  #ch-tool-calculators .page-head,
-  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 224px; }
+  #ch-tool-calculators .page-head { min-height: 224px; }
   #ch-tool-calculators .calc-hero-float { transform: scale(0.6); margin: -40px 0 -40px -136px; }
 }
 /* Tablets, 769 to 1024 px: the blog header changes height here (107 to 134 px) and the page leaves room for the tallest.
    The banner now starts 69 px higher, behind the header, so no strip of page colour shows between the two. */
 @media (min-width: 769px) and (max-width: 1024px) {
-  #ch-tool-calculators .page-head,
-  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { margin-top: -69px; padding-top: calc(var(--sp-40) + 69px); min-height: 349px; }
+  #ch-tool-calculators .page-head { margin-top: -69px; padding-top: calc(var(--sp-40) + 69px); min-height: 349px; }
 }
 @media (min-width: 769px) and (max-width: 839px) {
-  #ch-tool-calculators .page-head,
-  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 293px; }
+  #ch-tool-calculators .page-head { min-height: 293px; }
 }
 @media (max-width: 599px) {
-  #ch-tool-calculators .page-head,
-  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .page-head { min-height: 180px; padding: var(--sp-32) calc(50vw - 50%); }
+  #ch-tool-calculators .page-head { min-height: 180px; padding: var(--sp-32) calc(50vw - 50%); }
   #ch-tool-calculators .calc-hero-float { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -626,13 +569,6 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   #ch-tool-calculators .card:focus-visible {
     outline: none;
     box-shadow: var(--focus-ring), var(--elevation-3);
-  }
-  /* Dark theme (review, 9 Dec 2026): a shadow does not show on a black page, so the card had no visible edge.
-     In dark the card sits on the raised surface colour instead, and hover lightens it a step. */
-  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .card { background-color: var(--bg-secondary); }
-  :is([data-theme="dark"], .theme-dark) #ch-tool-calculators .card:hover {
-    background-color: var(--bg-secondary);
-    background-image: linear-gradient(var(--fill-grey-muted), var(--fill-grey-muted));
   }
 
   /* Card illustration (review, 9 Dec 2026: no icons for the calculators, use illustrations). Each card shows the
