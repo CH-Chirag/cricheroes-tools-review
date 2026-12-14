@@ -1022,6 +1022,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         }
       }
     @media (max-width: 374px) { #ch-tool-challenge .hero-title:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
+
+/* One CTA size on every tool page: 280 x 48 from tablet up, full width on phones */
+@media (min-width: 600px) {
+#ch-tool-challenge .btn.gtm-notify-me-btn { width: 280px; }
+}
 </style>
 
 <!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">

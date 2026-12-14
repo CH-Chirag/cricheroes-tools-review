@@ -3863,6 +3863,15 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #ch-pw-content #ch-pw-faq-title + * { margin-top: calc(var(--sp-12) - var(--sp-16)) !important; }
 @media (max-width: 599px) { #ch-pw-content #ch-pw-faq-title { margin-top: calc(var(--sp-48) - var(--sp-24)) !important; } } /* the FAQ block sits 24 px below the article on phones */
 @media (max-width: 374px) { #ch-pw-header h1:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
+
+/* One CTA size on every tool page: 280 x 48 from tablet up, full width on phones */
+@media (min-width: 600px) {
+#cricheroes-picker-wheel #ch-tool-pickerwheel .ch-spin-btn { width: 280px !important; margin: 0 auto !important; }
+}
+/* Result box after a spin: a white card with a soft shadow so it stands out on the grey panel (the pale teal tint was hard to see); the recent picks strip keeps the tint */
+#cricheroes-picker-wheel #ch-tool-pickerwheel .ch-result-card.active { background: var(--bg-primary) !important; border-color: transparent !important; box-shadow: var(--elevation-4) !important; }
+#cricheroes-picker-wheel #ch-tool-pickerwheel .ch-result-card.active .ch-result-label { color: var(--btn-bg-primary-prominent) !important; }
+#cricheroes-picker-wheel #ch-tool-pickerwheel .ch-result-card.active .ch-history-strip { background: var(--fill-secondary-muted) !important; border-top-color: transparent !important; }
 </style>
 
       </div>

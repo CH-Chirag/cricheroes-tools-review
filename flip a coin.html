@@ -1543,6 +1543,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #toss-content #toss-faq-title + * { margin-top: calc(var(--sp-12) - var(--sp-16)) !important; }
 @media (max-width: 599px) { #toss-content #toss-faq-title { margin-top: calc(var(--sp-48) - var(--sp-24)) !important; } } /* the FAQ block sits 24 px below the article on phones */
 @media (max-width: 374px) { #cricket-toss-pro .main-title:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
+
+/* One CTA size on every tool page: 280 x 48 from tablet up, full width on phones */
+@media (min-width: 600px) {
+#cricket-toss-pro .buy-btn { width: 280px; padding: 0 var(--sp-24); }
+}
 </style>
 
       </div>

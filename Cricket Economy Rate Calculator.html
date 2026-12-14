@@ -196,6 +196,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
          ========================================================= */
       #er-hero,
       #er-container,
+      .ch-app-card,
       #er-content {
         /* Tier 1 · foundations */
         --brand-black: #0B0B0B;
@@ -328,6 +329,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       #er-container,
       #er-container *,
       #er-content,
+      .ch-app-card,
+      .ch-app-card *,
       #er-content * {
         box-sizing: border-box;
       }
@@ -1462,6 +1465,44 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         /* 40 px icon tile + 16 px gap - 12 px button padding = 44 px */
         #er-container #download-section .ch-score-row button { margin-left: calc(var(--sp-40) + var(--sp-4)); }
       }
+      /* ---------- Full-width page layout (user, 14 Dec 2026; same as the net run rate calculator) ----------
+         - From 600 px the main button is as wide as its label (200 px at least), on the left. Phones keep it full width.
+         - From 768 px Share and Reset sit on the same row, straight after the main button. They still appear only
+           once there is a result. The result keeps the full width under that row.
+         - The app line is its own card under the calculator (.ch-app-card). The empty stub left in its old place
+           keeps the id the script switches on and off. */
+      .ch-app-stub { display: none !important; }
+      @media (min-width: 600px) {
+        #er-container #calculate-btn { width: 280px; min-width: 280px; align-self: flex-start; justify-self: start; padding-left: var(--sp-24); padding-right: var(--sp-24); }
+      }
+      @media (min-width: 768px) {
+        #er-container { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-12); }
+        #er-container > * { grid-column: 1 / -1; }
+        #er-container #calculate-btn { grid-column: 1; margin: 0; }
+        #er-container #btn-container { grid-column: 2; order: 2; justify-content: flex-start; align-items: center; }
+        #er-container #btn-container button { flex: none !important; width: 160px !important; min-width: 160px; padding: 0 var(--sp-24) !important; }   /* !important: each button has its own longer rule above */
+      }
+
+      /* App card: stands on its own, so every value it needs is set here */
+      .ch-app-card { display: block; max-width: var(--container-standard); margin: 0 auto; padding: var(--sp-20) var(--sp-24); border: 0; border-radius: var(--radius-md); background-color: var(--fill-secondary-muted); font-family: var(--font-primary); text-align: left; }
+      .ch-app-card .ch-score-row { display: flex; align-items: center; gap: var(--sp-16); }
+      .ch-app-card .ch-score-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-sm); background-color: var(--bg-primary); color: var(--label-secondary-high); }
+      .ch-app-card .ic { display: inline-flex; flex: none; color: inherit; }
+      .ch-app-card .ic svg { width: 100%; height: 100%; }
+      .ch-app-card .ch-score-icon .ic { width: 24px; height: 24px; }
+      .ch-app-card .ch-score-text { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.125rem; line-height: 28px; font-weight: 600; color: var(--label-grey-high); }
+      .ch-app-card .ch-score-sub { display: block; font-size: var(--ch-font-body-sm); line-height: 20px; font-weight: 400; color: var(--label-grey-medium); }
+      /* Same button as the calculator's main button: 48 px high, 200 px at least, 20 px icon, same hover */
+      .ch-app-card.ch-app-card button { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8); width: 280px; min-width: 280px; height: 48px; min-height: 0; margin: 0; padding: 0 var(--sp-24); font-family: var(--font-primary); font-size: var(--ch-font-label-md); line-height: 20px; letter-spacing: 0.01em; font-weight: 500; text-transform: none; background: var(--btn-bg-primary-prominent); color: var(--btn-label-primary-prominent); border: none; border-radius: var(--radius-sm); box-shadow: none; cursor: pointer; transform: none; transition: background-color 0.15s ease; }
+      .ch-app-card.ch-app-card button:hover { background: var(--btn-bg-primary-hover); color: var(--btn-label-primary-prominent); box-shadow: none; transform: none; }
+      .ch-app-card.ch-app-card button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+      .ch-app-card.ch-app-card button .ic { width: 20px !important; height: 20px !important; }
+      @media (max-width: 599px) {
+        .ch-app-card { margin: 0 var(--sp-16); padding: var(--sp-16); }
+        .ch-app-card .ch-score-row { flex-wrap: wrap; row-gap: var(--sp-12); }
+        .ch-app-card .ch-score-text { flex-basis: calc(100% - 56px); }
+        .ch-app-card.ch-app-card button { width: 100%; }
+      }
     </style>
 
 
@@ -1544,13 +1585,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div id="reaction"></div>
       <div id="cta"></div>
       <!-- Download Section -->
-      <div id="download-section" style="display: none;">
-        <div class="ch-score-row">
-          <span class="ch-score-icon"><i class="ic" data-ic="bat" data-s="24" aria-hidden="true"></i></span>
-          <div class="ch-score-text">Score all your matches for FREE!</div>
-          <button class="animated-button" onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">Start Scoring Now – It's FREE!<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></button>
-        </div>
-      </div>
+      <div id="download-section" class="ch-app-stub" aria-hidden="true"></div>
       <div id="btn-container">
         <button onclick="shareEconomyRate()">
           <i class="ic er-ds-btn-icon" data-ic="share" data-s="20" aria-hidden="true"></i>
@@ -1572,6 +1607,16 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           Required Run Rate Calculator
         </a>
       </div>
+      </div>
+    </div>
+
+    <!-- App card (user, 14 Dec 2026): its own card, always on show, between the calculator and the article.
+         It used to sit inside the calculator and appear only after the button was pressed. -->
+    <div class="ch-app-card" id="ch-app-card">
+      <div class="ch-score-row">
+        <span class="ch-score-icon"><i class="ic" data-ic="bat" data-s="24" aria-hidden="true"></i></span>
+        <div class="ch-score-text">Score all your matches for free<span class="ch-score-sub">Ball-by-ball scoring, live scorecards and player stats in the CricHeroes&nbsp;app.</span></div>
+        <button type="button" onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">Start scoring<i class="ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i></button>
       </div>
     </div>
 
@@ -1790,6 +1835,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   #er-content .er-faq details > ul.er-faq-list { padding: 0 var(--sp-16) var(--sp-16) calc(var(--sp-16) + var(--sp-24)) !important; }
 }
 @media (max-width: 374px) { #er-hero h1:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
+/* Reset is always there beside the main button; Share joins it once there is a result (the script still sets display on this row, which is what the selectors read) */
+#er-container #btn-container { display: flex !important; }
+#er-container #btn-container:not([style*="display"]) > button:first-of-type,
+#er-container #btn-container[style*="none"] > button:first-of-type { display: none !important; }
 </style>
 
       </div>

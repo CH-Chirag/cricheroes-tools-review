@@ -195,6 +195,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
          ========================================================= */
       #nrr-hero,
       #nrr-container,
+      #nrr-download-section, /* the app card sits outside the calculator card, so it needs the tokens too */
       #nrr-content,
       body:has(> #nrr-hero) {
         /* Tier 1 · foundations */
@@ -337,6 +338,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       #nrr-hero *,
       #nrr-container,
       #nrr-container *,
+      #nrr-download-section,
+      #nrr-download-section *,
       #nrr-content,
       #nrr-content * {
         box-sizing: border-box;
@@ -745,7 +748,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
       /* Share + reset */
       #nrr-btn-container {
-        order: 5;
+        order: 6; /* after the app line (order 5), as before the wrappers were added */
         margin: 0;
         display: flex;
         justify-content: space-between;
@@ -901,6 +904,68 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       #nrr-download-section button:focus-visible {
         outline: none;
         box-shadow: var(--focus-ring);
+      }
+
+      /* ---------- Main button on the full-width page (review, 14 Dec 2026) ----------
+         On a 1240 px page the teal button ran edge to edge and overpowered everything else. The layout stays one
+         column as before; from 600 px only the main button changes: it is as wide as its label (200 px at least)
+         and sits on the left, under the note. Phones keep the full-width button.
+         A two-column layout was tried the same day and dropped; its two wrappers (.nrr-in, .nrr-out) and the
+         note inside .nrr-out stay in the markup but do nothing. */
+      #nrr-container .nrr-in,
+      #nrr-container .nrr-out { display: contents; }
+      #nrr-container .nrr-out-empty { display: none; }
+      @media (min-width: 600px) {
+        #nrr-calculate-btn { width: 280px; min-width: 280px; align-self: flex-start; padding: 0 var(--sp-24); }
+      }
+
+      /* ---------- After the result, on the full-width page (user, 14 Dec 2026) ----------
+         - Share and Reset sit on the same row as the main button, straight after it (from 768 px). They still
+           appear only once there is a result.
+         - The result bar keeps the full width, under that row.
+         - The app line is no longer part of the result: it is its own card under the calculator (see below).
+         Phones keep the stacked rows: button, result, then Share and Reset. */
+      @media (min-width: 768px) {
+        #nrr-container { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-12); }
+        #nrr-container > *, #nrr-container .nrr-in > *, #nrr-container .nrr-out > * { grid-column: 1 / -1; }
+        #nrr-container #nrr-calculate-btn { grid-column: 1; justify-self: start; margin: 0; }
+        #nrr-container #nrr-btn-container { grid-column: 2; order: 2; justify-content: flex-start; align-items: center; }
+        #nrr-btn-container .nrr-btn-share, #nrr-btn-container .nrr-btn-reset { flex: none; width: 160px; min-width: 160px; padding: 0 var(--sp-24); }
+      }
+
+      /* ---------- App card (user, 14 Dec 2026) ----------
+         "Score all your matches for FREE!" used to appear inside the calculator only after Calculate was pressed.
+         It is now a card of its own, always on show between the calculator and the article. The script still
+         sets display on it, so the rule below needs !important to keep it visible. */
+      #nrr-download-section {
+        display: block !important;
+        max-width: var(--container-standard);
+        margin: 0 auto;
+        padding: var(--sp-20) var(--sp-24);
+        border: 0;
+        border-radius: var(--radius-md);
+        background-color: var(--fill-secondary-muted);
+        font-family: var(--font-primary);
+      }
+      #nrr-download-section .nrr-dl-icon { background-color: var(--bg-primary); }
+      /* The message and the button used to say the same thing twice (user, 14 Dec 2026). The message now carries the offer
+         and one line on what you get; the button only names the action. */
+      #nrr-download-section .nrr-cta-sub { display: block; font-size: var(--ch-font-body-sm); line-height: 20px; font-weight: 400; color: var(--label-grey-medium); }
+      #nrr-download-section .ic { display: inline-flex; flex: none; color: inherit; }
+      #nrr-download-section .ic svg { width: 100%; height: 100%; }
+      #nrr-download-section .nrr-cta-text { font-size: var(--ch-font-title-sm, 1.125rem); line-height: 28px; }
+      /* The action is a filled button here: it is the only one on this card, and the card stands apart from the calculator */
+      #nrr-download-section button,
+      #nrr-download-section button:hover { height: 48px; width: 280px; min-width: 280px; justify-content: center; padding: 0 var(--sp-24); background: var(--btn-bg-primary-prominent); color: var(--btn-label-primary-prominent); }
+      /* Hover: the same darker teal as Calculate NRR (my first pass gave hover the resting colour, so nothing changed) */
+      #nrr-download-section button:hover { background: var(--btn-bg-primary-hover); }
+      /* Same button as Calculate NRR: 48 px high, 200 px at least, 20 px icon (it was 155 px with a 16 px icon) */
+      #nrr-download-section button .ic { width: 20px !important; height: 20px !important; }
+      @media (max-width: 599px) {
+        #nrr-download-section { margin: 0 var(--sp-16); padding: var(--sp-16); }
+        #nrr-download-section .nrr-dl-row { row-gap: var(--sp-12); }
+        #nrr-download-section button { margin-left: 0; width: 100%; justify-content: center; }
+        #nrr-download-section .nrr-cta-text { flex-basis: calc(100% - 56px); }
       }
 
       /* Focus · every interactive element */
@@ -1413,6 +1478,9 @@ window.CHIcons = { hydrate: function (root) {
 } };
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
 </script><!-- ch-icons:end -->
+      <!-- Desktop layout (14 Dec 2026): inputs, button and then the result on the left (.nrr-in); a supporting note on the right (.nrr-out).
+           Under 1024 px both wrappers disappear (display: contents) and the old single column stays. -->
+      <div class="nrr-in">
       <div class="nrr-ds-grid">
         <div class="nrr-ds-group" role="group" aria-labelledby="nrr-ds-batting-title">
           <h2 class="nrr-ds-group-title" id="nrr-ds-batting-title">
@@ -1460,19 +1528,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <span class="nrr-btn-label">Calculate NRR</span>
       </button>
 
+      <div id="nrr-error-message" role="alert"><i class="ic nrr-ds-icon" data-ic="info" data-s="16"></i>Please enter valid values in all four fields.</div>
       <div id="nrr-result" aria-live="polite"></div>
-
-      <div id="nrr-download-section">
-        <div class="nrr-dl-row">
-          <span class="nrr-dl-icon"><i class="ic" data-ic="bat" data-s="24"></i></span>
-          <div class="nrr-cta-text">Score all your matches for FREE!</div>
-          <button class="nrr-btn-download" onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">
-            Start Scoring Now – It's FREE!
-            <i class="ic" data-ic="right-arrow" data-s="16"></i>
-          </button>
-        </div>
-      </div>
-
       <div id="nrr-btn-container">
         <button class="nrr-btn-share" id="nrr-btn-share" onclick="nrrShare()">
           <i class="ic nrr-ds-btn-icon" data-ic="share" data-s="20"></i>
@@ -1483,8 +1540,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           Reset
         </button>
       </div>
+      </div>
 
-      <div id="nrr-error-message" role="alert"><i class="ic nrr-ds-icon" data-ic="info" data-s="16"></i>Please enter valid values in all four fields.</div>
+      <div class="nrr-out">
+        <div class="nrr-out-empty">
+          <span class="nrr-out-empty-title">How it is worked out</span>
+          <p>Runs scored ÷ overs faced, minus runs conceded ÷ overs&nbsp;bowled.</p>
+          <p>A plus number means your team scores faster than it&nbsp;concedes.</p>
+        </div>
+
+
+      </div>
 
       <div id="nrr-other-tools">
         <span class="nrr-ds-tools-title">More tools for cricketers</span>
@@ -1492,6 +1558,19 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <a href="dls%20calculator.html" target="_blank" rel="noreferrer noopener">
           DLS Calculator
         </a>
+      </div>
+    </div>
+
+    <!-- App card (user, 14 Dec 2026): its own card, always on show, between the calculator and the article.
+         The calculator script still switches its display on and off; the stylesheet keeps it visible. -->
+    <div id="nrr-download-section">
+      <div class="nrr-dl-row">
+        <span class="nrr-dl-icon"><i class="ic" data-ic="bat" data-s="24"></i></span>
+        <div class="nrr-cta-text">Score all your matches for free<span class="nrr-cta-sub">Ball-by-ball scoring, live scorecards and player stats in the CricHeroes&nbsp;app.</span></div>
+        <button class="nrr-btn-download" onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">
+          Start scoring
+          <i class="ic" data-ic="right-arrow" data-s="16"></i>
+        </button>
       </div>
     </div>
 
@@ -1678,6 +1757,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         calculateBtn.disabled = true;
         calculateLabel.textContent = "Calculating...";
         downloadSection.style.display = "block";
+        document.querySelector("#nrr-container .nrr-out").classList.add("has-result");
 
         let countdown = 5;
         const interval = setInterval(() => {
@@ -1712,6 +1792,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         document.getElementById("nrr-result").style.display = "none";
         document.getElementById("nrr-download-section").style.display = "none";
         document.getElementById("nrr-btn-container").style.display = "none";
+        document.querySelector("#nrr-container .nrr-out").classList.remove("has-result");
         const calculateBtn = document.getElementById("nrr-calculate-btn");
         calculateBtn.style.display = "flex";
         calculateBtn.disabled = false;
@@ -1764,6 +1845,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #nrr-content #nrr-faq-title + * { margin-top: calc(var(--sp-12) - var(--sp-16)) !important; }
 @media (max-width: 599px) { #nrr-content #nrr-faq-title { margin-top: calc(var(--sp-48) - var(--sp-24)) !important; } } /* the FAQ block sits 24 px below the article on phones */
 @media (max-width: 374px) { #nrr-hero h1:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
+/* Reset is always there beside the main button; Share joins it once there is a result (the script still sets display on this row, which is what the selectors read) */
+#nrr-container #nrr-btn-container { display: flex !important; }
+#nrr-container #nrr-btn-container:not([style*="display"]) > button:first-of-type,
+#nrr-container #nrr-btn-container[style*="none"] > button:first-of-type { display: none !important; }
 </style>
 
       </div>

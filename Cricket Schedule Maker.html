@@ -353,7 +353,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   #root .mt-\[-28px\]{ margin-top: 0 !important; }
   @media (min-width: 768px){ #root .md\:mt-6{ margin-top: 0 !important; } }
   /* details: the form card becomes one grey-muted input group and fills the box width */
-  #root main > section:not(.min-h-0) .ch-card.space-y-6{ background: var(--fill-grey-muted) !important; border: none !important; padding: var(--sp-16) !important; max-width: none !important; }
+  #root main > section:not(.min-h-0) .ch-sm-card.space-y-6{ background: var(--fill-grey-muted) !important; border: none !important; padding: var(--sp-16) !important; max-width: none !important; }
   #root .gtm-generate-schedule{ max-width: none !important; }
   #root#root#root main .ch-form-error{ margin-top: var(--sp-16) !important; }
   /* team name in a match card is a button: give it the full row height to tap */
@@ -377,7 +377,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   #root :is(h1, h2, h3, p){ padding: 0 !important; border: none !important; }
   #root :is(h1, h2, h3){ font-weight: 700 !important; }
   #root button{ text-transform: none !important; text-decoration: none !important; min-width: 0; text-shadow: none !important; }
-  #root button:not([style*="background"]):not([class*="ch-btn"]):not([class*="ch-icon-btn"]):not([class*="ch-card"]):not([class*="ch-input"]){
+  #root button:not([style*="background"]):not([class*="ch-btn"]):not([class*="ch-icon-btn"]):not([class*="ch-sm-card"]):not([class*="ch-input"]){
     background: transparent !important;
   }
   #root button:focus{ outline: none !important; }
@@ -413,13 +413,37 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   #root .gtm-format-knockout, #root .gtm-format-league{ border: none !important; transition: background-color 120ms ease !important; }
   #root .gtm-format-knockout:hover, #root .gtm-format-league:hover{ background: var(--fill-grey-muted) !important; }
   #root .gtm-format-knockout strong, #root .gtm-format-league strong{ font-weight: 700 !important; }
+  /* room around the icon and label, so the hover tint does not hug them */
+  #root#root#root button.gtm-format-knockout, #root#root#root button.gtm-format-league{ padding: var(--sp-16) !important; }
+  /* Generate schedule: the same 280 px main button as the other tools, full width on phones */
+  @media (min-width: 600px){ #root#root#root button.gtm-generate-schedule{ width: 280px !important; } }
+  /* Saved schedules on the home screen: one row each, three across on desktop like the format row above */
+  #root .ch-sm-saved{ margin-top: var(--sp-24) !important; }
+  #root#root .ch-sm-saved-title{ margin: 0 0 var(--sp-12) !important; font-size: var(--ch-font-label-lg, 1rem) !important; line-height: 24px !important; font-weight: 700 !important; color: var(--label-grey-high) !important; }
+  #root .ch-sm-saved-list{ display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: var(--sp-12) !important; }
+  @media (min-width: 600px){ #root .ch-sm-saved-list{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--sp-16) !important; } }
+  @media (min-width: 900px){ #root .ch-sm-saved-list{ grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+  #root .ch-sm-saved-row{ display: flex !important; align-items: center !important; gap: var(--sp-4) !important; min-height: 64px !important; padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-16) !important; transition: background-color .15s ease !important; }
+  /* Hover: the arrow gets the same 48 px grey square as the delete icon (no whole-card tint, so the two never stack) */
+  #root .ch-sm-saved-row > .gtm-library-open-schedule > span{ flex: none !important; display: grid !important; place-items: center !important; width: 48px !important; height: 48px !important; border-radius: var(--radius-sm) !important; transition: background-color .15s ease !important; }
+  #root .ch-sm-saved-row > .gtm-library-open-schedule:hover > span{ background: var(--fill-grey-muted) !important; }
+  #root#root#root .ch-sm-saved-row > .gtm-library-open-schedule{ flex: 1 1 auto !important; min-width: 0 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: var(--sp-8) !important; padding: 0 !important; text-align: left !important; cursor: pointer !important; border-radius: var(--radius-sm) !important; }
+  #root#root#root .ch-sm-saved-more{ margin-top: var(--sp-12) !important; height: 32px !important; padding: 0 !important; font-size: var(--ch-font-label-md) !important; font-weight: 500 !important; color: var(--label-secondary-high) !important; cursor: pointer !important; }
+  /* Desktop: three equal columns (Knockout, League, How it works) so nothing stretches across half the page */
+  @media (min-width: 900px){
+    #root .ch-sm-home{ grid-template-columns: repeat(3, minmax(0, 1fr)) !important; align-items: stretch !important; }
+    #root .ch-sm-formats{ display: contents !important; }
+    #root .ch-sm-formats > span{ display: none !important; }
+    #root#root#root .ch-sm-formats > button{ margin-top: 0 !important; min-height: 112px !important; height: auto !important; background: var(--bg-primary); border: 1px solid var(--fill-grey-low) !important; border-radius: var(--radius-md) !important; }
+    #root .ch-sm-how{ min-height: 112px !important; border-radius: var(--radius-md) !important; }
+  }
 
   /* ================== Cards ================== */
-  #root .ch-card{ background: var(--bg-primary) !important; border: 1px solid var(--fill-grey-low) !important; border-radius: var(--radius-md) !important; box-shadow: none !important; }
-  #root .ch-card-flat{ background: var(--bg-primary) !important; border: 1px solid var(--fill-grey-low) !important; border-radius: var(--radius-md) !important; box-shadow: none !important; }
-  #root button.ch-card{ cursor: pointer !important; transition: border-color 120ms ease, background-color 120ms ease !important; }
-  #root button.ch-card:hover{ border-color: var(--fill-grey-high) !important; background: var(--fill-grey-muted) !important; }
-  #root button.ch-card:focus-visible{ box-shadow: var(--focus-ring) !important; }
+  #root .ch-sm-card{ background: var(--bg-primary) !important; border: 1px solid var(--fill-grey-low) !important; border-radius: var(--radius-md) !important; box-shadow: none !important; }
+  #root .ch-sm-card-flat{ background: var(--bg-primary) !important; border: 1px solid var(--fill-grey-low) !important; border-radius: var(--radius-md) !important; box-shadow: none !important; }
+  #root button.ch-sm-card{ cursor: pointer !important; transition: border-color 120ms ease, background-color 120ms ease !important; }
+  #root button.ch-sm-card:hover{ border-color: var(--fill-grey-high) !important; background: var(--fill-grey-muted) !important; }
+  #root button.ch-sm-card:focus-visible{ box-shadow: var(--focus-ring) !important; }
   /* "Create custom" - tonal teal card, no outline */
   #root .gtm-format-custom-pick{ border-color: transparent !important; cursor: pointer !important; transition: background-color 120ms ease !important; }
   #root .gtm-format-custom-pick:hover{ background: var(--fill-secondary-low) !important; }
@@ -452,8 +476,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   #root button.min-w-16[style*="secondary-prominent"]:hover{ background: var(--btn-bg-primary-hover) !important; }
   #root button.min-w-16:disabled{ opacity: 1 !important; background: var(--fill-grey-muted) !important; color: var(--label-grey-medium) !important; cursor: not-allowed !important; }
   /* team-name text button in a fixture row */
-  #root article.ch-card button.truncate{ border: none !important; padding: 0 !important; cursor: pointer !important; }
-  #root article.ch-card button.truncate:disabled{ cursor: default !important; }
+  #root article.ch-sm-card button.truncate{ border: none !important; padding: 0 !important; cursor: pointer !important; }
+  #root article.ch-sm-card button.truncate:disabled{ cursor: default !important; }
 
   /* Icon buttons: 48 (top bar, close, delete) / 32 (dense, inside fixture rows) */
   #root .ch-icon-btn{ display: grid !important; place-items: center !important; height: 48px !important; width: 48px !important; padding: 0 !important; border-radius: var(--radius-sm) !important; color: var(--icon-grey-prominent) !important; background: transparent !important; border: none !important; cursor: pointer !important; transition: background-color 120ms ease !important; }
@@ -489,6 +513,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   #root input[type="date"].ch-input::-webkit-calendar-picker-indicator{ margin-left: auto !important; cursor: pointer !important; }
   #root .ch-input:focus, #root button.ch-input:focus-visible{ border-color: var(--fill-secondary-prominent) !important; box-shadow: var(--focus-ring-input) !important; }
   #root .ch-input::placeholder{ color: var(--label-grey-medium) !important; opacity: 1 !important; }
+  /* date and time fields share one look: value left, 20 px grey library icon right */
+  #root .ch-dt{ position: relative !important; display: flex !important; align-items: center !important; justify-content: space-between !important; cursor: pointer !important; }
+  #root .ch-dt > svg, #root button.ch-input > svg{ color: var(--icon-grey-prominent) !important; }
+  #root .ch-dt > input{ position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; opacity: 0 !important; cursor: pointer !important; }
+  #root .ch-dt:focus-within{ border-color: var(--fill-secondary-prominent) !important; box-shadow: var(--focus-ring-input) !important; }
   /* time-picker trigger (a button styled as an input) */
   #root button.ch-input{ cursor: pointer !important; }
   #root button.ch-input > span:first-child{ font-weight: 400 !important; }
@@ -543,7 +572,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 @media (max-width: 374px) { #root h1:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
 </style>
 
-<!-- ch-icons-extra: calendar/20,delete/16, back-arrow/20, close-without-circle/20, right-arrow/16, associations/20, points-table/20, share/16, download/16, switch/16, refresh-2/16, edit/16, tournament/20, info/16 -->
+<!-- ch-icons-extra: calendar/20, timed-out/20,delete/16, back-arrow/20, close-without-circle/20, right-arrow/16, associations/20, points-table/20, share/16, download/16, switch/16, refresh-2/16, edit/16, tournament/20, info/16 -->
 <!-- ch-icons:start --><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="ic-associations-Stroke-20" viewBox="257.60 1114.68 16.05 16.05"><g> <path d="M271.147 1118.03C271.147 1117.57 270.773 1117.19 270.311 1117.19H268.974C268.512 1117.19 268.138 1117.57 268.138 1118.03V1119.36C268.138 1119.83 268.512 1120.2 268.974 1120.2H270.311C270.773 1120.2 271.147 1119.83 271.147 1119.36V1118.03ZM272.15 1119.36C272.15 1120.38 271.327 1121.2 270.311 1121.2H268.974C267.958 1121.2 267.135 1120.38 267.135 1119.36V1118.03C267.135 1117.01 267.958 1116.19 268.974 1116.19H270.311C271.327 1116.19 272.15 1117.01 272.15 1118.03V1119.36Z" fill="currentColor" /> <path d="M263.122 1118.03C263.122 1117.57 262.748 1117.19 262.286 1117.19H260.949C260.487 1117.19 260.113 1117.57 260.113 1118.03V1119.36C260.113 1119.83 260.487 1120.2 260.949 1120.2H262.286C262.748 1120.2 263.122 1119.83 263.122 1119.36V1118.03ZM264.125 1119.36C264.125 1120.38 263.302 1121.2 262.286 1121.2H260.949C259.933 1121.2 259.11 1120.38 259.11 1119.36V1118.03C259.11 1117.01 259.933 1116.19 260.949 1116.19H262.286C263.302 1116.19 264.125 1117.01 264.125 1118.03V1119.36Z" fill="currentColor" /> <path d="M263.122 1126.05C263.122 1125.59 262.748 1125.22 262.286 1125.22H260.949C260.487 1125.22 260.113 1125.59 260.113 1126.05V1127.39C260.113 1127.85 260.487 1128.23 260.949 1128.23H262.286C262.748 1128.23 263.122 1127.85 263.122 1127.39V1126.05ZM264.125 1127.39C264.125 1128.41 263.302 1129.23 262.286 1129.23H260.949C259.933 1129.23 259.11 1128.41 259.11 1127.39V1126.05C259.11 1125.04 259.933 1124.21 260.949 1124.21H262.286C263.302 1124.21 264.125 1125.04 264.125 1126.05V1127.39Z" fill="currentColor" /> <path d="M271.147 1126.05C271.147 1125.59 270.773 1125.22 270.311 1125.22H268.974C268.512 1125.22 268.138 1125.59 268.138 1126.05V1127.39C268.138 1127.85 268.512 1128.23 268.974 1128.23H270.311C270.773 1128.23 271.147 1127.85 271.147 1127.39V1126.05ZM272.15 1127.39C272.15 1128.41 271.327 1129.23 270.311 1129.23H268.974C267.958 1129.23 267.135 1128.41 267.135 1127.39V1126.05C267.135 1125.04 267.958 1124.21 268.974 1124.21H270.311C271.327 1124.21 272.15 1125.04 272.15 1126.05V1127.39Z" fill="currentColor" /> <path d="M265.63 1118.19C265.907 1118.19 266.132 1118.42 266.132 1118.7C266.132 1118.97 265.907 1119.2 265.63 1119.2H263.624C263.347 1119.2 263.122 1118.97 263.122 1118.7C263.122 1118.42 263.347 1118.19 263.624 1118.19H265.63Z" fill="currentColor" /> <path d="M267.636 1126.22C267.913 1126.22 268.138 1126.44 268.138 1126.72C268.138 1127 267.913 1127.22 267.636 1127.22H265.63C265.353 1127.22 265.129 1127 265.129 1126.72C265.129 1126.44 265.353 1126.22 265.63 1126.22H267.636Z" fill="currentColor" /> <path d="M269.141 1122.71V1120.7C269.141 1120.43 269.366 1120.2 269.643 1120.2C269.92 1120.2 270.144 1120.43 270.144 1120.7V1122.71C270.144 1122.99 269.92 1123.21 269.643 1123.21C269.366 1123.21 269.141 1122.99 269.141 1122.71Z" fill="currentColor" /> <path d="M261.116 1124.71V1122.71C261.116 1122.43 261.341 1122.21 261.618 1122.21C261.895 1122.21 262.119 1122.43 262.119 1122.71V1124.71C262.119 1124.99 261.895 1125.22 261.618 1125.22C261.341 1125.22 261.116 1124.99 261.116 1124.71Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-back-arrow-Stroke-20" viewBox="2619.41 337.25 16.05 16.05"><g> <path d="M2629.8 349.613C2629.63 349.826 2629.31 349.854 2629.1 349.677L2629.09 349.674C2629.09 349.672 2629.09 349.67 2629.08 349.667C2629.08 349.66 2629.06 349.65 2629.05 349.638C2629.02 349.613 2628.98 349.576 2628.92 349.53C2628.81 349.436 2628.65 349.302 2628.46 349.139C2628.08 348.814 2627.58 348.371 2627.07 347.907C2626.57 347.444 2626.05 346.952 2625.66 346.529C2625.47 346.319 2625.29 346.115 2625.17 345.933C2625.1 345.843 2625.04 345.747 2625 345.651C2624.96 345.565 2624.9 345.432 2624.9 345.279C2624.9 345.126 2624.96 344.993 2625 344.907C2625.04 344.811 2625.1 344.715 2625.17 344.625C2625.29 344.443 2625.47 344.239 2625.66 344.029C2626.05 343.606 2626.57 343.114 2627.07 342.651C2627.58 342.187 2628.08 341.744 2628.46 341.418C2628.65 341.256 2628.81 341.122 2628.92 341.028C2628.98 340.982 2629.02 340.945 2629.05 340.92C2629.06 340.908 2629.08 340.898 2629.08 340.891C2629.09 340.888 2629.09 340.886 2629.09 340.884L2629.1 340.881C2629.31 340.704 2629.63 340.732 2629.8 340.945C2629.98 341.158 2629.95 341.475 2629.74 341.652L2629.74 341.652C2629.74 341.652 2629.74 341.654 2629.74 341.654C2629.73 341.656 2629.73 341.658 2629.73 341.661C2629.72 341.667 2629.71 341.677 2629.69 341.689C2629.67 341.713 2629.62 341.749 2629.57 341.795C2629.46 341.886 2629.3 342.019 2629.12 342.179C2628.74 342.501 2628.25 342.936 2627.75 343.391C2627.25 343.848 2626.76 344.317 2626.4 344.709C2626.22 344.906 2626.08 345.073 2625.99 345.203C2625.97 345.231 2625.95 345.258 2625.94 345.279C2625.95 345.3 2625.97 345.327 2625.99 345.355C2626.08 345.485 2626.22 345.652 2626.4 345.849C2626.76 346.241 2627.25 346.71 2627.75 347.167C2628.25 347.622 2628.74 348.057 2629.12 348.379C2629.3 348.539 2629.46 348.671 2629.57 348.763C2629.62 348.809 2629.67 348.845 2629.69 348.869C2629.71 348.881 2629.72 348.891 2629.73 348.897C2629.73 348.9 2629.73 348.902 2629.74 348.904L2629.74 348.906C2629.95 349.083 2629.98 349.4 2629.8 349.613Z" fill="currentColor" /> </g></symbol>
@@ -558,6 +587,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <symbol id="ic-right-arrow-Stroke-16" viewBox="255.17 819.16 12.84 12.84"><path d="M259.705 822.113C259.846 821.943 260.099 821.92 260.27 822.062H260.27C260.271 822.062 260.271 822.063 260.272 822.063C260.274 822.065 260.276 822.067 260.279 822.07C260.285 822.075 260.295 822.082 260.306 822.092C260.33 822.112 260.365 822.142 260.409 822.179C260.498 822.254 260.624 822.362 260.776 822.492C261.079 822.753 261.483 823.107 261.889 823.478C262.293 823.848 262.703 824.241 263.016 824.58C263.171 824.748 263.31 824.911 263.412 825.056C263.463 825.129 263.512 825.206 263.549 825.282C263.582 825.351 263.624 825.458 263.624 825.58C263.624 825.702 263.582 825.809 263.549 825.878C263.512 825.954 263.463 826.031 263.412 826.103C263.31 826.249 263.171 826.412 263.016 826.58C262.703 826.918 262.293 827.312 261.889 827.682C261.483 828.053 261.079 828.407 260.776 828.668C260.624 828.798 260.498 828.906 260.409 828.98C260.365 829.018 260.33 829.047 260.306 829.067C260.295 829.077 260.285 829.085 260.279 829.09C260.276 829.093 260.274 829.095 260.272 829.096C260.271 829.097 260.271 829.098 260.27 829.098H260.27C260.099 829.24 259.846 829.217 259.705 829.047C259.563 828.877 259.586 828.623 259.756 828.481C259.757 828.481 259.757 828.48 259.758 828.48C259.759 828.478 259.762 828.477 259.765 828.474C259.771 828.469 259.779 828.462 259.791 828.452C259.814 828.433 259.848 828.404 259.892 828.368C259.979 828.294 260.103 828.188 260.252 828.06C260.551 827.802 260.949 827.455 261.346 827.091C261.745 826.726 262.137 826.35 262.426 826.036C262.572 825.878 262.684 825.745 262.757 825.641C262.773 825.618 262.783 825.597 262.794 825.58C262.783 825.563 262.773 825.542 262.757 825.519C262.684 825.415 262.572 825.282 262.426 825.124C262.137 824.81 261.745 824.434 261.346 824.069C260.949 823.705 260.551 823.358 260.252 823.1C260.103 822.972 259.979 822.866 259.892 822.792C259.848 822.756 259.814 822.727 259.791 822.708C259.779 822.698 259.771 822.691 259.765 822.686C259.762 822.683 259.759 822.681 259.758 822.68L259.755 822.678C259.586 822.536 259.563 822.283 259.705 822.113Z" fill="currentColor" /></symbol>
 <symbol id="ic-share-Stroke-16" viewBox="2389.06 828.79 12.84 12.84"><path d="M2396.35 831.094C2396.5 831.032 2396.68 831.067 2396.79 831.181L2400.54 834.927C2400.61 835.002 2400.65 835.104 2400.65 835.21C2400.65 835.317 2400.61 835.419 2400.54 835.494L2396.79 839.239C2396.68 839.353 2396.5 839.388 2396.35 839.325C2396.2 839.263 2396.11 839.117 2396.11 838.955V836.973H2394.51C2393.43 836.973 2392.58 837.501 2391.98 838.058C2391.68 838.335 2391.45 838.613 2391.29 838.822C2391.22 838.925 2391.16 839.011 2391.12 839.07C2391.1 839.099 2391.09 839.121 2391.08 839.136C2391.07 839.143 2391.07 839.148 2391.07 839.152C2391.07 839.152 2391.07 839.153 2391.07 839.154C2390.98 839.312 2390.79 839.389 2390.62 839.343C2390.44 839.296 2390.32 839.137 2390.32 838.955V837.253C2390.32 835.151 2392.02 833.447 2394.12 833.447H2396.11V831.465C2396.11 831.303 2396.2 831.156 2396.35 831.094ZM2391.12 837.78C2391.22 837.679 2391.32 837.573 2391.43 837.469C2392.12 836.835 2393.16 836.17 2394.51 836.17H2396.51C2396.73 836.17 2396.91 836.35 2396.91 836.572V837.986L2399.68 835.21L2396.91 832.434V833.848C2396.91 834.07 2396.73 834.249 2396.51 834.249H2394.12C2392.47 834.25 2391.12 835.594 2391.12 837.253V837.78Z" fill="currentColor" /></symbol>
 <symbol id="ic-switch-Stroke-16" viewBox="968.63 828.79 12.84 12.84"><g> <g> <path d="M976.903 831.449C977.06 831.292 977.314 831.292 977.471 831.449L979.154 833.132C979.415 833.394 979.415 833.817 979.154 834.078L977.471 835.762C977.314 835.918 977.06 835.918 976.903 835.762C976.747 835.605 976.747 835.351 976.903 835.194L978.492 833.605L976.903 832.016C976.747 831.86 976.747 831.606 976.903 831.449Z" fill="currentColor" /> <path d="M978.792 833.204C979.014 833.204 979.194 833.384 979.194 833.605C979.194 833.827 979.014 834.006 978.792 834.006H974.245C974.023 834.006 973.843 833.827 973.843 833.605C973.843 833.384 974.023 833.204 974.245 833.204H978.792Z" fill="currentColor" /> </g> <g> <path d="M973.191 834.659C973.034 834.502 972.78 834.502 972.623 834.659L970.94 836.342C970.679 836.604 970.679 837.027 970.94 837.288L972.623 838.972C972.78 839.128 973.034 839.128 973.191 838.972C973.347 838.815 973.347 838.561 973.191 838.404L971.602 836.815L973.191 835.226C973.347 835.07 973.347 834.816 973.191 834.659Z" fill="currentColor" /> <path d="M971.302 836.414C971.08 836.414 970.9 836.594 970.9 836.815C970.9 837.037 971.08 837.216 971.302 837.216H975.85C976.071 837.216 976.251 837.037 976.251 836.815C976.251 836.594 976.071 836.414 975.85 836.414H971.302Z" fill="currentColor" /> </g> </g></symbol>
+<symbol id="ic-timed-out-Stroke-20" viewBox="727.87 2136.27 16.05 16.05"><g> <path d="M740.748 2144.97C740.748 2142.29 738.578 2140.12 735.9 2140.12C733.222 2140.12 731.051 2142.29 731.051 2144.97C731.051 2147.65 733.222 2149.82 735.9 2149.82C738.578 2149.82 740.748 2147.65 740.748 2144.97ZM741.751 2144.97C741.751 2148.2 739.132 2150.82 735.9 2150.82C732.668 2150.82 730.048 2148.2 730.048 2144.97C730.048 2141.74 732.668 2139.12 735.9 2139.12C737.335 2139.12 738.649 2139.64 739.666 2140.49L740.266 2139.89C740.462 2139.7 740.779 2139.7 740.975 2139.89C741.171 2140.09 741.171 2140.41 740.975 2140.6L740.376 2141.2C741.234 2142.22 741.751 2143.53 741.751 2144.97Z" fill="currentColor" /> <path d="M737.17 2137.78C737.447 2137.78 737.672 2138.01 737.672 2138.28C737.672 2138.56 737.447 2138.78 737.17 2138.78H734.161C733.884 2138.78 733.659 2138.56 733.659 2138.28C733.659 2138.01 733.884 2137.78 734.161 2137.78H737.17Z" fill="currentColor" /> <path d="M737.417 2142.74C737.613 2142.55 737.931 2142.55 738.127 2142.74C738.323 2142.94 738.323 2143.26 738.127 2143.45L736.021 2145.56C735.825 2145.75 735.506 2145.75 735.311 2145.56C735.115 2145.36 735.115 2145.04 735.311 2144.85L737.417 2142.74Z" fill="currentColor" /> </g></symbol>
 <symbol id="ic-tournament-Stroke-20" viewBox="963.81 1114.68 16.05 16.05"><g> <path d="M971.837 1125.22C973.304 1125.22 974.409 1126.48 974.679 1127.97C974.811 1128.71 974.192 1129.23 973.576 1129.23H970.098C969.482 1129.23 968.863 1128.71 968.995 1127.97C969.265 1126.48 970.37 1125.22 971.837 1125.22ZM971.837 1126.22C971.011 1126.22 970.197 1126.96 969.982 1128.15C969.98 1128.16 969.981 1128.16 969.982 1128.17C969.983 1128.17 969.986 1128.18 969.994 1128.19C970.013 1128.21 970.049 1128.23 970.098 1128.23H973.576C973.625 1128.23 973.661 1128.21 973.679 1128.19C973.688 1128.18 973.691 1128.17 973.692 1128.17C973.693 1128.16 973.694 1128.16 973.692 1128.15C973.477 1126.96 972.663 1126.22 971.837 1126.22Z" fill="currentColor" /> <path d="M977.085 1117.99C977.797 1117.99 978.344 1118.62 978.243 1119.33L978.209 1119.57C978.055 1120.65 977.968 1121.29 977.71 1121.85C977.44 1122.44 977.035 1122.95 976.528 1123.35C976.045 1123.74 975.442 1123.97 974.431 1124.38C974.174 1124.48 973.882 1124.36 973.779 1124.1C973.676 1123.84 973.801 1123.55 974.058 1123.45C975.127 1123.02 975.563 1122.84 975.905 1122.57C976.288 1122.26 976.594 1121.87 976.799 1121.43C976.981 1121.04 977.053 1120.57 977.216 1119.43L977.25 1119.19C977.264 1119.09 977.186 1119 977.085 1119H975.749C975.472 1119 975.248 1118.77 975.248 1118.5C975.248 1118.22 975.472 1117.99 975.749 1117.99H977.085Z" fill="currentColor" /> <path d="M967.925 1117.99C968.202 1117.99 968.426 1118.22 968.426 1118.5C968.426 1118.77 968.202 1119 967.925 1119H966.589C966.488 1119 966.41 1119.09 966.424 1119.19L966.458 1119.43C966.621 1120.57 966.693 1121.04 966.875 1121.43C967.08 1121.87 967.386 1122.26 967.769 1122.57C968.111 1122.84 968.548 1123.02 969.616 1123.45C969.873 1123.55 969.998 1123.84 969.895 1124.1C969.792 1124.36 969.5 1124.48 969.243 1124.38C968.232 1123.97 967.629 1123.74 967.146 1123.35C966.639 1122.95 966.234 1122.44 965.964 1121.85C965.706 1121.29 965.62 1120.65 965.466 1119.57L965.431 1119.33C965.33 1118.62 965.877 1117.99 966.589 1117.99H967.925Z" fill="currentColor" /> <path d="M974.411 1116.19C975.418 1116.19 976.274 1117.01 976.207 1118.06C976.064 1120.28 975.576 1122.27 974.852 1123.73C974.146 1125.14 973.122 1126.22 971.837 1126.22C970.552 1126.22 969.527 1125.14 968.822 1123.73C968.098 1122.27 967.61 1120.28 967.467 1118.06C967.4 1117.01 968.256 1116.19 969.262 1116.19H974.411ZM969.262 1117.19C968.792 1117.19 968.44 1117.57 968.468 1117.99C968.605 1120.12 969.07 1121.98 969.719 1123.28C970.388 1124.62 971.159 1125.22 971.837 1125.22C972.515 1125.22 973.286 1124.62 973.954 1123.28C974.604 1121.98 975.069 1120.12 975.206 1117.99C975.233 1117.57 974.882 1117.19 974.411 1117.19H969.262Z" fill="currentColor" /> </g></symbol>
 </svg>
 <script>
@@ -663,13 +693,32 @@ const TEMPLATES = {
 };
 
 function defaultDetails(template, type) {
-  return { type, templateName: template.name, isCustom: false, name: "", teams: template.teams, groups: null, qualified: null, format: null, rounds: null, firstMatchDate: "", firstMatchTime: "", matchDuration: 90, gapMinutes: 20, matchesPerDay: 4, groundCount: 1, matches: template.matches };
+  return { type, templateName: template.name, isCustom: false, name: "", teams: template.teams, groups: null, qualified: null, format: null, rounds: null, firstMatchDate: chNowDate(), firstMatchTime: chNowTime(), matchDuration: 90, gapMinutes: 20, matchesPerDay: 4, groundCount: 1, matches: template.matches };
 }
 function defaultCustomDetails(type) {
-  return { type, templateName: type === "knockout" ? "Custom knockout" : "Custom league", isCustom: true, name: "", teams: 0, groups: null, qualified: null, format: null, rounds: null, firstMatchDate: "", firstMatchTime: "", matchDuration: 90, gapMinutes: 20, matchesPerDay: 4, groundCount: 1, matches: undefined };
+  return { type, templateName: type === "knockout" ? "Custom knockout" : "Custom league", isCustom: true, name: "", teams: 0, groups: null, qualified: null, format: null, rounds: null, firstMatchDate: chNowDate(), firstMatchTime: chNowTime(), matchDuration: 90, gapMinutes: 20, matchesPerDay: 4, groundCount: 1, matches: undefined };
 }
 
 // ─── Analog Clock Picker (portal – bypasses overflow:hidden) ─────────────────
+// First match date and time start at now (local time, rounded up to the next 5 minutes); the user can still change both
+function chNowRounded() { const d = new Date(); d.setSeconds(0, 0); d.setMinutes(Math.ceil(d.getMinutes() / 5) * 5); return d; }
+function chNowDate() { const d = chNowRounded(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function chNowTime() { const d = chNowRounded(); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+// One date and time style everywhere (brand rule): 14 Dec 2026 and 7:30 pm, no leading zero
+const CH_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function chFmtDate(d) { return d.getDate() + " " + CH_MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+function chFmtTime(d) { const h = d.getHours(); return (h % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0") + " " + (h < 12 ? "am" : "pm"); }
+function chIsoToText(iso) { if (!iso) return ""; const d = new Date(iso + "T00:00:00"); return Number.isNaN(d.getTime()) ? "" : chFmtDate(d); }
+function chTextToIso(text) { const p = String(text || "").trim().split(/\s+/); const mi = CH_MONTHS.indexOf(p[1]); return p.length >= 3 && mi >= 0 ? p[2] + "-" + String(mi + 1).padStart(2, "0") + "-" + String(p[0]).padStart(2, "0") : ""; }
+function chTimeTo24(text) { const m = /(\d{1,2}):(\d{2})\s*([ap])?/i.exec(String(text || "")); if (!m) return ""; let h = Number(m[1]); const ap = (m[3] || "").toLowerCase(); if (ap === "p" && h < 12) h += 12; if (ap === "a" && h === 12) h = 0; return String(h).padStart(2, "0") + ":" + m[2]; }
+function ch24ToTime(v) { const d = new Date("2000-01-01T" + v); return Number.isNaN(d.getTime()) ? "" : chFmtTime(d); }
+// Date field: same look as the time field (value on the left, library icon on the right); the browser's own date picker opens on click
+function DateField({ value, onChange }) {
+  return React.createElement("div", { className: "ch-input ch-dt" },
+    React.createElement("span", { style:{ color: value ? "var(--label-grey-high)" : "var(--label-grey-medium)" } }, value ? chIsoToText(value) : "Select date"),
+    LibIcon("calendar", 20, " pointer-events-none"),
+    React.createElement("input", { type: "date", value: value || "", "aria-label": "Date", onChange: e => onChange(e.target.value), onClick: e => { try { e.currentTarget.showPicker && e.currentTarget.showPicker(); } catch (err) {} } }));
+}
 function TimePicker({ value, onChange }) {
   const parse = (v) => {
     if (!v) return { h: 12, m: 0, ampm: "AM" };
@@ -825,7 +874,7 @@ function TimePicker({ value, onChange }) {
       className: "ch-input flex items-center justify-between"
     },
       React.createElement("span", { style:{ color: value ? "var(--label-grey-high)" : "var(--label-grey-medium)", fontWeight:600 } }, displayVal),
-      React.createElement("span", { style:{ fontSize:12, fontWeight:700, letterSpacing:"0.02em", color:"var(--label-secondary-high)" } }, value ? "Change" : "Pick")
+      LibIcon("timed-out", 20, " pointer-events-none")
     ),
     portal
   );
@@ -1167,8 +1216,8 @@ function App() {
           React.createElement("p", { className: "relative z-10 max-w-[340px] md:max-w-[440px] text-sm md:text-base", style:{ color:"var(--label-static-white-medium)" } }, "Create tournament schedules with automatic fixtures and\u00A0progression.")),
           React.createElement("svg", { className: "ch-sm-hero-art", viewBox: "0 0 240 168", role: "img", "aria-label": "Illustration: a knockout bracket where eight teams play four matches, then two semi-finals and a final" },React.createElement("rect",{className:"ch-sm-art-card",x:0.5,y:0.5,width:239,height:167,rx:12}),React.createElement("rect",{className:"ch-sm-art-chip",x:16,y:14,width:92,height:28,rx:14}),React.createElement("text",{className:"ch-sm-art-chip-label",x:30,y:32},"Teams"),React.createElement("text",{className:"ch-sm-art-chip-value",x:76,y:32},"8"),React.createElement("text",{className:"ch-sm-art-legend",x:224,y:32},"Knockout"),React.createElement("path",{className:"ch-sm-art-line",d:"M68 64H81V88H68M81 76H94M68 112H81V136H68M81 124H94M146 76H159V124H146M159 100H172"}),React.createElement("rect",{className:"ch-sm-art-slot",x:16,y:56,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-bar",x:24,y:62,width:28,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-slot",x:16,y:80,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-bar",x:24,y:86,width:20,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-slot",x:16,y:104,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-bar",x:24,y:110,width:24,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-slot",x:16,y:128,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-bar",x:24,y:134,width:32,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-tonal",x:94,y:68,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-teal",x:102,y:74,width:28,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-tonal",x:94,y:116,width:52,height:16,rx:4}),React.createElement("rect",{className:"ch-sm-art-teal",x:102,y:122,width:20,height:4,rx:2}),React.createElement("rect",{className:"ch-sm-art-teal",x:172,y:92,width:52,height:16,rx:4}))),
         React.createElement("div", { className: "flex flex-col px-5 md:px-8 pb-6 md:pb-8", style:{ background:"var(--bg-secondary)" } },
-          React.createElement("div", { className: "md:grid md:grid-cols-2 md:gap-4 md:items-start" },
-            React.createElement("div", { className: "relative z-10 mt-[-28px] md:mt-6 grid min-h-[112px] grid-cols-[1fr_1px_1fr] ch-card" },
+          React.createElement("div", { className: "ch-sm-home md:grid md:grid-cols-2 md:gap-4 md:items-start" },
+            React.createElement("div", { className: "relative z-10 mt-[-28px] md:mt-6 grid min-h-[112px] grid-cols-[1fr_1px_1fr] ch-sm-card ch-sm-formats" },
               React.createElement("button", { onClick: () => { setSheetType("knockout"); track("format_button_click", { sm_format: "knockout" }); }, className: "gtm-format-knockout group flex w-full h-full flex-col items-center justify-center gap-2 rounded-[12px] bg-transparent transition active:scale-[0.975]", style:{} },
                 React.createElement("span", { className: "pointer-events-none grid h-10 w-10 place-items-center rounded-[8px]", style:{ background:"var(--fill-grey-muted)", color:"var(--icon-grey-prominent)" } }, React.createElement(KnockoutIcon, null)),
                 React.createElement("strong", { className: "pointer-events-none text-[16px]", style:{ color:"var(--label-grey-high)" } }, "Knockout")),
@@ -1176,7 +1225,7 @@ function App() {
               React.createElement("button", { onClick: () => { setSheetType("league"); track("format_button_click", { sm_format: "league" }); }, className: "gtm-format-league group flex w-full h-full flex-col items-center justify-center gap-2 rounded-[12px] bg-transparent transition active:scale-[0.975]" },
                 React.createElement("span", { className: "pointer-events-none grid h-10 w-10 place-items-center rounded-[8px]", style:{ background:"var(--fill-grey-muted)", color:"var(--icon-grey-prominent)" } }, React.createElement(LeagueIcon, null)),
                 React.createElement("strong", { className: "pointer-events-none text-[16px]", style:{ color:"var(--label-grey-high)" } }, "League"))),
-            React.createElement("div", { className: "mt-5 md:mt-6 grid w-full min-h-[100px] grid-cols-[68px_1fr] items-center gap-3 overflow-hidden rounded-[16px] px-4 py-4", style:{ background:"var(--fill-grey-muted)" } },
+            React.createElement("div", { className: "ch-sm-how mt-5 md:mt-6 grid w-full min-h-[100px] grid-cols-[68px_1fr] items-center gap-3 overflow-hidden rounded-[16px] px-4 py-4", style:{ background:"var(--fill-grey-muted)" } },
               React.createElement("div", { className: "relative h-[68px] w-[68px] flex-shrink-0" },
                 React.createElement("span", { className: "absolute inset-0 rounded-full", style:{ border:"1px solid var(--fill-grey-medium)" } }),
                 React.createElement("span", { className: "absolute inset-3 rounded-full border border-dashed", style:{ borderColor:"var(--fill-grey-medium)" } }),
@@ -1188,15 +1237,18 @@ function App() {
                 React.createElement("p", { className: "text-[12px] font-bold tracking-[0.05em]", style:{ color:"var(--label-grey-medium)" } }, "How it works"),
                 React.createElement("p", { className: "mt-1 text-[14px] font-semibold", style:{ color:"var(--label-grey-high)" } }, "Pick a format above"),
                 React.createElement("p", { className: "mt-0.5 text-[12px]", style:{ color:"var(--label-grey-medium)" } }, "Set teams, date & time → get your schedule\u00A0instantly")))),
-          savedSchedules.length > 0 && React.createElement("button", {
-            onClick: () => { setShowScheduleLibrary(true); track("my_schedule_click", { sm_saved_count: savedSchedules.length }); },
-            className: "mt-4 flex w-full items-center justify-between rounded-[12px] px-4 py-3 text-left ch-card"
-          },
-            React.createElement("div", { className: "flex items-center gap-3" },
-              React.createElement("div", null,
-                React.createElement("p", { className: "text-sm font-bold", style:{ color:"var(--label-grey-high)" } }, "My schedules"),
-                React.createElement("p", { className: "text-[12px]", style:{ color:"var(--label-grey-medium)" } }, savedSchedules.length, savedSchedules.length===1 ? " saved tournament" : " saved tournaments"))),
-            React.createElement("span", { style:{ color:"var(--icon-secondary-high)" } }, React.createElement(NextIcon, null))))),
+          // Saved schedules sit on the home screen (no pop-up): one click opens a schedule
+          savedSchedules.length > 0 && React.createElement("div", { className: "ch-sm-saved" },
+            React.createElement("p", { className: "ch-sm-saved-title" }, "My schedules"),
+            React.createElement("div", { className: "ch-sm-saved-list" },
+              (showScheduleLibrary ? savedSchedules : savedSchedules.slice(0, 6)).map(item => React.createElement("div", { key: item.id, className: "ch-sm-saved-row ch-sm-card" },
+                React.createElement("button", { onClick: () => { openSavedSchedule(item); track("my_schedule_click", { sm_saved_count: savedSchedules.length }); }, className: "gtm-library-open-schedule" },
+                  React.createElement("div", { className: "pointer-events-none min-w-0" },
+                    React.createElement("p", { className: "truncate text-sm font-semibold", style:{ color:"var(--label-grey-high)" } }, item.tournament.name),
+                    React.createElement("p", { className: "text-[12px]", style:{ color:"var(--label-grey-medium)" } }, item.tournament.type==="league"?"League":"Knockout", " · ", item.tournament.matches.filter(m=>!m.isBye).length, " matches")),
+                  React.createElement("span", { className: "pointer-events-none", style:{ color:"var(--icon-secondary-high)" } }, React.createElement(NextIcon,null))),
+                React.createElement("button", { onClick: e => { e.stopPropagation(); requestDeleteSchedule(item); }, title: "Delete", "aria-label": "Delete " + item.tournament.name, className: "ch-icon-btn flex-shrink-0" }, React.createElement(TrashIcon,null))))),
+            savedSchedules.length > 6 && React.createElement("button", { onClick: () => setShowScheduleLibrary(!showScheduleLibrary), className: "ch-sm-saved-more" }, showScheduleLibrary ? "Show fewer" : "Show all " + savedSchedules.length)))),
 
       // ── DETAILS ───────────────────────────────────────────────────────────────
       screen === "details" && details && React.createElement("section", { className: "md:pb-10", style: { animation: "fadeUp 220ms ease-out" } },
@@ -1204,7 +1256,7 @@ function App() {
         React.createElement("div", { className: "px-5 md:px-8 pb-8 pt-6" },
           React.createElement("h1", { className: "text-2xl md:text-3xl font-bold tracking-tight", style:{ color:"var(--label-grey-high)" } }, details.templateName),
           React.createElement("p", { className: "mt-2 text-sm", style:{ color:"var(--label-grey-medium)" } }, "Fill schedule setup details. Date and time are required before generation."),
-          React.createElement("div", { className: "mt-6 space-y-6 rounded-[16px] p-5 ch-card" },
+          React.createElement("div", { className: "mt-6 space-y-6 rounded-[16px] p-5 ch-sm-card" },
             React.createElement(Field, { label: "Tournament name (optional)" },
               React.createElement("input", {
                 ref: nameInputRef,
@@ -1251,7 +1303,7 @@ function App() {
                 React.createElement("p", { className: "mt-1 text-[12px]", style:{ color:"var(--label-grey-medium)" } }, "Match count updates automatically."))),
             React.createElement("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3" },
               React.createElement(Field, { label: "First match date" },
-                React.createElement("input", { type: "date", value: details.firstMatchDate, onChange: e => updateDetail("firstMatchDate",e.target.value), className: "ch-input" })),
+                React.createElement(DateField, { value: details.firstMatchDate, onChange: v => updateDetail("firstMatchDate",v) })),
               React.createElement(Field, { label: "First match time" },
                 React.createElement(TimePicker, { value: details.firstMatchTime, onChange: v => updateDetail("firstMatchTime",v) }))),
             React.createElement("div", { className: "grid grid-cols-2 gap-3" },
@@ -1281,7 +1333,7 @@ function App() {
               React.createElement(InfoIcon, { style:{ color:"var(--label-grey-medium)", flexShrink:0 } }),
               React.createElement("span", { className: "text-[12px]", style:{ color:"var(--label-grey-medium)" } }, "Tap team name to edit")),
             React.createElement("div", { className: tournament.type==="league" ? "md:grid md:grid-cols-[260px_1fr] md:gap-6 md:items-start" : "" },
-              tournament.type==="league" && React.createElement("section", { className: "overflow-hidden rounded-[12px] ch-card md:sticky md:top-5" },
+              tournament.type==="league" && React.createElement("section", { className: "overflow-hidden rounded-[12px] ch-sm-card md:sticky md:top-5" },
                 React.createElement("div", { className: "px-4 py-3 text-sm font-bold", style:{ background:"var(--fill-secondary-muted)", color:"var(--label-grey-high)" } }, "Live standings"),
                 React.createElement("div", { className: "grid grid-cols-[28px_1fr_30px_30px_40px] px-3 py-2 ch-tbl-head" },
                   React.createElement("span",null,"#"), React.createElement("span",null,"Team"), React.createElement("span",null,"P"), React.createElement("span",null,"W"), React.createElement("span",null,"Pts")),
@@ -1298,7 +1350,7 @@ function App() {
                       React.createElement("span", { className: "text-[12px] font-semibold", style:{ color:"var(--label-grey-medium)" } }, stageMatches.length, " ", stageMatches.length===1?"match":"matches")),
                     React.createElement("div", { className: "space-y-3 md:grid md:grid-cols-2 md:gap-3 md:space-y-0" },
                       stageMatches.length===0 && React.createElement("div", { className: "rounded-[12px] border border-dashed p-4 text-center text-xs md:col-span-2", style:{ borderColor:"var(--fill-grey-medium)", color:"var(--label-grey-medium)" } }, "Fixtures will appear here."),
-                      stageMatches.map(match => React.createElement("article", { key: match.id, className: "overflow-hidden rounded-[12px] ch-card" },
+                      stageMatches.map(match => React.createElement("article", { key: match.id, className: "overflow-hidden rounded-[12px] ch-sm-card" },
                         React.createElement("div", { className: "flex items-center justify-between gap-2 px-3 py-2", style:{ background:"var(--fill-grey-muted)" } },
                           React.createElement("span", { className: "flex-none whitespace-nowrap text-[12px] font-bold tracking-[0.03em]", style:{ color:"var(--label-grey-medium)" } }, "Match ",match.number),
                           React.createElement("div", { className: "flex items-center gap-2 min-w-0" },
@@ -1330,32 +1382,13 @@ function App() {
             React.createElement("p", { className: "mt-1 text-xs", style:{ color:"var(--label-grey-medium)" } }, "Pick a format and continue to tournament details.")),
           React.createElement("button", { onClick: () => setSheetType(null), "aria-label": "Close", className: "ch-icon-btn" }, React.createElement(CloseIcon,null))),
         React.createElement("div", { className: "space-y-2" },
-          TEMPLATES[sheetType].map(t => React.createElement("button", { key: t.id, onClick: () => onTemplatePick(t,sheetType), className: "relative w-full rounded-[12px] px-4 py-3 pr-10 text-left ch-card" },
+          TEMPLATES[sheetType].map(t => React.createElement("button", { key: t.id, onClick: () => onTemplatePick(t,sheetType), className: "relative w-full rounded-[12px] px-4 py-3 pr-10 text-left ch-sm-card" },
             React.createElement("strong", { className: "block text-sm", style:{ color:"var(--label-grey-high)" } }, t.name, " ", React.createElement("span",{style:{color:"var(--label-grey-medium)"}},"|"), " ", React.createElement("span",{style:{color:"var(--label-grey-medium)"}},t.matches," matches")),
             React.createElement("span",{className:"absolute right-3 top-1/2 -translate-y-1/2", style:{ color:"var(--icon-grey-high)" }},React.createElement(NextIcon,null)))),
           React.createElement("button", { onClick: () => onCustomPick(sheetType), className: "gtm-format-custom-pick relative w-full rounded-[12px] px-4 py-3 pr-10 text-left", style:{ border:"1px dashed var(--fill-secondary-medium)", background:"var(--fill-secondary-muted)" } },
             React.createElement("strong",{className:"pointer-events-none block text-sm", style:{ color:"var(--label-secondary-high)" }},"Create custom"),
             React.createElement("small",{className:"pointer-events-none text-xs", style:{ color:"var(--label-secondary-high)" }},"Set your own team count and schedule settings"),
             React.createElement("span",{className:"pointer-events-none absolute right-3 top-1/2 -translate-y-1/2", style:{ color:"var(--icon-secondary-high)" }},React.createElement(NextIcon,null)))))),
-
-    // ── SCHEDULE LIBRARY ──────────────────────────────────────────────────────
-    showScheduleLibrary && React.createElement("div", { onClick: () => setShowScheduleLibrary(false), className: "fixed inset-0 z-[35] flex items-end md:items-center justify-center ch-scrim" },
-      React.createElement("section", { onClick: e => e.stopPropagation(), className: "w-full max-w-[430px] md:max-w-[560px] ch-sheet px-5 pb-6 pt-3 md:mb-10", style:{ animation:"slideUp 240ms cubic-bezier(0.2,0.8,0.2,1)" } },
-        React.createElement("div", { className: "mx-auto mb-5 h-1 w-11 rounded-full", style:{ background:"var(--fill-grey-medium)" } }),
-        React.createElement("div", { className: "mb-4 flex items-start justify-between gap-3" },
-          React.createElement("div", null,
-            React.createElement("h2", { className: "text-xl font-bold", style:{ color:"var(--label-grey-high)" } }, "My schedules"),
-            React.createElement("p", { className: "mt-1 text-xs", style:{ color:"var(--label-grey-medium)" } }, "Open any saved tournament and continue progression.")),
-          React.createElement("button", { onClick: () => setShowScheduleLibrary(false), "aria-label": "Close", className: "ch-icon-btn" }, React.createElement(CloseIcon,null))),
-        savedSchedules.length===0 && React.createElement("div", { className: "rounded-[12px] border border-dashed p-5 text-center text-sm", style:{ borderColor:"var(--fill-grey-medium)", color:"var(--label-grey-medium)" } }, "No schedules yet. Generate your first schedule."),
-        React.createElement("div", { className: "max-h-80 space-y-2 overflow-auto pr-1" },
-          savedSchedules.map(item => React.createElement("div", { key: item.id, className: "flex w-full items-center gap-2 rounded-[12px] px-3 py-3 ch-card" },
-            React.createElement("button", { onClick: () => { openSavedSchedule(item); setShowScheduleLibrary(false); }, className: "gtm-library-open-schedule flex flex-1 min-w-0 items-center justify-between gap-2 text-left" },
-              React.createElement("div", { className: "pointer-events-none min-w-0" },
-                React.createElement("p", { className: "truncate text-sm font-semibold", style:{ color:"var(--label-grey-high)" } }, item.tournament.name),
-                React.createElement("p", { className: "text-[12px]", style:{ color:"var(--label-grey-medium)" } }, item.tournament.type==="league"?"League":"Knockout", " · ", item.tournament.matches.filter(m=>!m.isBye).length, " matches")),
-              React.createElement("span", { className: "pointer-events-none", style:{ color:"var(--icon-grey-high)" } }, React.createElement(NextIcon,null))),
-            React.createElement("button", { onClick: e => { e.stopPropagation(); requestDeleteSchedule(item); }, title: "Delete", className: "ch-icon-btn flex-shrink-0" }, React.createElement(TrashIcon,null))))))),
 
     // ── MODALS ────────────────────────────────────────────────────────────────
     modal && (tournament || modal.type==="delete-schedule") && React.createElement("div", { className: "fixed inset-0 z-40 grid place-items-center p-4 ch-scrim" },
@@ -1425,31 +1458,10 @@ function App() {
         React.createElement("div",{className:"mt-4 space-y-3"},
           React.createElement("div",null,
             React.createElement("label",{className:"ch-label"},"Date"),
-            React.createElement("input",{
-              type:"date",
-              value: (() => {
-                const mo={Jan:"01",Feb:"02",Mar:"03",Apr:"04",May:"05",Jun:"06",Jul:"07",Aug:"08",Sep:"09",Oct:"10",Nov:"11",Dec:"12"};
-                const p=(modal.date||"").split(" ");
-                return p.length>=3 ? `${p[2]}-${mo[p[1]]||"01"}-${p[0].padStart(2,"0")}` : "";
-              })(),
-              onChange: e => {
-                const v = e.target.value;
-                if (!v) { setModal({...modal,date:""}); return; }
-                const d = new Date(v+"T00:00:00");
-                const formatted = d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
-                setModal({...modal, date: formatted});
-              },
-              className:"ch-input"
-            })),
+            React.createElement(DateField,{ value: chTextToIso(modal.date), onChange: v => setModal({...modal, date: chIsoToText(v)}) })),
           React.createElement("div",null,
             React.createElement("label",{className:"ch-label"},"Time"),
-            React.createElement("input",{
-              type:"text",
-              value: modal.time,
-              onChange: e => setModal({...modal, time: e.target.value}),
-              placeholder:"e.g. 09:00 AM",
-              className:"ch-input"
-            })),
+            React.createElement(TimePicker,{ value: chTimeTo24(modal.time), onChange: v => setModal({...modal, time: ch24ToTime(v)}) })),
           React.createElement("div",null,
             React.createElement("label",{className:"ch-label"},"Ground"),
             React.createElement("input",{
@@ -1689,7 +1701,7 @@ async function createSchedulePdf(tournament, logoSrc) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
     doc.setTextColor(...MID);
-    const today = new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+    const today = chFmtDate(new Date());
     doc.text(`Generated on ${today}`, W/2, y, {align:"center"});
     return y + 20;
   }
@@ -1860,7 +1872,7 @@ async function createSchedulePdf(tournament, logoSrc) {
   return doc.output("blob");
 }
 
-function assignMatchSchedule(tournament) { const{firstMatchDate,firstMatchTime}=tournament.config; const md=Number(tournament.config.matchDuration)||90; const gm=Number(tournament.config.gapMinutes)||0; const mpd=Number(tournament.config.matchesPerDay)||4; const gc=Number(tournament.config.groundCount)||1; const start=new Date(`${firstMatchDate}T${firstMatchTime}`); if(Number.isNaN(start.getTime()))return; const matches=tournament.matches.filter(m=>!m.isBye).sort((a,b)=>(a.number??9999)-(b.number??9999)); const perDay=Math.max(1,mpd); const grounds=Math.max(1,gc); matches.forEach((match,i)=>{ const di=Math.floor(i/perDay); const wd=i%perDay; const si=Math.floor(wd/grounds); const gn=(wd%grounds)+1; const slot=new Date(start); slot.setDate(start.getDate()+di); slot.setMinutes(start.getMinutes()+si*(md+gm)); match.schedule={date:slot.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}),time:slot.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"}),ground:`Ground ${gn}`}; }); }
+function assignMatchSchedule(tournament) { const{firstMatchDate,firstMatchTime}=tournament.config; const md=Number(tournament.config.matchDuration)||90; const gm=Number(tournament.config.gapMinutes)||0; const mpd=Number(tournament.config.matchesPerDay)||4; const gc=Number(tournament.config.groundCount)||1; const start=new Date(`${firstMatchDate}T${firstMatchTime}`); if(Number.isNaN(start.getTime()))return; const matches=tournament.matches.filter(m=>!m.isBye).sort((a,b)=>(a.number??9999)-(b.number??9999)); const perDay=Math.max(1,mpd); const grounds=Math.max(1,gc); matches.forEach((match,i)=>{ const di=Math.floor(i/perDay); const wd=i%perDay; const si=Math.floor(wd/grounds); const gn=(wd%grounds)+1; const slot=new Date(start); slot.setDate(start.getDate()+di); slot.setMinutes(start.getMinutes()+si*(md+gm)); match.schedule={date:chFmtDate(slot),time:chFmtTime(slot),ground:`Ground ${gn}`}; }); }
 function generateTournament(config) { const teams=createTeams(config.teams); if(config.type==="league")return generateLeagueTournament(config,teams); return generateKnockoutTournament(config,teams); }
 function generateKnockoutTournament(config,teams,startNumber=1,idPrefix="ko") { const bs=nextPowerOfTwo(teams.length); const bc=bs-teams.length; const gc=config.groups&&config.groups>1?config.groups:1; const ot=gc>1?interleaveByGroup(teams,gc):teams; const os=[]; let tc=0; for(let i=0;i<bs/2;i+=1){if(i<bc){os.push(ot[tc]?.id??null,null);tc+=1;}else{os.push(ot[tc]?.id??null,ot[tc+1]?.id??null);tc+=2;}} const names=knockoutStageNames(bs); const stages=[]; const matches=[]; let pids=[]; let number=startNumber; names.forEach((name,ri)=>{ const mc=bs/2**(ri+1); const stage={id:`${idPrefix}-stage-${ri}`,name,matchIds:[]}; for(let i=0;i<mc;i+=1){ const id=`${idPrefix}-match-${ri}-${i}`; const match={id,number:null,stageIndex:ri,kind:"knockout",teamIds:[null,null],winnerId:null,sources:[]}; if(ri===0){match.teamIds=[os[i*2],os[i*2+1]];match.isBye=match.teamIds.filter(Boolean).length===1;}else{match.sources=[{type:"winner",matchId:pids[i*2],label:""},{type:"winner",matchId:pids[i*2+1],label:""}];} if(!match.isBye){match.number=number;number+=1;} matches.push(match);stage.matchIds.push(id); } stages.push(stage);pids=stage.matchIds; }); matches.forEach(match=>{ if(!match.sources)return; match.sources.forEach(source=>{ if(source.type!=="winner")return; const sm=matches.find(m=>m.id===source.matchId); if(!sm){source.label="Winner";return;} if(sm.isBye){source.label=getByeWinnerName(sm,teams);return;} const ss=stages[sm.stageIndex]; const pos=ss.matchIds.indexOf(sm.id)+1; source.label=`Winner ${ss.name} ${pos}`; }); }); const tournament={type:"knockout",name:config.name,config,teams,matches,stages}; autoAdvanceByes(tournament); return tournament; }
 function getByeWinnerName(byeMatch,teams) { const tid=byeMatch.teamIds.find(Boolean); const team=teams.find(t=>t.id===tid); return team?team.name:"Winner"; }

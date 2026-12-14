@@ -606,6 +606,13 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #ch-quiz-module-root .ch-usp-desc { font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); }
 #ch-quiz-module-root .ch-usp-desc strong { font-weight: 600; color: var(--label-grey-high); }
 
+/* ---------- Main button on the full-width page (review, 14 Dec 2026) ----------
+   The start screen keeps its one column. From 600 px only the main button changes: as wide as its label
+   (200 px at least), on the left. Phones keep the full-width button. */
+@media (min-width: 600px) {
+  #ch-quiz-module-root #ch-view-welcome .ch-btn-primary { width: 280px; min-width: 280px; align-self: flex-start; padding-left: var(--sp-24); padding-right: var(--sp-24); }
+}
+
 /* Input group panel */
 #ch-quiz-module-root .ch-input-group {
   width: 100%;
@@ -1842,7 +1849,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       chEls.certName.textContent = chState.userName;
       chEls.certScore.textContent = "Score: " + chState.correctCount + "/10";
       today = new Date();
-      chEls.certDate.textContent = today.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
+      chEls.certDate.textContent = today.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
     }
 
     function chGeneratePdf() {

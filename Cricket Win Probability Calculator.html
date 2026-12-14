@@ -1350,6 +1350,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           <div class="ch-wz-nav">
             <button class="ch-btn-reset ch-btn-winprob-reset" id="ch-wpa-reset" title="Reset" aria-label="Reset" type="button">
               <i class="ic" data-ic="refresh" data-s="20" aria-hidden="true"></i>
+              <span class="ch-reset-label">Reset</span>
             </button>
             <span class="ch-spacer"></span>
             <button class="ch-btn-next" id="ch-next-1" disabled="">
@@ -1857,6 +1858,14 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #winprob-content #winprob-faq-title + * { margin-top: calc(var(--sp-12) - var(--sp-16)) !important; }
 @media (max-width: 599px) { #winprob-content #winprob-faq-title { margin-top: calc(var(--sp-48) - var(--sp-24)) !important; } } /* the FAQ block sits 24 px below the article on phones */
 @media (max-width: 374px) { #ch-tool-winprob .ch-hdr-title:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
+
+/* One CTA size on every tool page: 280 x 48 from tablet up, full width on phones */
+@media (min-width: 600px) {
+#ch-tool-winprob .ch-wz-nav .ch-btn-next, #ch-tool-winprob .ch-wz-nav .ch-btn-calc { flex: 0 0 280px; width: 280px; }
+/* Reset: a labelled 160 px button after the main button, as on the other calculators (it was an icon-only square in front) */
+#ch-tool-winprob .ch-wz-nav .ch-btn-reset { order: 2; flex: none; width: 160px; padding: 0 var(--sp-24); gap: var(--sp-8); }
+}
+@media (max-width: 599px) { #ch-tool-winprob .ch-btn-reset .ch-reset-label { display: none; } }
 </style>
 
       </div>

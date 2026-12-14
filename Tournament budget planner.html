@@ -871,6 +871,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           #ch-wrap .ch-body { padding: 16px !important; }
         }
     @media (max-width: 374px) { #ch-wrap .tbp-hero-text > h2:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
+
+/* One CTA size on every tool page: 280 x 48 from tablet up, full width on phones */
+@media (min-width: 600px) {
+#ch-wrap .ch-calc-wrap { justify-content: flex-start !important; }
+#ch-wrap .ch-btn-calc { width: 280px !important; }
+}
 </style>
 
 
@@ -2017,7 +2023,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     var PW = 210, PH = 297, PAD = 14, BW = PW - PAD * 2, MAXY = PH - 14;
     var P = function (n) { return fmt(n, true); };
     var T = function (s, x, y, o) { drawText(pdf, s, x, y, o); };
-    var dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    var dateStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     var hasOrg = !!m.oName;
     var DIV_Y = hasOrg ? 29 : 24, BODY = DIV_Y + 6;
     var y = BODY;
