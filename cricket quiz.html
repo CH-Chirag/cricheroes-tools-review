@@ -1252,8 +1252,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 /* The certificate picture has a dark square outline drawn into the file, so rounding the picture cut that outline at the
    corners. The frame now carries the rounded corners and a DS border, and the picture is enlarged by a hair so its own
    outline falls outside the frame. (review, 10 Dec 2026) */
-#quiz-content .quiz-figure .quiz-figure-frame { display: block; max-width: 100%; overflow: hidden; border: 1px solid var(--fill-grey-low); border-radius: var(--radius-md); background-color: var(--bg-primary); }
+/* Review, 14 Dec 2026: the pale border did not set the white certificate apart from the white card, so the border is dark. */
+#quiz-content .quiz-figure .quiz-figure-frame { display: block; max-width: 100%; overflow: hidden; border: 1px solid var(--label-grey-medium); border-radius: var(--radius-md); background-color: var(--bg-primary); }
 #quiz-content .quiz-figure img { display: block; max-width: 100%; height: auto; border-radius: 0; transform: scale(1.014); }
+/* Review, 14 Dec 2026: on the full-width page the certificate picture filled the whole column and looked blown up. It stays centred at 75% of the column on tablets and desktop; phones keep the full width. */
+/* Later the same day: 75% was still far too large on the wide page (about 1,100 px). The picture is capped at 566 px, the same width as the certificate on the result screen. */
+@media (min-width: 600px) { #quiz-content .quiz-figure .quiz-figure-frame { max-width: min(75%, 566px); } }
 #quiz-content .quiz-figure figcaption { font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); text-align: center; }
 
 /* FAQs */

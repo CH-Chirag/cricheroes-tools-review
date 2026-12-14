@@ -651,7 +651,8 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   /* Grid */
   #ch-tool-calculators .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    /* Review pick, 14 Dec 2026 (option G): wide rows, two per line, with the chart as a small thumbnail on the left */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sp-16);
     margin: 0;
     padding: 0;
@@ -662,7 +663,9 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   #ch-tool-calculators .card {
     position: relative;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-20);
     min-height: 0;
     margin: 0;
     padding: var(--sp-20);
@@ -702,13 +705,41 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
     justify-content: center;
     /* Review, 10 Dec 2026: the drawing came first and overpowered the name. The name and description now lead,
        and the drawing follows at the foot of the card, smaller, so the eye lands on the name first. */
-    order: 2;
-    margin: auto calc(-1 * var(--sp-20)) calc(-1 * var(--sp-20));
-    padding: var(--sp-8) var(--sp-12);
+       Review pick, 14 Dec 2026 (option G): the drawing is now a 112 px thumbnail tile on the left of a wide row,
+       and the name and description read beside it. At this size the words in the chart can't be read, so the
+       tile shows the chart only (its words and legend are hidden, and the view is cropped to the chart). */
+    /* Review, 14 Dec 2026: the tile now runs to the card's top, bottom and left edges (no white space around it),
+       and the chart is larger. The card's own rounded corners clip it. */
+    order: 0;
+    flex: none;
+    align-self: stretch;
+    width: 168px;
+    margin: calc(-1 * var(--sp-20)) 0 calc(-1 * var(--sp-20)) calc(-1 * var(--sp-20));
+    padding: var(--sp-12) var(--sp-16);
     background-color: var(--fill-grey-muted);
     pointer-events: none;
   }
-  #ch-tool-calculators .card > .info { order: 1; margin-bottom: var(--sp-16); }
+  #ch-tool-calculators .card > .info { order: 1; min-width: 0; margin: 0; }
+  /* Review, 14 Dec 2026: shapes alone said too little. Each tile now leads with one example result
+     (what the calculator gives you), in page type so it stays readable, and the chart sits under it. */
+  #ch-tool-calculators .card-art { flex-direction: column; align-items: stretch; gap: var(--sp-4); }
+  #ch-tool-calculators .art-fact { display: flex; align-items: baseline; justify-content: flex-start; gap: var(--sp-8); white-space: nowrap; }   /* the number sits right after its label (user, 14 Dec 2026) */
+  #ch-tool-calculators .art-fact-k { font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 500; color: var(--label-grey-medium); }
+  #ch-tool-calculators .art-fact-v { font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-high); font-variant-numeric: tabular-nums; }   /* same colour as the card title: teal read as a link (review, 14 Dec 2026) */
+  /* Keyword chips under the description (user, 14 Dec 2026): quiet grey tags, not buttons. One line; they wrap on narrow cards. */
+  #ch-tool-calculators .tags { display: flex; flex-wrap: wrap; gap: var(--sp-8); margin: 0; padding: 0; list-style: none; }
+  #ch-tool-calculators .tags li { margin: 0; padding: var(--sp-2) var(--sp-8); border-radius: var(--radius-sm); background-color: var(--fill-grey-muted); color: var(--label-grey-medium); font-size: var(--ch-font-label-sm); line-height: 16px; font-weight: 500; white-space: nowrap; }
+  #ch-tool-calculators .tags li::before, #ch-tool-calculators .tags li::marker { content: none; }
+  /* The view is cropped to the plot (x 24 to 216), so every chart starts at the same left edge as its label
+     and ends at the tile's right padding. Dots on the last point may poke 4 px past it, so nothing is clipped. */
+  #ch-tool-calculators .card-art svg { overflow: visible; }
+  #ch-tool-calculators .card-art text,
+  #ch-tool-calculators .card-art circle[cy="152"],
+  #ch-tool-calculators .card-art circle[cy="148"] { display: none; }
+  /* Tablets and phones: one row per line */
+  @media (max-width: 839px) {
+    #ch-tool-calculators .grid { grid-template-columns: minmax(0, 1fr); }
+  }
   #ch-tool-calculators .card-art svg { display: block; width: 100%; max-width: 280px; height: auto; font-family: var(--font-primary); }
   #ch-tool-calculators .card-art svg [class$="-art-card"] { fill: none; stroke: none; }
   /* Phones (review, 10 Dec 2026): no drawings on the cards, so the list is short and all nine names fit in a few scrolls */
@@ -964,8 +995,9 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   #ch-tool-calculators .card-link:hover,
   #ch-tool-calculators .card:hover .card-link { color: var(--label-secondary-high); text-decoration: none; }
   #ch-tool-calculators .card-link:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-  /* The keyword chips under the description are gone (review, 9 Dec 2026); their words stay in data-keywords for the search */
+  /* The keyword chips were removed on 9 Dec 2026 and came back on 14 Dec 2026 (see .tags); the description keeps 12 px above them */
   #ch-tool-calculators .info > .desc:last-child { margin-bottom: 0; }
+  #ch-tool-calculators .info > .desc:not(:last-child) { margin-bottom: var(--sp-12); }
 
   #ch-tool-calculators .empty {
     grid-column: 1 / -1;
@@ -1062,100 +1094,109 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- Net Run Rate -->
     <article class="card" data-category="league" data-url="Net%20Run%20Rate%20Calculator.html" data-keywords="nrr net run rate points table team metric runs/over points table">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><defs><linearGradient id="nrr-ds-gap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="nrr-ds-art-stop-top"/><stop offset="1" class="nrr-ds-art-stop-bottom"/></linearGradient></defs><rect class="nrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="nrr-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><path class="nrr-ds-art-axis" d="M24 136H216"/><path class="nrr-ds-art-area" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50 L216 92 L176 98 L138 104 L100 110 L62 116 L24 122 Z"/><path class="nrr-ds-art-line-them" d="M24 122 L62 116 L100 110 L138 104 L176 98 L216 92"/><path class="nrr-ds-art-line-you" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50"/><path class="nrr-ds-art-gap" d="M216 56V86"/><circle class="nrr-ds-art-dot-them" cx="216" cy="92" r="4"/><circle class="nrr-ds-art-dot-you" cx="216" cy="50" r="4"/><circle class="nrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="nrr-ds-art-legend" x="40" y="156">Scored</text><circle class="nrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="nrr-ds-art-legend" x="114" y="156">Conceded</text></svg></span>
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">NRR</span><b class="art-fact-v">+1.25</b></span><svg focusable="false" viewBox="24 44 192 96"><defs><linearGradient id="nrr-ds-gap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="nrr-ds-art-stop-top"/><stop offset="1" class="nrr-ds-art-stop-bottom"/></linearGradient></defs><rect class="nrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="nrr-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><path class="nrr-ds-art-axis" d="M24 136H216"/><path class="nrr-ds-art-area" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50 L216 92 L176 98 L138 104 L100 110 L62 116 L24 122 Z"/><path class="nrr-ds-art-line-them" d="M24 122 L62 116 L100 110 L138 104 L176 98 L216 92"/><path class="nrr-ds-art-line-you" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50"/><path class="nrr-ds-art-gap" d="M216 56V86"/><circle class="nrr-ds-art-dot-them" cx="216" cy="92" r="4"/><circle class="nrr-ds-art-dot-you" cx="216" cy="50" r="4"/><circle class="nrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="nrr-ds-art-legend" x="40" y="156">Scored</text><circle class="nrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="nrr-ds-art-legend" x="114" y="156">Conceded</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noopener">Net run rate calculator</a></h2>
         </div>
         <p class="desc">Calculate team Net Run Rate using runs and overs for/against. Crucial for league tables and&nbsp;qualification.</p>
+        <ul class="tags"><li>Team metric</li><li>Runs/over</li><li>Points table</li></ul>
       </div>
     </article>
 
     <!-- DLS -->
     <article class="card" data-category="match" data-url="dls%20calculator.html" data-keywords="dls duckworth lewis stern rain target rain-affected resources% par score">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="dls-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><g transform="translate(106 31) scale(0.5)"><path class="dls-ds-art-fill-muted" d="M190 36a8 8 0 0 1 0-16a11 11 0 0 1 21-2a8 8 0 0 1 3 18z"/><path class="dls-ds-art-line-a" d="M194 43l-2 5M203 43l-2 5M212 43l-2 5"/></g><text class="dls-ds-art-legend" x="24" y="70">Before rain &#183; 20 overs</text><text class="dls-ds-art-legend" x="216" y="70" text-anchor="end">180</text><rect class="dls-ds-art-fill-b" x="24" y="78" width="192" height="12" rx="6"/><text class="dls-ds-art-legend" x="24" y="110">After rain &#183; 16 overs</text><text class="dls-ds-art-chip-value" x="216" y="110" text-anchor="end">152</text><rect class="dls-ds-art-fill-soft" x="24" y="118" width="192" height="12" rx="6"/><rect class="dls-ds-art-fill-a" x="24" y="118" width="162" height="12" rx="6"/><circle class="dls-ds-art-dot-b" cx="30" cy="152" r="4"/><text class="dls-ds-art-legend" x="40" y="156">Original target</text><circle class="dls-ds-art-dot-a" cx="140" cy="152" r="4"/><text class="dls-ds-art-legend" x="150" y="156">DLS target</text></svg></span>
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">DLS target</span><b class="art-fact-v">152</b></span><svg focusable="false" viewBox="24 44 192 96"><rect class="dls-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><g transform="translate(106 31) scale(0.5)"><path class="dls-ds-art-fill-muted" d="M190 36a8 8 0 0 1 0-16a11 11 0 0 1 21-2a8 8 0 0 1 3 18z"/><path class="dls-ds-art-line-a" d="M194 43l-2 5M203 43l-2 5M212 43l-2 5"/></g><text class="dls-ds-art-legend" x="24" y="70">Before rain &#183; 20 overs</text><text class="dls-ds-art-legend" x="216" y="70" text-anchor="end">180</text><rect class="dls-ds-art-fill-b" x="24" y="78" width="192" height="12" rx="6"/><text class="dls-ds-art-legend" x="24" y="110">After rain &#183; 16 overs</text><text class="dls-ds-art-chip-value" x="216" y="110" text-anchor="end">152</text><rect class="dls-ds-art-fill-soft" x="24" y="118" width="192" height="12" rx="6"/><rect class="dls-ds-art-fill-a" x="24" y="118" width="162" height="12" rx="6"/><circle class="dls-ds-art-dot-b" cx="30" cy="152" r="4"/><text class="dls-ds-art-legend" x="40" y="156">Original target</text><circle class="dls-ds-art-dot-a" cx="140" cy="152" r="4"/><text class="dls-ds-art-legend" x="150" y="156">DLS target</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="dls%20calculator.html" target="_blank" rel="noopener">DLS calculator</a></h2>
         </div>
         <p class="desc">Compute a revised target for rain-affected matches using official DLS resource&nbsp;percentages.</p>
+        <ul class="tags"><li>Rain-affected</li><li>Resources %</li><li>Par score</li></ul>
       </div>
     </article>
 
     <!-- Batting Strike Rate -->
     <article class="card" data-category="player" data-url="Batting%20strike%20rate%20calculator.html" data-keywords="sr strike rate batting runs/balls batting stats per 100 balls">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="sr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="sr-ds-art-grid" d="M24 90H216M24 120H216"/><rect class="sr-ds-art-bar" x="60" y="66" width="48" height="70" rx="4"/><rect class="sr-ds-art-bar-muted" x="132" y="89" width="48" height="47" rx="4"/><text class="sr-ds-art-chip-value" x="84" y="60" text-anchor="middle">75</text><text class="sr-ds-art-legend" x="156" y="83" text-anchor="middle">50</text><path class="sr-ds-art-axis" d="M24 136H216"/><circle class="sr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="sr-ds-art-legend" x="40" y="156">Runs</text><circle class="sr-ds-art-dot-them" cx="90" cy="152" r="4"/><text class="sr-ds-art-legend" x="100" y="156">Balls faced</text></svg></span>
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">Strike rate</span><b class="art-fact-v">150</b></span><svg focusable="false" viewBox="24 44 192 96"><rect class="sr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="sr-ds-art-grid" d="M24 90H216M24 120H216"/><rect class="sr-ds-art-bar" x="60" y="66" width="48" height="70" rx="4"/><rect class="sr-ds-art-bar-muted" x="132" y="89" width="48" height="47" rx="4"/><text class="sr-ds-art-chip-value" x="84" y="60" text-anchor="middle">75</text><text class="sr-ds-art-legend" x="156" y="83" text-anchor="middle">50</text><path class="sr-ds-art-axis" d="M24 136H216"/><circle class="sr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="sr-ds-art-legend" x="40" y="156">Runs</text><circle class="sr-ds-art-dot-them" cx="90" cy="152" r="4"/><text class="sr-ds-art-legend" x="100" y="156">Balls faced</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noopener">Batting strike rate calculator</a></h2>
         </div>
         <p class="desc">Find strike rate instantly from runs and balls faced. Perfect for quick batting&nbsp;analysis.</p>
+        <ul class="tags"><li>Runs/balls</li><li>Batting stats</li><li>Per 100 balls</li></ul>
       </div>
     </article>
 
     <!-- Required Run Rate -->
     <article class="card" data-category="match" data-url="Required%20Run%20Rate%20Calculator.html" data-keywords="rrr required run rate chase target chase target run rate match strategy">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="rrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="rrr-ds-art-grid" d="M24 90H216M24 120H216"/><path class="rrr-ds-art-axis" d="M24 136H216"/><path class="rrr-ds-art-target" d="M24 60H216"/><path class="rrr-ds-art-line-you" d="M24 128 L56 120 L88 114 L120 102 L150 94"/><path class="rrr-ds-art-gap" d="M150 94 L216 60"/><circle class="rrr-ds-art-dot-you" cx="150" cy="94" r="4"/><circle class="rrr-ds-art-dot-them" cx="216" cy="60" r="4"/><circle class="rrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="rrr-ds-art-legend" x="40" y="156">Current</text><circle class="rrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="rrr-ds-art-legend" x="114" y="156">Target</text></svg></span>
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">Required rate</span><b class="art-fact-v">9.20</b></span><svg focusable="false" viewBox="24 44 192 96"><rect class="rrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="rrr-ds-art-grid" d="M24 90H216M24 120H216"/><path class="rrr-ds-art-axis" d="M24 136H216"/><path class="rrr-ds-art-target" d="M24 60H216"/><path class="rrr-ds-art-line-you" d="M24 128 L56 120 L88 114 L120 102 L150 94"/><path class="rrr-ds-art-gap" d="M150 94 L216 60"/><circle class="rrr-ds-art-dot-you" cx="150" cy="94" r="4"/><circle class="rrr-ds-art-dot-them" cx="216" cy="60" r="4"/><circle class="rrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="rrr-ds-art-legend" x="40" y="156">Current</text><circle class="rrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="rrr-ds-art-legend" x="114" y="156">Target</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="Required%20Run%20Rate%20Calculator.html" target="_blank" rel="noopener">Required run rate calculator</a></h2>
         </div>
         <p class="desc">Calculate the run rate needed to chase a target within remaining overs. Essential for match&nbsp;strategy.</p>
+        <ul class="tags"><li>Chase target</li><li>Run rate</li><li>Match strategy</li></ul>
       </div>
     </article>
 
     <!-- Economy Rate -->
     <article class="card" data-category="player" data-url="Cricket%20Economy%20Rate%20Calculator.html" data-keywords="economy rate bowling econ bowling stats runs per over performance">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="er-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="er-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><rect class="er-ds-art-bar" x="32" y="96" width="16" height="40" rx="4"/><rect class="er-ds-art-bar" x="64" y="112" width="16" height="24" rx="4"/><rect class="er-ds-art-bar" x="96" y="80" width="16" height="56" rx="4"/><rect class="er-ds-art-bar" x="128" y="104" width="16" height="32" rx="4"/><rect class="er-ds-art-bar" x="160" y="88" width="16" height="48" rx="4"/><rect class="er-ds-art-bar" x="192" y="100" width="16" height="36" rx="4"/><path class="er-ds-art-target" d="M24 97H216"/><path class="er-ds-art-axis" d="M24 136H216"/><circle class="er-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="er-ds-art-legend" x="40" y="156">Runs conceded per over</text></svg></span>
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">Economy</span><b class="art-fact-v">7.50</b></span><svg focusable="false" viewBox="24 44 192 96"><rect class="er-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="er-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><rect class="er-ds-art-bar" x="32" y="96" width="16" height="40" rx="4"/><rect class="er-ds-art-bar" x="64" y="112" width="16" height="24" rx="4"/><rect class="er-ds-art-bar" x="96" y="80" width="16" height="56" rx="4"/><rect class="er-ds-art-bar" x="128" y="104" width="16" height="32" rx="4"/><rect class="er-ds-art-bar" x="160" y="88" width="16" height="48" rx="4"/><rect class="er-ds-art-bar" x="192" y="100" width="16" height="36" rx="4"/><path class="er-ds-art-target" d="M24 97H216"/><path class="er-ds-art-axis" d="M24 136H216"/><circle class="er-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="er-ds-art-legend" x="40" y="156">Runs conceded per over</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="Cricket%20Economy%20Rate%20Calculator.html" target="_blank" rel="noopener">Economy rate calculator</a></h2>
         </div>
         <p class="desc">Calculate bowling economy rate from runs conceded and overs bowled. Essential for bowling&nbsp;analysis.</p>
+        <ul class="tags"><li>Bowling stats</li><li>Runs per over</li><li>Performance</li></ul>
       </div>
     </article>
 
     <!-- Quotient -->
     <article class="card" data-category="league" data-url="Cricket%20Quotient%20Calculator.html" data-keywords="quotient tie breaker tiebreaker runs per wicket tie-breaker runs/wkts league tables">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="quotient-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="quotient-ds-art-grid" d="M24 90H216M24 120H216"/><text class="quotient-ds-art-legend" x="216" y="60" text-anchor="end">Runs per wicket</text><rect class="quotient-ds-art-bar" x="60" y="76" width="48" height="60" rx="4"/><rect class="quotient-ds-art-bar-muted" x="132" y="88" width="48" height="48" rx="4"/><text class="quotient-ds-art-chip-value" x="84" y="70" text-anchor="middle">30</text><text class="quotient-ds-art-legend" x="156" y="82" text-anchor="middle">24</text><path class="quotient-ds-art-axis" d="M24 136H216"/><circle class="quotient-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="quotient-ds-art-legend" x="40" y="156">Your team</text><circle class="quotient-ds-art-dot-them" cx="120" cy="152" r="4"/><text class="quotient-ds-art-legend" x="130" y="156">Opposition</text></svg></span>
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">Quotient</span><b class="art-fact-v">1.25</b></span><svg focusable="false" viewBox="24 44 192 96"><rect class="quotient-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="quotient-ds-art-grid" d="M24 90H216M24 120H216"/><text class="quotient-ds-art-legend" x="216" y="60" text-anchor="end">Runs per wicket</text><rect class="quotient-ds-art-bar" x="60" y="76" width="48" height="60" rx="4"/><rect class="quotient-ds-art-bar-muted" x="132" y="88" width="48" height="48" rx="4"/><text class="quotient-ds-art-chip-value" x="84" y="70" text-anchor="middle">30</text><text class="quotient-ds-art-legend" x="156" y="82" text-anchor="middle">24</text><path class="quotient-ds-art-axis" d="M24 136H216"/><circle class="quotient-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="quotient-ds-art-legend" x="40" y="156">Your team</text><circle class="quotient-ds-art-dot-them" cx="120" cy="152" r="4"/><text class="quotient-ds-art-legend" x="130" y="156">Opposition</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="Cricket%20Quotient%20Calculator.html" target="_blank" rel="noopener">Quotient calculator</a></h2>
         </div>
         <p class="desc">Classic league tiebreaker: (Runs/Wickets For) ÷ (Runs/Wickets Against). Higher quotient ranks&nbsp;above.</p>
+        <ul class="tags"><li>Tie-breaker</li><li>Runs/wkts</li><li>League tables</li></ul>
       </div>
     </article>
 
     <!-- Follow-On -->
     <article class="card" data-category="match" data-url="Cricket%20follow-on%20calculator.html" data-keywords="follow on followon test first class lead red-ball lead rule test/fc">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="followon-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="followon-ds-art-grid" d="M24 60H216M24 120H216"/><rect class="followon-ds-art-fill-a" x="112" y="52" width="40" height="84" rx="4"/><rect class="followon-ds-art-fill-b" x="168" y="98" width="40" height="38" rx="4"/><path class="followon-ds-art-axis" d="M24 136H216"/><path class="followon-ds-art-mark" d="M24 94H216"/><text class="followon-ds-art-legend" x="24" y="88">Follow-on line</text><circle class="followon-ds-art-dot-a" cx="30" cy="152" r="4"/><text class="followon-ds-art-legend" x="40" y="156">Team A</text><circle class="followon-ds-art-dot-b" cx="104" cy="152" r="4"/><text class="followon-ds-art-legend" x="114" y="156">Team B</text></svg></span>
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">Lead needed</span><b class="art-fact-v">200</b></span><svg focusable="false" viewBox="24 44 192 96"><rect class="followon-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="followon-ds-art-grid" d="M24 60H216M24 120H216"/><rect class="followon-ds-art-fill-a" x="112" y="52" width="40" height="84" rx="4"/><rect class="followon-ds-art-fill-b" x="168" y="98" width="40" height="38" rx="4"/><path class="followon-ds-art-axis" d="M24 136H216"/><path class="followon-ds-art-mark" d="M24 94H216"/><text class="followon-ds-art-legend" x="24" y="88">Follow-on line</text><circle class="followon-ds-art-dot-a" cx="30" cy="152" r="4"/><text class="followon-ds-art-legend" x="40" y="156">Team A</text><circle class="followon-ds-art-dot-b" cx="104" cy="152" r="4"/><text class="followon-ds-art-legend" x="114" y="156">Team B</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="Cricket%20follow-on%20calculator.html" target="_blank" rel="noopener">Follow-on calculator</a></h2>
         </div>
         <p class="desc">Check whether Team 1 can enforce the follow-on based on match length and first-innings&nbsp;lead.</p>
+        <ul class="tags"><li>Red-ball</li><li>Lead rule</li><li>Test/FC</li></ul>
       </div>
     </article>
 
     <!-- Win Probability -->
     <article class="card" data-category="match" data-url="Cricket%20Win%20Probability%20Calculator.html" data-keywords="win probability chance predictor odds percentage live odds chase predictor match situation">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><defs><linearGradient id="winprob-ds-trend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="winprob-ds-art-stop-top"/><stop offset="1" class="winprob-ds-art-stop-bottom"/></linearGradient></defs><rect class="winprob-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="winprob-ds-art-grid" d="M24 60H216M24 120H216"/><path class="winprob-ds-art-axis" d="M24 136H216"/><path class="winprob-ds-art-area" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54 L216 136 L24 136 Z"/><path class="winprob-ds-art-line-even" d="M24 90H216"/><path class="winprob-ds-art-line-you" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54"/><circle class="winprob-ds-art-dot-you" cx="216" cy="54" r="4"/><circle class="winprob-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="winprob-ds-art-legend" x="40" y="156">Chasing</text><circle class="winprob-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="winprob-ds-art-legend" x="114" y="156">50/50 mark</text></svg></span>
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">Win chance</span><b class="art-fact-v">68%</b></span><svg focusable="false" viewBox="24 44 192 96"><defs><linearGradient id="winprob-ds-trend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="winprob-ds-art-stop-top"/><stop offset="1" class="winprob-ds-art-stop-bottom"/></linearGradient></defs><rect class="winprob-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="winprob-ds-art-grid" d="M24 60H216M24 120H216"/><path class="winprob-ds-art-axis" d="M24 136H216"/><path class="winprob-ds-art-area" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54 L216 136 L24 136 Z"/><path class="winprob-ds-art-line-even" d="M24 90H216"/><path class="winprob-ds-art-line-you" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54"/><circle class="winprob-ds-art-dot-you" cx="216" cy="54" r="4"/><circle class="winprob-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="winprob-ds-art-legend" x="40" y="156">Chasing</text><circle class="winprob-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="winprob-ds-art-legend" x="114" y="156">50/50 mark</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="Cricket%20Win%20Probability%20Calculator.html" target="_blank" rel="noopener">Win probability calculator</a></h2>
         </div>
         <p class="desc">Estimate each team's chance of winning from the live match situation: score, overs, wickets and&nbsp;target.</p>
+        <ul class="tags"><li>Live odds</li><li>Chase predictor</li><li>Match situation</li></ul>
       </div>
     </article>
 
     <!-- Yo-Yo Test -->
     <article class="card" data-category="fitness" data-url="yo-yo%20test.html" data-keywords="yoyo yo-yo test fitness beep shuttle vo2 max level fitness test level/shuttle vo2 max">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="ch-yoyo-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="ch-yoyo-ds-art-grid" d="M24 62H216"/><path class="ch-yoyo-ds-art-axis" d="M24 126H216"/><path class="ch-yoyo-ds-art-line-out" d="M92 92H186M178 86l8 6-8 6"/><path class="ch-yoyo-ds-art-line-back" d="M186 108H92"/><path class="ch-yoyo-ds-art-line-rest" d="M68 108H52"/><path class="ch-yoyo-ds-art-cone-rest" d="M34 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M74 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M194 126l6-16 6 16z"/><circle class="ch-yoyo-ds-art-dot" cx="140" cy="92" r="4"/><text class="ch-yoyo-ds-art-legend" x="140" y="80" text-anchor="middle">20 m</text><text class="ch-yoyo-ds-art-legend" x="60" y="98" text-anchor="middle">5 m</text><circle class="ch-yoyo-ds-art-dot" cx="30" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="40" y="152">Shuttle</text><circle class="ch-yoyo-ds-art-dot-rest" cx="104" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="114" y="152">Recovery jog</text></svg></span>
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">Yo-Yo level</span><b class="art-fact-v">17.1</b></span><svg focusable="false" viewBox="24 44 192 96"><rect class="ch-yoyo-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="ch-yoyo-ds-art-grid" d="M24 62H216"/><path class="ch-yoyo-ds-art-axis" d="M24 126H216"/><path class="ch-yoyo-ds-art-line-out" d="M92 92H186M178 86l8 6-8 6"/><path class="ch-yoyo-ds-art-line-back" d="M186 108H92"/><path class="ch-yoyo-ds-art-line-rest" d="M68 108H52"/><path class="ch-yoyo-ds-art-cone-rest" d="M34 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M74 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M194 126l6-16 6 16z"/><circle class="ch-yoyo-ds-art-dot" cx="140" cy="92" r="4"/><text class="ch-yoyo-ds-art-legend" x="140" y="80" text-anchor="middle">20 m</text><text class="ch-yoyo-ds-art-legend" x="60" y="98" text-anchor="middle">5 m</text><circle class="ch-yoyo-ds-art-dot" cx="30" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="40" y="152">Shuttle</text><circle class="ch-yoyo-ds-art-dot-rest" cx="104" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="114" y="152">Recovery jog</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="yo-yo%20test.html" target="_blank" rel="noopener">Yo-Yo test calculator</a></h2>
         </div>
         <p class="desc">Convert your Yo-Yo test level and shuttle into total distance covered and estimated VO2 max. Track your fitness&nbsp;score.</p>
+        <ul class="tags"><li>Fitness test</li><li>Level/shuttle</li><li>VO2 max</li></ul>
       </div>
     </article>
 
