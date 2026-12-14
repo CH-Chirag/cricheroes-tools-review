@@ -416,7 +416,7 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   #ch-tool-calculators .page-head .calc-ds-hero-text, #ch-tool-calculators .calc-hero-float span { animation: none; }
 }
 
-  /* Search + filters */
+  /* Search */
   #ch-tool-calculators .toolbar {
     max-width: none;
     margin: 0;
@@ -425,12 +425,10 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
     flex-direction: column;
     gap: var(--sp-16);
   }
-  /* Compact (review, 9 Dec 2026): from 840 px up, the filters and the search share one row,
-     filters on the left, a 320 px search on the right. Below that they stack as before. */
-  @media (min-width: 840px) {
-    #ch-tool-calculators .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
-    #ch-tool-calculators .toolbar .filters { order: 1; flex: 1 1 auto; min-width: 0; }
-    #ch-tool-calculators .toolbar .search { order: 2; flex: 0 0 320px; }
+  /* Review, 14 Dec 2026: the category chips are gone (nine calculators need no filter). The search sits
+     alone, 320 px wide on the left from 600 px up and full width on phones. */
+  @media (min-width: 600px) {
+    #ch-tool-calculators .toolbar .search { width: 320px; }
   }
 
   #ch-tool-calculators .search {
@@ -477,57 +475,6 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   }
   #ch-tool-calculators .search input::placeholder { color: var(--label-grey-medium); opacity: 1; }
   #ch-tool-calculators .search input::-webkit-search-cancel-button { cursor: pointer; }
-
-  /* Filter chips · tonal; !important kept so the site theme's button styles can't override them */
-  #ch-tool-calculators .filters {
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: var(--sp-8);
-    margin: 0;
-    padding: 0;
-  }
-  #ch-tool-calculators .filters .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-4);
-    height: 32px;
-    min-height: 0;
-    margin: 0;
-    padding: 0 var(--sp-12);
-    background: var(--fill-grey-muted) !important;
-    border: 0 !important;
-    border-radius: var(--radius-sm);
-    box-shadow: none !important;
-    color: var(--label-grey-high) !important;
-    font-family: var(--font-primary);
-    font-size: var(--ch-font-label-md);
-    font-weight: 500;
-    line-height: 20px;
-    letter-spacing: 0;
-    text-transform: none;
-    text-decoration: none;
-    white-space: nowrap;
-    outline: none;
-    cursor: pointer;
-    -webkit-appearance: none;
-    appearance: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
-  }
-  #ch-tool-calculators .filters .chip:hover { background: var(--fill-grey-high) !important; }
-  #ch-tool-calculators .filters .chip .chip-check { display: none; width: 16px; height: 16px; }
-
-  #ch-tool-calculators .filters .chip[aria-pressed="true"],
-  #ch-tool-calculators .filters .chip[aria-pressed="true"]:hover,
-  #ch-tool-calculators .filters .chip[aria-pressed="true"]:focus,
-  #ch-tool-calculators .filters .chip[aria-pressed="true"]:active {
-    background: var(--fill-secondary-muted) !important;
-    color: var(--label-secondary-high) !important;
-  }
-  #ch-tool-calculators .filters .chip[aria-pressed="true"] .chip-check { display: inline-flex; }
-
-  #ch-tool-calculators .filters .chip:focus { box-shadow: none !important; }
-  #ch-tool-calculators .filters .chip:focus-visible { box-shadow: var(--focus-ring) !important; }
 
   /* Grid */
   #ch-tool-calculators .grid {
@@ -922,20 +869,12 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="calc-hero-float" aria-hidden="true"><span><i class="ic" data-ic="ball" data-s="24"></i></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></span><span><i class="ic" data-ic="your-stats" data-s="24"></i></span><span><i class="ic" data-ic="points-table" data-s="24"></i></span><span><i class="ic" data-ic="bat" data-s="24"></i></span></div>
   </header>
 
-  <!-- Search + filters -->
+  <!-- Search -->
   <div class="toolbar">
     <label class="search" role="search">
       <i class="ic" data-ic="search" data-s="20" aria-hidden="true"></i>
       <input id="ch-calc-search" type="search" autocomplete="off" placeholder="Search calculators" aria-label="Search calculators">
     </label>
-
-    <div class="filters" role="group" aria-label="Filter by category">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>All</button>
-      <button type="button" class="chip" data-filter="match" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Match situation</button>
-      <button type="button" class="chip" data-filter="player" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Player stats</button>
-      <button type="button" class="chip" data-filter="league" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Team &amp; league</button>
-      <button type="button" class="chip" data-filter="fitness" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Fitness</button>
-    </div>
   </div>
 
   <!-- Cards -->
@@ -943,7 +882,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- Net Run Rate -->
     <article class="card" data-category="league" data-url="https://blog.cricheroes.com/net-run-rate-calculator/" data-keywords="nrr net run rate points table team metric runs/over points table">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><defs><linearGradient id="nrr-ds-gap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="nrr-ds-art-stop-top"/><stop offset="1" class="nrr-ds-art-stop-bottom"/></linearGradient></defs><rect class="nrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="nrr-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><path class="nrr-ds-art-axis" d="M24 136H216"/><path class="nrr-ds-art-area" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50 L216 92 L176 98 L138 104 L100 110 L62 116 L24 122 Z"/><path class="nrr-ds-art-line-them" d="M24 122 L62 116 L100 110 L138 104 L176 98 L216 92"/><path class="nrr-ds-art-line-you" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50"/><path class="nrr-ds-art-gap" d="M216 56V86"/><circle class="nrr-ds-art-dot-them" cx="216" cy="92" r="4"/><circle class="nrr-ds-art-dot-you" cx="216" cy="50" r="4"/><rect class="nrr-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="nrr-ds-art-chip-label" x="30" y="32">NRR</text><text class="nrr-ds-art-chip-value" x="60" y="32">+0.69</text><circle class="nrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="nrr-ds-art-legend" x="40" y="156">Scored</text><circle class="nrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="nrr-ds-art-legend" x="114" y="156">Conceded</text></svg></span>
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><defs><linearGradient id="nrr-ds-gap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="nrr-ds-art-stop-top"/><stop offset="1" class="nrr-ds-art-stop-bottom"/></linearGradient></defs><rect class="nrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="nrr-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><path class="nrr-ds-art-axis" d="M24 136H216"/><path class="nrr-ds-art-area" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50 L216 92 L176 98 L138 104 L100 110 L62 116 L24 122 Z"/><path class="nrr-ds-art-line-them" d="M24 122 L62 116 L100 110 L138 104 L176 98 L216 92"/><path class="nrr-ds-art-line-you" d="M24 116 L62 100 L100 90 L138 74 L176 64 L216 50"/><path class="nrr-ds-art-gap" d="M216 56V86"/><circle class="nrr-ds-art-dot-them" cx="216" cy="92" r="4"/><circle class="nrr-ds-art-dot-you" cx="216" cy="50" r="4"/><circle class="nrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="nrr-ds-art-legend" x="40" y="156">Scored</text><circle class="nrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="nrr-ds-art-legend" x="114" y="156">Conceded</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="https://blog.cricheroes.com/net-run-rate-calculator/" target="_blank" rel="noopener">Net run rate calculator</a></h2>
@@ -954,7 +893,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- DLS -->
     <article class="card" data-category="match" data-url="https://blog.cricheroes.com/dls-calculator/" data-keywords="dls duckworth lewis stern rain target rain-affected resources% par score">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="dls-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><rect class="dls-ds-art-chip" x="16" y="14" width="140" height="28" rx="14"/><text class="dls-ds-art-chip-label" x="30" y="32">Revised target</text><text class="dls-ds-art-chip-value" x="142" y="32" text-anchor="end">152</text><path class="dls-ds-art-fill-muted" d="M190 36a8 8 0 0 1 0-16a11 11 0 0 1 21-2a8 8 0 0 1 3 18z"/><path class="dls-ds-art-line-a" d="M194 43l-2 5M203 43l-2 5M212 43l-2 5"/><text class="dls-ds-art-legend" x="24" y="70">Before rain &#183; 20 overs</text><text class="dls-ds-art-legend" x="216" y="70" text-anchor="end">180</text><rect class="dls-ds-art-fill-b" x="24" y="78" width="192" height="12" rx="6"/><text class="dls-ds-art-legend" x="24" y="110">After rain &#183; 16 overs</text><text class="dls-ds-art-chip-value" x="216" y="110" text-anchor="end">152</text><rect class="dls-ds-art-fill-soft" x="24" y="118" width="192" height="12" rx="6"/><rect class="dls-ds-art-fill-a" x="24" y="118" width="162" height="12" rx="6"/><circle class="dls-ds-art-dot-b" cx="30" cy="152" r="4"/><text class="dls-ds-art-legend" x="40" y="156">Original target</text><circle class="dls-ds-art-dot-a" cx="140" cy="152" r="4"/><text class="dls-ds-art-legend" x="150" y="156">DLS target</text></svg></span>
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="dls-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><g transform="translate(106 31) scale(0.5)"><path class="dls-ds-art-fill-muted" d="M190 36a8 8 0 0 1 0-16a11 11 0 0 1 21-2a8 8 0 0 1 3 18z"/><path class="dls-ds-art-line-a" d="M194 43l-2 5M203 43l-2 5M212 43l-2 5"/></g><text class="dls-ds-art-legend" x="24" y="70">Before rain &#183; 20 overs</text><text class="dls-ds-art-legend" x="216" y="70" text-anchor="end">180</text><rect class="dls-ds-art-fill-b" x="24" y="78" width="192" height="12" rx="6"/><text class="dls-ds-art-legend" x="24" y="110">After rain &#183; 16 overs</text><text class="dls-ds-art-chip-value" x="216" y="110" text-anchor="end">152</text><rect class="dls-ds-art-fill-soft" x="24" y="118" width="192" height="12" rx="6"/><rect class="dls-ds-art-fill-a" x="24" y="118" width="162" height="12" rx="6"/><circle class="dls-ds-art-dot-b" cx="30" cy="152" r="4"/><text class="dls-ds-art-legend" x="40" y="156">Original target</text><circle class="dls-ds-art-dot-a" cx="140" cy="152" r="4"/><text class="dls-ds-art-legend" x="150" y="156">DLS target</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="https://blog.cricheroes.com/dls-calculator/" target="_blank" rel="noopener">DLS calculator</a></h2>
@@ -965,7 +904,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- Batting Strike Rate -->
     <article class="card" data-category="player" data-url="https://blog.cricheroes.com/batting-strike-rate-calculator/" data-keywords="sr strike rate batting runs/balls batting stats per 100 balls">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="sr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="sr-ds-art-grid" d="M24 90H216M24 120H216"/><rect class="sr-ds-art-bar" x="60" y="66" width="48" height="70" rx="4"/><rect class="sr-ds-art-bar-muted" x="132" y="89" width="48" height="47" rx="4"/><text class="sr-ds-art-chip-value" x="84" y="60" text-anchor="middle">75</text><text class="sr-ds-art-legend" x="156" y="83" text-anchor="middle">50</text><path class="sr-ds-art-axis" d="M24 136H216"/><rect class="sr-ds-art-chip" x="16" y="14" width="124" height="28" rx="14"/><text class="sr-ds-art-chip-label" x="30" y="32">Strike rate</text><text class="sr-ds-art-chip-value" x="126" y="32" text-anchor="end">150</text><circle class="sr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="sr-ds-art-legend" x="40" y="156">Runs</text><circle class="sr-ds-art-dot-them" cx="90" cy="152" r="4"/><text class="sr-ds-art-legend" x="100" y="156">Balls faced</text></svg></span>
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="sr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="sr-ds-art-grid" d="M24 90H216M24 120H216"/><rect class="sr-ds-art-bar" x="60" y="66" width="48" height="70" rx="4"/><rect class="sr-ds-art-bar-muted" x="132" y="89" width="48" height="47" rx="4"/><text class="sr-ds-art-chip-value" x="84" y="60" text-anchor="middle">75</text><text class="sr-ds-art-legend" x="156" y="83" text-anchor="middle">50</text><path class="sr-ds-art-axis" d="M24 136H216"/><circle class="sr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="sr-ds-art-legend" x="40" y="156">Runs</text><circle class="sr-ds-art-dot-them" cx="90" cy="152" r="4"/><text class="sr-ds-art-legend" x="100" y="156">Balls faced</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="https://blog.cricheroes.com/batting-strike-rate-calculator/" target="_blank" rel="noopener">Batting strike rate calculator</a></h2>
@@ -976,7 +915,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- Required Run Rate -->
     <article class="card" data-category="match" data-url="https://blog.cricheroes.com/required-run-rate-calculator/" data-keywords="rrr required run rate chase target chase target run rate match strategy">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="rrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="rrr-ds-art-grid" d="M24 90H216M24 120H216"/><path class="rrr-ds-art-axis" d="M24 136H216"/><path class="rrr-ds-art-target" d="M24 60H216"/><path class="rrr-ds-art-line-you" d="M24 128 L56 120 L88 114 L120 102 L150 94"/><path class="rrr-ds-art-gap" d="M150 94 L216 60"/><circle class="rrr-ds-art-dot-you" cx="150" cy="94" r="4"/><circle class="rrr-ds-art-dot-them" cx="216" cy="60" r="4"/><rect class="rrr-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="rrr-ds-art-chip-label" x="30" y="32">RRR</text><text class="rrr-ds-art-chip-value" x="62" y="32">8.40</text><circle class="rrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="rrr-ds-art-legend" x="40" y="156">Current</text><circle class="rrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="rrr-ds-art-legend" x="114" y="156">Target</text></svg></span>
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="rrr-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="rrr-ds-art-grid" d="M24 90H216M24 120H216"/><path class="rrr-ds-art-axis" d="M24 136H216"/><path class="rrr-ds-art-target" d="M24 60H216"/><path class="rrr-ds-art-line-you" d="M24 128 L56 120 L88 114 L120 102 L150 94"/><path class="rrr-ds-art-gap" d="M150 94 L216 60"/><circle class="rrr-ds-art-dot-you" cx="150" cy="94" r="4"/><circle class="rrr-ds-art-dot-them" cx="216" cy="60" r="4"/><circle class="rrr-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="rrr-ds-art-legend" x="40" y="156">Current</text><circle class="rrr-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="rrr-ds-art-legend" x="114" y="156">Target</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="https://blog.cricheroes.com/required-run-rate-calculator/" target="_blank" rel="noopener">Required run rate calculator</a></h2>
@@ -987,7 +926,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- Economy Rate -->
     <article class="card" data-category="player" data-url="https://blog.cricheroes.com/cricket-economy-rate-calculator/" data-keywords="economy rate bowling econ bowling stats runs per over performance">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="er-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="er-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><rect class="er-ds-art-bar" x="32" y="96" width="16" height="40" rx="4"/><rect class="er-ds-art-bar" x="64" y="112" width="16" height="24" rx="4"/><rect class="er-ds-art-bar" x="96" y="80" width="16" height="56" rx="4"/><rect class="er-ds-art-bar" x="128" y="104" width="16" height="32" rx="4"/><rect class="er-ds-art-bar" x="160" y="88" width="16" height="48" rx="4"/><rect class="er-ds-art-bar" x="192" y="100" width="16" height="36" rx="4"/><path class="er-ds-art-target" d="M24 97H216"/><path class="er-ds-art-axis" d="M24 136H216"/><rect class="er-ds-art-chip" x="16" y="14" width="124" height="28" rx="14"/><text class="er-ds-art-chip-label" x="30" y="32">Economy</text><text class="er-ds-art-chip-value" x="88" y="32">6.50</text><circle class="er-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="er-ds-art-legend" x="40" y="156">Runs conceded per over</text></svg></span>
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="er-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="er-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><rect class="er-ds-art-bar" x="32" y="96" width="16" height="40" rx="4"/><rect class="er-ds-art-bar" x="64" y="112" width="16" height="24" rx="4"/><rect class="er-ds-art-bar" x="96" y="80" width="16" height="56" rx="4"/><rect class="er-ds-art-bar" x="128" y="104" width="16" height="32" rx="4"/><rect class="er-ds-art-bar" x="160" y="88" width="16" height="48" rx="4"/><rect class="er-ds-art-bar" x="192" y="100" width="16" height="36" rx="4"/><path class="er-ds-art-target" d="M24 97H216"/><path class="er-ds-art-axis" d="M24 136H216"/><circle class="er-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="er-ds-art-legend" x="40" y="156">Runs conceded per over</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="https://blog.cricheroes.com/cricket-economy-rate-calculator/" target="_blank" rel="noopener">Economy rate calculator</a></h2>
@@ -998,7 +937,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- Quotient -->
     <article class="card" data-category="league" data-url="https://blog.cricheroes.com/quotient-calculator-cricket/" data-keywords="quotient tie breaker tiebreaker runs per wicket tie-breaker runs/wkts league tables">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="quotient-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="quotient-ds-art-grid" d="M24 90H216M24 120H216"/><text class="quotient-ds-art-legend" x="216" y="60" text-anchor="end">Runs per wicket</text><rect class="quotient-ds-art-bar" x="60" y="76" width="48" height="60" rx="4"/><rect class="quotient-ds-art-bar-muted" x="132" y="88" width="48" height="48" rx="4"/><text class="quotient-ds-art-chip-value" x="84" y="70" text-anchor="middle">30</text><text class="quotient-ds-art-legend" x="156" y="82" text-anchor="middle">24</text><path class="quotient-ds-art-axis" d="M24 136H216"/><rect class="quotient-ds-art-chip" x="16" y="14" width="132" height="28" rx="14"/><text class="quotient-ds-art-chip-label" x="30" y="32">Quotient</text><text class="quotient-ds-art-chip-value" x="88" y="32">1.250</text><circle class="quotient-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="quotient-ds-art-legend" x="40" y="156">Your team</text><circle class="quotient-ds-art-dot-them" cx="120" cy="152" r="4"/><text class="quotient-ds-art-legend" x="130" y="156">Opposition</text></svg></span>
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="quotient-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="quotient-ds-art-grid" d="M24 90H216M24 120H216"/><text class="quotient-ds-art-legend" x="216" y="60" text-anchor="end">Runs per wicket</text><rect class="quotient-ds-art-bar" x="60" y="76" width="48" height="60" rx="4"/><rect class="quotient-ds-art-bar-muted" x="132" y="88" width="48" height="48" rx="4"/><text class="quotient-ds-art-chip-value" x="84" y="70" text-anchor="middle">30</text><text class="quotient-ds-art-legend" x="156" y="82" text-anchor="middle">24</text><path class="quotient-ds-art-axis" d="M24 136H216"/><circle class="quotient-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="quotient-ds-art-legend" x="40" y="156">Your team</text><circle class="quotient-ds-art-dot-them" cx="120" cy="152" r="4"/><text class="quotient-ds-art-legend" x="130" y="156">Opposition</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="https://blog.cricheroes.com/quotient-calculator-cricket/" target="_blank" rel="noopener">Quotient calculator</a></h2>
@@ -1009,7 +948,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- Follow-On -->
     <article class="card" data-category="match" data-url="https://blog.cricheroes.com/follow-on-calculator/" data-keywords="follow on followon test first class lead red-ball lead rule test/fc">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="followon-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="followon-ds-art-grid" d="M24 60H216M24 120H216"/><rect class="followon-ds-art-fill-a" x="112" y="52" width="40" height="84" rx="4"/><rect class="followon-ds-art-fill-b" x="168" y="98" width="40" height="38" rx="4"/><path class="followon-ds-art-axis" d="M24 136H216"/><path class="followon-ds-art-mark" d="M24 94H216"/><text class="followon-ds-art-legend" x="24" y="88">Follow-on line</text><rect class="followon-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="followon-ds-art-chip-label" x="30" y="32">Lead</text><text class="followon-ds-art-chip-value" x="66" y="32">220</text><circle class="followon-ds-art-dot-a" cx="30" cy="152" r="4"/><text class="followon-ds-art-legend" x="40" y="156">Team A</text><circle class="followon-ds-art-dot-b" cx="104" cy="152" r="4"/><text class="followon-ds-art-legend" x="114" y="156">Team B</text></svg></span>
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="followon-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="followon-ds-art-grid" d="M24 60H216M24 120H216"/><rect class="followon-ds-art-fill-a" x="112" y="52" width="40" height="84" rx="4"/><rect class="followon-ds-art-fill-b" x="168" y="98" width="40" height="38" rx="4"/><path class="followon-ds-art-axis" d="M24 136H216"/><path class="followon-ds-art-mark" d="M24 94H216"/><text class="followon-ds-art-legend" x="24" y="88">Follow-on line</text><circle class="followon-ds-art-dot-a" cx="30" cy="152" r="4"/><text class="followon-ds-art-legend" x="40" y="156">Team A</text><circle class="followon-ds-art-dot-b" cx="104" cy="152" r="4"/><text class="followon-ds-art-legend" x="114" y="156">Team B</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="https://blog.cricheroes.com/follow-on-calculator/" target="_blank" rel="noopener">Follow-on calculator</a></h2>
@@ -1020,7 +959,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- Win Probability -->
     <article class="card" data-category="match" data-url="https://blog.cricheroes.com/win-probability-calculator/" data-keywords="win probability chance predictor odds percentage live odds chase predictor match situation">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><defs><linearGradient id="winprob-ds-trend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="winprob-ds-art-stop-top"/><stop offset="1" class="winprob-ds-art-stop-bottom"/></linearGradient></defs><rect class="winprob-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="winprob-ds-art-grid" d="M24 60H216M24 120H216"/><path class="winprob-ds-art-axis" d="M24 136H216"/><path class="winprob-ds-art-area" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54 L216 136 L24 136 Z"/><path class="winprob-ds-art-line-even" d="M24 90H216"/><path class="winprob-ds-art-line-you" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54"/><circle class="winprob-ds-art-dot-you" cx="216" cy="54" r="4"/><rect class="winprob-ds-art-chip" x="16" y="14" width="96" height="28" rx="14"/><text class="winprob-ds-art-chip-label" x="30" y="32">Win</text><text class="winprob-ds-art-chip-value" x="60" y="32">62%</text><circle class="winprob-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="winprob-ds-art-legend" x="40" y="156">Chasing</text><circle class="winprob-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="winprob-ds-art-legend" x="114" y="156">50/50 mark</text></svg></span>
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><defs><linearGradient id="winprob-ds-trend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="winprob-ds-art-stop-top"/><stop offset="1" class="winprob-ds-art-stop-bottom"/></linearGradient></defs><rect class="winprob-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="winprob-ds-art-grid" d="M24 60H216M24 120H216"/><path class="winprob-ds-art-axis" d="M24 136H216"/><path class="winprob-ds-art-area" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54 L216 136 L24 136 Z"/><path class="winprob-ds-art-line-even" d="M24 90H216"/><path class="winprob-ds-art-line-you" d="M24 106 L62 98 L100 102 L138 80 L176 72 L216 54"/><circle class="winprob-ds-art-dot-you" cx="216" cy="54" r="4"/><circle class="winprob-ds-art-dot-you" cx="30" cy="152" r="4"/><text class="winprob-ds-art-legend" x="40" y="156">Chasing</text><circle class="winprob-ds-art-dot-them" cx="104" cy="152" r="4"/><text class="winprob-ds-art-legend" x="114" y="156">50/50 mark</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="https://blog.cricheroes.com/win-probability-calculator/" target="_blank" rel="noopener">Win probability calculator</a></h2>
@@ -1031,7 +970,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
     <!-- Yo-Yo Test -->
     <article class="card" data-category="fitness" data-url="https://blog.cricheroes.com/yo-yo-test-calculator/" data-keywords="yoyo yo-yo test fitness beep shuttle vo2 max level fitness test level/shuttle vo2 max">
-      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 0 240 168"><rect class="ch-yoyo-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="ch-yoyo-ds-art-grid" d="M24 62H216"/><path class="ch-yoyo-ds-art-axis" d="M24 126H216"/><path class="ch-yoyo-ds-art-line-out" d="M92 92H186M178 86l8 6-8 6"/><path class="ch-yoyo-ds-art-line-back" d="M186 108H92"/><path class="ch-yoyo-ds-art-line-rest" d="M68 108H52"/><path class="ch-yoyo-ds-art-cone-rest" d="M34 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M74 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M194 126l6-16 6 16z"/><circle class="ch-yoyo-ds-art-dot" cx="140" cy="92" r="4"/><text class="ch-yoyo-ds-art-legend" x="140" y="80" text-anchor="middle">20 m</text><text class="ch-yoyo-ds-art-legend" x="60" y="98" text-anchor="middle">5 m</text><rect class="ch-yoyo-ds-art-chip" x="16" y="14" width="104" height="28" rx="14"/><text class="ch-yoyo-ds-art-chip-label" x="30" y="32">Level</text><text class="ch-yoyo-ds-art-chip-value" x="68" y="32">16.1</text><circle class="ch-yoyo-ds-art-dot" cx="30" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="40" y="152">Shuttle</text><circle class="ch-yoyo-ds-art-dot-rest" cx="104" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="114" y="152">Recovery jog</text></svg></span>
+      <span class="card-art" aria-hidden="true"><svg focusable="false" viewBox="0 36 240 132"><rect class="ch-yoyo-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="ch-yoyo-ds-art-grid" d="M24 62H216"/><path class="ch-yoyo-ds-art-axis" d="M24 126H216"/><path class="ch-yoyo-ds-art-line-out" d="M92 92H186M178 86l8 6-8 6"/><path class="ch-yoyo-ds-art-line-back" d="M186 108H92"/><path class="ch-yoyo-ds-art-line-rest" d="M68 108H52"/><path class="ch-yoyo-ds-art-cone-rest" d="M34 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M74 126l6-16 6 16z"/><path class="ch-yoyo-ds-art-cone" d="M194 126l6-16 6 16z"/><circle class="ch-yoyo-ds-art-dot" cx="140" cy="92" r="4"/><text class="ch-yoyo-ds-art-legend" x="140" y="80" text-anchor="middle">20 m</text><text class="ch-yoyo-ds-art-legend" x="60" y="98" text-anchor="middle">5 m</text><circle class="ch-yoyo-ds-art-dot" cx="30" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="40" y="152">Shuttle</text><circle class="ch-yoyo-ds-art-dot-rest" cx="104" cy="148" r="4"/><text class="ch-yoyo-ds-art-legend" x="114" y="152">Recovery jog</text></svg></span>
       <div class="info">
         <div class="title-row">
           <h2><a class="card-link" href="https://blog.cricheroes.com/yo-yo-test-calculator/" target="_blank" rel="noopener">Yo-Yo test calculator</a></h2>
@@ -1040,7 +979,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </div>
     </article>
 
-    <p id="ch-calc-empty" class="empty" hidden="">No calculators match. Try another search or choose&nbsp;All.</p>
+    <p id="ch-calc-empty" class="empty" hidden="">No calculators match. Try another&nbsp;search.</p>
   </section>
 </main>
 </div>
@@ -1073,15 +1012,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       return norm(c.textContent + ' ' + (c.getAttribute('data-keywords') || ''));
     });
 
-    var chips = Array.prototype.slice.call(document.querySelectorAll('.filters .chip'));
-    var category = 'all';
-
     function filter() {
       var term = input ? norm(input.value) : '';
       var shown = 0;
       cards.forEach(function (c, i) {
-        var inCat = category === 'all' || c.getAttribute('data-category') === category;
-        var match = inCat && (!term || index[i].indexOf(term) !== -1);
+        var match = !term || index[i].indexOf(term) !== -1;
         // Inline style + class so no theme CSS can override it
         c.style.display = match ? '' : 'none';
         c.classList.toggle('is-hidden', !match);
@@ -1092,14 +1027,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         empty.style.display = shown === 0 ? 'block' : 'none';
       }
     }
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        category = chip.getAttribute('data-filter');
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        filter();
-      });
-    });
 
     if (input) {
       input.addEventListener('input', filter);

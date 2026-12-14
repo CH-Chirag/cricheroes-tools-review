@@ -401,6 +401,13 @@
         grid-template-columns: minmax(0, 1fr);
         gap: var(--sp-16);
       }
+      /* Review, 14 Dec 2026: on the full-width blog layout the two innings sit side by side from 1000 px up,
+         so the whole form and the Calculate button fit in one screen. The first innings' two fields share a row
+         so both interruption tables start at the same height. Below 1000 px the innings stack as before. */
+      @media (min-width: 1000px) {
+        .dlsCalc .dls-ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dlsCalc .dlsBox:not(.secondInn) .startMat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+      }
 
       .dlsCalc .dlsBox {
         min-width: 0;

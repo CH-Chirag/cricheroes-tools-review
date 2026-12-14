@@ -1,0 +1,49 @@
+/* =============================================================
+   CricHeroes blog · tools.css
+   Tool pages on the new blog template (14 Dec 2026): the WordPress sidebar
+   is gone and every tool page sits on the same container as the post list
+   and the article page (1240 px content, 40 / 24 / 16 px margins).
+   Load after blog.css. Tokens only.
+
+   One column, top to bottom: breadcrumb · the tool's own HTML (hero card,
+   tool card, article card) · more cricket tools · get the app · footer.
+   No right column, no contents list, no tournament card (user, 14 Dec 2026).
+   The article text fills its card, with no extra space left or right (user, 14 Dec 2026).
+
+   The tool's HTML is not changed: it sits in .tool-frag (which also carries the
+   WordPress class "entry-content", so each tool's own fit rules make its blocks
+   full width). The rules here only fit those blocks to the new template.
+   ============================================================= */
+
+/* 8 px between the breadcrumb and the first block, as on the article page (set on the breadcrumb: some tools reset the margins of .entry-content) */
+.tool-page .crumbs { margin-bottom: var(--sp-8); }
+/* Calculators sit four levels deep. On phones that breadcrumb wrapped to two rows and pushed the tool down, so the last level
+   (the page's own name, repeated in the title just below) is left out there and every tool page starts at the same height. */
+@media (max-width: 599px) { .tool-page--calc .crumbs > :nth-last-child(-n+2) { display: none; } }
+
+/* The tools cap their blocks at the old 1040 px column through this token: on the new template they fill the container */
+.tool-frag, .tool-frag [id] { --container-standard: 100% !important; }
+
+/* One title size on every blog page: 40 / 48, and 28 / 36 on phones */
+.tool-frag h1:not(#ch-a):not(#ch-b):not(#ch-c):not(#ch-d),
+.tool-frag :is(.ch-hdr, .ch-teamgen-hero) h2:not(#ch-a):not(#ch-b):not(#ch-c):not(#ch-d), .tool-frag .hero-title:not(#ch-a):not(#ch-b):not(#ch-c):not(#ch-d) { font-size: var(--ch-font-headline-lg) !important; line-height: 3rem !important; letter-spacing: -0.01em !important; }
+@media (max-width: 599px) {
+  .tool-frag h1:not(#ch-a):not(#ch-b):not(#ch-c):not(#ch-d),
+  .tool-frag :is(.ch-hdr, .ch-teamgen-hero) h2:not(#ch-a):not(#ch-b):not(#ch-c):not(#ch-d), .tool-frag .hero-title:not(#ch-a):not(#ch-b):not(#ch-c):not(#ch-d) { font-size: var(--ch-font-headline-sm) !important; line-height: 2.25rem !important; }
+}
+
+/* The article and FAQ: the blog's white article card, 24 px under the tool */
+.tool-frag > [id$="-content"] {
+  margin: var(--sp-24) 0 0 !important; padding: var(--sp-32) !important;
+  background: var(--bg-primary); border: 1px solid var(--fill-grey-low); border-radius: var(--radius-md);   /* the same white card with a hairline as each tool's own hero and tool cards */
+}
+@media (max-width: 599px) { .tool-frag > [id$="-content"] { padding: var(--sp-16) !important; } }
+
+/* Flip a coin: the hero has auto side margins inside a flex column, so it shrank to its text once the 1040 px cap went */
+.tool-frag #cricket-toss-pro .header-section { width: 100% !important; }
+/* Flip a coin: its coin panel was grey inside the old white post card; on the grey page it is a white card like the others */
+.tool-frag .toss-ds-card { background-color: var(--bg-primary) !important; border: 1px solid var(--fill-grey-low) !important; }
+
+/* ─── More cricket tools: the tool cards from the post list, three across ─── */
+.tool-more .tools__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 899px) { .tool-more .tools__list { grid-template-columns: minmax(0, 1fr); gap: var(--sp-12); } }
