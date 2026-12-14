@@ -535,7 +535,7 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   #ch-tool-calculators .page-head .calc-ds-hero-text, #ch-tool-calculators .calc-hero-float span { animation: none; }
 }
 
-  /* Search */
+  /* Search + filters */
   #ch-tool-calculators .toolbar {
     max-width: none;
     margin: 0;
@@ -544,10 +544,12 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
     flex-direction: column;
     gap: var(--sp-16);
   }
-  /* Review, 14 Dec 2026: the category chips are gone (nine calculators need no filter). The search sits
-     alone, 320 px wide on the left from 600 px up and full width on phones. */
-  @media (min-width: 600px) {
-    #ch-tool-calculators .toolbar .search { width: 320px; }
+  /* Compact (review, 9 Dec 2026): from 840 px up, the filters and the search share one row,
+     filters on the left, a 320 px search on the right. Below that they stack as before. */
+  @media (min-width: 840px) {
+    #ch-tool-calculators .toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+    #ch-tool-calculators .toolbar .filters { order: 1; flex: 1 1 auto; min-width: 0; }
+    #ch-tool-calculators .toolbar .search { order: 2; flex: 0 0 320px; }
   }
 
   #ch-tool-calculators .search {
@@ -594,6 +596,57 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   }
   #ch-tool-calculators .search input::placeholder { color: var(--label-grey-medium); opacity: 1; }
   #ch-tool-calculators .search input::-webkit-search-cancel-button { cursor: pointer; }
+
+  /* Filter chips · tonal; !important kept so the site theme's button styles can't override them */
+  #ch-tool-calculators .filters {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: var(--sp-8);
+    margin: 0;
+    padding: 0;
+  }
+  #ch-tool-calculators .filters .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    height: 32px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 var(--sp-12);
+    background: var(--fill-grey-muted) !important;
+    border: 0 !important;
+    border-radius: var(--radius-sm);
+    box-shadow: none !important;
+    color: var(--label-grey-high) !important;
+    font-family: var(--font-primary);
+    font-size: var(--ch-font-label-md);
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  #ch-tool-calculators .filters .chip:hover { background: var(--fill-grey-high) !important; }
+  #ch-tool-calculators .filters .chip .chip-check { display: none; width: 16px; height: 16px; }
+
+  #ch-tool-calculators .filters .chip[aria-pressed="true"],
+  #ch-tool-calculators .filters .chip[aria-pressed="true"]:hover,
+  #ch-tool-calculators .filters .chip[aria-pressed="true"]:focus,
+  #ch-tool-calculators .filters .chip[aria-pressed="true"]:active {
+    background: var(--fill-secondary-muted) !important;
+    color: var(--label-secondary-high) !important;
+  }
+  #ch-tool-calculators .filters .chip[aria-pressed="true"] .chip-check { display: inline-flex; }
+
+  #ch-tool-calculators .filters .chip:focus { box-shadow: none !important; }
+  #ch-tool-calculators .filters .chip:focus-visible { box-shadow: var(--focus-ring) !important; }
 
   /* Grid */
   #ch-tool-calculators .grid {
@@ -988,12 +1041,20 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="calc-hero-float" aria-hidden="true"><span><i class="ic" data-ic="ball" data-s="24"></i></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></span><span><i class="ic" data-ic="your-stats" data-s="24"></i></span><span><i class="ic" data-ic="points-table" data-s="24"></i></span><span><i class="ic" data-ic="bat" data-s="24"></i></span></div>
   </header>
 
-  <!-- Search -->
+  <!-- Search + filters -->
   <div class="toolbar">
     <label class="search" role="search">
       <i class="ic" data-ic="search" data-s="20" aria-hidden="true"></i>
       <input id="ch-calc-search" type="search" autocomplete="off" placeholder="Search calculators" aria-label="Search calculators">
     </label>
+
+    <div class="filters" role="group" aria-label="Filter by category">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>All</button>
+      <button type="button" class="chip" data-filter="match" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Match situation</button>
+      <button type="button" class="chip" data-filter="player" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Player stats</button>
+      <button type="button" class="chip" data-filter="league" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Team &amp; league</button>
+      <button type="button" class="chip" data-filter="fitness" aria-pressed="false"><i class="ic chip-check" data-ic="tick-mark" data-s="16" aria-hidden="true"></i>Fitness</button>
+    </div>
   </div>
 
   <!-- Cards -->
@@ -1098,7 +1159,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </div>
     </article>
 
-    <p id="ch-calc-empty" class="empty" hidden="">No calculators match. Try another&nbsp;search.</p>
+    <p id="ch-calc-empty" class="empty" hidden="">No calculators match. Try another search or choose&nbsp;All.</p>
   </section>
 </main>
 </div>
@@ -1131,11 +1192,15 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       return norm(c.textContent + ' ' + (c.getAttribute('data-keywords') || ''));
     });
 
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.filters .chip'));
+    var category = 'all';
+
     function filter() {
       var term = input ? norm(input.value) : '';
       var shown = 0;
       cards.forEach(function (c, i) {
-        var match = !term || index[i].indexOf(term) !== -1;
+        var inCat = category === 'all' || c.getAttribute('data-category') === category;
+        var match = inCat && (!term || index[i].indexOf(term) !== -1);
         // Inline style + class so no theme CSS can override it
         c.style.display = match ? '' : 'none';
         c.classList.toggle('is-hidden', !match);
@@ -1146,6 +1211,14 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         empty.style.display = shown === 0 ? 'block' : 'none';
       }
     }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        category = chip.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        filter();
+      });
+    });
 
     if (input) {
       input.addEventListener('input', filter);
