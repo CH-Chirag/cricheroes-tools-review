@@ -970,8 +970,27 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <input type="text" id="tournamentName" class="ch-det-inp" placeholder="e.g. CricHeroes Premier League" value="CricHeroes Premier League" data-ch-example="CricHeroes Premier League" maxlength="80">
       </div>
       <div class="ch-det-group">
-        <span class="ch-det-lbl">Organizer name</span>
+        <span class="ch-det-lbl">Organiser name</span>
         <input type="text" id="organizerName" class="ch-det-inp" placeholder="e.g. Mumbai Cricket Club" maxlength="80" value="Mumbai Cricket Club" data-ch-example="Mumbai Cricket Club">
+      </div>
+      <!-- Counts sit with the tournament details, not among the money (user, 15 Dec 2026). Ids, errors and hints are unchanged. -->
+      <div class="ch-grid tbp-counts">
+        <div>
+          <label class="ch-lbl" for="numTeams">Teams</label>
+          <input type="number" id="numTeams" class="ch-inp calc" placeholder="e.g. 16" min="0" step="1" inputmode="numeric" data-vf="0" value="16" data-ch-example="16">
+          <div class="ch-err" id="err-numTeams">Enter 0 or more</div>
+        </div>
+        <div>
+          <label class="ch-lbl" for="numMatches">Matches</label>
+          <input type="number" id="numMatches" class="ch-inp calc" placeholder="e.g. 28" min="1" step="1" inputmode="numeric" data-vf="1" value="28" data-ch-example="28">
+          <div class="ch-err" id="err-numMatches">Minimum 1 match</div>
+          <div class="ch-hint" id="hintMatches"></div>
+        </div>
+        <div>
+          <label class="ch-lbl" for="totalDays">Days</label>
+          <input type="number" id="totalDays" class="ch-inp calc" value="1" placeholder="e.g. 1" data-ch-example="1" min="1" step="1" inputmode="numeric" data-vf="1">
+          <div class="ch-err" id="err-totalDays">Minimum 1 day</div>
+        </div>
       </div>
     </div>
 
@@ -979,22 +998,17 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
       <div class="tbp-ds-group">
       <!-- INCOME -->
-      <div class="ch-sec"><span>Income / revenue</span></div>
+      <div class="ch-sec"><span>Income</span></div>
       <div class="ch-grid" id="income-list">
         <div>
-          <label class="ch-lbl" for="entryFee">Entry fee (per team)</label>
-          <input type="number" id="entryFee" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0" value="2000" data-ch-example="2000">
+          <label class="ch-lbl" for="entryFee">Entry fee per team</label>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="entryFee" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0" value="2000" data-ch-example="2000"></div>
           <div class="ch-err" id="err-entryFee">Enter 0 or more</div>
           <div class="ch-hint" id="hintEntry"></div>
         </div>
         <div>
-          <label class="ch-lbl" for="numTeams">Number of teams</label>
-          <input type="number" id="numTeams" class="ch-inp calc" placeholder="e.g. 16" min="0" step="1" inputmode="numeric" data-vf="0" value="16" data-ch-example="16">
-          <div class="ch-err" id="err-numTeams">Enter 0 or more</div>
-        </div>
-        <div>
-          <label class="ch-lbl" for="otherIncome">Sponsorships &amp; others</label>
-          <input type="number" id="otherIncome" class="ch-inp calc" placeholder="e.g. 5000" min="0" inputmode="decimal" data-vf="0" value="5000" data-ch-example="5000">
+          <label class="ch-lbl" for="otherIncome">Sponsors and other income</label>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="otherIncome" class="ch-inp calc" placeholder="e.g. 5000" min="0" inputmode="decimal" data-vf="0" value="5000" data-ch-example="5000"></div>
           <div class="ch-err" id="err-otherIncome">Enter 0 or more</div>
         </div>
       </div>
@@ -1008,38 +1022,25 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div class="ch-sec"><span>Expenses</span></div>
       <div class="ch-grid" id="expense-list">
         <div>
-          <label class="ch-lbl" for="groundRent">Ground rent (daily)</label>
-          <input type="number" id="groundRent" class="ch-inp calc" placeholder="e.g. 3000" min="0" inputmode="decimal" data-vf="0" value="3000" data-ch-example="3000">
+          <label class="ch-lbl" for="groundRent">Ground rent per day</label>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="groundRent" class="ch-inp calc" placeholder="e.g. 3000" min="0" inputmode="decimal" data-vf="0" value="3000" data-ch-example="3000"></div>
           <div class="ch-err" id="err-groundRent">Enter 0 or more</div>
           <div class="ch-hint" id="hintGround"></div>
         </div>
         <div>
-          <label class="ch-lbl" for="totalDays">Total days</label>
-          <input type="number" id="totalDays" class="ch-inp calc" value="1" placeholder="e.g. 1" data-ch-example="1" min="1" step="1" inputmode="numeric" data-vf="1">
-          <div class="ch-err" id="err-totalDays">Minimum 1 day</div>
-        </div>
-        <div>
-          <label class="ch-lbl" for="equipment">Balls, bat &amp; equipment</label>
-          <input type="number" id="equipment" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0" value="2000" data-ch-example="2000">
+          <label class="ch-lbl" for="equipment">Balls, bats and kit</label>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="equipment" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0" value="2000" data-ch-example="2000"></div>
           <div class="ch-err" id="err-equipment">Enter 0 or more</div>
         </div>
         <div>
-          <label class="ch-lbl" for="prizes">Prize money / trophies</label>
-          <input type="number" id="prizes" class="ch-inp calc" placeholder="e.g. 10000" min="0" inputmode="decimal" data-vf="0" value="10000" data-ch-example="10000">
+          <label class="ch-lbl" for="prizes">Prizes and trophies</label>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="prizes" class="ch-inp calc" placeholder="e.g. 10000" min="0" inputmode="decimal" data-vf="0" value="10000" data-ch-example="10000"></div>
           <div class="ch-err" id="err-prizes">Enter 0 or more</div>
         </div>
-        <div class="ch-pair-row">
-          <div>
-            <label class="ch-lbl" for="food">Food &amp; refreshments</label>
-            <input type="number" id="food" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0" value="2000" data-ch-example="2000">
-            <div class="ch-err" id="err-food">Enter 0 or more</div>
-          </div>
-          <div>
-            <label class="ch-lbl" for="numMatches">Number of matches</label>
-            <input type="number" id="numMatches" class="ch-inp calc" placeholder="e.g. 28" min="1" step="1" inputmode="numeric" data-vf="1" value="28" data-ch-example="28">
-            <div class="ch-err" id="err-numMatches">Minimum 1 match</div>
-            <div class="ch-hint" id="hintMatches"></div>
-          </div>
+        <div>
+          <label class="ch-lbl" for="food">Food and drinks</label>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="food" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0" value="2000" data-ch-example="2000"></div>
+          <div class="ch-err" id="err-food">Enter 0 or more</div>
         </div>
       </div>
       <div class="ch-add-row">
@@ -1049,30 +1050,30 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       </div>
       <div class="tbp-ds-group">
       <!-- OFFICIALS AND STAFF -->
-      <div class="ch-sec"><span>Officials &amp; staff</span></div>
+      <div class="ch-sec"><span>Officials and staff</span></div>
       <div class="ch-officials-box">
         <label>
-          Enter total costs (lump sum, per-day, or any basis that suits your tournament)
+          Totals for the whole tournament, however you work them&nbsp;out.
         </label>
         <div class="ch-officials-fields">
           <div>
-            <label class="ch-lbl" for="umpireCostTotal">Total umpire cost</label>
-            <input type="number" id="umpireCostTotal" class="ch-inp calc" placeholder="e.g. 6000" min="0" inputmode="decimal" data-vf="0" value="6000" data-ch-example="6000">
+            <label class="ch-lbl" for="umpireCostTotal">Umpires</label>
+            <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="umpireCostTotal" class="ch-inp calc" placeholder="e.g. 6000" min="0" inputmode="decimal" data-vf="0" value="6000" data-ch-example="6000"></div>
             <span class="ch-hint" id="hintUmpire">e.g. 2 umpires × ₹300 × 10 matches</span>
           </div>
           <div>
-            <label class="ch-lbl" for="scorerCostTotal">Total scorer cost</label>
-            <input type="number" id="scorerCostTotal" class="ch-inp calc" placeholder="e.g. 2800" min="0" inputmode="decimal" data-vf="0" value="2800" data-ch-example="2800">
+            <label class="ch-lbl" for="scorerCostTotal">Scorers</label>
+            <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="scorerCostTotal" class="ch-inp calc" placeholder="e.g. 2800" min="0" inputmode="decimal" data-vf="0" value="2800" data-ch-example="2800"></div>
             <span class="ch-hint" id="hintScorer">e.g. 1 scorer × ₹200 × 14 matches</span>
           </div>
           <div class="ch-officials-divider"></div>
           <div>
-            <label class="ch-lbl" for="otherStaff">Other staff total cost</label>
-            <input type="number" id="otherStaff" class="ch-inp calc" placeholder="e.g. 1500" min="0" inputmode="decimal" data-vf="0" value="1500" data-ch-example="1500">
+            <label class="ch-lbl" for="otherStaff">Other staff</label>
+            <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="otherStaff" class="ch-inp calc" placeholder="e.g. 1500" min="0" inputmode="decimal" data-vf="0" value="1500" data-ch-example="1500"></div>
             <span class="ch-hint">e.g. security, ground staff,&nbsp;volunteers</span>
           </div>
           <div class="ch-officials-total-row">
-            <span class="ch-officials-total-lbl">Officials &amp; staff total</span>
+            <span class="ch-officials-total-lbl">Officials and staff total</span>
             <div>
               <div class="ch-officials-total-val" id="officialsTotal">—</div>
               <div class="ch-officials-hint" id="officialFormula"></div>
@@ -1086,7 +1087,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div class="ch-calc-wrap">
         <button type="button" class="ch-btn-calc" id="calcBtn" data-action="calculate">
           <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) --><i class="ic" data-s="20" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
-          Calculate Budget
+          Calculate budget
         </button>
       </div>
 
@@ -1094,6 +1095,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div class="ch-results-wrap" id="resultsWrap">
 
         <div class="ch-sec"><span>Your results</span></div>
+
+        <!-- Lead result (user, 15 Dec 2026): the same big-number style as the other calculators -->
+        <div class="tbp-lead" id="tbpLead" aria-live="polite"></div>
 
         <!-- SMART WARNINGS -->
         <div class="ch-warnings" id="smartWarnings"></div>
@@ -1532,7 +1536,19 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   /* ════════════════════════════════════════════════
      CURRENCY
   ════════════════════════════════════════════════ */
+  /* Money fields show the currency symbol inside the box (user, 15 Dec 2026); the text starts after it, however wide it is */
+  function tbpSym() { return ((CURR_META[curr] || {}).symbol || curr).trim(); }
+  function tbpPadMoney() {
+    var s = tbpSym();
+    document.querySelectorAll('#ch-wrap .tbp-money').forEach(function (w) {
+      var c = w.querySelector('.tbp-cur'), i = w.querySelector('input');
+      if (!c || !i) return;
+      c.textContent = s;
+      i.style.setProperty('padding-left', (16 + c.offsetWidth + 6) + 'px', 'important');
+    });
+  }
   function updateCurrencyHints() {
+    tbpPadMoney();
     var sym = (CURR_META[curr] || {}).symbol || '';
     var hu = $('hintUmpire'), hs = $('hintScorer');
     if (hu) hu.textContent = 'e.g. 2 umpires × ' + sym + '300 × 10 matches';
@@ -1558,10 +1574,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     d.className = 'cust-row';
     d.innerHTML =
       '<div><label class="ch-lbl">Item name</label><input type="text" class="ch-inp cust-name" maxlength="60" placeholder="' + esc(ph) + '"></div>' +
-      '<div><label class="ch-lbl">Amount</label><input type="number" class="ch-inp calc cust-val" placeholder="0" min="0" inputmode="decimal" data-vf="0"></div>' +
+      '<div><label class="ch-lbl">Amount</label><div class="tbp-money"><span class="tbp-cur" aria-hidden="true">' + esc(tbpSym()) + '</span><input type="number" class="ch-inp calc cust-val" placeholder="0" min="0" inputmode="decimal" data-vf="0"></div></div>' +
       '<button type="button" class="btn-rm" data-action="remove-row" title="Remove" aria-label="Remove row"><i class="ic" data-ic="delete" data-s="20" aria-hidden="true"></i></button>';
     c.appendChild(d);
     if (window.CHIcons) CHIcons.hydrate(d);
+    tbpPadMoney();
     if (!silent) { d.querySelector('.cust-name').focus(); refresh(); scheduleSave(); }
     return d;
   }
@@ -1652,6 +1669,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     renderHealth(m);
     renderChart(m);
     renderSummary(m);
+    renderLead(m);
     renderRaiseTips(m);
   }
   /* ════════════════════════════════════════════════
@@ -1788,6 +1806,19 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   /* ════════════════════════════════════════════════
      FINANCIAL SUMMARY
   ════════════════════════════════════════════════ */
+  function renderLead(m) {
+    var el = $('tbpLead'); if (!el) return;
+    var lbl = m.profit > 0 ? 'Profit' : m.profit < 0 ? 'Loss' : 'Break even';
+    var val = (m.profit < 0 ? '\u2212' : '') + fmt(m.profit);
+    var mean;
+    if (!m.fee) mean = 'Add the number of teams to see the entry fee you need to break\u00a0even.';
+    else if (m.fee.breakEven === 0) mean = 'Sponsors and other income already cover every\u00a0cost.';
+    else mean = 'To break even, charge at least ' + fmt(m.fee.breakEven) + ' per\u00a0team.';
+    el.innerHTML = '<span class="tbp-r-val">' + esc(val) + '</span>'
+      + '<span class="tbp-r-lbl">' + lbl + '</span>'
+      + '<span class="tbp-r-rates"><span class="tbp-nw">Income ' + esc(fmt(m.totalInc)) + '</span> · <span class="tbp-nw">Expenses ' + esc(fmt(m.totalExp)) + '</span></span>'
+      + '<span class="tbp-r-mean">' + esc(mean) + '</span>';
+  }
   function renderSummary(m) {
     $('sumBanner').className = m.isProfit ? 'ch-sum-banner' : 'ch-sum-banner loss';
     $('sumBannerEyebrow').textContent = m.isProfit ? 'Your profit' : 'Your loss';
@@ -2362,6 +2393,23 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   .ch-appc .ch-appc-text { flex-basis: calc(100% - 56px); }
   .ch-appc .ch-appc-btn { width: 100%; }
 }
+
+/* Budget planner v2 (user, 15 Dec 2026): counts with the tournament details, 2-column money grids, currency inside money fields, lead result */
+#ch-wrap .ch-details-bar .tbp-counts { flex-basis: 100% !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+#ch-wrap #income-list, #ch-wrap #expense-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+#ch-wrap #income-list > .cust-row, #ch-wrap #expense-list > .cust-row { grid-column: 1 / -1 !important; }
+#ch-wrap .tbp-money { position: relative !important; }
+#ch-wrap .tbp-cur { position: absolute !important; left: var(--sp-16) !important; top: 0 !important; height: 48px !important; display: flex !important; align-items: center !important; font-size: var(--ch-font-body-md) !important; color: var(--label-grey-medium) !important; pointer-events: none !important; }
+#ch-wrap .tbp-lead { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; padding: var(--sp-20) var(--sp-16) !important; border-radius: var(--radius-md) !important; background: var(--fill-secondary-muted) !important; }
+#ch-wrap .tbp-lead:empty { display: none !important; }
+#ch-wrap .tbp-r-val { display: block; font-size: 40px; line-height: 48px; font-weight: 700; color: var(--label-grey-high); font-variant-numeric: tabular-nums; }
+#ch-wrap .tbp-r-lbl { display: block; margin-top: var(--sp-2); font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-medium); }
+#ch-wrap .tbp-r-rates { display: block; margin-top: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; font-weight: 500; color: var(--label-grey-high); }
+#ch-wrap .tbp-r-mean { display: block; margin-top: var(--sp-4); font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); text-wrap: balance; }
+#ch-wrap .tbp-nw { white-space: nowrap; }
+@media (max-width: 599px) { #ch-wrap .tbp-r-val { font-size: 32px; line-height: 40px; } }
+/* An empty hint line takes no room, so rows sit 16 px apart (user, 15 Dec 2026) */
+#ch-wrap .ch-hint:empty { min-height: 0 !important; margin: 0 !important; }
 </style>
 <div class="ch-appc" id="ch-app-card">
   <div class="ch-appc-row">

@@ -1548,33 +1548,25 @@ window.CHIcons = { hydrate: function (root) {
 } };
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
 </script><!-- ch-icons:end -->
+      <!-- One card for the chase (user, 15 Dec 2026): target, current score and overs left sit in one row from 840 px -->
       <div class="rrr-ds-grid">
-        <div class="rrr-ds-group" role="group" aria-labelledby="rrr-ds-target-title">
-          <h2 class="rrr-ds-group-title" id="rrr-ds-target-title">
-            Target
-            <span class="rrr-ds-group-sub">Runs needed to win</span>
-          </h2>
+        <div class="rrr-ds-group rrr-chase" role="group" aria-labelledby="rrr-ds-chase-title">
+          <h2 class="rrr-ds-group-title" id="rrr-ds-chase-title">Chase</h2>
 
           <div class="gp-input-group">
-            <label for="target">Target runs</label>
+            <label for="target">Target</label>
             <input type="number" id="target" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 180" autocomplete="off" value="180" data-ch-example="180">
           </div>
-        </div>
-
-        <div class="rrr-ds-group" role="group" aria-labelledby="rrr-ds-progress-title">
-          <h2 class="rrr-ds-group-title" id="rrr-ds-progress-title">
-            Progress
-            <span class="rrr-ds-group-sub">Where the chase stands now</span>
-          </h2>
 
           <div class="gp-input-group">
-            <label for="current-runs">Current runs</label>
+            <label for="current-runs">Current score</label>
             <input type="number" id="current-runs" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 96" autocomplete="off" value="96" data-ch-example="96">
           </div>
 
           <div class="gp-input-group">
-            <label for="remaining-overs">Remaining overs</label>
-            <input type="number" id="remaining-overs" step="0.1" inputmode="decimal" placeholder="e.g. 10.2" autocomplete="off" value="10.2" data-ch-example="10.2">
+            <label for="remaining-overs">Overs left</label>
+            <input type="text" id="remaining-overs" class="ch-overs-in" data-ch-allow="decimal" inputmode="decimal" placeholder="e.g. 10.2" autocomplete="off" value="10.2" data-ch-example="10.2" aria-describedby="rrr-help-overs">
+            <p class="rrr-ds-helper" id="rrr-help-overs">10.2 = 10 overs, 2&nbsp;balls.</p>
           </div>
         </div>
       </div>
@@ -1583,7 +1575,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
         <i class="ic rrr-ic-idle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
         <span class="rrr-ds-spinner rrr-ic-busy" aria-hidden="true"></span>
-        <span class="rrr-btn-label">Calculate Required Run Rate</span>
+        <span class="rrr-btn-label">Calculate required run rate</span>
       </button>
 
       <!-- Result box (user, 15 Dec 2026): Share on WhatsApp shares the result, so it sits inside the result box, under the result -->
@@ -1608,19 +1600,19 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         </button>
       </div>
 
-      <div id="error-message" role="alert"><i class="ic rrr-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span class="rrr-error-text">Please enter valid values for all fields.</span></div>
+      <div id="error-message" role="alert"><i class="ic rrr-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span class="rrr-error-text">Enter the target.</span></div>
 
       <div class="other-tools">
         <p>More tools for&nbsp;cricketers</p>
         <div>
         <a href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noreferrer noopener">
-          Strike Rate Calculator
+          Strike rate calculator
         </a>
         <a href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noreferrer noopener">
-          Net Run Rate Calculator
+          Net run rate calculator
         </a>
         <a href="dls%20calculator.html" target="_blank" rel="noreferrer noopener">
-          DLS Calculator
+          DLS calculator
         </a>
       </div>
       </div>
@@ -1761,7 +1753,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         function calculateRequiredRunRate() {
             var target = parseFloat(document.getElementById("target").value);
             var currentRuns = parseFloat(document.getElementById("current-runs").value);
-            var remainingOvers = parseFloat(document.getElementById("remaining-overs").value);
+            /* Overs are overs.balls (user, 15 Dec 2026): 10.2 is 10 overs and 2 balls, so it counts as 10 + 2/6 overs; the ball digit is 0 to 5 */
+            var oversRaw = document.getElementById("remaining-overs").value.trim();
+            var ballsLeft = /^\d+(\.[0-5])?$/.test(oversRaw) ? Math.floor(Number(oversRaw)) * 6 + Math.round((Number(oversRaw) % 1) * 10) : NaN;
+            var remainingOvers = ballsLeft / 6;
             var calculateBtn = document.getElementById("calculate-btn");
             var result = document.getElementById("result");
             var runsNeeded = document.getElementById("runs-needed");
@@ -1773,14 +1768,16 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
             errorMessage.style.display = 'none';
 
-            if (isNaN(target) || isNaN(currentRuns) || isNaN(remainingOvers) || 
-                target < 0 || currentRuns < 0 || remainingOvers <= 0 || currentRuns > target) {
+            /* The error names the field to fix (user, 15 Dec 2026), checked in the order the fields appear */
+            var problem = (isNaN(target) || target <= 0) ? "Enter the target."
+              : (isNaN(currentRuns) || currentRuns < 0) ? "Enter the current score."
+              : isNaN(ballsLeft) ? "Enter overs left. Balls after the dot go from 0\u00a0to\u00a05."
+              : currentRuns > target ? "The current score can\u2019t be more than the\u00a0target."
+              : (ballsLeft <= 0 && currentRuns < target) ? "Overs left must be more than\u00a00."
+              : "";
+            if (problem) {
                 errorMessage.style.display = 'block';
-                if (currentRuns > target) {
-                    errorMessage.querySelector(".rrr-error-text").textContent = "Current runs cannot exceed target runs.";
-                } else {
-                    errorMessage.querySelector(".rrr-error-text").textContent = "Please enter valid values for all fields.";
-                }
+                errorMessage.querySelector(".rrr-error-text").textContent = problem;
                 return;
             }
 
@@ -1796,45 +1793,50 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
                     calculateBtn.querySelector(".rrr-btn-label").textContent = `Calculating... ${countdown}s`;
                 } else {
                     clearInterval(interval);
-                    
+
                     let runsToGet = target - currentRuns;
                     let requiredRunRate = runsToGet / remainingOvers;
-                    
+
+                    /* Same result style as NRR, strike rate and economy rate (user, 15 Dec 2026). The bands match the article's difficulty levels. */
+                    const ballsWord = ballsLeft === 1 ? " ball" : " balls";
                     if (runsToGet === 0) {
-                        result.textContent = `Target Already Achieved!`;
-                        runsNeeded.textContent = `No more runs needed`;
-                        reaction.innerHTML = "Congratulations! You've reached the target!";
-                        cta.innerHTML = "";
+                        window.__rrrLast = { rrr: "0.00", line: "Target reached" };
+                        result.innerHTML = '<span class="rrr-r-val">0.00</span>'
+                          + '<span class="rrr-r-lbl">Required run rate</span>'
+                          + '<span class="rrr-r-rates">Target reached</span>'
+                          + '<span class="rrr-r-mean">The chasing side has won. No more runs\u00a0needed.</span>';
                     } else {
-                        result.textContent = `Required Run Rate: ${requiredRunRate.toFixed(2)}`;
-                        runsNeeded.textContent = `Runs Needed: ${runsToGet} in ${remainingOvers} overs`;
-                        
-                        let reactionText = requiredRunRate <= 6 ? "Easy target! You've got this!" :
-                            requiredRunRate <= 8 ? "Manageable run rate. Stay focused!" :
-                            requiredRunRate <= 12 ? "Challenging but achievable! Go for it!" :
-                            requiredRunRate <= 15 ? "High run rate needed! Time to attack!" :
-                            "Very challenging target! Need big hits!";
-
-                        let ctaMessage = "";
-
-                        reaction.innerHTML = reactionText;
-                        cta.innerHTML = ctaMessage;
+                        const rrrText = requiredRunRate.toFixed(2);
+                        const perBall = (runsToGet / ballsLeft).toFixed(2);
+                        const needLine = 'Need ' + runsToGet + ' off ' + ballsLeft + ballsWord;
+                        const meaning = requiredRunRate <= 6 ? "Easy chase: 6 an over or\u00a0less."
+                          : requiredRunRate <= 8 ? "Manageable chase: up to 8 an\u00a0over."
+                          : requiredRunRate <= 12 ? "Challenging chase: up to 12 an\u00a0over."
+                          : requiredRunRate <= 15 ? "Difficult chase: up to 15 an\u00a0over."
+                          : "Extremely difficult: more than 15 an\u00a0over.";
+                        window.__rrrLast = { rrr: rrrText, line: needLine };
+                        result.innerHTML = '<span class="rrr-r-val">' + rrrText + '</span>'
+                          + '<span class="rrr-r-lbl">Required run rate</span>'
+                          + '<span class="rrr-r-rates"><span class="rrr-nw">' + needLine + '</span> · <span class="rrr-nw">' + perBall + ' runs a ball</span></span>'
+                          + '<span class="rrr-r-mean">' + meaning + '</span>';
                     }
-                    
+                    runsNeeded.textContent = "";
+                    reaction.innerHTML = "";
+                    cta.innerHTML = "";
+
                     result.style.display = 'block';
                     btnContainer.style.display = 'flex';
 
                     // Reset button text
-                    calculateBtn.querySelector(".rrr-btn-label").textContent = "Calculate Required Run Rate";
+                    calculateBtn.querySelector(".rrr-btn-label").textContent = "Calculate required run rate";
                     calculateBtn.disabled = false;
                 }
             }, 1000);
         }
 
         function shareRequiredRunRate() {
-            const resultText = document.getElementById('result').textContent;
-            const runsNeededText = document.getElementById('runs-needed').textContent;
-            const shareMessage = `🏏 *${resultText.trim()}*\n${runsNeededText.trim()}\n\nWork out your required run rate free on CricHeroes:\nhttps://blog.cricheroes.com/required-run-rate-calculator/?utm_source=blog&utm_medium=required-run-rate-calculator&utm_campaign=organic`;
+            const r = window.__rrrLast || {};
+            const shareMessage = `🏏 Required run rate: *${r.rrr}*\n${r.line}\n\nWork out your required run rate free on CricHeroes:\nhttps://blog.cricheroes.com/required-run-rate-calculator/?utm_source=blog&utm_medium=required-run-rate-calculator&utm_campaign=organic`;
             window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
         }
 
@@ -1852,7 +1854,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             document.getElementById("error-message").style.display = "none";
 
             var calculateBtn = document.getElementById("calculate-btn");
-            calculateBtn.querySelector(".rrr-btn-label").textContent = "Calculate Required Run Rate";
+            calculateBtn.querySelector(".rrr-btn-label").textContent = "Calculate required run rate";
             calculateBtn.disabled = false;
         }
     </script>
@@ -1993,7 +1995,28 @@ button[onclick*="crhero.link/blog/RVjr"]:hover::after { animation-play-state: pa
   #rrr-container .rrr-ds-group > .gp-input-group:nth-child(2):last-child { grid-column: 1 / -1; }
   #rrr-container .rrr-ds-group > .gp-input-group { margin: 0; min-width: 0; }
 }
+
+/* Required run rate v2 (user, 15 Dec 2026): one chase card, overs help line, same result style as NRR, strike rate and economy rate */
+@media (min-width: 840px) {
+  #rrr-container .rrr-ds-group.rrr-chase { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-16); row-gap: var(--sp-16); align-items: start; }
+  #rrr-container .rrr-ds-group.rrr-chase > .rrr-ds-group-title { grid-column: 1 / -1; }
+}
+#rrr-container .rrr-ds-helper { margin: 0; font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); }
+#rrr-container #result { font-weight: 400 !important; }
+#rrr-container .rrr-r-val { display: block; font-size: 40px; line-height: 48px; font-weight: 700; color: var(--label-grey-high); font-variant-numeric: tabular-nums; }
+#rrr-container .rrr-r-lbl { display: block; margin-top: var(--sp-2); font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-medium); }
+#rrr-container .rrr-r-rates { display: block; margin-top: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; font-weight: 500; color: var(--label-grey-high); }
+#rrr-container .rrr-r-mean { display: block; margin-top: var(--sp-4); font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); }
+#rrr-container .rrr-nw { white-space: nowrap; }
+@media (max-width: 599px) { #rrr-container .rrr-r-val { font-size: 32px; line-height: 40px; } }
 </style>
+<script>
+/* Overs fields: overs.balls, so after the dot only one digit from 0 to 5 can be typed (user, 15 Dec 2026) */
+(function(){document.addEventListener("beforeinput",function(e){var el=e.target;if(!el||!el.classList||!el.classList.contains("ch-overs-in"))return;
+ if(!e.inputType||e.inputType.indexOf("insert")!==0)return;var d=e.data==null?"":e.data;
+ var next=el.value.slice(0,el.selectionStart)+d+el.value.slice(el.selectionEnd);
+ if(!/^\s*\d*(\.[0-5]?)?\s*$/.test(next))e.preventDefault();},true);})();
+</script>
 
       </div>
     </div>

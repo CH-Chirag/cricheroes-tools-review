@@ -1555,17 +1555,16 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="sr-ds-group" role="group" aria-labelledby="sr-ds-batting-title">
           <h2 class="sr-ds-group-title" id="sr-ds-batting-title">
             Batting
-            <span class="sr-ds-group-sub">Runs and balls for one batter</span>
           </h2>
 
           <div class="sr-ds-fields">
             <div class="gp-input-group">
-              <label for="runs">Total runs scored</label>
+              <label for="runs">Runs</label>
               <input type="number" id="runs" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 75" autocomplete="off" value="75" data-ch-example="75">
             </div>
 
             <div class="gp-input-group">
-              <label for="balls">Total balls faced</label>
+              <label for="balls">Balls faced</label>
               <input type="number" id="balls" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 50" autocomplete="off" value="50" data-ch-example="50">
             </div>
           </div>
@@ -1576,7 +1575,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
         <i class="ic sr-ic-idle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
         <span class="sr-ds-spinner sr-ic-busy" aria-hidden="true"></span>
-        <span class="sr-btn-label">Calculate Strike Rate</span>
+        <span class="sr-btn-label">Calculate strike rate</span>
       </button>
 
       <!-- Result box (user, 15 Dec 2026): Share on WhatsApp shares the result, so it sits inside the result box, under the result -->
@@ -1606,13 +1605,13 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <p>More tools for&nbsp;cricketers</p>
         <div>
         <a href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noreferrer noopener">
-          Net Run Rate Calculator
+          Net run rate calculator
         </a>
         <a href="dls%20calculator.html" target="_blank" rel="noreferrer noopener">
-          DLS Calculator
+          DLS calculator
         </a>
         <a href="Cricket%20Economy%20Rate%20Calculator.html" target="_blank" rel="noreferrer noopener">
-          Economy Rate Calculator
+          Economy rate calculator
         </a>
       </div>
       </div>
@@ -1792,30 +1791,38 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             } else {
                 clearInterval(interval);
                 let strikeRate = (runs / balls) * 100;
-                result.textContent = `Strike Rate: ${strikeRate.toFixed(2)}`;
+                /* Same result style as NRR (user, 15 Dec 2026): the number, what it is made of, and what it means */
+                const srText = strikeRate.toFixed(2);
+                const perBall = (runs / balls).toFixed(2);
+                const meaning = strikeRate >= 130 ? "Fast scoring: in T20, a strike rate of 130 or more is\u00a0good."
+                  : strikeRate >= 100 ? "Quicker than a run a\u00a0ball."
+                  : strikeRate >= 70 ? "Steady scoring: good for one-day and Test\u00a0cricket."
+                  : "Slow scoring: fine for a long innings, slow for\u00a0T20.";
+                window.__srLast = { sr: srText, runs: runs, balls: balls };
+                result.innerHTML = '<span class="sr-r-val">' + srText + '</span>'
+                  + '<span class="sr-r-lbl">Strike rate</span>'
+                  + '<span class="sr-r-rates"><span class="sr-nw">' + runs + ' runs off ' + balls + ' balls</span> · <span class="sr-nw">' + perBall + ' runs a ball</span></span>'
+                  + '<span class="sr-r-mean">' + meaning + '</span>';
                 result.style.display = 'block';
                 btnContainer.style.display = 'flex';
 
-                let reactionText = strikeRate > 100 ? "Your strike rate is Excellent! You're on fire!" :
-                    strikeRate >= 80 ? "Your strike rate is Good! Well played!" :
-                    strikeRate >= 60 ? "Your strike rate is Average. Keep improving!" :
-                    "Your strike rate is Below Average. Time to step up!";
+                let reactionText = "";
 
-                let ctaMessage = strikeRate < 80 ? `Don't Worry, <a href="https://blog.cricheroes.com/three-ways-to-improve-your-batting-strike-rate/?utm_source=blog&utm_medium=strike-rate-calculator&utm_campaign=organic" target="_blank" style="color: var(--label-primary-high); text-decoration: none;">Improve Your Batting Strike Rate</a> Now!` : "";
+                let ctaMessage = strikeRate < 100 ? `Want to score faster? <a href="https://blog.cricheroes.com/three-ways-to-improve-your-batting-strike-rate/?utm_source=blog&utm_medium=strike-rate-calculator&utm_campaign=organic" target="_blank" style="color: var(--label-primary-high); text-decoration: none;">Three ways to improve your strike\u00a0rate</a>` : "";
 
                 reaction.innerHTML = reactionText;
                 cta.innerHTML = ctaMessage;
 
                 // Reset button text
-                calculateBtn.querySelector(".sr-btn-label").textContent = "Calculate Strike Rate";
+                calculateBtn.querySelector(".sr-btn-label").textContent = "Calculate strike rate";
                 calculateBtn.disabled = false;
             }
         }, 1000);
     }
 
     function shareStrikeRate() {
-        const resultText = document.getElementById('result').textContent;
-        const shareMessage = `🏏 My batting *${resultText.trim()}*\n\nWork out your strike rate free on CricHeroes:\nhttps://blog.cricheroes.com/batting-strike-rate-calculator/?utm_source=blog&utm_medium=strike-rate-calculator&utm_campaign=organic`;
+        const r = window.__srLast || {};
+        const shareMessage = `🏏 My batting strike rate: *${r.sr}*\n${r.runs} runs off ${r.balls} balls\n\nWork out your strike rate free on CricHeroes:\nhttps://blog.cricheroes.com/batting-strike-rate-calculator/?utm_source=blog&utm_medium=strike-rate-calculator&utm_campaign=organic`;
         window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
     }
 
@@ -1830,7 +1837,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         document.getElementById("error-message").style.display = "none";
 
         var calculateBtn = document.getElementById("calculate-btn");
-        calculateBtn.querySelector(".sr-btn-label").textContent = "Calculate Strike Rate";
+        calculateBtn.querySelector(".sr-btn-label").textContent = "Calculate strike rate";
         calculateBtn.disabled = false;
     }
 </script>
@@ -1961,6 +1968,15 @@ button[onclick*="crhero.link/blog/RVjr"]:hover::after { animation-play-state: pa
 .ch-app-card .ch-score-text, #nrr-download-section .nrr-cta-text { color: var(--label-static-white-high, rgb(254 255 255)) !important; }
 .ch-app-card .ch-score-sub, #nrr-download-section .nrr-cta-sub { color: var(--label-static-white-medium, rgb(254 255 255 / 0.6)) !important; }
 .ch-app-card .ch-score-icon, #nrr-download-section .nrr-dl-icon { background-color: rgb(var(--rgb-white, 254 255 255) / 0.12) !important; color: var(--icon-static-white, rgb(254 255 255)) !important; }
+
+/* Strike rate v2 (user, 15 Dec 2026): same result style as NRR */
+#sr-container #result { font-weight: 400 !important; }
+#sr-container .sr-r-val { display: block; font-size: 40px; line-height: 48px; font-weight: 700; color: var(--label-grey-high); font-variant-numeric: tabular-nums; }
+#sr-container .sr-r-lbl { display: block; margin-top: var(--sp-2); font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-medium); }
+#sr-container .sr-r-rates { display: block; margin-top: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; font-weight: 500; color: var(--label-grey-high); }
+#sr-container .sr-r-mean { display: block; margin-top: var(--sp-4); font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); }
+#sr-container .sr-nw { white-space: nowrap; }
+@media (max-width: 599px) { #sr-container .sr-r-val { font-size: 32px; line-height: 40px; } }
 </style>
 
       </div>

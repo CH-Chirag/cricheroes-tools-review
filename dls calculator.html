@@ -2221,8 +2221,16 @@ button:has(> .ch-wa-lib) { white-space: nowrap !important; }
 <script>
 /* No single word left on the last line of the result: the last two words of each line the live script writes stay together. */
 (function(){var r=document.getElementById("dls-result"); if(!r||!window.MutationObserver) return;
-  function fix(){[].forEach.call(r.childNodes,function(n){if(n.nodeType===3&&/\S \S+\s*$/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/ (\S+\s*)$/,"\u00a0$1");});}
-  new MutationObserver(fix).observe(r,{childList:true}); fix();})();
+  function fix(){
+    /* No target came back from the DLS service (offline, or a refused request): dls.js still writes "Target (to Win):" with nothing after it.
+       Hide that empty result and say so in the page's error message instead (user, 15 Dec 2026: "there is not result?"). */
+    if(/Target \(to[\s\u00a0]Win\):[\s\u00a0]*$/.test(r.textContent)&&r.style.display==="block"){
+      r.style.display="none";var e=document.getElementById("dls-error-message");
+      /* dls.js empties this box on each click; plain text here is wrapped with the info icon by the error script above */
+      if(e){e.textContent="We couldn\u2019t get the DLS target right now. Check your connection and try\u00a0again.";e.style.display="block";}
+      return;}
+    [].forEach.call(r.childNodes,function(n){if(n.nodeType===3&&/\S \S+\s*$/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/ (\S+\s*)$/,"\u00a0$1");});}
+  new MutationObserver(fix).observe(r,{childList:true,attributes:true,attributeFilter:["style"]}); fix();})();
 </script>
 <script>
 /* Number fields take numbers only (user, 15 Dec 2026). Whole-number fields: digits. Overs and money: digits and one dot.

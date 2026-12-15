@@ -1565,7 +1565,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   </header>
 
   <div class="followon-container">
-    <div class="followon-mode-hint">Enter both first-innings totals and the match length, then press Check Follow-On.</div>
 
     <div class="followon-card">
       <div class="followon-ds-grid">
@@ -1592,54 +1591,52 @@ window.CHIcons = { hydrate: function (root) {
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
 </script><!-- ch-icons:end -->
       <!-- ch-icons-extra: info/16 -->
-      <div class="followon-group" role="group" aria-label="First-innings scores">
-        <div class="followon-group-title">First-innings scores</div><span class="followon-ds-group-sub">Runs each team made</span>
-        <div class="followon-fields">
+      <!-- Follow-on v2 (user, 15 Dec 2026): plain labels, match length as chips (as on win probability), one checkbox for a lost first day -->
+      <div class="followon-group" role="group" aria-labelledby="followon-fi-title">
+        <div class="followon-group-title" id="followon-fi-title">First innings</div>
+        <div class="followon-fields followon-fields-2">
           <div class="followon-field">
-            <label for="teamA">Team A first innings runs</label>
+            <label for="teamA">Team A runs</label>
             <input type="number" id="teamA" placeholder="e.g. 400" inputmode="numeric" min="0" step="1" value="400" data-ch-example="400">
           </div>
           <div class="followon-field">
-            <label for="teamB">Team B first innings runs</label>
+            <label for="teamB">Team B runs</label>
             <input type="number" id="teamB" placeholder="e.g. 180" inputmode="numeric" min="0" step="1" value="180" data-ch-example="180">
           </div>
         </div>
+        <p class="followon-ds-helper">Team A batted first.</p>
       </div>
 
-      <div class="followon-group" role="group" aria-label="Match details">
-        <div class="followon-group-title">Match details</div><span class="followon-ds-group-sub">Sets the lead needed</span>
+      <div class="followon-group" role="group" aria-labelledby="followon-match-title">
+        <div class="followon-group-title" id="followon-match-title">Match</div>
         <div class="followon-fields">
           <div class="followon-field">
-            <label for="matchDays">Match duration (days)</label>
-            <select id="matchDays">
-              <option value="5">5+ days</option>
-              <option value="4">4 days</option>
-              <option value="3">3 days</option>
-              <option value="2">2 days</option>
-              <option value="1">1 day</option>
-            </select>
-            <i class="ic followon-select-ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i>
+            <span class="followon-label" id="followon-days-label">Match length</span>
+            <input type="hidden" id="matchDays" value="5">
+            <div class="followon-day-chips" role="radiogroup" aria-labelledby="followon-days-label">
+              <button type="button" class="followon-day-chip active" role="radio" aria-checked="true" data-days="5">5+ days</button>
+              <button type="button" class="followon-day-chip" role="radio" aria-checked="false" data-days="4">4 days</button>
+              <button type="button" class="followon-day-chip" role="radio" aria-checked="false" data-days="3">3 days</button>
+              <button type="button" class="followon-day-chip" role="radio" aria-checked="false" data-days="2">2 days</button>
+              <button type="button" class="followon-day-chip" role="radio" aria-checked="false" data-days="1">1 day</button>
+            </div>
           </div>
-          <div class="followon-field">
-            <label for="firstDayLost">Play on day 1?</label>
-            <select id="firstDayLost">
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-            <i class="ic followon-select-ic" data-ic="right-arrow" data-s="16" aria-hidden="true"></i>
-          </div>
+          <label class="followon-check" for="noPlayDay1">
+            <input type="checkbox" id="noPlayDay1">
+            <span>No play on day 1 (rain or bad&nbsp;light)</span>
+          </label>
         </div>
       </div>
 
       </div>
 
-      <p class="followon-ds-note">Note: Always confirm with official playing conditions if in doubt. This calculator is for standard match conditions. For modified rules (like junior or amateur leagues), adjust&nbsp;accordingly.</p>
+      <p class="followon-ds-note">Uses MCC Law 14. Local leagues and junior cricket may set their own follow-on&nbsp;rules.</p>
 
       <button onclick="calculateFollowOn()" class="followon-btn" id="calculateBtn">
         <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
         <i class="ic followon-ic-idle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
         <span class="followon-ds-spinner followon-ic-busy" aria-hidden="true"></span>
-        <span class="followon-btn-label">Check Follow-On</span>
+        <span class="followon-btn-label">Check follow-on</span>
       </button>
 
       <!-- Result box (user, 15 Dec 2026): Share on WhatsApp shares the result, so it sits inside the result box, under the result -->
@@ -1658,9 +1655,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div class="followon-other-tools">
       <div class="followon-tools-heading">More tools for cricketers</div>
       <div class="followon-tools-links">
-        <a href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noreferrer noopener">Batting Strike Rate Calculator</a>
-        <a href="dls%20calculator.html" target="_blank" rel="noreferrer noopener">DLS Calculator</a>
-        <a href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noreferrer noopener">Net Run Rate Calculator</a>
+        <a href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noreferrer noopener">Strike rate calculator</a>
+        <a href="dls%20calculator.html" target="_blank" rel="noreferrer noopener">DLS calculator</a>
+        <a href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noreferrer noopener">Net run rate calculator</a>
       </div>
     </div>
   </div>
@@ -1686,7 +1683,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       const teamA = followonIsRuns(teamARaw) ? parseInt(teamARaw, 10) : NaN;
       const teamB = followonIsRuns(teamBRaw) ? parseInt(teamBRaw, 10) : NaN;
       const matchDays = document.getElementById('matchDays').value;
-      const lostFirstDay = (document.getElementById('firstDayLost').value === 'no') ? 'yes' : 'no';
+      const lostFirstDay = document.getElementById('noPlayDay1').checked ? 'yes' : 'no';
 
       const resultBox = document.getElementById('result');
       const calculateBtn = document.getElementById('calculateBtn');
@@ -1699,9 +1696,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       downloadSection.style.display = 'none';
 
       if (isNaN(teamA) || isNaN(teamB)) {
+        /* The error names the field to fix (user, 15 Dec 2026) */
+        const problem = isNaN(teamA) ? "Enter Team A\u2019s first-innings runs, as a whole\u00a0number." : "Enter Team B\u2019s first-innings runs, as a whole\u00a0number.";
         resultBox.style.display = 'block';
         resultBox.className = 'followon-result followon-cannot-enforce followon-result-error';
-        resultBox.innerHTML = '<i class="ic followon-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span>Please enter valid runs for both teams.</span>';
+        resultBox.innerHTML = '<i class="ic followon-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span>' + problem + '</span>';
         if (window.CHIcons) CHIcons.hydrate(resultBox);
         return;
       }
@@ -1727,33 +1726,49 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
              must reach (Team A - required lead + 1). Never shows a negative target. */
           const avoidFollowOn = Math.max(0, teamA - requiredLead + 1);
 
-          const formattedResult = `
-            <div class="followon-result-card-row">
-              <div class="followon-result-card-ui">
-                <div class="followon-result-card-title">Team A Lead</div>
-                <div class="followon-result-card-value">${lead} <span class="unit">runs</span></div>
-              </div>
-              <div class="followon-result-card-ui">
-                <div class="followon-result-card-title">Runs needed by Team B to avoid follow-on.</div>
-                <div class="followon-result-card-value">${avoidFollowOn} <span class="unit">runs</span></div>
-              </div>
-            </div>
-            <div class="followon-result-description">
-  According to MCC Law 14.1, Team A <strong>${lead >= requiredLead ? 'can enforce the follow-on' : 'cannot enforce the follow-on'}</strong>
-  with a first-innings lead of <strong>${lead} runs</strong>.
-  Team B needed at least <strong>${avoidFollowOn} runs</strong> to avoid it.
-</div>
-          `;
+          /* One clear answer (user, 15 Dec 2026): a headline, the lead against the lead needed, and what Team B needed */
+          const days = parseInt(matchDays, 10);
+          const dayLost = lostFirstDay === 'yes' && days > 1;
+          const matchWord = days >= 5 ? '5-day' : days + '-day';
+          const needWhy = dayLost ? 'as day 1 was\u00a0lost' : 'in a ' + matchWord + '\u00a0match';
+          let head, rates, mean;
+          if (lead <= 0) {
+            head = 'No follow-on';
+            rates = lead === 0 ? 'Scores level after the first innings' : 'Team B lead by ' + (-lead);
+            mean = 'Only the team that bats first can enforce it, with a big\u00a0lead.';
+          } else {
+            head = lead >= requiredLead ? 'Team A can enforce the follow-on' : 'Team A can\u2019t enforce the follow-on';
+            rates = '<span class="fo-nw">Lead of ' + lead + '</span> · <span class="fo-nw">' + requiredLead + ' needed ' + needWhy + '</span>';
+            mean = lead >= requiredLead ? 'Team B needed ' + avoidFollowOn + ' to avoid\u00a0it.' : 'Team B made ' + teamB + ', past the ' + avoidFollowOn + ' needed to avoid\u00a0it.';
+          }
+          window.__foLast = { head: head, line: rates.replace(/<[^>]+>/g, '').replace(/\u00a0/g, ' ') };
+          const formattedResult = '<span class="fo-r-head">' + head + '</span>'
+            + '<span class="fo-r-rates">' + rates + '</span>'
+            + '<span class="fo-r-mean">' + mean + '</span>';
 
           resultBox.className = 'followon-result ' + (lead >= requiredLead ? 'followon-can-enforce' : 'followon-cannot-enforce');
           resultBox.innerHTML = formattedResult;
           resultBox.style.display = 'block';
           buttonGroup.style.display = 'flex';
           calculateBtn.disabled = false;
-          calculateLabel.textContent = "Check Follow-On";
+          calculateLabel.textContent = "Check follow-on";
         }
       }, 1000);
     }
+
+    /* Match length chips: one is always picked; the hidden field keeps the value the maths reads */
+    function followonSetDays(d) {
+      document.getElementById('matchDays').value = d;
+      document.querySelectorAll('.followon-day-chip').forEach(function (c) {
+        const on = c.getAttribute('data-days') === String(d);
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    document.addEventListener('click', function (e) {
+      const c = e.target.closest && e.target.closest('.followon-day-chip');
+      if (c) followonSetDays(c.getAttribute('data-days'));
+    });
 
     function resetForm() {
       /* Bug fix: Reset during the countdown used to bring the result back a few seconds later */
@@ -1762,23 +1777,20 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       document.getElementById('teamA').value = '';
       document.getElementById('teamB').value = '';
       document.getElementById('matchDays').value = '5';
-      document.getElementById('firstDayLost').value = 'yes';
+      document.getElementById('noPlayDay1').checked = false;
+      followonSetDays('5');
       document.getElementById('result').style.display = 'none';
       document.getElementById('downloadSection').style.display = 'none';
       document.getElementById('extraButtons').style.display = 'none';
       const calculateBtn = document.getElementById('calculateBtn');
       calculateBtn.disabled = false;
-      calculateBtn.querySelector('.followon-btn-label').textContent = "Check Follow-On";
+      calculateBtn.querySelector('.followon-btn-label').textContent = "Check follow-on";
     }
 
     function shareResult() {
       /* Bug fix: textContent carried the template's indentation into WhatsApp; use the visible lines instead */
-      const resultEl = document.getElementById('result');
-      const resultText = (resultEl.innerText || resultEl.textContent)
-        .replace(/[ \t]+/g, ' ')
-        .replace(/\s*\n\s*/g, '\n')
-        .trim();
-      const msg = `🏏 Follow-on result\n${resultText}\n\nCheck your match free on CricHeroes:\nhttps://blog.cricheroes.com/`;
+      const r = window.__foLast || {};
+      const msg = `🏏 *${r.head}*\n${r.line}\n\nCheck your match free on CricHeroes:\nhttps://blog.cricheroes.com/`;
       const waLink = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       window.open(waLink, '_blank');
     }
@@ -2007,6 +2019,24 @@ button[onclick*="crhero.link/blog/RVjr"]:hover::after { animation-play-state: pa
 .ch-app-card .ch-score-text, #nrr-download-section .nrr-cta-text { color: var(--label-static-white-high, rgb(254 255 255)) !important; }
 .ch-app-card .ch-score-sub, #nrr-download-section .nrr-cta-sub { color: var(--label-static-white-medium, rgb(254 255 255 / 0.6)) !important; }
 .ch-app-card .ch-score-icon, #nrr-download-section .nrr-dl-icon { background-color: rgb(var(--rgb-white, 254 255 255) / 0.12) !important; color: var(--icon-static-white, rgb(254 255 255)) !important; }
+
+/* Follow-on v2 (user, 15 Dec 2026): two score fields in one row, match length chips as on win probability, checkbox, one clear result */
+#followon-tool-wrapper .followon-ds-helper { margin: 0; font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); }
+@media (min-width: 1024px) { #followon-tool-wrapper .followon-fields-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-16); } }
+#followon-tool-wrapper .followon-label { display: block; margin: 0; font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-high); }
+#followon-tool-wrapper .followon-day-chips { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+#followon-tool-wrapper .followon-day-chip { height: 32px; margin: 0; padding: 0 var(--sp-12); display: inline-flex; align-items: center; background: var(--bg-primary); border: 1px solid var(--fill-grey-high); border-radius: var(--radius-sm); box-shadow: none; font-family: var(--font-primary); font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-high); white-space: nowrap; cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+#followon-tool-wrapper .followon-day-chip:hover:not(.active) { border-color: var(--fill-secondary-prominent); }
+#followon-tool-wrapper .followon-day-chip.active { background: var(--fill-secondary-low); border-color: transparent; color: var(--label-secondary-high); }
+#followon-tool-wrapper .followon-day-chip:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+#followon-tool-wrapper .followon-check { display: flex; align-items: center; gap: var(--sp-8); margin: 0; font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 400; color: var(--label-grey-high); cursor: pointer; }
+#followon-tool-wrapper .followon-check input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--fill-secondary-prominent); cursor: pointer; }
+#followon-tool-wrapper .followon-result:not(.followon-result-error) { text-align: center; }
+#followon-tool-wrapper .fo-r-head { display: block; font-size: var(--ch-font-title-lg); line-height: 32px; font-weight: 700; color: var(--label-grey-high); text-wrap: balance; }
+#followon-tool-wrapper .fo-r-rates { display: block; margin-top: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; font-weight: 500; color: var(--label-grey-high); }
+#followon-tool-wrapper .fo-r-mean { display: block; margin-top: var(--sp-4); font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); }
+#followon-tool-wrapper .fo-nw { white-space: nowrap; }
+@media (max-width: 599px) { #followon-tool-wrapper .fo-r-head { font-size: var(--ch-font-title-md); line-height: 28px; } }
 </style>
 
       </div>

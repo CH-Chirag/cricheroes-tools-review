@@ -1514,44 +1514,41 @@ window.CHIcons = { hydrate: function (root) {
 } };
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', function () { CHIcons.hydrate(); }) : CHIcons.hydrate();
 </script><!-- ch-icons:end -->
+    <!-- Batting and bowling, as on net run rate (user, 15 Dec 2026). Each field takes one total or a sum of matches, like 156+164. -->
     <div class="quotient-ds-grid">
-      <div class="quotient-ds-group" role="group" aria-labelledby="quotient-ds-runs-title">
-        <h2 class="quotient-ds-group-title" id="quotient-ds-runs-title">
-          Runs
-          <span class="quotient-ds-group-sub">Add up all matches, e.g. match 1 + match 2</span>
-        </h2>
+      <div class="quotient-ds-group" role="group" aria-labelledby="quotient-ds-bat-title">
+        <h2 class="quotient-ds-group-title" id="quotient-ds-bat-title">Batting</h2>
 
         <div class="quotient-form-group">
-            <label for="runsScored">Total runs scored</label>
-            <input type="number" id="runsScored" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 320" autocomplete="off" value="320" data-ch-example="320">
+            <label for="runsScored">Runs scored</label>
+            <input id="runsScored" data-ch-allow="sum" placeholder="e.g. 320" autocomplete="off" value="320" data-ch-example="320" aria-describedby="quotient-help-bat">
         </div>
         <div class="quotient-form-group">
-            <label for="runsGiven">Total runs given</label>
-            <input type="number" id="runsGiven" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 290" autocomplete="off" value="290" data-ch-example="290">
+            <label for="wicketsLost">Wickets lost</label>
+            <input id="wicketsLost" data-ch-allow="sum" placeholder="e.g. 12" autocomplete="off" value="12" data-ch-example="12" aria-describedby="quotient-help-bat">
         </div>
+        <p class="quotient-ds-helper" id="quotient-help-bat">More than one match? Add them up, like 156+164.</p>
       </div>
 
-      <div class="quotient-ds-group" role="group" aria-labelledby="quotient-ds-wickets-title">
-        <h2 class="quotient-ds-group-title" id="quotient-ds-wickets-title">
-          Wickets
-          <span class="quotient-ds-group-sub">Add up all matches, e.g. match 1 + match 2</span>
-        </h2>
+      <div class="quotient-ds-group" role="group" aria-labelledby="quotient-ds-bowl-title">
+        <h2 class="quotient-ds-group-title" id="quotient-ds-bowl-title">Bowling</h2>
 
         <div class="quotient-form-group">
-            <label for="wicketsLost">Total wickets lost</label>
-            <input type="number" id="wicketsLost" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 12" autocomplete="off" value="12" data-ch-example="12">
+            <label for="runsGiven">Runs conceded</label>
+            <input id="runsGiven" data-ch-allow="sum" placeholder="e.g. 290" autocomplete="off" value="290" data-ch-example="290" aria-describedby="quotient-help-bowl">
         </div>
         <div class="quotient-form-group">
-            <label for="wicketsTaken">Total wickets taken</label>
-            <input type="number" id="wicketsTaken" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 15" autocomplete="off" value="15" data-ch-example="15">
+            <label for="wicketsTaken">Wickets taken</label>
+            <input id="wicketsTaken" data-ch-allow="sum" placeholder="e.g. 15" autocomplete="off" value="15" data-ch-example="15" aria-describedby="quotient-help-bowl">
         </div>
+        <p class="quotient-ds-helper" id="quotient-help-bowl">More than one match? Add them up, like 156+164.</p>
       </div>
     </div>
     <button id="quotient-calculate-btn" onclick="calculateQuotient()" aria-live="polite">
         <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
         <i class="ic quotient-ic-idle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
         <span class="quotient-ds-spinner quotient-ic-busy" aria-hidden="true"></span>
-        <span class="quotient-btn-label">Calculate Quotient</span>
+        <span class="quotient-btn-label">Calculate quotient</span>
     </button>
 
     <!-- Result box (user, 15 Dec 2026): the same as every other calculator. The result used to be written into the button. -->
@@ -1566,13 +1563,13 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <div id="quotient-btn-container">
         <button class="quotient-btn-reset" onclick="quotientReset()"><i class="ic quotient-ds-btn-icon" data-ic="refresh" data-s="20" aria-hidden="true"></i>Reset</button>
     </div>
-    <div id="quotient-error-message" role="alert"><i class="ic quotient-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i>Please enter valid values in all four fields.</div>
+    <div id="quotient-error-message" role="alert"><i class="ic quotient-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span class="quotient-error-text">Enter runs scored.</span></div>
     <!-- Restored "Try Our Other Tools" section -->
     <div id="quotient-other-tools">
        <span class="quotient-ds-tools-title">More tools for cricketers</span>
-       <a href="Batting%20strike%20rate%20calculator.html" target="_blank">Batting Strike Rate Calculator</a>
-       <a href="Net%20Run%20Rate%20Calculator.html" target="_blank">Net Run Rate Calculator</a>
-       <a href="Required%20Run%20Rate%20Calculator.html" target="_blank">Required Run Rate Calculator</a>
+       <a href="Batting%20strike%20rate%20calculator.html" target="_blank">Strike rate calculator</a>
+       <a href="Net%20Run%20Rate%20Calculator.html" target="_blank">Net run rate calculator</a>
+       <a href="Required%20Run%20Rate%20Calculator.html" target="_blank">Required run rate calculator</a>
     </div>
 </div>
 
@@ -1618,22 +1615,40 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
 <script>
     function calculateQuotient() {
-        let runsScored = parseFloat(document.getElementById("runsScored").value);
-        let runsGiven = parseFloat(document.getElementById("runsGiven").value);
-        let wicketsLost = parseFloat(document.getElementById("wicketsLost").value);
-        let wicketsTaken = parseFloat(document.getElementById("wicketsTaken").value);
+        /* Each field takes one total or a sum of matches, like 156+164 (user, 15 Dec 2026) */
+        const qSum = (id) => {
+            const raw = document.getElementById(id).value.trim();
+            if (!raw || !raw.split("+").every((p) => /^\d+$/.test(p.trim()))) return NaN;
+            return raw.split("+").reduce((s, p) => s + Number(p), 0);
+        };
+        let runsScored = qSum("runsScored");
+        let wicketsLost = qSum("wicketsLost");
+        let runsGiven = qSum("runsGiven");
+        let wicketsTaken = qSum("wicketsTaken");
         const calculateBtn = document.getElementById("quotient-calculate-btn");
         const calculateLabel = calculateBtn.querySelector(".quotient-btn-label");
         const downloadSection = document.getElementById("quotient-download-section");
-        
-        if (isNaN(runsScored) || isNaN(runsGiven) || isNaN(wicketsLost) || isNaN(wicketsTaken)) {
-            document.getElementById("quotient-error-message").style.display = "block";
+
+        /* The error names the field to fix, in the order the fields appear. Wickets and runs conceded can't be 0: the quotient divides by them. */
+        const err = document.getElementById("quotient-error-message");
+        const problem = isNaN(runsScored) ? "Enter runs scored, as one total or a sum like\u00a0156+164."
+          : isNaN(wicketsLost) ? "Enter wickets lost, as one total or a sum like\u00a06+9."
+          : wicketsLost === 0 ? "Wickets lost must be at least 1 to work out the\u00a0quotient."
+          : isNaN(runsGiven) ? "Enter runs conceded, as one total or a sum like\u00a0156+164."
+          : runsGiven === 0 ? "Runs conceded must be more than 0 to work out the\u00a0quotient."
+          : isNaN(wicketsTaken) ? "Enter wickets taken, as one total or a sum like\u00a06+9."
+          : wicketsTaken === 0 ? "Wickets taken must be at least 1 to work out the\u00a0quotient."
+          : "";
+        if (problem) {
+            err.querySelector(".quotient-error-text").textContent = problem;
+            err.style.display = "block";
             return;
         }
-        
+        err.style.display = "none";
+
         // Show download section immediately when calculation starts
         downloadSection.style.display = "block";
-        
+
         let quotient = ((runsScored / runsGiven) / (wicketsLost / wicketsTaken)).toFixed(3);
         /* The result waits 5 seconds (user, 15 Dec 2026): time to notice the app card below. The label counts 5 to 1. */
         let countdown = 4;
@@ -1645,19 +1660,29 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             countdown--;
             if (countdown < 0) {
                 clearInterval(interval);
-                calculateLabel.textContent = "Calculate Quotient";
+                calculateLabel.textContent = "Calculate quotient";
                 calculateBtn.removeAttribute("aria-busy");
                 calculateBtn.disabled = false;
                 const quotientResult = document.getElementById("quotient-result");
-                quotientResult.textContent = `Quotient: ${quotient}`;
+                /* Same result style as the other calculators (user, 15 Dec 2026) */
+                const forPerWkt = (runsScored / wicketsLost).toFixed(2);
+                const againstPerWkt = (runsGiven / wicketsTaken).toFixed(2);
+                const meaning = quotient === "1.000" ? "Exactly 1: level with your\u00a0opponents."
+                  : Number(quotient) > 1 ? "Above 1: you score more per wicket than you give\u00a0away."
+                  : "Below 1: you give away more per wicket than you\u00a0score.";
+                window.__qLast = { q: quotient, forW: forPerWkt, againstW: againstPerWkt };
+                quotientResult.innerHTML = '<span class="q-r-val">' + quotient + '</span>'
+                  + '<span class="q-r-lbl">Quotient</span>'
+                  + '<span class="q-r-rates"><span class="q-nw">Scoring ' + forPerWkt + ' runs a wicket</span> · <span class="q-nw">conceding ' + againstPerWkt + ' a wicket</span></span>'
+                  + '<span class="q-r-mean">' + meaning + '</span>';
                 quotientResult.style.display = "block";
                 document.getElementById("quotient-btn-container").style.display = "flex";
             }
         }, 1000);
     }
     function quotientShare() {
-        const resultText = document.getElementById("quotient-result").textContent;
-        const shareMessage = `🏏 My team's *${resultText.trim()}*\n\nWork out your team's quotient free on CricHeroes:\nhttps://blog.cricheroes.com/quotient-calculator-cricket/`;
+        const r = window.__qLast || {};
+        const shareMessage = `🏏 Our team quotient: *${r.q}*\nScoring ${r.forW} runs a wicket, conceding ${r.againstW} a wicket\n\nWork out your team's quotient free on CricHeroes:\nhttps://blog.cricheroes.com/quotient-calculator-cricket/`;
         window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
     }
     function quotientReset() {
@@ -1665,7 +1690,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         document.getElementById("runsGiven").value = "";
         document.getElementById("wicketsLost").value = "";
         document.getElementById("wicketsTaken").value = "";
-        document.querySelector("#quotient-calculate-btn .quotient-btn-label").textContent = "Calculate Quotient";
+        document.querySelector("#quotient-calculate-btn .quotient-btn-label").textContent = "Calculate quotient";
         document.getElementById("quotient-calculate-btn").style.backgroundColor = "";
         document.getElementById("quotient-calculate-btn").disabled = false;
         document.getElementById("quotient-result").style.display = "none";
@@ -1792,6 +1817,15 @@ button[onclick*="crhero.link/blog/RVjr"]:hover::after { animation-play-state: pa
   #quotient-container .quotient-ds-group > .quotient-form-group:nth-child(2):last-child { grid-column: 1 / -1; }
   #quotient-container .quotient-ds-group > .quotient-form-group { margin: 0; min-width: 0; }
 }
+
+/* Quotient v2 (user, 15 Dec 2026): same result style as NRR, strike rate, economy rate and RRR */
+#quotient-container .ch-result-box > #quotient-result { font-size: var(--ch-font-body-md) !important; line-height: 24px !important; font-weight: 400 !important; }
+#quotient-container .q-r-val { display: block; font-size: 40px; line-height: 48px; font-weight: 700; color: var(--label-grey-high); font-variant-numeric: tabular-nums; }
+#quotient-container .q-r-lbl { display: block; margin-top: var(--sp-2); font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-medium); }
+#quotient-container .q-r-rates { display: block; margin-top: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; font-weight: 500; color: var(--label-grey-high); }
+#quotient-container .q-r-mean { display: block; margin-top: var(--sp-4); font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); }
+#quotient-container .q-nw { white-space: nowrap; }
+@media (max-width: 599px) { #quotient-container .q-r-val { font-size: 32px; line-height: 40px; } }
 </style>
 
       </div>

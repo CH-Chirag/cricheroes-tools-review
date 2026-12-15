@@ -1556,7 +1556,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="er-ds-group" role="group" aria-labelledby="er-ds-bowling-title">
           <h2 class="er-ds-group-title" id="er-ds-bowling-title">
             Bowling
-            <span class="er-ds-group-sub">Runs conceded and overs bowled by the bowler</span>
+            
           </h2>
 
           <div class="er-ds-fields">
@@ -1567,7 +1567,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
             <div class="gp-input-group">
               <label for="overs-bowled">Overs bowled</label>
-              <input type="number" id="overs-bowled" step="0.1" inputmode="decimal" placeholder="e.g. 4" autocomplete="off" value="4" data-ch-example="4">
+              <input type="text" id="overs-bowled" class="ch-overs-in" data-ch-allow="decimal" inputmode="decimal" placeholder="e.g. 3.4" autocomplete="off" value="4" data-ch-example="4" aria-describedby="er-help-overs">
+              <p class="er-ds-helper" id="er-help-overs">3.4 = 3 overs, 4&nbsp;balls.</p>
             </div>
           </div>
         </div>
@@ -1577,7 +1578,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
         <i class="ic er-ic-idle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></svg></i>
         <span class="er-ds-spinner er-ic-busy" aria-hidden="true"></span>
-        <span class="er-btn-label">Calculate Economy Rate</span>
+        <span class="er-btn-label">Calculate economy rate</span>
       </button>
       <!-- Result box (user, 15 Dec 2026): Share on WhatsApp shares the result, so it sits inside the result box, under the result -->
       <div class="ch-result-box">
@@ -1598,18 +1599,18 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           Reset
         </button>
       </div>
-      <div id="error-message" role="alert"><i class="ic er-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span class="er-error-text">Please enter valid values for all fields.</span></div>
+      <div id="error-message" role="alert"><i class="ic er-ds-icon" data-ic="info" data-s="16" aria-hidden="true"></i><span class="er-error-text">Enter runs and overs. Balls after the dot go from 0&nbsp;to&nbsp;5.</span></div>
       <div class="other-tools">
         <p>More tools for&nbsp;cricketers</p>
         <div>
         <a href="Batting%20strike%20rate%20calculator.html" target="_blank" rel="noreferrer noopener">
-          Strike Rate Calculator
+          Strike rate calculator
         </a>
         <a href="Required%20Run%20Rate%20Calculator.html" target="_blank" rel="noreferrer noopener">
-          Required Run Rate Calculator
+          Required run rate calculator
         </a>
         <a href="Net%20Run%20Rate%20Calculator.html" target="_blank" rel="noreferrer noopener">
-          Net Run Rate Calculator
+          Net run rate calculator
         </a>
       </div>
       </div>
@@ -1717,7 +1718,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
     <script>
         function calculateEconomyRate() {
             var runsConceded = parseFloat(document.getElementById("runs-conceded").value);
-            var oversBowled = parseFloat(document.getElementById("overs-bowled").value);
+            /* Overs are overs.balls (user, 15 Dec 2026): 3.4 is 3 overs and 4 balls, so it counts as 3 + 4/6 overs; the ball digit is 0 to 5 */
+            var oversRaw = document.getElementById("overs-bowled").value.trim();
+            var oversBowled = /^\d+(\.[0-5])?$/.test(oversRaw) ? Math.floor(Number(oversRaw)) + Math.round((Number(oversRaw) % 1) * 10) / 6 : NaN;
             var calculateBtn = document.getElementById("calculate-btn");
             var result = document.getElementById("result");
             var bowlingStats = document.getElementById("bowling-stats");
@@ -1732,7 +1735,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             if (isNaN(runsConceded) || isNaN(oversBowled) || 
                 runsConceded < 0 || oversBowled <= 0) {
                 errorMessage.style.display = 'block';
-                errorMessage.querySelector(".er-error-text").textContent = "Please enter valid values for all fields.";
+                errorMessage.querySelector(".er-error-text").textContent = "Enter runs and overs. Balls after the dot go from 0\u00a0to\u00a05.";
                 return;
             }
             
@@ -1752,15 +1755,21 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
                     
                     let economyRate = runsConceded / oversBowled;
                     
-                    result.textContent = `Economy Rate: ${economyRate.toFixed(2)}`;
-                    bowlingStats.textContent = `${runsConceded} runs conceded in ${oversBowled} overs`;
+                    /* Same result style as NRR and strike rate (user, 15 Dec 2026) */
+                    const erText = economyRate.toFixed(2);
+                    const perBall = (economyRate / 6).toFixed(2);
+                    const meaning = economyRate < 6 ? "Tight bowling: under 6 an over is good in any\u00a0format."
+                      : economyRate < 8 ? "Good for T20: under 8 an over keeps runs in\u00a0check."
+                      : economyRate < 10 ? "About par for T20, costly in longer\u00a0formats."
+                      : "Expensive: 10 or more runs an\u00a0over.";
+                    window.__erLast = { er: erText, runs: runsConceded, overs: oversRaw };
+                    result.innerHTML = '<span class="er-r-val">' + erText + '</span>'
+                      + '<span class="er-r-lbl">Economy rate</span>'
+                      + '<span class="er-r-rates"><span class="er-nw">' + runsConceded + ' runs off ' + oversRaw + ' overs</span> · <span class="er-nw">' + perBall + ' runs a ball</span></span>'
+                      + '<span class="er-r-mean">' + meaning + '</span>';
+                    bowlingStats.textContent = "";
                     
-                    let reactionText = economyRate <= 4 ? "Outstanding economy! Exceptional bowling!" :
-                        economyRate <= 6 ? "Excellent economy rate! Great bowling!" :
-                        economyRate <= 8 ? "Good economy rate. Solid bowling performance!" :
-                        economyRate <= 10 ? "Average economy rate. Room for improvement!" :
-                        economyRate <= 12 ? "High economy rate. Need to tighten up!" :
-                        "Very expensive bowling! Major improvement needed!";
+                    let reactionText = "";
                     
                     reaction.innerHTML = reactionText;
                     cta.innerHTML = "";
@@ -1768,16 +1777,15 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
                     result.style.display = 'block';
                     btnContainer.style.display = 'flex';
                     // Reset button text
-                    calculateBtn.querySelector(".er-btn-label").textContent = "Calculate Economy Rate";
+                    calculateBtn.querySelector(".er-btn-label").textContent = "Calculate economy rate";
                     calculateBtn.disabled = false;
                 }
             }, 1000);
         }
         
         function shareEconomyRate() {
-            const resultText = document.getElementById('result').textContent;
-            const bowlingStatsText = document.getElementById('bowling-stats').textContent;
-            const shareMessage = `🏏 My bowling *${resultText.trim()}*\n${bowlingStatsText.trim()}\n\nWork out your economy rate free on CricHeroes:\nhttps://blog.cricheroes.com/economy-rate-calculator/?utm_source=blog&utm_medium=economy-rate-calculator&utm_campaign=organic`;
+            const r = window.__erLast || {};
+            const shareMessage = `🏏 My bowling economy rate: *${r.er}*\n${r.runs} runs off ${r.overs} overs\n\nWork out your economy rate free on CricHeroes:\nhttps://blog.cricheroes.com/economy-rate-calculator/?utm_source=blog&utm_medium=economy-rate-calculator&utm_campaign=organic`;
             window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
         }
         
@@ -1793,7 +1801,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             document.getElementById("btn-container").style.display = "none";
             document.getElementById("error-message").style.display = "none";
             var calculateBtn = document.getElementById("calculate-btn");
-            calculateBtn.querySelector(".er-btn-label").textContent = "Calculate Economy Rate";
+            calculateBtn.querySelector(".er-btn-label").textContent = "Calculate economy rate";
             calculateBtn.disabled = false;
         }
     </script>
@@ -1924,7 +1932,24 @@ button[onclick*="crhero.link/blog/RVjr"]:hover::after { animation-play-state: pa
 .ch-app-card .ch-score-text, #nrr-download-section .nrr-cta-text { color: var(--label-static-white-high, rgb(254 255 255)) !important; }
 .ch-app-card .ch-score-sub, #nrr-download-section .nrr-cta-sub { color: var(--label-static-white-medium, rgb(254 255 255 / 0.6)) !important; }
 .ch-app-card .ch-score-icon, #nrr-download-section .nrr-dl-icon { background-color: rgb(var(--rgb-white, 254 255 255) / 0.12) !important; color: var(--icon-static-white, rgb(254 255 255)) !important; }
+
+/* Economy rate v2 (user, 15 Dec 2026): same result style as NRR and strike rate; overs help line */
+#er-container .er-ds-helper { margin: 0; font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); }
+#er-container #result { font-weight: 400 !important; }
+#er-container .er-r-val { display: block; font-size: 40px; line-height: 48px; font-weight: 700; color: var(--label-grey-high); font-variant-numeric: tabular-nums; }
+#er-container .er-r-lbl { display: block; margin-top: var(--sp-2); font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-medium); }
+#er-container .er-r-rates { display: block; margin-top: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; font-weight: 500; color: var(--label-grey-high); }
+#er-container .er-r-mean { display: block; margin-top: var(--sp-4); font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); }
+#er-container .er-nw { white-space: nowrap; }
+@media (max-width: 599px) { #er-container .er-r-val { font-size: 32px; line-height: 40px; } }
 </style>
+<script>
+/* Overs fields: overs.balls, so after the dot only one digit from 0 to 5 can be typed (user, 15 Dec 2026) */
+(function(){document.addEventListener("beforeinput",function(e){var el=e.target;if(!el||!el.classList||!el.classList.contains("ch-overs-in"))return;
+ if(!e.inputType||e.inputType.indexOf("insert")!==0)return;var d=e.data==null?"":e.data;
+ var next=el.value.slice(0,el.selectionStart)+d+el.value.slice(el.selectionEnd);
+ if(!/^\s*\d*(\.[0-5]?)?\s*$/.test(next))e.preventDefault();},true);})();
+</script>
 
       </div>
     </div>

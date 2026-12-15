@@ -2390,7 +2390,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   <div id="ch-pw-header">
     <div class="ch-pw-hero-text">
       <h1>Cricket picker <span>wheel</span></h1>
-      <p>Spin to pick a name, player, or random&nbsp;choice</p>
+      <p>Spin to pick a player, a position or a&nbsp;rule.</p>
     </div>
     <svg class="ch-pw-ds-hero-art" viewBox="0 0 240 168" role="img" aria-label="Illustration: a six-slice picker wheel with a pointer at the top landing on one slice, and a chip showing the picked name">
       <rect class="ch-pw-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/>
@@ -2480,7 +2480,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <button class="ch-tpl-chip gtm-wheel-template" data-tpl="batting">Who opens batting</button>
         <button class="ch-tpl-chip gtm-wheel-template" data-tpl="bowling">Who bowls first</button>
         <button class="ch-tpl-chip gtm-wheel-template" data-tpl="batting-order">Batting order</button>
-        <button class="ch-tpl-chip gtm-wheel-template" data-tpl="fielding">Pick a fielder</button>
+        <button class="ch-tpl-chip gtm-wheel-template" data-tpl="fielding">Fielding position</button>
         <button class="ch-tpl-chip gtm-wheel-template" data-tpl="motm">Player of the match</button>
         <button class="ch-tpl-chip gtm-wheel-template" data-tpl="gully">Gully cricket rules</button>
       </div>
@@ -2512,7 +2512,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
         <div class="ch-result-card" id="ch-pw-result-card">
           <div class="ch-result-banner" id="ch-pw-result" aria-live="polite">
-            <span class="ch-result-placeholder">Spin to reveal your pick&#8230;</span>
+            <span class="ch-result-placeholder">Your pick shows here.</span>
           </div>
           <div class="ch-history-strip" id="ch-pw-history"></div>
         </div>
@@ -2551,8 +2551,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
                 <span class="ch-slider"></span>
               </div>
               <div class="ch-toggle-label">
-                Remove winner after spin
-                <small>Spins until one player is left</small>
+                Remove each pick from the wheel
+                <small>Keep spinning until one name is left</small>
               </div>
             </label>
           </div>
@@ -2560,7 +2560,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
         <div class="ch-input-area">
           <div class="ch-input-row">
-            <input id="ch-pw-input" class="ch-name-input" type="text" placeholder="Type a name &amp; press Enter" maxlength="40"/>
+            <input id="ch-pw-input" class="ch-name-input" type="text" placeholder="Type a name and press Enter" maxlength="40"/>
             <button class="ch-add-btn" id="ch-pw-addbtn">
               <i class="ic" data-ic="add-with-no-border" data-s="20" aria-hidden="true"></i>
             </button>
@@ -2590,7 +2590,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="ch-list-container">
           <div class="ch-list-header">
             <span class="ch-list-header-title">On the wheel</span>
-            <span class="ch-list-header-count" id="ch-pw-count2">0 names</span>
             <span class="ch-list-header-hint">Tap to edit</span>
           </div>
           <div class="ch-names-list" id="ch-pw-list">
@@ -2605,7 +2604,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="ch-alldone" id="ch-pw-alldone">
           <div class="ch-alldone-title">All players picked</div>
           <small>Every name has been selected.</small>
-          <button class="ch-alldone-reset gtm-wheel-alldone" id="ch-pw-alldone-reset">Reset &amp; go again</button>
+          <button class="ch-alldone-reset gtm-wheel-alldone" id="ch-pw-alldone-reset">Reset and spin again</button>
         </div>
 
         <div class="ch-toss-section">
@@ -2708,11 +2707,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   ];
 
   var TEMPLATES = {
-    'batting':       { label: 'Opening batsman',     names: ['Rohit Sharma','Virat Kohli','KL Rahul','Shubman Gill','Shikhar Dhawan','Ishan Kishan','Ruturaj Gaikwad'] },
+    'batting':       { label: 'Opening batter',      names: ['Rohit Sharma','Virat Kohli','KL Rahul','Shubman Gill','Shikhar Dhawan','Ishan Kishan','Ruturaj Gaikwad'] },
     'bowling':       { label: 'First over bowler',   names: ['Jasprit Bumrah','Mohammed Shami','Mohammed Siraj','Ravichandran Ashwin','Ravindra Jadeja','Kuldeep Yadav','Yuzvendra Chahal'] },
     'batting-order': { label: 'Batting order',       names: ['No. 1','No. 2','No. 3','No. 4','No. 5','No. 6','No. 7'] },
     'fielding':      { label: 'Fielding position',   names: ['Slip','Mid-on','Mid-off','Fine leg','Square leg','Point','Cover','Third man','Gully','Long-on','Deep square leg'] },
-    'motm':          { label: 'Player of the match', names: ['Best batsman','Best bowler','Best fielder','Captain','Most consistent','Game changer'] },
+    'motm':          { label: 'Player of the match', names: ['Best batter','Best bowler','Best fielder','Captain','Most consistent','Game changer'] },
     'gully':         { label: 'Gully cricket rule',  names: ['One tip one hand','No fast bowling','Soft ball only','Tape ball','No LBW','Last-ball rule','Max 2 overs per bowler','Auto out on no-ball','One hand one bounce','Direct hit out'] }
   };
 
@@ -2956,7 +2955,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   /* ─── LIST ─── */
   function renderList(newlyAddedIndex) {
     countEl.textContent = names.length;
-    countEl2.textContent = names.length + (names.length === 1 ? ' name' : ' names');
+    if (countEl2) countEl2.textContent = names.length + (names.length === 1 ? ' name' : ' names');
     if (names.length === 0) {
       listEl.innerHTML = '<div class="ch-empty">'
         + '<div class="ch-empty-icon"><i class="ic" data-ic="add-from-contacts" data-s="24" aria-hidden="true"></i></div>'
@@ -3085,7 +3084,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   function resetResultCard() {
     resultCardEl.classList.remove('active');
     resultEl.className = 'ch-result-banner';
-    resultEl.innerHTML = '<span class="ch-result-placeholder">Spin to reveal your pick&#8230;</span>';
+    resultEl.innerHTML = '<span class="ch-result-placeholder">Your pick shows here.</span>';
   }
   function setResultSpinning() {
     resultCardEl.classList.remove('active');
@@ -3738,7 +3737,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <ol>
 <li>Pick a template or add your own names. Use a quick-start template like <em>Who opens batting</em> or type names into the input box on the&nbsp;right.</li>
 <li>Add or paste your list. Press Enter after each name, or tap <em>Paste list of names</em> to drop a full squad in one&nbsp;go.</li>
-<li>Choose your settings. Toggle <em>Remove winner after spin</em> if you want the wheel to keep going until one name is&nbsp;left.</li>
+<li>Choose your settings. Toggle <em>Remove each pick from the wheel</em> if you want the wheel to keep going until one name is&nbsp;left.</li>
 <li>Tap <em>Spin the wheel</em>. The wheel spins for a couple of seconds and lands on one&nbsp;name.</li>
 <li>Read the result and act on it. The picked name shows below the wheel. Use it for the toss call, the batting order, or whatever decision you brought to the&nbsp;page.</li>
 </ol>
@@ -3747,8 +3746,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <p>Six ready-made templates load common cricket lists in one tap. Each template fits a different moment in a&nbsp;match.</p>
 <p><strong>Who opens batting.</strong> Loads your top order so the wheel can pick the opening pair. Useful when two or three batters all want the new&nbsp;ball.</p>
 <p><strong>Who bowls first.</strong> Picks the bowler for the first over. Captains use this when the opening bowler debate runs too&nbsp;long.</p>
-<p><strong>Batting order.</strong> Loads the full eleven so the wheel can set the order from one to eleven. Turn on <em>Remove winner after spin</em> and the wheel keeps going until every player has a&nbsp;slot.</p>
-<p><strong>Pick a fielder.</strong> Settles fielding placements like silly point, fine leg, or short third. The wheel picks who stands&nbsp;where.</p>
+<p><strong>Batting order.</strong> Loads the full eleven so the wheel can set the order from one to eleven. Turn on <em>Remove each pick from the wheel</em> and the wheel keeps going until every player has a&nbsp;slot.</p>
+<p><strong>Fielding position.</strong> Settles fielding placements like silly point, fine leg, or short third. The wheel picks who stands&nbsp;where.</p>
 <p><strong>Player of the match.</strong> Helps post-match when two or three players have a strong case. The wheel makes the final call clean and&nbsp;visible.</p>
 <p><strong>Gully cricket rules.</strong> Loads the basics for street and tennis-ball games. Tip-and-run, full overs, one-bounce-one-hand, and the&nbsp;rest.</p>
 <p>You can edit any template after loading it. Add a player, remove one, or change a name by tapping it in the <em>On the wheel</em> list.</p>
@@ -3850,8 +3849,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <p class="ch-pw-faq-a">Yes. The picker wheel is built mobile-first. Tap the centre of the wheel to spin. The names, the controls, and the result list all fit on a standard phone screen, so you can run it from the boundary&nbsp;rope.</p>
 </details>
 <details>
-<summary><span>What is the <em>Remove winner after spin</em> setting?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
-<p class="ch-pw-faq-a">Turn on <em>Remove winner after spin</em> and the wheel takes the picked name out of the list after each spin. This is the setting to use for batting order, fielding rotation, or any pick where the same name should not come up&nbsp;twice.</p>
+<summary><span>What does <em>Remove each pick from the wheel</em> do?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>
+<p class="ch-pw-faq-a">Turn on <em>Remove each pick from the wheel</em> and the wheel takes the picked name out of the list after each spin. This is the setting to use for batting order, fielding rotation, or any pick where the same name should not come up&nbsp;twice.</p>
 </details>
 <details>
 <summary><span>Can I save my list of names for next time?</span><i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></summary>

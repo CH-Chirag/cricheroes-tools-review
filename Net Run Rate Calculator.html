@@ -1484,41 +1484,40 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="nrr-ds-group" role="group" aria-labelledby="nrr-ds-batting-title">
           <h2 class="nrr-ds-group-title" id="nrr-ds-batting-title">
             Batting
-            <span class="nrr-ds-group-sub">Runs your team scored</span>
           </h2>
 
           <div class="nrr-form-group">
-            <label for="nrr-total-runs-scored">Total runs scored</label>
+            <label for="nrr-total-runs-scored">Runs scored</label>
             <input id="nrr-total-runs-scored" data-ch-allow="sum" placeholder="e.g. 156" autocomplete="off" value="156" data-ch-example="156">
           </div>
 
           <div class="nrr-form-group">
-            <label for="nrr-total-overs-faced">Total overs faced</label>
-            <input id="nrr-total-overs-faced" data-ch-allow="sum" placeholder="e.g. 19.4" autocomplete="off" aria-describedby="nrr-ds-help-faced" value="19.4" data-ch-example="19.4">
-            <p class="nrr-ds-helper" id="nrr-ds-help-faced">Overs.balls · 7.3 means 7 overs and 3&nbsp;balls. If your team was all out, enter the full quota of&nbsp;overs.</p>
+            <label for="nrr-total-overs-faced">Overs faced</label>
+            <input id="nrr-total-overs-faced" class="nrr-overs-in" data-ch-allow="sum" inputmode="decimal" placeholder="e.g. 19.4" autocomplete="off" aria-describedby="nrr-ds-help-faced" value="19.4" data-ch-example="19.4">
+            <p class="nrr-ds-helper" id="nrr-ds-help-faced">19.4 = 19 overs, 4&nbsp;balls. All out? Use the full&nbsp;quota.</p>
           </div>
         </div>
 
         <div class="nrr-ds-group" role="group" aria-labelledby="nrr-ds-bowling-title">
           <h2 class="nrr-ds-group-title" id="nrr-ds-bowling-title">
             Bowling
-            <span class="nrr-ds-group-sub">Runs your team conceded</span>
           </h2>
 
           <div class="nrr-form-group">
-            <label for="nrr-total-runs-conceded">Total runs conceded</label>
+            <label for="nrr-total-runs-conceded">Runs conceded</label>
             <input id="nrr-total-runs-conceded" data-ch-allow="sum" placeholder="e.g. 148" autocomplete="off" value="148" data-ch-example="148">
           </div>
 
           <div class="nrr-form-group">
-            <label for="nrr-total-overs-bowled">Total overs bowled</label>
-            <input id="nrr-total-overs-bowled" data-ch-allow="sum" placeholder="e.g. 20" autocomplete="off" aria-describedby="nrr-ds-help-bowled" value="20" data-ch-example="20">
-            <p class="nrr-ds-helper" id="nrr-ds-help-bowled">Overs.balls · 8.2 means 8 overs and 2&nbsp;balls. If you bowled the opposition out, enter the full quota of&nbsp;overs.</p>
+            <label for="nrr-total-overs-bowled">Overs bowled</label>
+            <input id="nrr-total-overs-bowled" class="nrr-overs-in" data-ch-allow="sum" inputmode="decimal" placeholder="e.g. 20" autocomplete="off" aria-describedby="nrr-ds-help-bowled" value="20" data-ch-example="20">
+            <p class="nrr-ds-helper" id="nrr-ds-help-bowled">Bowled them out? Use their full&nbsp;quota.</p>
           </div>
         </div>
       </div>
 
-      <p class="nrr-ds-note">Note: Super Over not counted in NRR&nbsp;calculations.</p>
+
+      <p class="nrr-ds-note nrr-so-note"><i class="ic" data-ic="info" data-s="16" aria-hidden="true"></i><span>Super Overs don't count towards net run&nbsp;rate.</span></p>
 
       <button id="nrr-calculate-btn" onclick="nrrCalculate()">
         <!-- custom icon, drawn to DS icon rules: Blog/Tools/custom-icons/calculator.svg (not in the library yet) -->
@@ -1527,7 +1526,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <span class="nrr-btn-label">Calculate NRR</span>
       </button>
 
-      <div id="nrr-error-message" role="alert"><i class="ic nrr-ds-icon" data-ic="info" data-s="16"></i>Please enter valid values in all four fields.</div>
+      <div id="nrr-error-message" role="alert"><i class="ic nrr-ds-icon" data-ic="info" data-s="16"></i>Enter runs and overs for batting and bowling. Balls after the dot go from 0&nbsp;to&nbsp;5.</div>
       <!-- Result box (user, 15 Dec 2026): Share on WhatsApp shares the result, so it sits inside the result box, under the result -->
       <div class="ch-result-box">
         <div id="nrr-result" aria-live="polite"></div>
@@ -1556,11 +1555,11 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
       <div id="nrr-other-tools">
         <span class="nrr-ds-tools-title">More tools for cricketers</span>
-        <a href="Cricket%20follow-on%20calculator.html" target="_blank">Follow-On Calculator</a>
+        <a href="Cricket%20follow-on%20calculator.html" target="_blank">Follow-on calculator</a>
         <a href="dls%20calculator.html" target="_blank" rel="noreferrer noopener">
-          DLS Calculator
+          DLS calculator
         </a>
-        <a href="Cricket%20Quotient%20Calculator.html" target="_blank" rel="noreferrer noopener">Quotient Calculator</a>
+        <a href="Cricket%20Quotient%20Calculator.html" target="_blank" rel="noreferrer noopener">Quotient calculator</a>
       </div>
     </div>
 
@@ -1730,11 +1729,19 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         return convertIntoRoundedOver(input);
       };
 
+      /* Overs as overs.balls; sums like 19.4+20 still work */
+      function nrrOversWithBalls(kind) {
+        /* one field, overs.balls (user, 15 Dec 2026: "15.5 or 14.2, users know this"); each part's ball digit is 0 to 5 */
+        const raw = document.getElementById("nrr-total-overs-" + kind).value.trim();
+        if (!raw || !raw.split("+").every((part) => /^\d+(\.[0-5])?$/.test(part.trim()))) return NaN;
+        return getOversFromInput("nrr-total-overs-" + kind);
+      }
+
       function nrrCalculate() {
         const runsScored = getSumFromInput("nrr-total-runs-scored");
-        const oversFaced = getOversFromInput("nrr-total-overs-faced");
+        const oversFaced = nrrOversWithBalls("faced");
         const runsConceded = getSumFromInput("nrr-total-runs-conceded");
-        const oversBowled = getOversFromInput("nrr-total-overs-bowled");
+        const oversBowled = nrrOversWithBalls("bowled");
 
         console.log(runsScored, oversFaced, runsConceded, oversBowled); 
 
@@ -1750,7 +1757,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           isNaN(runsScored) ||
           isNaN(oversFaced) ||
           isNaN(runsConceded) ||
-          isNaN(oversBowled)
+          isNaN(oversBowled) ||
+          !(oversFaced > 0) ||
+          !(oversBowled > 0)
         ) {
           errorMessage.style.display = "block";
           return;
@@ -1776,7 +1785,16 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
             /* NRR is written with its sign: +0.532, -0.250, and plain 0.000 when level */
             const nrrFixed = nrr.toFixed(3);
             const nrrText = Number(nrrFixed) > 0 ? "+" + nrrFixed : (Number(nrrFixed) === 0 ? "0.000" : nrrFixed);
-            result.textContent = `Net Run Rate (NRR): ${nrrText}`;
+            /* The result explains itself (user, 15 Dec 2026): the number, the two rates behind it and what the sign means */
+            const forRate = (runsScored / oversFaced).toFixed(2);
+            const againstRate = (runsConceded / oversBowled).toFixed(2);
+            const meaning = Number(nrrFixed) > 0 ? "Positive: you score faster than you\u00a0concede."
+              : (Number(nrrFixed) < 0 ? "Negative: you concede faster than you\u00a0score." : "Level: you score as fast as you\u00a0concede.");
+            window.__nrrLast = { nrr: nrrText, forRate: forRate, againstRate: againstRate };
+            result.innerHTML = '<span class="nrr-r-val">' + nrrText + '</span>'
+              + '<span class="nrr-r-lbl">Net run rate</span>'
+              + '<span class="nrr-r-rates"><span class="nrr-nw">Scoring ' + forRate + ' an over</span> · <span class="nrr-nw">conceding ' + againstRate + ' an over</span></span>'
+              + '<span class="nrr-r-mean">' + meaning + '</span>';
             result.style.display = "block";
             btnContainer.style.display = "flex";
           }
@@ -1784,8 +1802,8 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       }
 
       function nrrShare() {
-        const resultText = document.getElementById("nrr-result").textContent;
-        const shareMessage = `🏏 My team's *${resultText.trim()}*\n\nWork out your team's net run rate free on CricHeroes:\nhttps://blog.cricheroes.com/net-run-rate-calculator/`;
+        const r = window.__nrrLast || {};
+        const shareMessage = `🏏 My team's net run rate: *${r.nrr}*\nScoring ${r.forRate} an over, conceding ${r.againstRate}\n\nWork out your team's net run rate free on CricHeroes:\nhttps://blog.cricheroes.com/net-run-rate-calculator/`;
         const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
           shareMessage
         )}`;
@@ -1930,7 +1948,26 @@ button[onclick*="crhero.link/blog/RVjr"]:hover::after { animation-play-state: pa
   #nrr-container .nrr-ds-group > .nrr-form-group:nth-child(2):last-child { grid-column: 1 / -1; }
   #nrr-container .nrr-ds-group > .nrr-form-group { margin: 0; min-width: 0; }
 }
+
+/* NRR v2 (user, 15 Dec 2026): overs + balls fields, a result that explains itself, shorter labels */
+#nrr-container #nrr-result { font-weight: 400 !important; }
+#nrr-container .nrr-r-val { display: block; font-size: 40px; line-height: 48px; font-weight: 700; color: var(--label-grey-high); font-variant-numeric: tabular-nums; }
+#nrr-container .nrr-r-lbl { display: block; margin-top: var(--sp-2); font-size: var(--ch-font-label-md); line-height: 20px; font-weight: 500; color: var(--label-grey-medium); }
+#nrr-container .nrr-r-rates { display: block; margin-top: var(--sp-12); font-size: var(--ch-font-body-md); line-height: 24px; font-weight: 500; color: var(--label-grey-high); }
+#nrr-container .nrr-r-mean { display: block; margin-top: var(--sp-4); font-size: var(--ch-font-body-sm); line-height: 20px; color: var(--label-grey-medium); }
+@media (max-width: 599px) { #nrr-container .nrr-r-val { font-size: 32px; line-height: 40px; } }
+#nrr-container .nrr-nw { white-space: nowrap; }
+#nrr-container .nrr-so-note { display: flex; align-items: center; gap: var(--sp-8); }
+#nrr-container .nrr-so-note .ic { width: 16px; height: 16px; flex: none; color: var(--icon-grey-medium, var(--label-grey-medium)); }
+
 </style>
+<script>
+/* Overs fields on NRR: overs.balls, so after the dot only one digit from 0 to 5 can be typed (user, 15 Dec 2026) */
+(function(){document.addEventListener("beforeinput",function(e){var el=e.target;if(!el||!el.classList||!el.classList.contains("nrr-overs-in"))return;
+ if(!e.inputType||e.inputType.indexOf("insert")!==0)return;var d=e.data==null?"":e.data;
+ var next=el.value.slice(0,el.selectionStart)+d+el.value.slice(el.selectionEnd);
+ if(!next.split("+").every(function(p){return /^\s*\d*(\.[0-5]?)?\s*$/.test(p);}))e.preventDefault();},true);})();
+</script>
 
       </div>
     </div>
