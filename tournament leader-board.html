@@ -600,11 +600,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   transform: translateY(-50%);
   width: 20px;
   height: 20px;
-  stroke: var(--label-grey-medium);
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  color: var(--label-grey-medium);
   pointer-events: none;
 }
 #ch-tool-qscore .ch-qscore-search {
@@ -820,14 +816,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #ch-tool-qscore .ch-qscore-city2 { color: var(--label-grey-medium); font-weight: 400; display: inline-flex; align-items: center; }
 #ch-tool-qscore .ch-qscore-pin {
   flex: 0 0 auto;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   margin-right: var(--sp-4);
-  stroke: var(--label-grey-medium);
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  color: var(--label-grey-medium);
 }
 
 /* Score · numeric cell, right-aligned */
@@ -922,7 +914,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   #ch-tool-qscore .ch-qscore-rankcell { width: 40px; }
   #ch-tool-qscore .ch-qscore-line1 { font-size: var(--ch-font-body-sm); }
   #ch-tool-qscore .ch-qscore-line2 { font-size: var(--ch-font-label-sm); }
-  #ch-tool-qscore .ch-qscore-pin { width: 12px; height: 12px; }
   #ch-tool-qscore .ch-qscore-score-chip { min-width: 56px; font-size: var(--ch-font-title-sm); }
 }
 
@@ -1037,10 +1028,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
   <div class="ch-qscore-searchsticky">
     <div class="ch-qscore-search-wrap">
-      <svg class="ch-qscore-search-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <path d="m21 21-4.3-4.3"></path>
-      </svg>
+      <svg class="ch-lib20 ch-qscore-search-icon" width="20" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="489.55 599.90 16.05 16.05" fill="none"><g><path d="M500.544 610.888C500.739 610.693 501.058 610.693 501.254 610.888L503.928 613.564C504.124 613.76 504.124 614.077 503.928 614.273C503.733 614.469 503.415 614.469 503.219 614.273L500.544 611.598C500.348 611.403 500.348 611.084 500.544 610.888Z" fill="currentColor" /><path d="M501.734 607.231C501.734 604.554 499.564 602.383 496.886 602.382C494.209 602.382 492.038 604.553 492.038 607.231C492.038 609.909 494.209 612.079 496.886 612.079C499.564 612.079 501.734 609.909 501.734 607.231ZM502.737 607.231C502.737 610.463 500.118 613.082 496.886 613.082C493.655 613.082 491.035 610.463 491.034 607.231C491.034 603.999 493.655 601.379 496.886 601.379C500.118 601.379 502.737 604 502.737 607.231Z" fill="currentColor" /></g></svg>
       <input type="text" id="ch-qscore-search" class="ch-qscore-search" placeholder="Search tournament, organiser or city" autocomplete="off" aria-label="Search tournaments by name, organiser or city">
     </div>
   </div>
@@ -1100,7 +1088,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   var SHEET_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRSWB4uwGiDIzxLbP6YRcYamv6BxBqnStQeQcZSy-wVsmxt42j8jlg_Mvs02Zm6Gg2wqnhLpgXfSIHJ/pub";
 
   var PAGE_SIZE = 20;
-  var PIN_SVG = '<svg class="ch-qscore-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
+  var PIN_SVG = '<svg class="ch-lib16 ch-qscore-pin" width="16" height="16" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="256.00 3649.40 12.84 12.84" fill="none"><g><path d="M264.929 3658.58C265.001 3658.37 265.229 3658.26 265.439 3658.33C265.76 3658.44 266.047 3658.58 266.262 3658.75C266.472 3658.91 266.673 3659.15 266.673 3659.48C266.673 3659.83 266.437 3660.09 266.202 3660.26C265.957 3660.43 265.629 3660.57 265.259 3660.68C264.515 3660.91 263.511 3661.04 262.42 3661.04C261.328 3661.04 260.325 3660.91 259.581 3660.68C259.211 3660.57 258.883 3660.43 258.638 3660.26C258.403 3660.09 258.167 3659.83 258.167 3659.48C258.167 3659.15 258.369 3658.91 258.578 3658.75C258.793 3658.58 259.081 3658.44 259.402 3658.33C259.611 3658.26 259.839 3658.37 259.91 3658.58C259.982 3658.79 259.87 3659.02 259.66 3659.09C259.383 3659.19 259.188 3659.29 259.072 3659.38C259.008 3659.43 258.982 3659.46 258.973 3659.48C258.983 3659.5 259.014 3659.54 259.103 3659.6C259.248 3659.71 259.484 3659.82 259.812 3659.92C260.462 3660.11 261.384 3660.24 262.42 3660.24C263.456 3660.24 264.378 3660.11 265.028 3659.92C265.355 3659.82 265.591 3659.71 265.736 3659.6C265.825 3659.54 265.855 3659.5 265.866 3659.48C265.856 3659.46 265.832 3659.43 265.769 3659.38C265.652 3659.29 265.457 3659.19 265.179 3659.09C264.97 3659.02 264.858 3658.79 264.929 3658.58Z" fill="currentColor" /><path d="M263.463 3654.38C263.463 3653.8 262.996 3653.34 262.42 3653.34C261.844 3653.34 261.377 3653.8 261.377 3654.38C261.377 3654.96 261.844 3655.42 262.42 3655.42C262.996 3655.42 263.463 3654.96 263.463 3654.38ZM264.265 3654.38C264.265 3655.4 263.439 3656.23 262.42 3656.23C261.401 3656.23 260.574 3655.4 260.574 3654.38C260.574 3653.36 261.401 3652.53 262.42 3652.53C263.439 3652.53 264.265 3653.36 264.265 3654.38Z" fill="currentColor" /><path d="M265.39 3654.32C265.39 3652.72 264.067 3651.41 262.42 3651.41C260.773 3651.41 259.451 3652.72 259.451 3654.32C259.451 3655.3 259.655 3656.04 260.079 3656.67C260.319 3657.03 260.826 3657.58 261.349 3658.04C261.608 3658.27 261.859 3658.47 262.071 3658.61C262.178 3658.68 262.268 3658.73 262.338 3658.76C262.415 3658.79 262.44 3658.79 262.426 3658.79C262.409 3658.79 262.43 3658.8 262.506 3658.76C262.575 3658.73 262.664 3658.68 262.77 3658.62C262.981 3658.48 263.232 3658.28 263.491 3658.05C264.013 3657.58 264.52 3657.03 264.761 3656.67C265.235 3655.96 265.39 3655.31 265.39 3654.32ZM266.192 3654.32C266.192 3655.42 266.013 3656.24 265.429 3657.12C265.135 3657.56 264.572 3658.16 264.024 3658.65C263.748 3658.89 263.464 3659.12 263.208 3659.29C263.08 3659.37 262.95 3659.45 262.827 3659.5C262.711 3659.55 262.565 3659.6 262.414 3659.6C262.267 3659.59 262.124 3659.54 262.01 3659.49C261.888 3659.44 261.759 3659.36 261.632 3659.28C261.376 3659.11 261.093 3658.89 260.817 3658.64C260.27 3658.16 259.705 3657.56 259.411 3657.12C258.881 3656.32 258.648 3655.42 258.648 3654.32C258.648 3652.26 260.344 3650.61 262.42 3650.61C264.496 3650.61 266.192 3652.26 266.192 3654.32Z" fill="currentColor" /></g></svg>';
   var MONTH_NAMES = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 
   var searchEl     = document.getElementById('ch-qscore-search');
@@ -1476,6 +1464,49 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
 })();
 </script>
+<style>
+/* Phones: no hero illustration, so the tool itself starts in the first screen (user, 15 Dec 2026). From 600 px it sits beside the title as before. */
+@media (max-width: 599px) { html body [class*="-hero-art"] { display: none !important; } }
+</style>
+<!-- App card (user, 15 Dec 2026: this section on every tool page). The same dark card as on the calculators.
+     It carries its own values, so it does not depend on the tool's scoped tokens. Icons: library bat/24 and right-arrow/16, Stroke. -->
+<style>
+.ch-appc { --c-black: var(--brand-black, rgb(11 11 11)); --c-white: 254 255 255; --c-teal: 24 149 143;
+  box-sizing: border-box; display: block; max-width: var(--container-standard, 1240px); margin: 24px auto; padding: 20px 24px; border: 0; border-radius: 12px;
+  background: var(--c-black); box-shadow: var(--elevation-2, none); font-family: var(--font-primary, "Ubuntu Sans", sans-serif); text-align: left; }
+.ch-appc *, .ch-appc *::before, .ch-appc *::after { box-sizing: border-box; }
+.ch-appc .ch-appc-row { display: flex; align-items: center; gap: 16px; }
+.ch-appc .ch-appc-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 8px; background-color: rgb(var(--c-white) / 0.12); color: rgb(var(--c-white)); }
+.ch-appc .ch-appc-icon svg { width: 24px; height: 24px; }
+.ch-appc .ch-appc-text { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.125rem; line-height: 28px; font-weight: 600; letter-spacing: 0; color: rgb(var(--c-white)); }
+.ch-appc .ch-appc-sub { display: block; font-size: 0.875rem; line-height: 20px; font-weight: 400; color: rgb(var(--c-white) / 0.6); }
+.ch-appc .ch-appc-btn { position: relative; overflow: hidden; isolation: isolate; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 200px; min-width: 200px; height: 48px; min-height: 0; margin: 0; padding: 0 16px;
+  font-family: inherit; font-size: 0.875rem; line-height: 20px; letter-spacing: 0.01em; font-weight: 500; text-transform: none; white-space: nowrap;
+  background: var(--btn-bg-primary-prominent, rgb(var(--c-teal))); color: rgb(var(--c-white)); border: 0; border-radius: 8px; box-shadow: none; cursor: pointer; transition: background-color 0.15s ease; }
+.ch-appc .ch-appc-btn:hover { background: var(--btn-bg-primary-hover, rgb(21 121 117)); color: rgb(var(--c-white)); transform: none; box-shadow: none; }
+.ch-appc .ch-appc-btn:focus-visible { outline: 2px solid rgb(var(--c-white)); outline-offset: 2px; }
+.ch-appc .ch-appc-btn svg { flex: none; width: 20px; height: 20px; }
+.ch-appc .ch-appc-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, rgb(var(--c-white) / 0) 0%, rgb(var(--c-white) / 0.28) 50%, rgb(var(--c-white) / 0) 100%);
+  transform: translateX(-130%) skewX(-18deg); animation: ch-appc-sweep 3.2s ease-in-out infinite; }
+.ch-appc .ch-appc-btn:hover::after { animation-play-state: paused; opacity: 0; }
+@keyframes ch-appc-sweep { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(330%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) { .ch-appc .ch-appc-btn::after { animation: none; display: none; } }
+@media (max-width: 599px) {
+  .ch-appc { margin: 16px; padding: 16px; }
+  .ch-appc .ch-appc-row { flex-wrap: wrap; row-gap: 12px; }
+  .ch-appc .ch-appc-text { flex-basis: calc(100% - 56px); }
+  .ch-appc .ch-appc-btn { width: 100%; }
+}
+</style>
+<div class="ch-appc" id="ch-app-card">
+  <div class="ch-appc-row">
+    <span class="ch-appc-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="16.36 1300.76 19.26 19.26" fill="none"><g><path d="M23.6293 1317.21C22.7675 1318.07 21.3704 1318.07 20.5086 1317.21L19.1951 1315.9C18.3184 1315.02 18.3358 1313.59 19.2335 1312.74L25.1614 1307.09C25.5718 1306.7 26.1167 1306.48 26.6834 1306.48L27.1818 1306.48C27.7671 1306.48 28.3291 1306.72 28.7429 1307.13L29.2469 1307.63C29.6606 1308.05 29.8933 1308.61 29.8934 1309.19L29.8934 1310.03C29.8933 1310.62 29.6607 1311.18 29.2469 1311.59L23.6293 1317.21ZM28.6897 1309.19C28.6896 1308.93 28.5838 1308.67 28.3958 1308.48L27.8918 1307.98C27.7037 1307.79 27.4479 1307.69 27.1818 1307.69L26.6834 1307.69C26.4258 1307.69 26.1779 1307.79 25.9914 1307.96L20.0635 1313.61C19.6555 1314 19.6478 1314.65 20.0462 1315.04L21.3597 1316.36C21.7514 1316.75 22.3865 1316.75 22.7782 1316.36L28.3958 1310.74C28.5838 1310.55 28.6896 1310.3 28.6897 1310.03L28.6897 1309.19Z" fill="currentColor" /><path d="M28.0635 1307.46C28.2985 1307.23 28.6795 1307.23 28.9146 1307.46C29.1496 1307.7 29.1496 1308.08 28.9146 1308.31L26.1058 1311.12C25.8708 1311.36 25.4898 1311.36 25.2547 1311.12C25.0197 1310.89 25.0197 1310.51 25.2547 1310.27L28.0635 1307.46Z" fill="currentColor" /><path d="M28.9201 1308.1L32.1669 1304.86C32.3456 1304.68 32.3456 1304.39 32.1669 1304.21C31.9882 1304.03 31.6984 1304.03 31.5196 1304.21L28.2727 1307.46L27.4216 1306.61L30.6685 1303.36C31.3174 1302.71 32.3692 1302.71 33.018 1303.36C33.6668 1304.01 33.6669 1305.06 33.018 1305.71L29.7712 1308.95L28.9201 1308.1Z" fill="currentColor" /><path d="M29.2271 1305.34L30.0782 1304.49L31.8839 1306.3L31.0328 1307.15L29.2271 1305.34Z" fill="currentColor" /></g></svg></span>
+    <div class="ch-appc-text">Score all your matches for&nbsp;free<span class="ch-appc-sub">Ball-by-ball scoring, live scorecards and player stats in the CricHeroes&nbsp;app.</span></div>
+    <button type="button" class="ch-appc-btn" onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">Start scoring<svg class="ch-lib20" width="20" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="253.56 848.05 16.05 16.05" fill="none"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></svg></button>
+  </div>
+</div>
+
       </div>
     </div>
   </article>

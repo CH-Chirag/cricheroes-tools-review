@@ -286,6 +286,10 @@ p, li, figcaption { text-wrap: pretty; }
 .tool__desc { font-size: var(--ch-font-body-sm); line-height: 1.25rem; color: var(--label-grey-medium); }
 .tool__go { color: var(--icon-grey-high); transition: transform 150ms ease, color 150ms ease; }
 .tool:hover .tool__go { color: var(--link); transform: translateX(var(--sp-2)); }
+/* Hover, same as the cards on the cricket tools list (user, 15 Dec 2026): the icon box fills teal, the icon turns white, the title turns teal. */
+.tool__icon, .tool__title { transition: background-color 150ms ease, color 150ms ease; }
+.tool:hover .tool__icon, .tool:focus-visible .tool__icon { background: var(--fill-secondary-prominent); color: var(--icon-static-white); }
+.tool:hover .tool__title, .tool:focus-visible .tool__title { color: var(--label-secondary-high); }
 @media (max-width: 1199px) {
   .tools { grid-template-columns: minmax(0, 1fr); gap: var(--sp-24); }
   .tools__intro { display: contents; }
@@ -352,7 +356,7 @@ p, li, figcaption { text-wrap: pretty; }
 .progress { position: fixed; inset: 0 0 auto 0; z-index: 70; height: var(--sp-4); pointer-events: none; }
 .progress span { display: block; height: 100%; width: 0; background: var(--fill-primary-prominent); }  /* red = brand accent, not an action */
 
-.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); font-size: var(--ch-font-label-sm); line-height: 1rem; color: var(--label-grey-medium); }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); font-size: var(--ch-font-label-sm); line-height: 1rem; color: var(--label-grey-medium); margin-bottom: var(--sp-8); }   /* the 8 px under the trail lives here, the same on every page */
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-weight: 500; }
 .crumbs a:hover { color: var(--link-hover); }
 .crumbs .ic { width: 16px; height: 16px; color: var(--icon-grey-high); }
@@ -384,7 +388,7 @@ a.byline__name:hover { color: var(--link); }
 .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--rail-width); column-gap: var(--sp-48); align-items: start; }
 .post-main { min-width: 0; }
 /* Title on the left, cover image on the right; contents and CTA start with the article text */
-.post-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--sp-48); align-items: start; margin-top: var(--sp-8); margin-bottom: var(--sp-32); }
+.post-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--sp-48); align-items: start; margin-bottom: var(--sp-32); }
 .post-top .post-head { max-width: none; padding-block: 0; }
 @media (max-width: 1199px) { .post-top { column-gap: var(--sp-32); } }
 @media (max-width: 899px) { .post-top { grid-template-columns: minmax(0, 1fr); row-gap: var(--sp-24); margin-bottom: var(--sp-24); } }
@@ -653,7 +657,7 @@ body:has(.float-bar) .ch-footer { padding-bottom: var(--sp-80); }
 
 /* ─── Archive pages: category, tag, author, search, 404 and web stories.
    Same grid and cards as the list page; only the head changes. ─── */
-.arch-head { display: grid; gap: var(--sp-12); max-width: var(--container-reading); padding-block: var(--sp-8) var(--sp-24); }
+.arch-head { display: grid; gap: var(--sp-12); max-width: var(--container-reading); padding-block: 0 var(--sp-24); }
 .arch-head h1 { font-size: var(--ch-font-headline-lg); line-height: 3rem; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 .arch-head__desc { font-size: var(--ch-font-body-lg); line-height: 1.75rem; color: var(--label-grey-medium); text-wrap: pretty; }
 .arch-head__count, .arch-head__role { font-size: var(--ch-font-label-md); line-height: 1.25rem; color: var(--label-grey-medium); }
@@ -667,6 +671,9 @@ body:has(.float-bar) .ch-footer { padding-bottom: var(--sp-80); }
 .arch nav + .arch-grid { margin-top: var(--sp-24); }
 .arch-more { margin-top: var(--sp-48); }
 .crumbs [aria-current="page"] { display: inline-flex; align-items: center; min-height: 44px; }
+/* Post page: the trail ends on the post title like every other page ends on its own name; one line, cut with an ellipsis, dropped on phones */
+.crumbs .crumbs__title { display: block; min-height: 0; max-width: 48ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 599px) { .crumbs .crumbs__title, .crumbs .crumbs__title-sep { display: none; } }
 @media (max-width: 599px) {
   .arch-head h1 { font-size: var(--ch-font-headline-sm); line-height: 2.25rem; }
   .arch-head__desc { font-size: var(--ch-font-body-md); line-height: 1.5rem; }

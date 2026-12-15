@@ -17,6 +17,24 @@
 
 /* 8 px between the breadcrumb and the first block, as on the article page (set on the breadcrumb: some tools reset the margins of .entry-content) */
 .tool-page .crumbs { margin-bottom: var(--sp-8); }
+
+/* Landing pages (tools list, calculators hub): the teal banner was built to start right under the site header. Here the
+   breadcrumb comes first, which left a grey strip above a hard banner edge. The banner now starts 60 px higher (breadcrumb
+   44 + 8 above + 8 below) so the breadcrumb sits on it; padding and height grow by the same 60 px, so the title stays put.
+   This also replaces the tools' own 769 to 1024 px rule, which pulled the banner up 69 px for the old blog header. */
+.tool-page .crumbs { position: relative; z-index: 2; }
+.tool-frag #ch-tool-toolslist .ch-toolslist-header,
+.tool-frag #ch-tool-calculators .page-head { margin-top: -60px !important; }
+.tool-frag #ch-tool-toolslist .ch-toolslist-header { padding-top: calc(var(--sp-48) + 60px) !important; min-height: 340px !important; }
+.tool-frag #ch-tool-calculators .page-head { padding-top: calc(var(--sp-40) + 60px) !important; min-height: 340px !important; }
+@media (max-width: 839px) {
+  .tool-frag #ch-tool-toolslist .ch-toolslist-header { padding-top: calc(var(--sp-32) + 60px) !important; min-height: 260px !important; }
+  .tool-frag #ch-tool-calculators .page-head { min-height: 284px !important; }
+}
+@media (max-width: 599px) {
+  .tool-frag #ch-tool-toolslist .ch-toolslist-header,
+  .tool-frag #ch-tool-calculators .page-head { padding-top: calc(var(--sp-32) + 60px) !important; min-height: 240px !important; }
+}
 /* Calculators sit four levels deep. On phones that breadcrumb wrapped to two rows and pushed the tool down, so the last level
    (the page's own name, repeated in the title just below) is left out there and every tool page starts at the same height. */
 @media (max-width: 599px) { .tool-page--calc .crumbs > :nth-last-child(-n+2) { display: none; } }
