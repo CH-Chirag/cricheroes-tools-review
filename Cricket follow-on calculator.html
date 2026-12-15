@@ -192,7 +192,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
          content so they never clash with the page's own :root tokens)
          ========================================================= */
       #followon-tool-wrapper,
-      .ch-app-card,
       #followon-content {
         /* Tier 1 · foundations */
         --brand-black: #0B0B0B;
@@ -319,8 +318,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       #followon-tool-wrapper,
       #followon-tool-wrapper *,
       #followon-content,
-      .ch-app-card,
-      .ch-app-card *,
       #followon-content * {
         box-sizing: border-box;
       }
@@ -1519,25 +1516,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       }
 
       /* App card: stands on its own, so every value it needs is set here */
-      .ch-app-card { display: block; max-width: var(--container-standard); margin: 0 auto; padding: var(--sp-20) var(--sp-24); border: 0; border-radius: var(--radius-md); background-color: var(--fill-secondary-muted); font-family: var(--font-primary); text-align: left; }
-      .ch-app-card .ch-score-row { display: flex; align-items: center; gap: var(--sp-16); }
-      .ch-app-card .ch-score-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-sm); background-color: var(--bg-primary); color: var(--label-secondary-high); }
-      .ch-app-card .ic { display: inline-flex; flex: none; color: inherit; }
-      .ch-app-card .ic svg { width: 100%; height: 100%; }
-      .ch-app-card .ch-score-icon .ic { width: 24px; height: 24px; }
-      .ch-app-card .ch-score-text { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.125rem; line-height: 28px; font-weight: 600; color: var(--label-grey-high); }
-      .ch-app-card .ch-score-sub { display: block; font-size: var(--ch-font-body-sm); line-height: 20px; font-weight: 400; color: var(--label-grey-medium); }
       /* Same button as the calculator's main button: 48 px high, 200 px at least, 20 px icon, same hover */
-      .ch-app-card.ch-app-card button { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8); width: 200px; min-width: 200px; height: 48px; min-height: 0; margin: 0; padding: 0 var(--sp-24); font-family: var(--font-primary); font-size: var(--ch-font-label-md); line-height: 20px; letter-spacing: 0.01em; font-weight: 500; text-transform: none; background: var(--btn-bg-primary-prominent); color: var(--btn-label-primary-prominent); border: none; border-radius: var(--radius-sm); box-shadow: none; cursor: pointer; transform: none; transition: background-color 0.15s ease; }
-      .ch-app-card.ch-app-card button:hover { background: var(--btn-bg-primary-hover); color: var(--btn-label-primary-prominent); box-shadow: none; transform: none; }
-      .ch-app-card.ch-app-card button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-      .ch-app-card.ch-app-card button .ic { width: 20px !important; height: 20px !important; }
-      @media (max-width: 599px) {
-        .ch-app-card { margin: 0 var(--sp-16); padding: var(--sp-16); }
-        .ch-app-card .ch-score-row { flex-wrap: wrap; row-gap: var(--sp-12); }
-        .ch-app-card .ch-score-text { flex-basis: calc(100% - 56px); }
-        .ch-app-card.ch-app-card button { width: 100%; }
-      }
     </style>
 
   <header class="followon-hero ch-ebg ch-ebg--light">
@@ -1706,12 +1685,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       }
 
       calculateBtn.disabled = true;
-      calculateLabel.textContent = "Calculating... 5s";
       downloadSection.style.display = 'block';
 
-      /* The result waits 5 seconds (user, 15 Dec 2026): time to notice the app card below. The label counts 5 to 1. */
-        let countdown = 4;
-        calculateLabel.textContent = `Calculating... 5s`;
+      /* The result shows straight away (user, 15 Dec 2026: no wait). */
+        let countdown = 0;
       clearInterval(followonTimer);
       const interval = followonTimer = setInterval(() => {
         if (countdown > 0) calculateLabel.textContent = `Calculating... ${countdown}s`;
@@ -1753,7 +1730,7 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
           calculateBtn.disabled = false;
           calculateLabel.textContent = "Check follow-on";
         }
-      }, 1000);
+      }, 0);
     }
 
     /* Match length chips: one is always picked; the hidden field keeps the value the maths reads */
@@ -1846,15 +1823,6 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
   </script>
 </div>
 
-    <!-- App card (user, 14 Dec 2026): its own card, always on show, between the calculator and the article.
-         It used to sit inside the calculator and appear only after the button was pressed. -->
-    <div class="ch-app-card" id="ch-app-card">
-      <div class="ch-score-row">
-        <span class="ch-score-icon"><i class="ic" data-ic="bat" data-s="24" aria-hidden="true"></i></span>
-        <div class="ch-score-text">Score all your matches for&nbsp;free<span class="ch-score-sub">Ball-by-ball scoring, live scorecards and player stats in the CricHeroes&nbsp;app.</span></div>
-        <button type="button" onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">Start scoring<i class="ic" data-ic="right-arrow" data-s="20" aria-hidden="true"></i></button>
-      </div>
-    </div>
 
     <div id="followon-content">
       <article class="followon-prose">
@@ -2015,10 +1983,6 @@ button[onclick*="crhero.link/blog/RVjr"]:hover::after { animation-play-state: pa
 /* App card, dark (user, 15 Dec 2026): the same dark surface as the "Get the app" block, --brand-black with the static
    white labels, so it stands out from the white cards. The teal button is unchanged. Fallbacks cover a page
    that does not load the full token sheet. */
-.ch-app-card, #nrr-download-section { background: var(--brand-black, rgb(11 11 11)) !important; box-shadow: var(--elevation-2) !important; border: 0 !important; border-radius: var(--radius-md) !important; }
-.ch-app-card .ch-score-text, #nrr-download-section .nrr-cta-text { color: var(--label-static-white-high, rgb(254 255 255)) !important; }
-.ch-app-card .ch-score-sub, #nrr-download-section .nrr-cta-sub { color: var(--label-static-white-medium, rgb(254 255 255 / 0.6)) !important; }
-.ch-app-card .ch-score-icon, #nrr-download-section .nrr-dl-icon { background-color: rgb(var(--rgb-white, 254 255 255) / 0.12) !important; color: var(--icon-static-white, rgb(254 255 255)) !important; }
 
 /* Follow-on v2 (user, 15 Dec 2026): two score fields in one row, match length chips as on win probability, checkbox, one clear result */
 #followon-tool-wrapper .followon-ds-helper { margin: 0; font-size: var(--ch-font-label-sm); line-height: 16px; color: var(--label-grey-medium); }

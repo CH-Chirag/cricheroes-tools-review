@@ -7221,44 +7221,6 @@ inp.addEventListener("input",sync);inp.addEventListener("change",sync);inp.addEv
 /* Phones: no hero illustration, so the tool itself starts in the first screen (user, 15 Dec 2026). From 600 px it sits beside the title as before. */
 @media (max-width: 599px) { html body [class*="-hero-art"] { display: none !important; } }
 </style>
-<!-- App card (user, 15 Dec 2026: this section on every tool page). The same dark card as on the calculators.
-     It carries its own values, so it does not depend on the tool's scoped tokens. Icons: library bat/24 and right-arrow/16, Stroke. -->
-<style>
-.ch-appc { --c-black: var(--brand-black, rgb(11 11 11)); --c-white: 254 255 255; --c-teal: 24 149 143;
-  box-sizing: border-box; display: block; max-width: var(--container-standard, 1240px); margin: 24px auto; padding: 20px 24px; border: 0; border-radius: 12px;
-  background: var(--c-black); box-shadow: var(--elevation-2, none); font-family: var(--font-primary, "Ubuntu Sans", sans-serif); text-align: left; }
-.ch-appc *, .ch-appc *::before, .ch-appc *::after { box-sizing: border-box; }
-.ch-appc .ch-appc-row { display: flex; align-items: center; gap: 16px; }
-.ch-appc .ch-appc-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: 8px; background-color: rgb(var(--c-white) / 0.12); color: rgb(var(--c-white)); }
-.ch-appc .ch-appc-icon svg { width: 24px; height: 24px; }
-.ch-appc .ch-appc-text { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.125rem; line-height: 28px; font-weight: 600; letter-spacing: 0; color: rgb(var(--c-white)); }
-.ch-appc .ch-appc-sub { display: block; font-size: 0.875rem; line-height: 20px; font-weight: 400; color: rgb(var(--c-white) / 0.6); }
-.ch-appc .ch-appc-btn { position: relative; overflow: hidden; isolation: isolate; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 200px; min-width: 200px; height: 48px; min-height: 0; margin: 0; padding: 0 16px;
-  font-family: inherit; font-size: 0.875rem; line-height: 20px; letter-spacing: 0.01em; font-weight: 500; text-transform: none; white-space: nowrap;
-  background: var(--btn-bg-primary-prominent, rgb(var(--c-teal))); color: rgb(var(--c-white)); border: 0; border-radius: 8px; box-shadow: none; cursor: pointer; transition: background-color 0.15s ease; }
-.ch-appc .ch-appc-btn:hover { background: var(--btn-bg-primary-hover, rgb(21 121 117)); color: rgb(var(--c-white)); transform: none; box-shadow: none; }
-.ch-appc .ch-appc-btn:focus-visible { outline: 2px solid rgb(var(--c-white)); outline-offset: 2px; }
-.ch-appc .ch-appc-btn svg { flex: none; width: 20px; height: 20px; }
-.ch-appc .ch-appc-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: 1; pointer-events: none;
-  background: linear-gradient(100deg, rgb(var(--c-white) / 0) 0%, rgb(var(--c-white) / 0.28) 50%, rgb(var(--c-white) / 0) 100%);
-  transform: translateX(-130%) skewX(-18deg); animation: ch-appc-sweep 3.2s ease-in-out infinite; }
-.ch-appc .ch-appc-btn:hover::after { animation-play-state: paused; opacity: 0; }
-@keyframes ch-appc-sweep { 0%, 55% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(330%) skewX(-18deg); } }
-@media (prefers-reduced-motion: reduce) { .ch-appc .ch-appc-btn::after { animation: none; display: none; } }
-@media (max-width: 599px) {
-  .ch-appc { margin: 16px; padding: 16px; }
-  .ch-appc .ch-appc-row { flex-wrap: wrap; row-gap: 12px; }
-  .ch-appc .ch-appc-text { flex-basis: calc(100% - 56px); }
-  .ch-appc .ch-appc-btn { width: 100%; }
-}
-</style>
-<div class="ch-appc" id="ch-app-card">
-  <div class="ch-appc-row">
-    <span class="ch-appc-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="16.36 1300.76 19.26 19.26" fill="none"><g><path d="M23.6293 1317.21C22.7675 1318.07 21.3704 1318.07 20.5086 1317.21L19.1951 1315.9C18.3184 1315.02 18.3358 1313.59 19.2335 1312.74L25.1614 1307.09C25.5718 1306.7 26.1167 1306.48 26.6834 1306.48L27.1818 1306.48C27.7671 1306.48 28.3291 1306.72 28.7429 1307.13L29.2469 1307.63C29.6606 1308.05 29.8933 1308.61 29.8934 1309.19L29.8934 1310.03C29.8933 1310.62 29.6607 1311.18 29.2469 1311.59L23.6293 1317.21ZM28.6897 1309.19C28.6896 1308.93 28.5838 1308.67 28.3958 1308.48L27.8918 1307.98C27.7037 1307.79 27.4479 1307.69 27.1818 1307.69L26.6834 1307.69C26.4258 1307.69 26.1779 1307.79 25.9914 1307.96L20.0635 1313.61C19.6555 1314 19.6478 1314.65 20.0462 1315.04L21.3597 1316.36C21.7514 1316.75 22.3865 1316.75 22.7782 1316.36L28.3958 1310.74C28.5838 1310.55 28.6896 1310.3 28.6897 1310.03L28.6897 1309.19Z" fill="currentColor" /><path d="M28.0635 1307.46C28.2985 1307.23 28.6795 1307.23 28.9146 1307.46C29.1496 1307.7 29.1496 1308.08 28.9146 1308.31L26.1058 1311.12C25.8708 1311.36 25.4898 1311.36 25.2547 1311.12C25.0197 1310.89 25.0197 1310.51 25.2547 1310.27L28.0635 1307.46Z" fill="currentColor" /><path d="M28.9201 1308.1L32.1669 1304.86C32.3456 1304.68 32.3456 1304.39 32.1669 1304.21C31.9882 1304.03 31.6984 1304.03 31.5196 1304.21L28.2727 1307.46L27.4216 1306.61L30.6685 1303.36C31.3174 1302.71 32.3692 1302.71 33.018 1303.36C33.6668 1304.01 33.6669 1305.06 33.018 1305.71L29.7712 1308.95L28.9201 1308.1Z" fill="currentColor" /><path d="M29.2271 1305.34L30.0782 1304.49L31.8839 1306.3L31.0328 1307.15L29.2271 1305.34Z" fill="currentColor" /></g></svg></span>
-    <div class="ch-appc-text">Score all your matches for&nbsp;free<span class="ch-appc-sub">Ball-by-ball scoring, live scorecards and player stats in the CricHeroes&nbsp;app.</span></div>
-    <button type="button" class="ch-appc-btn" onclick="window.open('https://crhero.link/blog/RVjr', '_blank')">Start scoring<svg class="ch-lib20" width="20" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="253.56 848.05 16.05 16.05" fill="none"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></svg></button>
-  </div>
-</div>
 
       </div>
     </div>
