@@ -25,15 +25,18 @@
 .tool-page .crumbs { position: relative; z-index: 2; }
 .tool-frag #ch-tool-toolslist .ch-toolslist-header,
 .tool-frag #ch-tool-calculators .page-head { margin-top: -60px !important; }
-.tool-frag #ch-tool-toolslist .ch-toolslist-header { padding-top: calc(var(--sp-48) + 60px) !important; min-height: 340px !important; }
-.tool-frag #ch-tool-calculators .page-head { padding-top: calc(var(--sp-40) + 60px) !important; min-height: 340px !important; }
+/* Lower banners (review, 15 Dec 2026): both landing banners are the same height, 32 px above and below the text */
+.tool-frag #ch-tool-toolslist .ch-toolslist-header,
+.tool-frag #ch-tool-calculators .page-head { padding-top: calc(var(--sp-32) + 60px) !important; padding-bottom: var(--sp-32) !important; min-height: 264px !important; }
+/* The calculators' floating icons are scaled to 0.8 but kept their full 200 px box, which made that banner 20 px taller */
+@media (min-width: 840px) { .tool-frag #ch-tool-calculators .calc-hero-float { margin-top: -40px; margin-bottom: -40px; } }
 @media (max-width: 839px) {
-  .tool-frag #ch-tool-toolslist .ch-toolslist-header { padding-top: calc(var(--sp-32) + 60px) !important; min-height: 260px !important; }
-  .tool-frag #ch-tool-calculators .page-head { min-height: 284px !important; }
+  .tool-frag #ch-tool-toolslist .ch-toolslist-header,
+  .tool-frag #ch-tool-calculators .page-head { min-height: 232px !important; }
 }
 @media (max-width: 599px) {
   .tool-frag #ch-tool-toolslist .ch-toolslist-header,
-  .tool-frag #ch-tool-calculators .page-head { padding-top: calc(var(--sp-32) + 60px) !important; min-height: 240px !important; }
+  .tool-frag #ch-tool-calculators .page-head { padding-top: calc(var(--sp-24) + 60px) !important; padding-bottom: var(--sp-24) !important; min-height: 200px !important; }
 }
 /* Calculators sit four levels deep. On phones that breadcrumb wrapped to two rows and pushed the tool down, so the last level
    (the page's own name, repeated in the title just below) is left out there and every tool page starts at the same height. */
@@ -61,6 +64,10 @@
 .tool-frag #cricket-toss-pro .header-section { width: 100% !important; }
 /* Flip a coin: its coin panel was grey inside the old white post card; on the grey page it is a white card like the others */
 .tool-frag .toss-ds-card { background-color: var(--bg-primary) !important; border: 1px solid var(--fill-grey-low) !important; }
+/* Same gaps on every tool (review, 15 Dec 2026): tool card 24 px under the hero, article card 24 px under the tool card; 16 on phones */
+.tool-frag .toss-ds-card { margin-bottom: 0 !important; }
+.tool-frag #ch-quiz-module-root { row-gap: var(--sp-24) !important; }
+@media (max-width: 599px) { .tool-frag #ch-quiz-module-root { row-gap: var(--sp-16) !important; } }
 
 /* ─── More cricket tools: the tool cards from the post list, three across ─── */
 .tool-more .tools__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }

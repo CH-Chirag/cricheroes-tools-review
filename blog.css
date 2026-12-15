@@ -289,7 +289,7 @@ p, li, figcaption { text-wrap: pretty; }
 /* Hover, same as the cards on the cricket tools list (user, 15 Dec 2026): the icon box fills teal, the icon turns white, the title turns teal. */
 .tool__icon, .tool__title { transition: background-color 150ms ease, color 150ms ease; }
 .tool:hover .tool__icon, .tool:focus-visible .tool__icon { background: var(--fill-secondary-prominent); color: var(--icon-static-white); }
-.tool:hover .tool__title, .tool:focus-visible .tool__title { color: var(--label-secondary-high); }
+.tool:hover .tool__title, .tool:focus-visible .tool__title { color: var(--link); }
 @media (max-width: 1199px) {
   .tools { grid-template-columns: minmax(0, 1fr); gap: var(--sp-24); }
   .tools__intro { display: contents; }
@@ -486,7 +486,7 @@ body:has(.float-bar) .ch-footer { padding-bottom: var(--sp-80); }
 .prose h2 { font-size: var(--ch-font-headline-sm); line-height: 2.25rem; font-weight: 700; letter-spacing: -0.01em; margin-top: var(--sp-48); }
 .prose h3 { font-size: var(--ch-font-title-lg); line-height: 1.875rem; font-weight: 700; margin-top: var(--sp-32); }
 .prose h2 + *, .prose h3 + * { margin-top: var(--sp-12); }
-.prose a { color: var(--link); font-weight: 500; }
+.prose a { color: var(--link); font-weight: 500; font-style: normal; }
 .prose a:hover { color: var(--link-hover); }
 .prose ul, .prose ol { display: grid; gap: var(--sp-8); padding-left: var(--sp-24); }
 .prose ul { list-style: disc; }
@@ -626,6 +626,7 @@ body:has(.float-bar) .ch-footer { padding-bottom: var(--sp-80); }
 .nav-list { gap: 0; }
 .nav-link { position: relative; min-height: var(--nav-height); padding-inline: var(--sp-12); border-radius: 0; font-weight: 700; }
 .nav-link:hover, .nav-item:focus-within > .nav-link { background: transparent; color: var(--link); }
+.nav-link[aria-current="page"]:hover { color: var(--link-hover); }   /* the current item is already teal: it darkens on hover, like every teal link */
 .nav-link[aria-current="page"]::after {
   content: ""; position: absolute; left: var(--sp-12); right: var(--sp-12); bottom: var(--sp-16);
   height: var(--sp-2); border-radius: var(--radius-full); background: currentColor;
