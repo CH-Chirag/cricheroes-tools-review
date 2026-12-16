@@ -50,7 +50,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
 <title>Cricket Calculators - CricHeroes</title>
-<meta name="description" content="Free cricket calculators by CricHeroes: NRR, DLS, strike rate, required run rate, economy rate, quotient, follow-on, win probability and Yo-Yo test.">
+<meta name="description" content="Free cricket calculators by CricHeroes: NRR, DLS, strike rate, required run rate, economy rate, quotient, follow-on, win probability, Yo-Yo test and calories burned.">
 
 <style>
   /* =========================================================
@@ -804,6 +804,13 @@ html.ch-app #ch-tool-calculators { --ch-tool-top: 0px; }
   #ch-tool-calculators .card-art .ch-yoyo-ds-art-chip-label { font-size:12px;font-weight:500;fill:var(--label-grey-medium) }
   #ch-tool-calculators .card-art .ch-yoyo-ds-art-chip-value { font-size:14px;font-weight:700;fill:var(--label-secondary-high);font-variant-numeric:tabular-nums }
   #ch-tool-calculators .card-art .ch-yoyo-ds-art-legend { font-size:12px;font-weight:400;fill:var(--label-grey-medium) }
+  /* Cricket calories calculator (added 16 Dec 2026): the same drawing as its page hero, calories by role */
+  #ch-tool-calculators .card-art .cb-ds-art-card { fill:var(--bg-primary);stroke:var(--fill-grey-low) }
+  #ch-tool-calculators .card-art .cb-ds-art-grid { fill:none;stroke:var(--fill-grey-low);stroke-dasharray:4 4 }
+  #ch-tool-calculators .card-art .cb-ds-art-axis { fill:none;stroke:var(--fill-grey-high) }
+  #ch-tool-calculators .card-art :is(.cb-ds-art-bar, .cb-ds-art-dot) { fill:var(--fill-secondary-prominent) }
+  #ch-tool-calculators .card-art :is(.cb-ds-art-bar-muted, .cb-ds-art-dot-muted) { fill:var(--fill-grey-prominent) }
+  #ch-tool-calculators .card-art .cb-ds-art-legend { font-size:12px;font-weight:400;fill:var(--label-grey-medium) }
 
   /* Icon tile · tonal teal, library icon 24 px (DS §15) */
   #ch-tool-calculators .icon {
@@ -1085,6 +1092,18 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         </div>
         <p class="desc">Convert your Yo-Yo test level and shuttle into total distance covered and estimated VO2 max. Track your fitness&nbsp;score.</p>
         <ul class="tags"><li>Fitness test</li><li>Level/shuttle</li><li>VO2 max</li></ul>
+      </div>
+    </article>
+
+    <!-- Cricket calories calculator -->
+    <article class="card" data-category="fitness" data-url="https://blog.cricheroes.com/cricket-calories-calculator/" data-keywords="calories calorie burn burned kcal energy fitness weight met training">
+      <span class="card-art" aria-hidden="true"><span class="art-fact"><span class="art-fact-k">Calories</span><b class="art-fact-v">353 kcal</b></span><svg focusable="false" viewBox="24 44 192 96"><rect class="cb-ds-art-card" x="0.5" y="0.5" width="239" height="167" rx="12"/><path class="cb-ds-art-grid" d="M24 60H216M24 90H216M24 120H216"/><rect class="cb-ds-art-bar" x="36" y="78" width="20" height="58" rx="4"/><rect class="cb-ds-art-bar-muted" x="72" y="64" width="20" height="72" rx="4"/><rect class="cb-ds-art-bar-muted" x="108" y="82" width="20" height="54" rx="4"/><rect class="cb-ds-art-bar-muted" x="144" y="88" width="20" height="48" rx="4"/><rect class="cb-ds-art-bar-muted" x="180" y="78" width="20" height="58" rx="4"/><path class="cb-ds-art-axis" d="M24 136H216"/><circle class="cb-ds-art-dot" cx="30" cy="152" r="4"/><text class="cb-ds-art-legend" x="40" y="156">You</text><circle class="cb-ds-art-dot-muted" cx="80" cy="152" r="4"/><text class="cb-ds-art-legend" x="90" y="156">Other roles</text></svg></span>
+      <div class="info">
+        <div class="title-row">
+          <h2><a class="card-link" href="https://blog.cricheroes.com/cricket-calories-calculator/">Cricket calories calculator</a></h2>
+        </div>
+        <p class="desc">Estimate the calories you burn playing cricket from your weight, role, playing time and&nbsp;effort.</p>
+        <ul class="tags"><li>Calories burned</li><li>By role</li><li>Fitness</li></ul>
       </div>
     </article>
 

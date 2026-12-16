@@ -969,28 +969,28 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <h2 class="tbp-ds-group-title" id="tbp-ds-details-title">Tournament details</h2>
       <div class="ch-det-group">
         <span class="ch-det-lbl">Tournament name</span>
-        <input type="text" id="tournamentName" class="ch-det-inp" placeholder="e.g. CricHeroes Premier League" value="CricHeroes Premier League" data-ch-example="CricHeroes Premier League" maxlength="80">
+        <input type="text" id="tournamentName" class="ch-det-inp" placeholder="e.g. CricHeroes Premier League" maxlength="80">
       </div>
       <div class="ch-det-group">
         <span class="ch-det-lbl">Organiser name</span>
-        <input type="text" id="organizerName" class="ch-det-inp" placeholder="e.g. Mumbai Cricket Club" maxlength="80" value="Mumbai Cricket Club" data-ch-example="Mumbai Cricket Club">
+        <input type="text" id="organizerName" class="ch-det-inp" placeholder="e.g. Mumbai Cricket Club" maxlength="80">
       </div>
       <!-- Counts sit with the tournament details, not among the money (user, 15 Dec 2026). Ids, errors and hints are unchanged. -->
       <div class="ch-grid tbp-counts">
         <div>
           <label class="ch-lbl" for="numTeams">Teams</label>
-          <input type="number" id="numTeams" class="ch-inp calc" placeholder="e.g. 16" min="0" step="1" inputmode="numeric" data-vf="0" value="16" data-ch-example="16">
+          <input type="number" id="numTeams" class="ch-inp calc" placeholder="e.g. 16" min="0" step="1" inputmode="numeric" data-vf="0">
           <div class="ch-err" id="err-numTeams">Enter 0 or more</div>
         </div>
         <div>
           <label class="ch-lbl" for="numMatches">Matches</label>
-          <input type="number" id="numMatches" class="ch-inp calc" placeholder="e.g. 28" min="1" step="1" inputmode="numeric" data-vf="1" value="28" data-ch-example="28">
+          <input type="number" id="numMatches" class="ch-inp calc" placeholder="e.g. 28" min="1" step="1" inputmode="numeric" data-vf="1">
           <div class="ch-err" id="err-numMatches">Minimum 1 match</div>
           <div class="ch-hint" id="hintMatches"></div>
         </div>
         <div>
           <label class="ch-lbl" for="totalDays">Days</label>
-          <input type="number" id="totalDays" class="ch-inp calc" value="1" placeholder="e.g. 1" data-ch-example="1" min="1" step="1" inputmode="numeric" data-vf="1">
+          <input type="number" id="totalDays" class="ch-inp calc" value="1" placeholder="e.g. 1" min="1" step="1" inputmode="numeric" data-vf="1">
           <div class="ch-err" id="err-totalDays">Minimum 1 day</div>
         </div>
       </div>
@@ -1004,13 +1004,13 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div class="ch-grid" id="income-list">
         <div>
           <label class="ch-lbl" for="entryFee">Entry fee per team</label>
-          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="entryFee" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0" value="2000" data-ch-example="2000"></div>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="entryFee" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0"></div>
           <div class="ch-err" id="err-entryFee">Enter 0 or more</div>
           <div class="ch-hint" id="hintEntry"></div>
         </div>
         <div>
           <label class="ch-lbl" for="otherIncome">Sponsors and other income</label>
-          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="otherIncome" class="ch-inp calc" placeholder="e.g. 5000" min="0" inputmode="decimal" data-vf="0" value="5000" data-ch-example="5000"></div>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="otherIncome" class="ch-inp calc" placeholder="e.g. 5000" min="0" inputmode="decimal" data-vf="0"></div>
           <div class="ch-err" id="err-otherIncome">Enter 0 or more</div>
         </div>
       </div>
@@ -1025,23 +1025,23 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
       <div class="ch-grid" id="expense-list">
         <div>
           <label class="ch-lbl" for="groundRent">Ground rent per day</label>
-          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="groundRent" class="ch-inp calc" placeholder="e.g. 3000" min="0" inputmode="decimal" data-vf="0" value="3000" data-ch-example="3000"></div>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="groundRent" class="ch-inp calc" placeholder="e.g. 3000" min="0" inputmode="decimal" data-vf="0"></div>
           <div class="ch-err" id="err-groundRent">Enter 0 or more</div>
           <div class="ch-hint" id="hintGround"></div>
         </div>
         <div>
           <label class="ch-lbl" for="equipment">Balls, bats and kit</label>
-          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="equipment" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0" value="2000" data-ch-example="2000"></div>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="equipment" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0"></div>
           <div class="ch-err" id="err-equipment">Enter 0 or more</div>
         </div>
         <div>
           <label class="ch-lbl" for="prizes">Prizes and trophies</label>
-          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="prizes" class="ch-inp calc" placeholder="e.g. 10000" min="0" inputmode="decimal" data-vf="0" value="10000" data-ch-example="10000"></div>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="prizes" class="ch-inp calc" placeholder="e.g. 10000" min="0" inputmode="decimal" data-vf="0"></div>
           <div class="ch-err" id="err-prizes">Enter 0 or more</div>
         </div>
         <div>
           <label class="ch-lbl" for="food">Food and drinks</label>
-          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="food" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0" value="2000" data-ch-example="2000"></div>
+          <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="food" class="ch-inp calc" placeholder="e.g. 2000" min="0" inputmode="decimal" data-vf="0"></div>
           <div class="ch-err" id="err-food">Enter 0 or more</div>
         </div>
       </div>
@@ -1060,18 +1060,18 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         <div class="ch-officials-fields">
           <div>
             <label class="ch-lbl" for="umpireCostTotal">Umpires</label>
-            <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="umpireCostTotal" class="ch-inp calc" placeholder="e.g. 6000" min="0" inputmode="decimal" data-vf="0" value="6000" data-ch-example="6000"></div>
+            <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="umpireCostTotal" class="ch-inp calc" placeholder="e.g. 6000" min="0" inputmode="decimal" data-vf="0"></div>
             <span class="ch-hint" id="hintUmpire">e.g. 2 umpires × ₹300 × 10 matches</span>
           </div>
           <div>
             <label class="ch-lbl" for="scorerCostTotal">Scorers</label>
-            <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="scorerCostTotal" class="ch-inp calc" placeholder="e.g. 2800" min="0" inputmode="decimal" data-vf="0" value="2800" data-ch-example="2800"></div>
+            <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="scorerCostTotal" class="ch-inp calc" placeholder="e.g. 2800" min="0" inputmode="decimal" data-vf="0"></div>
             <span class="ch-hint" id="hintScorer">e.g. 1 scorer × ₹200 × 14 matches</span>
           </div>
           <div class="ch-officials-divider"></div>
           <div>
             <label class="ch-lbl" for="otherStaff">Other staff</label>
-            <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="otherStaff" class="ch-inp calc" placeholder="e.g. 1500" min="0" inputmode="decimal" data-vf="0" value="1500" data-ch-example="1500"></div>
+            <div class="tbp-money"><span class="tbp-cur" aria-hidden="true">₹</span><input type="number" id="otherStaff" class="ch-inp calc" placeholder="e.g. 1500" min="0" inputmode="decimal" data-vf="0"></div>
             <span class="ch-hint">e.g. security, ground staff,&nbsp;volunteers</span>
           </div>
           <div class="ch-officials-total-row">
@@ -2395,42 +2395,87 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #ch-wrap .ch-pow:not(#chx) { font-size: var(--ch-font-body-sm) !important; line-height: 20px !important; }
 #ch-wrap .ch-pow:not(#chx) a { font-weight: 700 !important; }
 </style>
-<script>
-/* Sample data on load, same as the calculators (user, 14 Dec 2026: prefill so people understand what to add;
-   15 Dec 2026: the same on every page). Picking a field selects its sample, so typing replaces it. */
-(function(){function go(){document.querySelectorAll('[data-ch-example]').forEach(function(i){if(i.__chEx)return;i.__chEx=1;
-i.addEventListener('focus',function(){if(i.getAttribute('data-ch-example')===i.value){try{i.select();}catch(e){}}});});}
-if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
-</script>
+<!-- No sample figures (user, 16 Dec 2026: "no need prefill data", "remove from all tools"): fields open empty with their "e.g." hints. -->
+
+<style>
+/* Fields, the same on every tool page (user, 16 Dec 2026: "check this type of all consistancy"): text starts 16 px in from the left; dropdowns keep 40 px on the right for the 16 px chevron. !important because the tool sets its own field padding with !important. */
+#ch-wrap #currSel.ch-sel { padding-left: 16px !important; padding-right: 40px !important; }
+</style>
+
+<!-- ch-more-tools:start · made by more_tools_block.py (Blog redesign); edit the cards there, not here -->
+<style>
+/* More cricket tools (16 Dec 2026): the same row as under every tool page on the blog, built into the tool's own HTML
+   so it shows on any WordPress page. It stands on its own: colours are DS 2.0 values written out, the icons are inline,
+   and the theme's heading, list and link styles are kept off it. 48 px below the tool (32 px on phones). */
+#ch-more-tools { box-sizing: border-box; display: block; width: 100%; max-width: 100%; margin: 48px 0 0 !important; padding: 0 !important;
+  font-family: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif; color: #0B0B0B; text-align: left; -webkit-font-smoothing: antialiased; }
+#ch-more-tools *, #ch-more-tools *::before, #ch-more-tools *::after { box-sizing: border-box; }
+#ch-more-tools .ch-mt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 24px; }
+#ch-more-tools h2.ch-mt-title { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important;
+  font-family: inherit !important; font-size: 28px !important; line-height: 36px !important; font-weight: 700 !important; letter-spacing: normal !important;
+  text-transform: none !important; color: #0B0B0B !important; text-wrap: balance; }
+#ch-more-tools h2.ch-mt-title::before, #ch-more-tools h2.ch-mt-title::after { content: none !important; display: none !important; }
+#ch-more-tools a { text-decoration: none !important; box-shadow: none; }
+#ch-more-tools a.ch-mt-all { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; line-height: 20px; font-weight: 500;
+  color: #157975 !important; white-space: nowrap; transition: color 150ms ease; }
+#ch-more-tools a.ch-mt-all:hover { color: #104240 !important; }
+#ch-more-tools a.ch-mt-all svg { width: 16px; height: 16px; flex: none; color: inherit; }
+#ch-more-tools ul.ch-mt-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+#ch-more-tools ul.ch-mt-list > li { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+#ch-more-tools ul.ch-mt-list > li::before, #ch-more-tools ul.ch-mt-list > li::marker { content: none !important; display: none !important; }
+#ch-more-tools a.ch-mt-card { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; gap: 16px; align-items: center; height: 100%; padding: 16px;
+  background: #FEFFFF; border-radius: 12px; color: #0B0B0B !important;
+  box-shadow: 0 1px 2px rgb(11 11 11 / 0.04), 0 1px 3px rgb(11 11 11 / 0.06); transition: box-shadow 150ms ease, transform 150ms ease; }
+#ch-more-tools a.ch-mt-card:hover { box-shadow: 0 4px 12px rgb(11 11 11 / 0.06), 0 1px 3px rgb(11 11 11 / 0.04); transform: translateY(-2px); }
+#ch-more-tools a.ch-mt-card:focus { outline: none; }
+#ch-more-tools a.ch-mt-card:focus-visible { box-shadow: 0 0 0 3px rgb(24 149 143 / 0.30), 0 4px 12px rgb(11 11 11 / 0.06); }
+#ch-more-tools .ch-mt-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: rgb(24 149 143 / 0.12); color: #18958F;
+  transition: background-color 150ms ease, color 150ms ease; }
+#ch-more-tools .ch-mt-icon svg { width: 24px; height: 24px; }
+#ch-more-tools .ch-mt-text { display: grid; gap: 2px; min-width: 0; }
+#ch-more-tools .ch-mt-name { font-size: 18px; line-height: 24px; font-weight: 700; color: #0B0B0B; transition: color 150ms ease; text-wrap: balance; }
+#ch-more-tools .ch-mt-desc { font-size: 14px; line-height: 20px; font-weight: 400; color: rgb(11 11 11 / 0.60); text-wrap: pretty; }
+#ch-more-tools .ch-mt-go { width: 20px; height: 20px; color: #8E8E93; transition: transform 150ms ease, color 150ms ease; }
+/* hover, as on the cricket tools list: the icon box fills teal, the icon turns white, the title and arrow turn teal */
+#ch-more-tools a.ch-mt-card:is(:hover, :focus-visible) .ch-mt-icon { background: #18958F; color: #FEFFFF; }
+#ch-more-tools a.ch-mt-card:is(:hover, :focus-visible) .ch-mt-name { color: #157975; }
+#ch-more-tools a.ch-mt-card:hover .ch-mt-go { color: #157975; transform: translateX(2px); }
+@media (max-width: 899px) { #ch-more-tools ul.ch-mt-list { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 599px) {
+  #ch-more-tools { margin-top: 32px !important; }
+  #ch-more-tools h2.ch-mt-title { font-size: 24px !important; line-height: 30px !important; }
+  #ch-more-tools a.ch-mt-card { padding: 12px; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { #ch-more-tools a.ch-mt-card, #ch-more-tools .ch-mt-go { transition: none; } #ch-more-tools a.ch-mt-card:hover, #ch-more-tools a.ch-mt-card:hover .ch-mt-go { transform: none; } }
+</style>
+<section id="ch-more-tools" aria-labelledby="ch-more-tools-title">
+  <div class="ch-mt-head">
+    <h2 class="ch-mt-title" id="ch-more-tools-title">More cricket tools</h2>
+    <a class="ch-mt-all" href="Tools%20listing%20page.html">All cricket tools<svg class="ch-mt-all-ic" width="16" height="16" viewBox="255.17 819.16 12.84 12.84" fill="none" aria-hidden="true" focusable="false"><path d="M259.705 822.113C259.846 821.943 260.099 821.92 260.27 822.062H260.27C260.271 822.062 260.271 822.063 260.272 822.063C260.274 822.065 260.276 822.067 260.279 822.07C260.285 822.075 260.295 822.082 260.306 822.092C260.33 822.112 260.365 822.142 260.409 822.179C260.498 822.254 260.624 822.362 260.776 822.492C261.079 822.753 261.483 823.107 261.889 823.478C262.293 823.848 262.703 824.241 263.016 824.58C263.171 824.748 263.31 824.911 263.412 825.056C263.463 825.129 263.512 825.206 263.549 825.282C263.582 825.351 263.624 825.458 263.624 825.58C263.624 825.702 263.582 825.809 263.549 825.878C263.512 825.954 263.463 826.031 263.412 826.103C263.31 826.249 263.171 826.412 263.016 826.58C262.703 826.918 262.293 827.312 261.889 827.682C261.483 828.053 261.079 828.407 260.776 828.668C260.624 828.798 260.498 828.906 260.409 828.98C260.365 829.018 260.33 829.047 260.306 829.067C260.295 829.077 260.285 829.085 260.279 829.09C260.276 829.093 260.274 829.095 260.272 829.096C260.271 829.097 260.271 829.098 260.27 829.098H260.27C260.099 829.24 259.846 829.217 259.705 829.047C259.563 828.877 259.586 828.623 259.756 828.481C259.757 828.481 259.757 828.48 259.758 828.48C259.759 828.478 259.762 828.477 259.765 828.474C259.771 828.469 259.779 828.462 259.791 828.452C259.814 828.433 259.848 828.404 259.892 828.368C259.979 828.294 260.103 828.188 260.252 828.06C260.551 827.802 260.949 827.455 261.346 827.091C261.745 826.726 262.137 826.35 262.426 826.036C262.572 825.878 262.684 825.745 262.757 825.641C262.773 825.618 262.783 825.597 262.794 825.58C262.783 825.563 262.773 825.542 262.757 825.519C262.684 825.415 262.572 825.282 262.426 825.124C262.137 824.81 261.745 824.434 261.346 824.069C260.949 823.705 260.551 823.358 260.252 823.1C260.103 822.972 259.979 822.866 259.892 822.792C259.848 822.756 259.814 822.727 259.791 822.708C259.779 822.698 259.771 822.691 259.765 822.686C259.762 822.683 259.759 822.681 259.758 822.68L259.755 822.678C259.586 822.536 259.563 822.283 259.705 822.113Z" fill="currentColor" /></svg></a>
+  </div>
+  <ul class="ch-mt-list">
+    <li><a class="ch-mt-card" href="Cricket%20Calculators.html">
+      <span class="ch-mt-icon"><svg class="ch-mt-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.75" width="14" height="18.5" rx="3.5"/><rect x="8.25" y="6" width="7.5" height="3.5" rx="1"/><path d="M8.75 13.25h.01M12 13.25h.01M15.25 13.25h.01M8.75 17h.01M12 17h.01M15.25 17h.01"/></g></svg></span>
+      <span class="ch-mt-text"><span class="ch-mt-name">Cricket calculators</span><span class="ch-mt-desc">Run rate, required rate, strike rate and more in one&nbsp;hub.</span></span>
+      <svg class="ch-mt-go" width="20" height="20" viewBox="253.56 848.05 16.05 16.05" fill="none" aria-hidden="true" focusable="false"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></svg>
+    </a></li>
+    <li><a class="ch-mt-card" href="flip%20a%20coin.html">
+      <span class="ch-mt-icon"><svg class="ch-mt-ic" width="24" height="24" viewBox="1435.68 1050.48 19.26 19.26" fill="none" aria-hidden="true" focusable="false"><path d="M1451.94 1058.91C1451.94 1058.26 1451.4 1057.52 1450.15 1056.89C1448.95 1056.29 1447.24 1055.9 1445.32 1055.9C1443.4 1055.9 1441.69 1056.29 1440.48 1056.89C1439.24 1057.52 1438.7 1058.26 1438.7 1058.91C1438.7 1059.56 1439.24 1060.3 1440.48 1060.92C1441.69 1061.53 1443.4 1061.92 1445.32 1061.92C1447.24 1061.92 1448.95 1061.53 1450.15 1060.92C1451.4 1060.3 1451.94 1059.56 1451.94 1058.91ZM1453.14 1058.91C1453.14 1060.26 1452.06 1061.32 1450.69 1062C1449.29 1062.7 1447.38 1063.12 1445.32 1063.12C1443.25 1063.12 1441.35 1062.7 1439.94 1062C1438.57 1061.32 1437.49 1060.26 1437.49 1058.91C1437.49 1057.56 1438.57 1056.5 1439.94 1055.82C1441.35 1055.11 1443.25 1054.7 1445.32 1054.7C1447.38 1054.7 1449.29 1055.11 1450.69 1055.82C1452.06 1056.5 1453.14 1057.56 1453.14 1058.91Z" fill="currentColor" /> <path d="M1445.32 1052.29C1447.24 1052.29 1449.01 1052.65 1450.38 1053.26C1450.68 1053.4 1450.82 1053.75 1450.68 1054.06C1450.55 1054.36 1450.19 1054.49 1449.89 1054.36C1448.7 1053.83 1447.1 1053.49 1445.32 1053.49C1443.54 1053.49 1441.94 1053.83 1440.75 1054.36C1440.44 1054.49 1440.09 1054.36 1439.95 1054.06C1439.82 1053.75 1439.95 1053.4 1440.26 1053.26C1441.62 1052.65 1443.4 1052.29 1445.32 1052.29Z" fill="currentColor" /> <path d="M1445.32 1067.94C1447.24 1067.94 1449.01 1067.58 1450.38 1066.97C1450.68 1066.83 1450.82 1066.47 1450.68 1066.17C1450.55 1065.87 1450.19 1065.73 1449.89 1065.87C1448.7 1066.4 1447.1 1066.73 1445.32 1066.73C1443.54 1066.73 1441.94 1066.4 1440.75 1065.87C1440.44 1065.73 1440.09 1065.87 1439.95 1066.17C1439.82 1066.47 1439.95 1066.83 1440.26 1066.97C1441.62 1067.58 1443.4 1067.94 1445.32 1067.94Z" fill="currentColor" /> <path d="M1437.49 1060.92V1058.91C1437.49 1058.58 1437.76 1058.31 1438.09 1058.31C1438.43 1058.31 1438.7 1058.58 1438.7 1058.91V1060.92C1438.7 1061.56 1439.24 1062.31 1440.48 1062.93C1441.69 1063.53 1443.4 1063.92 1445.32 1063.92C1447.24 1063.92 1448.95 1063.53 1450.15 1062.93C1451.4 1062.31 1451.94 1061.56 1451.94 1060.92V1058.91C1451.94 1058.58 1452.21 1058.31 1452.54 1058.31C1452.87 1058.31 1453.14 1058.58 1453.14 1058.91V1060.92C1453.14 1062.26 1452.06 1063.32 1450.69 1064.01C1449.29 1064.71 1447.38 1065.13 1445.32 1065.13C1443.25 1065.13 1441.35 1064.71 1439.94 1064.01C1438.57 1063.32 1437.49 1062.26 1437.49 1060.92Z" fill="currentColor" /> <path d="M1439.9 1063.32V1061.72C1439.9 1061.39 1440.17 1061.12 1440.5 1061.12C1440.83 1061.12 1441.1 1061.39 1441.1 1061.72V1063.32C1441.1 1063.66 1440.83 1063.92 1440.5 1063.92C1440.17 1063.92 1439.9 1063.66 1439.9 1063.32Z" fill="currentColor" /> <path d="M1450.73 1063.32V1061.72C1450.73 1061.39 1450.46 1061.12 1450.13 1061.12C1449.8 1061.12 1449.53 1061.39 1449.53 1061.72V1063.32C1449.53 1063.66 1449.8 1063.92 1450.13 1063.92C1450.46 1063.92 1450.73 1063.66 1450.73 1063.32Z" fill="currentColor" /> <path d="M1442.31 1064.13V1062.52C1442.31 1062.19 1442.58 1061.92 1442.91 1061.92C1443.24 1061.92 1443.51 1062.19 1443.51 1062.52V1064.13C1443.51 1064.46 1443.24 1064.73 1442.91 1064.73C1442.58 1064.73 1442.31 1064.46 1442.31 1064.13Z" fill="currentColor" /> <path d="M1448.33 1064.13V1062.52C1448.33 1062.19 1448.06 1061.92 1447.72 1061.92C1447.39 1061.92 1447.12 1062.19 1447.12 1062.52V1064.13C1447.12 1064.46 1447.39 1064.73 1447.72 1064.73C1448.06 1064.73 1448.33 1064.46 1448.33 1064.13Z" fill="currentColor" /> <path d="M1444.71 1064.13V1062.52C1444.71 1062.19 1444.98 1061.92 1445.32 1061.92C1445.65 1061.92 1445.92 1062.19 1445.92 1062.52V1064.13C1445.92 1064.46 1445.65 1064.73 1445.32 1064.73C1444.98 1064.73 1444.71 1064.46 1444.71 1064.13Z" fill="currentColor" /></svg></span>
+      <span class="ch-mt-text"><span class="ch-mt-name">Online toss</span><span class="ch-mt-desc">Flip a virtual coin to decide who bats&nbsp;first.</span></span>
+      <svg class="ch-mt-go" width="20" height="20" viewBox="253.56 848.05 16.05 16.05" fill="none" aria-hidden="true" focusable="false"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></svg>
+    </a></li>
+    <li><a class="ch-mt-card" href="Cricket%20Random%20Team%20Generator.html">
+      <span class="ch-mt-icon"><svg class="ch-mt-ic" width="24" height="24" viewBox="2145.10 2329.07 19.26 19.26" fill="none" aria-hidden="true" focusable="false"><g> <path d="M2156.54 2333.89C2156.54 2332.9 2155.73 2332.09 2154.73 2332.09C2153.74 2332.09 2152.93 2332.9 2152.93 2333.89C2152.93 2334.89 2153.74 2335.7 2154.73 2335.7C2155.73 2335.7 2156.54 2334.89 2156.54 2333.89ZM2157.74 2333.89C2157.74 2335.56 2156.4 2336.9 2154.73 2336.9C2153.07 2336.9 2151.72 2335.56 2151.72 2333.89C2151.72 2332.23 2153.07 2330.88 2154.73 2330.88C2156.4 2330.88 2157.74 2332.23 2157.74 2333.89Z" fill="currentColor" /> <path d="M2161.35 2335.5C2161.35 2334.94 2160.91 2334.5 2160.35 2334.5C2159.8 2334.5 2159.35 2334.94 2159.35 2335.5C2159.35 2336.05 2159.8 2336.5 2160.35 2336.5C2160.91 2336.5 2161.35 2336.05 2161.35 2335.5ZM2162.56 2335.5C2162.56 2336.72 2161.57 2337.71 2160.35 2337.71C2159.13 2337.71 2158.14 2336.72 2158.14 2335.5C2158.14 2334.28 2159.13 2333.29 2160.35 2333.29C2161.57 2333.29 2162.56 2334.28 2162.56 2335.5Z" fill="currentColor" /> <path d="M2148.11 2335.5C2148.11 2334.94 2148.56 2334.5 2149.12 2334.5C2149.67 2334.5 2150.12 2334.94 2150.12 2335.5C2150.12 2336.05 2149.67 2336.5 2149.12 2336.5C2148.56 2336.5 2148.11 2336.05 2148.11 2335.5ZM2146.91 2335.5C2146.91 2336.72 2147.9 2337.71 2149.12 2337.71C2150.33 2337.71 2151.32 2336.72 2151.32 2335.5C2151.32 2334.28 2150.33 2333.29 2149.12 2333.29C2147.9 2333.29 2146.91 2334.28 2146.91 2335.5Z" fill="currentColor" /> <path d="M2157.34 2339.51C2157.34 2338.96 2156.89 2338.51 2156.34 2338.51H2153.13C2152.57 2338.51 2152.13 2338.96 2152.13 2339.51V2345.33H2157.34V2339.51ZM2158.55 2345.93C2158.55 2346.26 2158.28 2346.53 2157.94 2346.53H2151.52C2151.19 2346.53 2150.92 2346.26 2150.92 2345.93V2339.51C2150.92 2338.29 2151.91 2337.3 2153.13 2337.3H2156.34C2157.56 2337.3 2158.55 2338.29 2158.55 2339.51V2345.93Z" fill="currentColor" /> <path d="M2162.16 2341.12C2162.16 2340.56 2161.71 2340.11 2161.15 2340.11H2158.55V2345.33H2162.16V2341.12ZM2163.36 2345.93C2163.36 2346.26 2163.09 2346.53 2162.76 2346.53H2157.94C2157.61 2346.53 2157.34 2346.26 2157.34 2345.93V2339.51C2157.34 2339.18 2157.61 2338.91 2157.94 2338.91H2161.15C2162.37 2338.91 2163.36 2339.9 2163.36 2341.12V2345.93Z" fill="currentColor" /> <path d="M2147.31 2341.12C2147.31 2340.56 2147.76 2340.11 2148.31 2340.11H2150.92V2345.33H2147.31V2341.12ZM2146.11 2345.93C2146.11 2346.26 2146.38 2346.53 2146.71 2346.53H2151.52C2151.86 2346.53 2152.13 2346.26 2152.13 2345.93V2339.51C2152.13 2339.18 2151.86 2338.91 2151.52 2338.91H2148.31C2147.09 2338.91 2146.11 2339.9 2146.11 2341.12V2345.93Z" fill="currentColor" /> </g></svg></span>
+      <span class="ch-mt-text"><span class="ch-mt-name">Cricket team generator</span><span class="ch-mt-desc">Split players into fair, balanced teams in&nbsp;seconds.</span></span>
+      <svg class="ch-mt-go" width="20" height="20" viewBox="253.56 848.05 16.05 16.05" fill="none" aria-hidden="true" focusable="false"><path d="M259.226 851.741C259.403 851.529 259.72 851.5 259.933 851.677L259.936 851.68C259.938 851.682 259.941 851.684 259.944 851.687C259.952 851.694 259.964 851.704 259.979 851.716C260.009 851.741 260.052 851.778 260.107 851.824C260.218 851.918 260.376 852.052 260.566 852.215C260.944 852.54 261.449 852.983 261.956 853.447C262.461 853.91 262.975 854.402 263.365 854.825C263.559 855.036 263.733 855.239 263.861 855.421C263.925 855.511 263.985 855.607 264.031 855.703C264.073 855.789 264.125 855.922 264.125 856.075C264.125 856.228 264.073 856.361 264.031 856.447C263.985 856.543 263.925 856.639 263.861 856.73C263.733 856.911 263.559 857.115 263.365 857.325C262.975 857.748 262.461 858.24 261.956 858.703C261.449 859.167 260.944 859.61 260.565 859.936C260.376 860.099 260.218 860.233 260.107 860.326C260.052 860.373 260.009 860.409 259.979 860.434C259.964 860.447 259.952 860.457 259.944 860.463C259.941 860.466 259.938 860.469 259.936 860.47L259.933 860.473C259.72 860.651 259.403 860.622 259.226 860.409C259.048 860.196 259.077 859.879 259.29 859.702H259.291C259.291 859.702 259.292 859.701 259.293 859.7C259.295 859.698 259.298 859.696 259.301 859.694C259.308 859.687 259.319 859.677 259.334 859.665C259.363 859.641 259.406 859.605 259.46 859.56C259.569 859.468 259.725 859.335 259.911 859.175C260.285 858.853 260.783 858.418 261.279 857.963C261.777 857.507 262.267 857.037 262.629 856.645C262.81 856.448 262.95 856.281 263.042 856.151C263.062 856.123 263.075 856.096 263.088 856.075C263.075 856.054 263.062 856.028 263.042 855.999C262.95 855.87 262.81 855.703 262.629 855.505C262.267 855.113 261.777 854.644 261.279 854.187C260.783 853.733 260.285 853.297 259.911 852.976C259.725 852.815 259.569 852.683 259.46 852.591C259.406 852.545 259.363 852.509 259.334 852.485C259.319 852.473 259.308 852.463 259.301 852.457C259.298 852.454 259.295 852.452 259.293 852.451L259.291 852.448C259.078 852.271 259.048 851.954 259.226 851.741Z" fill="currentColor" /></svg>
+    </a></li>
+  </ul>
+</section>
+<!-- ch-more-tools:end -->
 
       </div>
     </div>
   </article>
-  <section class="ch-section tool-more" aria-labelledby="more-title">
-    <div class="ch-container">
-      <div class="sec-head">
-        <h2 class="ch-headline-sm" id="more-title">More cricket tools</h2>
-        <a class="link" href="Tools%20listing%20page.html">All cricket tools<i class="ic" data-ic="right-arrow" data-s="16"></i></a>
-      </div>
-      <ul class="tools__list">
-        <li><a class="tool" href="Cricket%20Calculators.html">
-          <span class="tool__icon"><i class="ic" data-ic="calculator" data-s="24"></i></span>
-          <span class="tool__text"><span class="tool__title">Cricket calculators</span><span class="tool__desc">Run rate, required rate, strike rate and more in one&nbsp;hub.</span></span>
-          <i class="ic tool__go" data-ic="right-arrow" data-s="20"></i>
-        </a></li>
-        <li><a class="tool" href="flip%20a%20coin.html">
-          <span class="tool__icon"><i class="ic" data-ic="toss" data-s="24"></i></span>
-          <span class="tool__text"><span class="tool__title">Online toss</span><span class="tool__desc">Flip a virtual coin to decide who bats&nbsp;first.</span></span>
-          <i class="ic tool__go" data-ic="right-arrow" data-s="20"></i>
-        </a></li>
-        <li><a class="tool" href="Cricket%20Random%20Team%20Generator.html">
-          <span class="tool__icon"><i class="ic" data-ic="teams-for-my-tournament" data-s="24"></i></span>
-          <span class="tool__text"><span class="tool__title">Cricket team generator</span><span class="tool__desc">Split players into fair, balanced teams in&nbsp;seconds.</span></span>
-          <i class="ic tool__go" data-ic="right-arrow" data-s="20"></i>
-        </a></li>
-      </ul>
-    </div>
-  </section>
 </main>
 
 <!-- ═══ Get the app: shared section. Styles: components/app-section/app-section.css ═══ -->
