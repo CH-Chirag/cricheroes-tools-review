@@ -1392,7 +1392,7 @@ details.code summary{cursor:pointer;list-style:none}details.code summary::-webki
   </article>
 <article class="opt" id="scoring-e" aria-labelledby="scoring-e-t">
     <div class="opt__head"><span class="tag">Option E</span><h3 class="opt__name" id="scoring-e-t">Red banner, centred</h3></div>
-    <p class="opt__idea">Built from the red card you shared: Scarlet fading into black with the red parabola, three feature chips and the DS teal button. Phones: the line under the title and the proof line drop, the chips wrap.</p>
+    <p class="opt__idea">Built from the red card you shared: Scarlet fading into black with the red parabola, three feature chips and the DS teal button. The title changes: a new one on every refresh, a rule of yours (page address or WordPress category), or a fixed one per post with data-title. Phones: the line under the title and the proof line drop, the chips wrap.</p>
     <div class="opt__pv">
       <div><h4>Desktop</h4><iframe class="pv pv--auto pv--blk pv--bd" title="Red banner, centred, desktop preview" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en-GB&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;ds/tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;ds/base.css&quot;&gt;&lt;style&gt;html,body{margin:0;min-height:0!important;height:auto!important}html{overflow:hidden}body{background:var(--bg-primary);color:var(--label-grey-high)}#pvw{padding:24px;display:flow-root}@media (max-width:599px){#pvw{padding:16px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div id=&quot;pvw&quot;&gt;&lt;!-- CricHeroes blog block: Red banner, centred. DS 2.0. Paste as one Custom HTML block. --&gt;
 &lt;style&gt;
@@ -1479,6 +1479,45 @@ details.code summary{cursor:pointer;list-style:none}details.code summary::-webki
               &lt;p class=&quot;chb-proof&quot;&gt;Used by 49M+ cricketers around the&amp;nbsp;world&lt;/p&gt;
             &lt;/div&gt;
           &lt;/aside&gt;
+&lt;script&gt;
+  /* 1E: the title changes (user, 16 Dec 2026). The first of these that applies wins:
+       1. data-title=&quot;...&quot; on the block: a fixed title for this one post.
+       2. RULES: the first rule whose `match` text is in the page address, or in a WordPress class on the page
+          (body or article classes, such as category-tournaments, tag-ipl, postid-123), gives the title.
+       3. TITLES: a random title on every load, never the same one twice in a row.
+     Edit the two lists below in WordPress (WPCode). Keep titles short, sentence case, no full stop.
+     Without JavaScript the title written in the block shows. */
+  (function () {
+    var TITLES = [
+      &#x27;Score all your matches for free&#x27;,
+      &#x27;Score every ball of your next match&#x27;,
+      &#x27;Live scores for every match you play&#x27;,
+      &#x27;Your team’s scores, all in one place&#x27;,
+      &#x27;Free ball-by-ball scoring for your team&#x27;
+    ];
+    var RULES = [
+      { match: &#x27;net-run-rate&#x27;, title: &#x27;Keep your net run rate up to date all season&#x27; },
+      { match: &#x27;tournament&#x27;, title: &#x27;Score every match of your tournament for free&#x27; }
+    ];
+    document.querySelectorAll(&#x27;.chb-1e&#x27;).forEach(function (card) {
+      var h = card.querySelector(&#x27;.chb-h&#x27;); if (!h) return;
+      var t = card.getAttribute(&#x27;data-title&#x27;) || &#x27;&#x27;;
+      if (!t) {
+        var art = card.closest(&#x27;article&#x27;);
+        var where = (location.pathname + &#x27; &#x27; + document.body.className + &#x27; &#x27; + (art ? art.className : &#x27;&#x27;)).toLowerCase();
+        for (var i = 0; i &lt; RULES.length; i++) { if (where.indexOf(RULES[i].match.toLowerCase()) &gt; -1) { t = RULES[i].title; break; } }
+      }
+      if (!t &amp;&amp; TITLES.length) {
+        var last = -1; try { last = parseInt(localStorage.getItem(&#x27;chb-1e-title&#x27;), 10); } catch (e) {}
+        var n = Math.floor(Math.random() * TITLES.length);
+        if (TITLES.length &gt; 1 &amp;&amp; n === last) n = (n + 1) % TITLES.length;
+        try { localStorage.setItem(&#x27;chb-1e-title&#x27;, String(n)); } catch (e) {}
+        t = TITLES[n];
+      }
+      if (t) h.textContent = t.replace(/ (\S+)$/, &#x27; $1&#x27;); /* no single word on the last line */
+    });
+  })();
+&lt;/script&gt;
 &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div>
       <div><h4>Phone</h4><iframe class="pv pv--auto pv--blk pv--bm" title="Red banner, centred, phone preview" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en-GB&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;ds/tokens.css&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;ds/base.css&quot;&gt;&lt;style&gt;html,body{margin:0;min-height:0!important;height:auto!important}html{overflow:hidden}body{background:var(--bg-primary);color:var(--label-grey-high)}#pvw{padding:24px;display:flow-root}@media (max-width:599px){#pvw{padding:16px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div id=&quot;pvw&quot;&gt;&lt;!-- CricHeroes blog block: Red banner, centred. DS 2.0. Paste as one Custom HTML block. --&gt;
 &lt;style&gt;
@@ -1565,6 +1604,45 @@ details.code summary{cursor:pointer;list-style:none}details.code summary::-webki
               &lt;p class=&quot;chb-proof&quot;&gt;Used by 49M+ cricketers around the&amp;nbsp;world&lt;/p&gt;
             &lt;/div&gt;
           &lt;/aside&gt;
+&lt;script&gt;
+  /* 1E: the title changes (user, 16 Dec 2026). The first of these that applies wins:
+       1. data-title=&quot;...&quot; on the block: a fixed title for this one post.
+       2. RULES: the first rule whose `match` text is in the page address, or in a WordPress class on the page
+          (body or article classes, such as category-tournaments, tag-ipl, postid-123), gives the title.
+       3. TITLES: a random title on every load, never the same one twice in a row.
+     Edit the two lists below in WordPress (WPCode). Keep titles short, sentence case, no full stop.
+     Without JavaScript the title written in the block shows. */
+  (function () {
+    var TITLES = [
+      &#x27;Score all your matches for free&#x27;,
+      &#x27;Score every ball of your next match&#x27;,
+      &#x27;Live scores for every match you play&#x27;,
+      &#x27;Your team’s scores, all in one place&#x27;,
+      &#x27;Free ball-by-ball scoring for your team&#x27;
+    ];
+    var RULES = [
+      { match: &#x27;net-run-rate&#x27;, title: &#x27;Keep your net run rate up to date all season&#x27; },
+      { match: &#x27;tournament&#x27;, title: &#x27;Score every match of your tournament for free&#x27; }
+    ];
+    document.querySelectorAll(&#x27;.chb-1e&#x27;).forEach(function (card) {
+      var h = card.querySelector(&#x27;.chb-h&#x27;); if (!h) return;
+      var t = card.getAttribute(&#x27;data-title&#x27;) || &#x27;&#x27;;
+      if (!t) {
+        var art = card.closest(&#x27;article&#x27;);
+        var where = (location.pathname + &#x27; &#x27; + document.body.className + &#x27; &#x27; + (art ? art.className : &#x27;&#x27;)).toLowerCase();
+        for (var i = 0; i &lt; RULES.length; i++) { if (where.indexOf(RULES[i].match.toLowerCase()) &gt; -1) { t = RULES[i].title; break; } }
+      }
+      if (!t &amp;&amp; TITLES.length) {
+        var last = -1; try { last = parseInt(localStorage.getItem(&#x27;chb-1e-title&#x27;), 10); } catch (e) {}
+        var n = Math.floor(Math.random() * TITLES.length);
+        if (TITLES.length &gt; 1 &amp;&amp; n === last) n = (n + 1) % TITLES.length;
+        try { localStorage.setItem(&#x27;chb-1e-title&#x27;, String(n)); } catch (e) {}
+        t = TITLES[n];
+      }
+      if (t) h.textContent = t.replace(/ (\S+)$/, &#x27; $1&#x27;); /* no single word on the last line */
+    });
+  })();
+&lt;/script&gt;
 &lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" loading="lazy"></iframe></div>
     </div>
     <details class="code">
@@ -1654,6 +1732,45 @@ details.code summary{cursor:pointer;list-style:none}details.code summary::-webki
               &lt;p class=&quot;chb-proof&quot;&gt;Used by 49M+ cricketers around the&amp;nbsp;world&lt;/p&gt;
             &lt;/div&gt;
           &lt;/aside&gt;
+&lt;script&gt;
+  /* 1E: the title changes (user, 16 Dec 2026). The first of these that applies wins:
+       1. data-title=&quot;...&quot; on the block: a fixed title for this one post.
+       2. RULES: the first rule whose `match` text is in the page address, or in a WordPress class on the page
+          (body or article classes, such as category-tournaments, tag-ipl, postid-123), gives the title.
+       3. TITLES: a random title on every load, never the same one twice in a row.
+     Edit the two lists below in WordPress (WPCode). Keep titles short, sentence case, no full stop.
+     Without JavaScript the title written in the block shows. */
+  (function () {
+    var TITLES = [
+      &#x27;Score all your matches for free&#x27;,
+      &#x27;Score every ball of your next match&#x27;,
+      &#x27;Live scores for every match you play&#x27;,
+      &#x27;Your team’s scores, all in one place&#x27;,
+      &#x27;Free ball-by-ball scoring for your team&#x27;
+    ];
+    var RULES = [
+      { match: &#x27;net-run-rate&#x27;, title: &#x27;Keep your net run rate up to date all season&#x27; },
+      { match: &#x27;tournament&#x27;, title: &#x27;Score every match of your tournament for free&#x27; }
+    ];
+    document.querySelectorAll(&#x27;.chb-1e&#x27;).forEach(function (card) {
+      var h = card.querySelector(&#x27;.chb-h&#x27;); if (!h) return;
+      var t = card.getAttribute(&#x27;data-title&#x27;) || &#x27;&#x27;;
+      if (!t) {
+        var art = card.closest(&#x27;article&#x27;);
+        var where = (location.pathname + &#x27; &#x27; + document.body.className + &#x27; &#x27; + (art ? art.className : &#x27;&#x27;)).toLowerCase();
+        for (var i = 0; i &lt; RULES.length; i++) { if (where.indexOf(RULES[i].match.toLowerCase()) &gt; -1) { t = RULES[i].title; break; } }
+      }
+      if (!t &amp;&amp; TITLES.length) {
+        var last = -1; try { last = parseInt(localStorage.getItem(&#x27;chb-1e-title&#x27;), 10); } catch (e) {}
+        var n = Math.floor(Math.random() * TITLES.length);
+        if (TITLES.length &gt; 1 &amp;&amp; n === last) n = (n + 1) % TITLES.length;
+        try { localStorage.setItem(&#x27;chb-1e-title&#x27;, String(n)); } catch (e) {}
+        t = TITLES[n];
+      }
+      if (t) h.textContent = t.replace(/ (\S+)$/, &#x27; $1&#x27;); /* no single word on the last line */
+    });
+  })();
+&lt;/script&gt;
 </code></pre>
     </details>
   </article>
