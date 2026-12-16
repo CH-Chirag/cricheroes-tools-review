@@ -476,11 +476,7 @@
   transform: translateY(-50%);
   width: 20px;
   height: 20px;
-  stroke: var(--label-grey-medium);
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  color: var(--label-grey-medium);
   pointer-events: none;
 }
 #ch-tool-qscore .ch-qscore-search {
@@ -696,14 +692,10 @@
 #ch-tool-qscore .ch-qscore-city2 { color: var(--label-grey-medium); font-weight: 400; display: inline-flex; align-items: center; }
 #ch-tool-qscore .ch-qscore-pin {
   flex: 0 0 auto;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   margin-right: var(--sp-4);
-  stroke: var(--label-grey-medium);
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  color: var(--label-grey-medium);
 }
 
 /* Score · numeric cell, right-aligned */
@@ -798,14 +790,27 @@
   #ch-tool-qscore .ch-qscore-rankcell { width: 40px; }
   #ch-tool-qscore .ch-qscore-line1 { font-size: var(--ch-font-body-sm); }
   #ch-tool-qscore .ch-qscore-line2 { font-size: var(--ch-font-label-sm); }
-  #ch-tool-qscore .ch-qscore-pin { width: 12px; height: 12px; }
   #ch-tool-qscore .ch-qscore-score-chip { min-width: 56px; font-size: var(--ch-font-title-sm); }
+}
+
+/* The leaderboard sits in one white card, like the other tools (review, 15 Dec 2026). Layout only; the data is untouched. */
+#ch-tool-qscore { gap: var(--sp-24); }
+#ch-tool-qscore .ch-qscore-toolcard { display: flex; flex-direction: column; gap: var(--sp-16); min-width: 0; background-color: var(--bg-primary); border: 1px solid var(--fill-grey-low); border-radius: var(--radius-md); padding: var(--sp-24); }
+#ch-tool-qscore .ch-qscore-toolcard .ch-qscore-prompt { margin-top: var(--sp-8); }
+@media (max-width: 599px) {
+  #ch-tool-qscore { gap: var(--sp-16); }
+  #ch-tool-qscore .ch-qscore-toolcard { padding: var(--sp-16); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #ch-tool-qscore * { transition: none !important; }
 }
 @media (max-width: 374px) { #ch-tool-qscore h1:not(#ch-x):not(#ch-y) { font-size: var(--ch-font-title-lg) !important; line-height: 1.875rem !important; } } /* every tool page title steps down to DS title-large under 375 px, so all titles match and none leaves one word alone (review, 9 Dec 2026) */
+
+/* One CTA size on every tool page: 280 x 48 from tablet up, full width on phones */
+@media (min-width: 600px) {
+#ch-tool-qscore .ch-btn-qscore-readmore { width: 280px; flex: none; }
+}
 </style>
 
 <div id="ch-tool-qscore">
@@ -883,6 +888,7 @@
     </div>
   </div>
 
+  <div class="ch-qscore-toolcard">
   <div class="ch-qscore-stats">
     <div class="ch-qscore-stat">
       <div class="ch-num" id="ch-qscore-stat-total">—</div>
@@ -908,10 +914,7 @@
 
   <div class="ch-qscore-searchsticky">
     <div class="ch-qscore-search-wrap">
-      <svg class="ch-qscore-search-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"></circle>
-        <path d="m21 21-4.3-4.3"></path>
-      </svg>
+      <svg class="ch-lib20 ch-qscore-search-icon" width="20" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="489.55 599.90 16.05 16.05" fill="none"><g><path d="M500.544 610.888C500.739 610.693 501.058 610.693 501.254 610.888L503.928 613.564C504.124 613.76 504.124 614.077 503.928 614.273C503.733 614.469 503.415 614.469 503.219 614.273L500.544 611.598C500.348 611.403 500.348 611.084 500.544 610.888Z" fill="currentColor" /><path d="M501.734 607.231C501.734 604.554 499.564 602.383 496.886 602.382C494.209 602.382 492.038 604.553 492.038 607.231C492.038 609.909 494.209 612.079 496.886 612.079C499.564 612.079 501.734 609.909 501.734 607.231ZM502.737 607.231C502.737 610.463 500.118 613.082 496.886 613.082C493.655 613.082 491.035 610.463 491.034 607.231C491.034 603.999 493.655 601.379 496.886 601.379C500.118 601.379 502.737 604 502.737 607.231Z" fill="currentColor" /></g></svg>
       <input type="text" id="ch-qscore-search" class="ch-qscore-search" placeholder="Search tournament, organiser or city" autocomplete="off" aria-label="Search tournaments by name, organiser or city">
     </div>
   </div>
@@ -953,6 +956,7 @@
     <button type="button" class="ch-btn-qscore-readmore" id="ch-qscore-more">Load more</button>
     <button type="button" class="ch-btn-qscore-loadall" id="ch-qscore-loadall">Show all</button>
   </div>
+  </div>
 </div>
 
 <script>
@@ -971,7 +975,7 @@
   var SHEET_BASE = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRSWB4uwGiDIzxLbP6YRcYamv6BxBqnStQeQcZSy-wVsmxt42j8jlg_Mvs02Zm6Gg2wqnhLpgXfSIHJ/pub";
 
   var PAGE_SIZE = 20;
-  var PIN_SVG = '<svg class="ch-qscore-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
+  var PIN_SVG = '<svg class="ch-lib16 ch-qscore-pin" width="16" height="16" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="256.00 3649.40 12.84 12.84" fill="none"><g><path d="M264.929 3658.58C265.001 3658.37 265.229 3658.26 265.439 3658.33C265.76 3658.44 266.047 3658.58 266.262 3658.75C266.472 3658.91 266.673 3659.15 266.673 3659.48C266.673 3659.83 266.437 3660.09 266.202 3660.26C265.957 3660.43 265.629 3660.57 265.259 3660.68C264.515 3660.91 263.511 3661.04 262.42 3661.04C261.328 3661.04 260.325 3660.91 259.581 3660.68C259.211 3660.57 258.883 3660.43 258.638 3660.26C258.403 3660.09 258.167 3659.83 258.167 3659.48C258.167 3659.15 258.369 3658.91 258.578 3658.75C258.793 3658.58 259.081 3658.44 259.402 3658.33C259.611 3658.26 259.839 3658.37 259.91 3658.58C259.982 3658.79 259.87 3659.02 259.66 3659.09C259.383 3659.19 259.188 3659.29 259.072 3659.38C259.008 3659.43 258.982 3659.46 258.973 3659.48C258.983 3659.5 259.014 3659.54 259.103 3659.6C259.248 3659.71 259.484 3659.82 259.812 3659.92C260.462 3660.11 261.384 3660.24 262.42 3660.24C263.456 3660.24 264.378 3660.11 265.028 3659.92C265.355 3659.82 265.591 3659.71 265.736 3659.6C265.825 3659.54 265.855 3659.5 265.866 3659.48C265.856 3659.46 265.832 3659.43 265.769 3659.38C265.652 3659.29 265.457 3659.19 265.179 3659.09C264.97 3659.02 264.858 3658.79 264.929 3658.58Z" fill="currentColor" /><path d="M263.463 3654.38C263.463 3653.8 262.996 3653.34 262.42 3653.34C261.844 3653.34 261.377 3653.8 261.377 3654.38C261.377 3654.96 261.844 3655.42 262.42 3655.42C262.996 3655.42 263.463 3654.96 263.463 3654.38ZM264.265 3654.38C264.265 3655.4 263.439 3656.23 262.42 3656.23C261.401 3656.23 260.574 3655.4 260.574 3654.38C260.574 3653.36 261.401 3652.53 262.42 3652.53C263.439 3652.53 264.265 3653.36 264.265 3654.38Z" fill="currentColor" /><path d="M265.39 3654.32C265.39 3652.72 264.067 3651.41 262.42 3651.41C260.773 3651.41 259.451 3652.72 259.451 3654.32C259.451 3655.3 259.655 3656.04 260.079 3656.67C260.319 3657.03 260.826 3657.58 261.349 3658.04C261.608 3658.27 261.859 3658.47 262.071 3658.61C262.178 3658.68 262.268 3658.73 262.338 3658.76C262.415 3658.79 262.44 3658.79 262.426 3658.79C262.409 3658.79 262.43 3658.8 262.506 3658.76C262.575 3658.73 262.664 3658.68 262.77 3658.62C262.981 3658.48 263.232 3658.28 263.491 3658.05C264.013 3657.58 264.52 3657.03 264.761 3656.67C265.235 3655.96 265.39 3655.31 265.39 3654.32ZM266.192 3654.32C266.192 3655.42 266.013 3656.24 265.429 3657.12C265.135 3657.56 264.572 3658.16 264.024 3658.65C263.748 3658.89 263.464 3659.12 263.208 3659.29C263.08 3659.37 262.95 3659.45 262.827 3659.5C262.711 3659.55 262.565 3659.6 262.414 3659.6C262.267 3659.59 262.124 3659.54 262.01 3659.49C261.888 3659.44 261.759 3659.36 261.632 3659.28C261.376 3659.11 261.093 3658.89 260.817 3658.64C260.27 3658.16 259.705 3657.56 259.411 3657.12C258.881 3656.32 258.648 3655.42 258.648 3654.32C258.648 3652.26 260.344 3650.61 262.42 3650.61C264.496 3650.61 266.192 3652.26 266.192 3654.32Z" fill="currentColor" /></g></svg>';
   var MONTH_NAMES = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 
   var searchEl     = document.getElementById('ch-qscore-search');
@@ -1347,3 +1351,15 @@
 
 })();
 </script>
+<style>
+/* Phones: no hero illustration, so the tool itself starts in the first screen (user, 15 Dec 2026). From 600 px it sits beside the title as before. */
+@media (max-width: 599px) { html body [class*="-hero-art"] { display: none !important; } }
+</style>
+<style>
+/* Teal text, one rule on every tool (review, 15 Dec 2026, brand guideline / DS 2.0 links): teal links and text buttons
+   rest at --brand-secondary-60 and darken to --brand-secondary-80 on hover; grey or black text that turns teal on hover
+   uses --brand-secondary-60. Never an underline. Filled teal buttons keep their own hover. */
+:is(#ch-tool-qscore .ch-qscore-header .qs-ds-hero-text > p a:hover):not(#chx) { color: var(--brand-secondary-80) !important; text-decoration: none !important; }
+:is(#ch-tool-qscore .ch-qscore-link):not(#chx) { color: var(--brand-secondary-60) !important; text-decoration: none !important; }
+:is(#ch-tool-qscore .ch-qscore-link):hover:not(#chx) { color: var(--brand-secondary-80) !important; text-decoration: none !important; }
+</style>

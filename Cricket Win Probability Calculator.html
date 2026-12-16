@@ -1683,6 +1683,18 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 @keyframes ch-wp-btn-spin { to { transform: rotate(360deg); } }
 @keyframes ch-wp-btn-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { #ch-tool-winprob .ch-btn-calc .ch-btn-spin { animation: none; } #ch-tool-winprob .ch-btn-calc[aria-busy="true"]:disabled::after { display: none; } }
+
+/* ch-article-card:winprob-content · the article and FAQ sit in a white card like the hero and tool cards, so on any page
+   background (the WordPress page, the blog template) they read as one card. Tokens are this tool's own. */
+#winprob-content {
+  box-sizing: border-box;
+  margin-top: var(--sp-24) !important;
+  padding: var(--sp-32);
+  background: var(--bg-primary);
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+}
+@media (max-width: 599px) { #winprob-content { padding: var(--sp-16); } }
 </style>
 <div id="winprob-content">
 <article class="winprob-prose">

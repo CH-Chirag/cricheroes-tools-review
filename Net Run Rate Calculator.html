@@ -1305,7 +1305,19 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         }
       }
       /*custom-css end*/
-    </style>
+    
+/* ch-article-card:nrr-content · the article and FAQ sit in a white card like the hero and tool cards, so on any page
+   background (the WordPress page, the blog template) they read as one card. Tokens are this tool's own. */
+#nrr-content {
+  box-sizing: border-box;
+  margin-top: var(--sp-24) !important;
+  padding: var(--sp-32);
+  background: var(--bg-primary);
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+}
+@media (max-width: 599px) { #nrr-content { padding: var(--sp-16); } }
+</style>
 
 
     <header id="nrr-hero">

@@ -1528,7 +1528,19 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 
       /* App card: stands on its own, so every value it needs is set here */
       /* Same button as the calculator's main button: 48 px high, 200 px at least, 20 px icon, same hover */
-    </style>
+    
+/* ch-article-card:dls-content · the article and FAQ sit in a white card like the hero and tool cards, so on any page
+   background (the WordPress page, the blog template) they read as one card. Tokens are this tool's own. */
+#dls-content {
+  box-sizing: border-box;
+  margin-top: var(--sp-24) !important;
+  padding: var(--sp-32);
+  background: var(--bg-primary);
+  border: 1px solid var(--fill-grey-low);
+  border-radius: var(--radius-md);
+}
+@media (max-width: 599px) { #dls-content { padding: var(--sp-16); } }
+</style>
   
 
   
