@@ -971,15 +971,16 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
         font-weight: 600;
       }
 
-      #sr-content .sr-prose > p a,
-      #sr-content .sr-prose > ul a,
       /* Links are never italic, even inside <em> */
       #sr-content .sr-prose a {
         font-style: normal;
       }
 
+      /* Article links in teal, as on every tool page (16 Dec 2026: p and ul links had lost their colour and showed the theme's blue) */
+      #sr-content .sr-prose > p a,
+      #sr-content .sr-prose > ul a,
       #sr-content .sr-prose > ol a {
-        color: var(--label-secondary-high);
+        color: var(--brand-secondary-60);
         font-weight: 500;
       }
 
