@@ -141,7 +141,7 @@
   --sp-32: 32px;
   --sp-40: 40px;
   --sp-48: 48px;
-  --container-standard: 1040px;
+  --container-standard: 1200px;
 
   /* Type */
   --font-primary: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -257,7 +257,8 @@
   max-width: var(--container-standard);
   margin-left: auto;
   margin-right: auto;
-}
+} /* ch-1200 */ @media (min-width: 1264px) { #cricheroes-picker-wheel,
+#ch-pw-content { width: 100%; } }
 #cricheroes-picker-wheel {
   margin-top: var(--sp-24);
   margin-bottom: var(--sp-24);
@@ -3784,8 +3785,10 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 <style>
 /* More cricket tools (16 Dec 2026): the same row as under every tool page on the blog, built into the tool's own HTML
    so it shows on any WordPress page. It stands on its own: colours are DS 2.0 values written out, the icons are inline,
-   and the theme's heading, list and link styles are kept off it. 48 px below the tool (32 px on phones). */
-#ch-more-tools { box-sizing: border-box; display: block; width: 100%; max-width: 100%; margin: 48px 0 0 !important; padding: 0 !important;
+   and the theme's heading, list and link styles are kept off it. 48 px below the tool (32 px on phones).
+   Side margins as the tool's own cards (16 Dec 2026): 32 px, 16 px on phones, the full 1200 px from 1264 px. In a blog post's
+   .entry-content the post fit rule still makes it 100% wide, because the article card pads the page there. */
+#ch-more-tools { box-sizing: border-box; display: block; width: calc(100% - 64px); max-width: 1200px; margin: 48px auto 0 !important; padding: 0 !important;
   font-family: 'Ubuntu Sans', 'Ubuntu', -apple-system, BlinkMacSystemFont, sans-serif; color: #0B0B0B; text-align: left; -webkit-font-smoothing: antialiased; }
 #ch-more-tools *, #ch-more-tools *::before, #ch-more-tools *::after { box-sizing: border-box; }
 #ch-more-tools .ch-mt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 24px; }
@@ -3819,8 +3822,9 @@ document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded'
 #ch-more-tools a.ch-mt-card:is(:hover, :focus-visible) .ch-mt-name { color: #157975; }
 #ch-more-tools a.ch-mt-card:hover .ch-mt-go { color: #157975; transform: translateX(2px); }
 @media (max-width: 899px) { #ch-more-tools ul.ch-mt-list { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+@media (min-width: 1264px) { #ch-more-tools { width: 100%; } }
 @media (max-width: 599px) {
-  #ch-more-tools { margin-top: 32px !important; }
+  #ch-more-tools { width: calc(100% - 32px); margin-top: 32px !important; }
   #ch-more-tools h2.ch-mt-title { font-size: 24px !important; line-height: 30px !important; }
   #ch-more-tools a.ch-mt-card { padding: 12px; gap: 12px; }
 }
